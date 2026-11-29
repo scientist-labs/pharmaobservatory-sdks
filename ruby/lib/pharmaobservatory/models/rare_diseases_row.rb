@@ -28,6 +28,15 @@ module PharmaObservatory
     # English synonyms Orphanet lists for the disease.
     attr_accessor :aliases
 
+    # The Orphanet definition of the disease as plain text (markup and character references removed, a literal greater-than or less-than sign kept); null when Orphanet files none.
+    attr_accessor :definition
+
+    # The ages of onset Orphanet states for the disease, in its own words and in life-stage order (Antenatal, Neonatal, Infancy, Childhood, Adolescent, Adult, Elderly, All ages); empty when none is stated.
+    attr_accessor :onset_labels
+
+    # The inheritance modes Orphanet states for the disease, in its own words and in alphabetical order; empty when none is stated. Not applicable, Unknown and Not yet documented are not modes and are left out.
+    attr_accessor :inheritance_labels
+
     # Whether the concept is a group of disorders, a disorder or a subtype.
     attr_accessor :concept_type
 
@@ -54,6 +63,9 @@ module PharmaObservatory
 
     # The Orphanet point-prevalence band chosen for the disease, one of six literals; null when no documented band exists.
     attr_accessor :prevalence_band
+
+    # The geography of the observation the prevalence band comes from (Worldwide, Europe, a country or region as Orphanet files it); null when prevalence_band is null.
+    attr_accessor :prevalence_band_geography
 
     # The disease's rarity status under the UK definition, from the latest assessment (rare, not_rare, unknown or conflicting); null when not assessed.
     attr_accessor :rarity_status_gb
@@ -101,6 +113,9 @@ module PharmaObservatory
         :'disease_key' => :'disease_key',
         :'preferred_name' => :'preferred_name',
         :'aliases' => :'aliases',
+        :'definition' => :'definition',
+        :'onset_labels' => :'onset_labels',
+        :'inheritance_labels' => :'inheritance_labels',
         :'concept_type' => :'concept_type',
         :'status' => :'status',
         :'ordo_entity_type' => :'ordo_entity_type',
@@ -110,6 +125,7 @@ module PharmaObservatory
         :'n_genes' => :'n_genes',
         :'n_known_causal_genes' => :'n_known_causal_genes',
         :'prevalence_band' => :'prevalence_band',
+        :'prevalence_band_geography' => :'prevalence_band_geography',
         :'rarity_status_gb' => :'rarity_status_gb',
         :'rarity_status_eu' => :'rarity_status_eu',
         :'trial_coverage_state' => :'trial_coverage_state',
@@ -143,6 +159,9 @@ module PharmaObservatory
         :'disease_key' => :'String',
         :'preferred_name' => :'String',
         :'aliases' => :'Array<String>',
+        :'definition' => :'String',
+        :'onset_labels' => :'Array<String>',
+        :'inheritance_labels' => :'Array<String>',
         :'concept_type' => :'String',
         :'status' => :'String',
         :'ordo_entity_type' => :'String',
@@ -152,6 +171,7 @@ module PharmaObservatory
         :'n_genes' => :'Integer',
         :'n_known_causal_genes' => :'Integer',
         :'prevalence_band' => :'String',
+        :'prevalence_band_geography' => :'String',
         :'rarity_status_gb' => :'String',
         :'rarity_status_eu' => :'String',
         :'trial_coverage_state' => :'String',
@@ -175,6 +195,9 @@ module PharmaObservatory
         :'disease_key',
         :'preferred_name',
         :'aliases',
+        :'definition',
+        :'onset_labels',
+        :'inheritance_labels',
         :'concept_type',
         :'status',
         :'ordo_entity_type',
@@ -184,6 +207,7 @@ module PharmaObservatory
         :'n_genes',
         :'n_known_causal_genes',
         :'prevalence_band',
+        :'prevalence_band_geography',
         :'rarity_status_gb',
         :'rarity_status_eu',
         :'trial_coverage_state',
@@ -234,6 +258,22 @@ module PharmaObservatory
         end
       end
 
+      if attributes.key?(:'definition')
+        self.definition = attributes[:'definition']
+      end
+
+      if attributes.key?(:'onset_labels')
+        if (value = attributes[:'onset_labels']).is_a?(Array)
+          self.onset_labels = value
+        end
+      end
+
+      if attributes.key?(:'inheritance_labels')
+        if (value = attributes[:'inheritance_labels']).is_a?(Array)
+          self.inheritance_labels = value
+        end
+      end
+
       if attributes.key?(:'concept_type')
         self.concept_type = attributes[:'concept_type']
       end
@@ -268,6 +308,10 @@ module PharmaObservatory
 
       if attributes.key?(:'prevalence_band')
         self.prevalence_band = attributes[:'prevalence_band']
+      end
+
+      if attributes.key?(:'prevalence_band_geography')
+        self.prevalence_band_geography = attributes[:'prevalence_band_geography']
       end
 
       if attributes.key?(:'rarity_status_gb')
@@ -347,6 +391,9 @@ module PharmaObservatory
           disease_key == o.disease_key &&
           preferred_name == o.preferred_name &&
           aliases == o.aliases &&
+          definition == o.definition &&
+          onset_labels == o.onset_labels &&
+          inheritance_labels == o.inheritance_labels &&
           concept_type == o.concept_type &&
           status == o.status &&
           ordo_entity_type == o.ordo_entity_type &&
@@ -356,6 +403,7 @@ module PharmaObservatory
           n_genes == o.n_genes &&
           n_known_causal_genes == o.n_known_causal_genes &&
           prevalence_band == o.prevalence_band &&
+          prevalence_band_geography == o.prevalence_band_geography &&
           rarity_status_gb == o.rarity_status_gb &&
           rarity_status_eu == o.rarity_status_eu &&
           trial_coverage_state == o.trial_coverage_state &&
@@ -380,7 +428,7 @@ module PharmaObservatory
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [orpha_code, disease_key, preferred_name, aliases, concept_type, status, ordo_entity_type, orphanet_disorder_type, orphanet_disorder_group, gene_evidence_state, n_genes, n_known_causal_genes, prevalence_band, rarity_status_gb, rarity_status_eu, trial_coverage_state, n_trials_exact_direct, n_trials_exact_broader, n_trials_unspecified, n_exact_mesh_conditions, merges_into_condition_id, icd10_coding_state, icd11_coding_state, source_release, license_name, attribution].hash
+      [orpha_code, disease_key, preferred_name, aliases, definition, onset_labels, inheritance_labels, concept_type, status, ordo_entity_type, orphanet_disorder_type, orphanet_disorder_group, gene_evidence_state, n_genes, n_known_causal_genes, prevalence_band, prevalence_band_geography, rarity_status_gb, rarity_status_eu, trial_coverage_state, n_trials_exact_direct, n_trials_exact_broader, n_trials_unspecified, n_exact_mesh_conditions, merges_into_condition_id, icd10_coding_state, icd11_coding_state, source_release, license_name, attribution].hash
     end
 
     # Builds the object from hash

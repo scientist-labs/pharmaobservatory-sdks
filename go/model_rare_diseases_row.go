@@ -27,6 +27,12 @@ type RareDiseasesRow struct {
 	PreferredName NullableString `json:"preferred_name,omitempty"`
 	// English synonyms Orphanet lists for the disease.
 	Aliases []string `json:"aliases,omitempty"`
+	// The Orphanet definition of the disease as plain text (markup and character references removed, a literal greater-than or less-than sign kept); null when Orphanet files none.
+	Definition NullableString `json:"definition,omitempty"`
+	// The ages of onset Orphanet states for the disease, in its own words and in life-stage order (Antenatal, Neonatal, Infancy, Childhood, Adolescent, Adult, Elderly, All ages); empty when none is stated.
+	OnsetLabels []string `json:"onset_labels,omitempty"`
+	// The inheritance modes Orphanet states for the disease, in its own words and in alphabetical order; empty when none is stated. Not applicable, Unknown and Not yet documented are not modes and are left out.
+	InheritanceLabels []string `json:"inheritance_labels,omitempty"`
 	// Whether the concept is a group of disorders, a disorder or a subtype.
 	ConceptType NullableString `json:"concept_type,omitempty"`
 	// The concept's lifecycle state in Orphanet (active or deprecated).
@@ -45,6 +51,8 @@ type RareDiseasesRow struct {
 	NKnownCausalGenes NullableInt64 `json:"n_known_causal_genes,omitempty"`
 	// The Orphanet point-prevalence band chosen for the disease, one of six literals; null when no documented band exists.
 	PrevalenceBand NullableString `json:"prevalence_band,omitempty"`
+	// The geography of the observation the prevalence band comes from (Worldwide, Europe, a country or region as Orphanet files it); null when prevalence_band is null.
+	PrevalenceBandGeography NullableString `json:"prevalence_band_geography,omitempty"`
 	// The disease's rarity status under the UK definition, from the latest assessment (rare, not_rare, unknown or conflicting); null when not assessed.
 	RarityStatusGb NullableString `json:"rarity_status_gb,omitempty"`
 	// The disease's rarity status under the European Union definition, from the latest assessment (rare, not_rare, unknown or conflicting); null when not assessed.
@@ -250,6 +258,114 @@ func (o *RareDiseasesRow) HasAliases() bool {
 // SetAliases gets a reference to the given []string and assigns it to the Aliases field.
 func (o *RareDiseasesRow) SetAliases(v []string) {
 	o.Aliases = v
+}
+
+// GetDefinition returns the Definition field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RareDiseasesRow) GetDefinition() string {
+	if o == nil || IsNil(o.Definition.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Definition.Get()
+}
+
+// GetDefinitionOk returns a tuple with the Definition field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RareDiseasesRow) GetDefinitionOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Definition.Get(), o.Definition.IsSet()
+}
+
+// HasDefinition returns a boolean if a field has been set.
+func (o *RareDiseasesRow) HasDefinition() bool {
+	if o != nil && o.Definition.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDefinition gets a reference to the given NullableString and assigns it to the Definition field.
+func (o *RareDiseasesRow) SetDefinition(v string) {
+	o.Definition.Set(&v)
+}
+// SetDefinitionNil sets the value for Definition to be an explicit nil
+func (o *RareDiseasesRow) SetDefinitionNil() {
+	o.Definition.Set(nil)
+}
+
+// UnsetDefinition ensures that no value is present for Definition, not even an explicit nil
+func (o *RareDiseasesRow) UnsetDefinition() {
+	o.Definition.Unset()
+}
+
+// GetOnsetLabels returns the OnsetLabels field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RareDiseasesRow) GetOnsetLabels() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.OnsetLabels
+}
+
+// GetOnsetLabelsOk returns a tuple with the OnsetLabels field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RareDiseasesRow) GetOnsetLabelsOk() ([]string, bool) {
+	if o == nil || IsNil(o.OnsetLabels) {
+		return nil, false
+	}
+	return o.OnsetLabels, true
+}
+
+// HasOnsetLabels returns a boolean if a field has been set.
+func (o *RareDiseasesRow) HasOnsetLabels() bool {
+	if o != nil && !IsNil(o.OnsetLabels) {
+		return true
+	}
+
+	return false
+}
+
+// SetOnsetLabels gets a reference to the given []string and assigns it to the OnsetLabels field.
+func (o *RareDiseasesRow) SetOnsetLabels(v []string) {
+	o.OnsetLabels = v
+}
+
+// GetInheritanceLabels returns the InheritanceLabels field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RareDiseasesRow) GetInheritanceLabels() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.InheritanceLabels
+}
+
+// GetInheritanceLabelsOk returns a tuple with the InheritanceLabels field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RareDiseasesRow) GetInheritanceLabelsOk() ([]string, bool) {
+	if o == nil || IsNil(o.InheritanceLabels) {
+		return nil, false
+	}
+	return o.InheritanceLabels, true
+}
+
+// HasInheritanceLabels returns a boolean if a field has been set.
+func (o *RareDiseasesRow) HasInheritanceLabels() bool {
+	if o != nil && !IsNil(o.InheritanceLabels) {
+		return true
+	}
+
+	return false
+}
+
+// SetInheritanceLabels gets a reference to the given []string and assigns it to the InheritanceLabels field.
+func (o *RareDiseasesRow) SetInheritanceLabels(v []string) {
+	o.InheritanceLabels = v
 }
 
 // GetConceptType returns the ConceptType field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -628,6 +744,48 @@ func (o *RareDiseasesRow) SetPrevalenceBandNil() {
 // UnsetPrevalenceBand ensures that no value is present for PrevalenceBand, not even an explicit nil
 func (o *RareDiseasesRow) UnsetPrevalenceBand() {
 	o.PrevalenceBand.Unset()
+}
+
+// GetPrevalenceBandGeography returns the PrevalenceBandGeography field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RareDiseasesRow) GetPrevalenceBandGeography() string {
+	if o == nil || IsNil(o.PrevalenceBandGeography.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PrevalenceBandGeography.Get()
+}
+
+// GetPrevalenceBandGeographyOk returns a tuple with the PrevalenceBandGeography field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RareDiseasesRow) GetPrevalenceBandGeographyOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PrevalenceBandGeography.Get(), o.PrevalenceBandGeography.IsSet()
+}
+
+// HasPrevalenceBandGeography returns a boolean if a field has been set.
+func (o *RareDiseasesRow) HasPrevalenceBandGeography() bool {
+	if o != nil && o.PrevalenceBandGeography.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPrevalenceBandGeography gets a reference to the given NullableString and assigns it to the PrevalenceBandGeography field.
+func (o *RareDiseasesRow) SetPrevalenceBandGeography(v string) {
+	o.PrevalenceBandGeography.Set(&v)
+}
+// SetPrevalenceBandGeographyNil sets the value for PrevalenceBandGeography to be an explicit nil
+func (o *RareDiseasesRow) SetPrevalenceBandGeographyNil() {
+	o.PrevalenceBandGeography.Set(nil)
+}
+
+// UnsetPrevalenceBandGeography ensures that no value is present for PrevalenceBandGeography, not even an explicit nil
+func (o *RareDiseasesRow) UnsetPrevalenceBandGeography() {
+	o.PrevalenceBandGeography.Unset()
 }
 
 // GetRarityStatusGb returns the RarityStatusGb field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1198,6 +1356,15 @@ func (o RareDiseasesRow) ToMap() (map[string]interface{}, error) {
 	if o.Aliases != nil {
 		toSerialize["aliases"] = o.Aliases
 	}
+	if o.Definition.IsSet() {
+		toSerialize["definition"] = o.Definition.Get()
+	}
+	if o.OnsetLabels != nil {
+		toSerialize["onset_labels"] = o.OnsetLabels
+	}
+	if o.InheritanceLabels != nil {
+		toSerialize["inheritance_labels"] = o.InheritanceLabels
+	}
 	if o.ConceptType.IsSet() {
 		toSerialize["concept_type"] = o.ConceptType.Get()
 	}
@@ -1224,6 +1391,9 @@ func (o RareDiseasesRow) ToMap() (map[string]interface{}, error) {
 	}
 	if o.PrevalenceBand.IsSet() {
 		toSerialize["prevalence_band"] = o.PrevalenceBand.Get()
+	}
+	if o.PrevalenceBandGeography.IsSet() {
+		toSerialize["prevalence_band_geography"] = o.PrevalenceBandGeography.Get()
 	}
 	if o.RarityStatusGb.IsSet() {
 		toSerialize["rarity_status_gb"] = o.RarityStatusGb.Get()
@@ -1290,6 +1460,9 @@ func (o *RareDiseasesRow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "disease_key")
 		delete(additionalProperties, "preferred_name")
 		delete(additionalProperties, "aliases")
+		delete(additionalProperties, "definition")
+		delete(additionalProperties, "onset_labels")
+		delete(additionalProperties, "inheritance_labels")
 		delete(additionalProperties, "concept_type")
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "ordo_entity_type")
@@ -1299,6 +1472,7 @@ func (o *RareDiseasesRow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "n_genes")
 		delete(additionalProperties, "n_known_causal_genes")
 		delete(additionalProperties, "prevalence_band")
+		delete(additionalProperties, "prevalence_band_geography")
 		delete(additionalProperties, "rarity_status_gb")
 		delete(additionalProperties, "rarity_status_eu")
 		delete(additionalProperties, "trial_coverage_state")

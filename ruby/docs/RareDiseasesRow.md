@@ -8,6 +8,9 @@
 | **disease_key** | **String** | The disease key (orpha: plus the ORPHA code). An attribute, not an id: the entry key is orpha_code. | [optional] |
 | **preferred_name** | **String** | The disease&#39;s preferred English name. | [optional] |
 | **aliases** | **Array&lt;String&gt;** | English synonyms Orphanet lists for the disease. | [optional] |
+| **definition** | **String** | The Orphanet definition of the disease as plain text (markup and character references removed, a literal greater-than or less-than sign kept); null when Orphanet files none. | [optional] |
+| **onset_labels** | **Array&lt;String&gt;** | The ages of onset Orphanet states for the disease, in its own words and in life-stage order (Antenatal, Neonatal, Infancy, Childhood, Adolescent, Adult, Elderly, All ages); empty when none is stated. | [optional] |
+| **inheritance_labels** | **Array&lt;String&gt;** | The inheritance modes Orphanet states for the disease, in its own words and in alphabetical order; empty when none is stated. Not applicable, Unknown and Not yet documented are not modes and are left out. | [optional] |
 | **concept_type** | **String** | Whether the concept is a group of disorders, a disorder or a subtype. | [optional] |
 | **status** | **String** | The concept&#39;s lifecycle state in Orphanet (active or deprecated). | [optional] |
 | **ordo_entity_type** | **String** | The entity type the Orphanet Rare Disease Ontology gives the concept. | [optional] |
@@ -17,6 +20,7 @@
 | **n_genes** | **Integer** | Distinct genes asserted for the disease. | [optional] |
 | **n_known_causal_genes** | **Integer** | Distinct genes whose assertion is a disease-causing mutation assessed by Orphanet. | [optional] |
 | **prevalence_band** | **String** | The Orphanet point-prevalence band chosen for the disease, one of six literals; null when no documented band exists. | [optional] |
+| **prevalence_band_geography** | **String** | The geography of the observation the prevalence band comes from (Worldwide, Europe, a country or region as Orphanet files it); null when prevalence_band is null. | [optional] |
 | **rarity_status_gb** | **String** | The disease&#39;s rarity status under the UK definition, from the latest assessment (rare, not_rare, unknown or conflicting); null when not assessed. | [optional] |
 | **rarity_status_eu** | **String** | The disease&#39;s rarity status under the European Union definition, from the latest assessment (rare, not_rare, unknown or conflicting); null when not assessed. | [optional] |
 | **trial_coverage_state** | **String** | no_bridge when the disease maps to no MeSH condition, bridged_no_trials when it maps to a condition with no trial, trials when at least one trial is linked. | [optional] |
@@ -41,6 +45,9 @@ instance = PharmaObservatory::RareDiseasesRow.new(
   disease_key: null,
   preferred_name: null,
   aliases: null,
+  definition: null,
+  onset_labels: null,
+  inheritance_labels: null,
   concept_type: null,
   status: null,
   ordo_entity_type: null,
@@ -50,6 +57,7 @@ instance = PharmaObservatory::RareDiseasesRow.new(
   n_genes: null,
   n_known_causal_genes: null,
   prevalence_band: null,
+  prevalence_band_geography: null,
   rarity_status_gb: null,
   rarity_status_eu: null,
   trial_coverage_state: null,

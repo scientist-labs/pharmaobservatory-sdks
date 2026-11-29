@@ -26,6 +26,15 @@ pub struct RareDiseasesRow {
     /// English synonyms Orphanet lists for the disease.
     #[serde(rename = "aliases", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub aliases: Option<Option<Vec<String>>>,
+    /// The Orphanet definition of the disease as plain text (markup and character references removed, a literal greater-than or less-than sign kept); null when Orphanet files none.
+    #[serde(rename = "definition", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub definition: Option<Option<String>>,
+    /// The ages of onset Orphanet states for the disease, in its own words and in life-stage order (Antenatal, Neonatal, Infancy, Childhood, Adolescent, Adult, Elderly, All ages); empty when none is stated.
+    #[serde(rename = "onset_labels", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub onset_labels: Option<Option<Vec<String>>>,
+    /// The inheritance modes Orphanet states for the disease, in its own words and in alphabetical order; empty when none is stated. Not applicable, Unknown and Not yet documented are not modes and are left out.
+    #[serde(rename = "inheritance_labels", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub inheritance_labels: Option<Option<Vec<String>>>,
     /// Whether the concept is a group of disorders, a disorder or a subtype.
     #[serde(rename = "concept_type", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub concept_type: Option<Option<String>>,
@@ -53,6 +62,9 @@ pub struct RareDiseasesRow {
     /// The Orphanet point-prevalence band chosen for the disease, one of six literals; null when no documented band exists.
     #[serde(rename = "prevalence_band", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub prevalence_band: Option<Option<String>>,
+    /// The geography of the observation the prevalence band comes from (Worldwide, Europe, a country or region as Orphanet files it); null when prevalence_band is null.
+    #[serde(rename = "prevalence_band_geography", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub prevalence_band_geography: Option<Option<String>>,
     /// The disease's rarity status under the UK definition, from the latest assessment (rare, not_rare, unknown or conflicting); null when not assessed.
     #[serde(rename = "rarity_status_gb", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub rarity_status_gb: Option<Option<String>>,
@@ -102,6 +114,9 @@ impl RareDiseasesRow {
             disease_key: None,
             preferred_name: None,
             aliases: None,
+            definition: None,
+            onset_labels: None,
+            inheritance_labels: None,
             concept_type: None,
             status: None,
             ordo_entity_type: None,
@@ -111,6 +126,7 @@ impl RareDiseasesRow {
             n_genes: None,
             n_known_causal_genes: None,
             prevalence_band: None,
+            prevalence_band_geography: None,
             rarity_status_gb: None,
             rarity_status_eu: None,
             trial_coverage_state: None,
