@@ -8,6 +8,9 @@ Name | Type | Description | Notes
 **DiseaseKey** | Pointer to **NullableString** | The disease key (orpha: plus the ORPHA code). An attribute, not an id: the entry key is orpha_code. | [optional] 
 **PreferredName** | Pointer to **NullableString** | The disease&#39;s preferred English name. | [optional] 
 **Aliases** | Pointer to **[]string** | English synonyms Orphanet lists for the disease. | [optional] 
+**Definition** | Pointer to **NullableString** | The Orphanet definition of the disease as plain text (markup and character references removed, a literal greater-than or less-than sign kept); null when Orphanet files none. | [optional] 
+**OnsetLabels** | Pointer to **[]string** | The ages of onset Orphanet states for the disease, in its own words and in life-stage order (Antenatal, Neonatal, Infancy, Childhood, Adolescent, Adult, Elderly, All ages); empty when none is stated. | [optional] 
+**InheritanceLabels** | Pointer to **[]string** | The inheritance modes Orphanet states for the disease, in its own words and in alphabetical order; empty when none is stated. Not applicable, Unknown and Not yet documented are not modes and are left out. | [optional] 
 **ConceptType** | Pointer to **NullableString** | Whether the concept is a group of disorders, a disorder or a subtype. | [optional] 
 **Status** | Pointer to **NullableString** | The concept&#39;s lifecycle state in Orphanet (active or deprecated). | [optional] 
 **OrdoEntityType** | Pointer to **NullableString** | The entity type the Orphanet Rare Disease Ontology gives the concept. | [optional] 
@@ -17,6 +20,7 @@ Name | Type | Description | Notes
 **NGenes** | Pointer to **NullableInt64** | Distinct genes asserted for the disease. | [optional] 
 **NKnownCausalGenes** | Pointer to **NullableInt64** | Distinct genes whose assertion is a disease-causing mutation assessed by Orphanet. | [optional] 
 **PrevalenceBand** | Pointer to **NullableString** | The Orphanet point-prevalence band chosen for the disease, one of six literals; null when no documented band exists. | [optional] 
+**PrevalenceBandGeography** | Pointer to **NullableString** | The geography of the observation the prevalence band comes from (Worldwide, Europe, a country or region as Orphanet files it); null when prevalence_band is null. | [optional] 
 **RarityStatusGb** | Pointer to **NullableString** | The disease&#39;s rarity status under the UK definition, from the latest assessment (rare, not_rare, unknown or conflicting); null when not assessed. | [optional] 
 **RarityStatusEu** | Pointer to **NullableString** | The disease&#39;s rarity status under the European Union definition, from the latest assessment (rare, not_rare, unknown or conflicting); null when not assessed. | [optional] 
 **TrialCoverageState** | Pointer to **NullableString** | no_bridge when the disease maps to no MeSH condition, bridged_no_trials when it maps to a condition with no trial, trials when at least one trial is linked. | [optional] 
@@ -190,6 +194,111 @@ HasAliases returns a boolean if a field has been set.
 `func (o *RareDiseasesRow) UnsetAliases()`
 
 UnsetAliases ensures that no value is present for Aliases, not even an explicit nil
+### GetDefinition
+
+`func (o *RareDiseasesRow) GetDefinition() string`
+
+GetDefinition returns the Definition field if non-nil, zero value otherwise.
+
+### GetDefinitionOk
+
+`func (o *RareDiseasesRow) GetDefinitionOk() (*string, bool)`
+
+GetDefinitionOk returns a tuple with the Definition field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDefinition
+
+`func (o *RareDiseasesRow) SetDefinition(v string)`
+
+SetDefinition sets Definition field to given value.
+
+### HasDefinition
+
+`func (o *RareDiseasesRow) HasDefinition() bool`
+
+HasDefinition returns a boolean if a field has been set.
+
+### SetDefinitionNil
+
+`func (o *RareDiseasesRow) SetDefinitionNil(b bool)`
+
+ SetDefinitionNil sets the value for Definition to be an explicit nil
+
+### UnsetDefinition
+`func (o *RareDiseasesRow) UnsetDefinition()`
+
+UnsetDefinition ensures that no value is present for Definition, not even an explicit nil
+### GetOnsetLabels
+
+`func (o *RareDiseasesRow) GetOnsetLabels() []string`
+
+GetOnsetLabels returns the OnsetLabels field if non-nil, zero value otherwise.
+
+### GetOnsetLabelsOk
+
+`func (o *RareDiseasesRow) GetOnsetLabelsOk() (*[]string, bool)`
+
+GetOnsetLabelsOk returns a tuple with the OnsetLabels field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOnsetLabels
+
+`func (o *RareDiseasesRow) SetOnsetLabels(v []string)`
+
+SetOnsetLabels sets OnsetLabels field to given value.
+
+### HasOnsetLabels
+
+`func (o *RareDiseasesRow) HasOnsetLabels() bool`
+
+HasOnsetLabels returns a boolean if a field has been set.
+
+### SetOnsetLabelsNil
+
+`func (o *RareDiseasesRow) SetOnsetLabelsNil(b bool)`
+
+ SetOnsetLabelsNil sets the value for OnsetLabels to be an explicit nil
+
+### UnsetOnsetLabels
+`func (o *RareDiseasesRow) UnsetOnsetLabels()`
+
+UnsetOnsetLabels ensures that no value is present for OnsetLabels, not even an explicit nil
+### GetInheritanceLabels
+
+`func (o *RareDiseasesRow) GetInheritanceLabels() []string`
+
+GetInheritanceLabels returns the InheritanceLabels field if non-nil, zero value otherwise.
+
+### GetInheritanceLabelsOk
+
+`func (o *RareDiseasesRow) GetInheritanceLabelsOk() (*[]string, bool)`
+
+GetInheritanceLabelsOk returns a tuple with the InheritanceLabels field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInheritanceLabels
+
+`func (o *RareDiseasesRow) SetInheritanceLabels(v []string)`
+
+SetInheritanceLabels sets InheritanceLabels field to given value.
+
+### HasInheritanceLabels
+
+`func (o *RareDiseasesRow) HasInheritanceLabels() bool`
+
+HasInheritanceLabels returns a boolean if a field has been set.
+
+### SetInheritanceLabelsNil
+
+`func (o *RareDiseasesRow) SetInheritanceLabelsNil(b bool)`
+
+ SetInheritanceLabelsNil sets the value for InheritanceLabels to be an explicit nil
+
+### UnsetInheritanceLabels
+`func (o *RareDiseasesRow) UnsetInheritanceLabels()`
+
+UnsetInheritanceLabels ensures that no value is present for InheritanceLabels, not even an explicit nil
 ### GetConceptType
 
 `func (o *RareDiseasesRow) GetConceptType() string`
@@ -505,6 +614,41 @@ HasPrevalenceBand returns a boolean if a field has been set.
 `func (o *RareDiseasesRow) UnsetPrevalenceBand()`
 
 UnsetPrevalenceBand ensures that no value is present for PrevalenceBand, not even an explicit nil
+### GetPrevalenceBandGeography
+
+`func (o *RareDiseasesRow) GetPrevalenceBandGeography() string`
+
+GetPrevalenceBandGeography returns the PrevalenceBandGeography field if non-nil, zero value otherwise.
+
+### GetPrevalenceBandGeographyOk
+
+`func (o *RareDiseasesRow) GetPrevalenceBandGeographyOk() (*string, bool)`
+
+GetPrevalenceBandGeographyOk returns a tuple with the PrevalenceBandGeography field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrevalenceBandGeography
+
+`func (o *RareDiseasesRow) SetPrevalenceBandGeography(v string)`
+
+SetPrevalenceBandGeography sets PrevalenceBandGeography field to given value.
+
+### HasPrevalenceBandGeography
+
+`func (o *RareDiseasesRow) HasPrevalenceBandGeography() bool`
+
+HasPrevalenceBandGeography returns a boolean if a field has been set.
+
+### SetPrevalenceBandGeographyNil
+
+`func (o *RareDiseasesRow) SetPrevalenceBandGeographyNil(b bool)`
+
+ SetPrevalenceBandGeographyNil sets the value for PrevalenceBandGeography to be an explicit nil
+
+### UnsetPrevalenceBandGeography
+`func (o *RareDiseasesRow) UnsetPrevalenceBandGeography()`
+
+UnsetPrevalenceBandGeography ensures that no value is present for PrevalenceBandGeography, not even an explicit nil
 ### GetRarityStatusGb
 
 `func (o *RareDiseasesRow) GetRarityStatusGb() string`

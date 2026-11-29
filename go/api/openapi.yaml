@@ -84181,6 +84181,9 @@ components:
         rarity_status_eu: rarity_status_eu
         trial_coverage_state: trial_coverage_state
         n_genes: 0
+        onset_labels:
+        - onset_labels
+        - onset_labels
         icd10_coding_state: icd10_coding_state
         icd11_coding_state: icd11_coding_state
         prevalence_band: prevalence_band
@@ -84188,6 +84191,7 @@ components:
         license_name: license_name
         source_release: source_release
         orphanet_disorder_type: orphanet_disorder_type
+        definition: definition
         n_trials_exact_direct: 1
         n_trials_unspecified: 5
         disease_key: disease_key
@@ -84196,11 +84200,15 @@ components:
         orphanet_disorder_group: orphanet_disorder_group
         n_known_causal_genes: 6
         n_trials_exact_broader: 5
+        prevalence_band_geography: prevalence_band_geography
         n_exact_mesh_conditions: 2
         attribution: attribution
         rarity_status_gb: rarity_status_gb
         ordo_entity_type: ordo_entity_type
         preferred_name: preferred_name
+        inheritance_labels:
+        - inheritance_labels
+        - inheritance_labels
         status: status
       properties:
         orpha_code:
@@ -84220,6 +84228,29 @@ components:
           type: string
         aliases:
           description: English synonyms Orphanet lists for the disease.
+          items:
+            type: string
+          nullable: true
+          type: array
+        definition:
+          description: "The Orphanet definition of the disease as plain text (markup\
+            \ and character references removed, a literal greater-than or less-than\
+            \ sign kept); null when Orphanet files none."
+          nullable: true
+          type: string
+        onset_labels:
+          description: "The ages of onset Orphanet states for the disease, in its\
+            \ own words and in life-stage order (Antenatal, Neonatal, Infancy, Childhood,\
+            \ Adolescent, Adult, Elderly, All ages); empty when none is stated."
+          items:
+            type: string
+          nullable: true
+          type: array
+        inheritance_labels:
+          description: "The inheritance modes Orphanet states for the disease, in\
+            \ its own words and in alphabetical order; empty when none is stated.\
+            \ Not applicable, Unknown and Not yet documented are not modes and are\
+            \ left out."
           items:
             type: string
           nullable: true
@@ -84266,6 +84297,12 @@ components:
         prevalence_band:
           description: "The Orphanet point-prevalence band chosen for the disease,\
             \ one of six literals; null when no documented band exists."
+          nullable: true
+          type: string
+        prevalence_band_geography:
+          description: "The geography of the observation the prevalence band comes\
+            \ from (Worldwide, Europe, a country or region as Orphanet files it);\
+            \ null when prevalence_band is null."
           nullable: true
           type: string
         rarity_status_gb:
@@ -84376,6 +84413,9 @@ components:
           rarity_status_eu: rarity_status_eu
           trial_coverage_state: trial_coverage_state
           n_genes: 0
+          onset_labels:
+          - onset_labels
+          - onset_labels
           icd10_coding_state: icd10_coding_state
           icd11_coding_state: icd11_coding_state
           prevalence_band: prevalence_band
@@ -84383,6 +84423,7 @@ components:
           license_name: license_name
           source_release: source_release
           orphanet_disorder_type: orphanet_disorder_type
+          definition: definition
           n_trials_exact_direct: 1
           n_trials_unspecified: 5
           disease_key: disease_key
@@ -84391,11 +84432,15 @@ components:
           orphanet_disorder_group: orphanet_disorder_group
           n_known_causal_genes: 6
           n_trials_exact_broader: 5
+          prevalence_band_geography: prevalence_band_geography
           n_exact_mesh_conditions: 2
           attribution: attribution
           rarity_status_gb: rarity_status_gb
           ordo_entity_type: ordo_entity_type
           preferred_name: preferred_name
+          inheritance_labels:
+          - inheritance_labels
+          - inheritance_labels
           status: status
         - merges_into_condition_id: merges_into_condition_id
           aliases:
@@ -84404,6 +84449,9 @@ components:
           rarity_status_eu: rarity_status_eu
           trial_coverage_state: trial_coverage_state
           n_genes: 0
+          onset_labels:
+          - onset_labels
+          - onset_labels
           icd10_coding_state: icd10_coding_state
           icd11_coding_state: icd11_coding_state
           prevalence_band: prevalence_band
@@ -84411,6 +84459,7 @@ components:
           license_name: license_name
           source_release: source_release
           orphanet_disorder_type: orphanet_disorder_type
+          definition: definition
           n_trials_exact_direct: 1
           n_trials_unspecified: 5
           disease_key: disease_key
@@ -84419,11 +84468,15 @@ components:
           orphanet_disorder_group: orphanet_disorder_group
           n_known_causal_genes: 6
           n_trials_exact_broader: 5
+          prevalence_band_geography: prevalence_band_geography
           n_exact_mesh_conditions: 2
           attribution: attribution
           rarity_status_gb: rarity_status_gb
           ordo_entity_type: ordo_entity_type
           preferred_name: preferred_name
+          inheritance_labels:
+          - inheritance_labels
+          - inheritance_labels
           status: status
         freshness:
           last_loaded: last_loaded
@@ -111601,6 +111654,9 @@ components:
           rarity_status_eu: rarity_status_eu
           trial_coverage_state: trial_coverage_state
           n_genes: 0
+          onset_labels:
+          - onset_labels
+          - onset_labels
           icd10_coding_state: icd10_coding_state
           icd11_coding_state: icd11_coding_state
           prevalence_band: prevalence_band
@@ -111608,6 +111664,7 @@ components:
           license_name: license_name
           source_release: source_release
           orphanet_disorder_type: orphanet_disorder_type
+          definition: definition
           n_trials_exact_direct: 1
           n_trials_unspecified: 5
           disease_key: disease_key
@@ -111616,11 +111673,15 @@ components:
           orphanet_disorder_group: orphanet_disorder_group
           n_known_causal_genes: 6
           n_trials_exact_broader: 5
+          prevalence_band_geography: prevalence_band_geography
           n_exact_mesh_conditions: 2
           attribution: attribution
           rarity_status_gb: rarity_status_gb
           ordo_entity_type: ordo_entity_type
           preferred_name: preferred_name
+          inheritance_labels:
+          - inheritance_labels
+          - inheritance_labels
           status: status
         attribution:
         - license: license
