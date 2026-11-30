@@ -325,6 +325,10 @@ docs/QueryError.md
 docs/QueryResponse.md
 docs/QueryResponseColumnsInner.md
 docs/QueryRunRequest.md
+docs/RareDiseaseFamiliesResponse.md
+docs/RareDiseaseFamiliesRow.md
+docs/RareDiseaseFamilyMembersResponse.md
+docs/RareDiseaseFamilyMembersRow.md
 docs/RareDiseaseGenesResponse.md
 docs/RareDiseaseGenesRow.md
 docs/RareDiseaseHierarchyResponse.md
@@ -900,6 +904,10 @@ src/models/query_error.rs
 src/models/query_response.rs
 src/models/query_response_columns_inner.rs
 src/models/query_run_request.rs
+src/models/rare_disease_families_response.rs
+src/models/rare_disease_families_row.rs
+src/models/rare_disease_family_members_response.rs
+src/models/rare_disease_family_members_row.rs
 src/models/rare_disease_genes_response.rs
 src/models/rare_disease_genes_row.rs
 src/models/rare_disease_hierarchy_response.rs
