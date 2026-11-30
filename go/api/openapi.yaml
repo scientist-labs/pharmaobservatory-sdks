@@ -27418,6 +27418,228 @@ paths:
       summary: Patient organisations
       tags:
       - rare_diseases
+  /api/v1/rare_diseases/{id}/rare_disease_families:
+    get:
+      operationId: rare_diseases.rare_disease_families
+      parameters:
+      - example: 95708
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      - description: The next_cursor of the previous page. Opaque; it is bound to
+          the filters and the warehouse build that issued it.
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Rows per page, up to 500 (default 50)."
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          maximum: 500
+          minimum: 1
+          type: integer
+        style: form
+      - description: "Comma separated columns, a leading minus for descending: sort=a,-b."
+        explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "A dimension to group by; a date takes :year, :quarter or :month."
+        explode: true
+        in: query
+        name: group_by
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "count, sum(col), avg(col), min(col), max(col), median(col) or\
+          \ count_distinct(col)."
+        explode: true
+        in: query
+        name: measure
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RareDiseaseFamiliesResponse'
+          description: "Rare disease families: one row per disease family (a MONDO\
+            \ term). Filters: {column}=v (repeat a key for IN), {column}.gt, .gte,\
+            \ .lt, .lte, .ne, .contains (text), .null=true|false. sort=a,-b. group_by=dimension\
+            \ (a date takes :year, :quarter or :month). measure=count, sum(col), avg(col),\
+            \ min(col), max(col), median(col), count_distinct(col). cursor=next_cursor\
+            \ of the previous page. limit up to 500, default 50. On company routes\
+            \ scope=company|group. The columns, dimensions and measures of a dataset\
+            \ are at GET /api/v1/datasets/{name}."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 400 when the request names something the catalog does
+            not declare (the body teaches the valid set)
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 401 when the bearer token is missing, invalid, expired,\
+            \ or scoped to the wrong audience (BearerJwtAuthentication#authenticate_bearer,\
+            \ shared by every /api/v1 endpoint)"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 403 when the caller's token is valid but the account\
+            \ has no product access yet (BearerJwtAuthentication#authorize_product_access,\
+            \ shared by every /api/v1 endpoint)"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 404 when the record or dataset does not exist
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 409 when the warehouse was rebuilt since the cursor
+            was issued (GENERATION_CHANGED)
+      security:
+      - ApiBearerJwt: []
+      summary: Rare disease families
+      tags:
+      - rare_diseases
+  /api/v1/rare_diseases/{id}/rare_disease_family_members:
+    get:
+      operationId: rare_diseases.rare_disease_family_members
+      parameters:
+      - example: 95708
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      - description: The next_cursor of the previous page. Opaque; it is bound to
+          the filters and the warehouse build that issued it.
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Rows per page, up to 500 (default 50)."
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          maximum: 500
+          minimum: 1
+          type: integer
+        style: form
+      - description: "Comma separated columns, a leading minus for descending: sort=a,-b."
+        explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "A dimension to group by; a date takes :year, :quarter or :month."
+        explode: true
+        in: query
+        name: group_by
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "count, sum(col), avg(col), min(col), max(col), median(col) or\
+          \ count_distinct(col)."
+        explode: true
+        in: query
+        name: measure
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RareDiseaseFamilyMembersResponse'
+          description: "Rare disease family members: one row per (family, rare disease\
+            \ below it). Filters: {column}=v (repeat a key for IN), {column}.gt, .gte,\
+            \ .lt, .lte, .ne, .contains (text), .null=true|false. sort=a,-b. group_by=dimension\
+            \ (a date takes :year, :quarter or :month). measure=count, sum(col), avg(col),\
+            \ min(col), max(col), median(col), count_distinct(col). cursor=next_cursor\
+            \ of the previous page. limit up to 500, default 50. On company routes\
+            \ scope=company|group. The columns, dimensions and measures of a dataset\
+            \ are at GET /api/v1/datasets/{name}."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 400 when the request names something the catalog does
+            not declare (the body teaches the valid set)
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 401 when the bearer token is missing, invalid, expired,\
+            \ or scoped to the wrong audience (BearerJwtAuthentication#authenticate_bearer,\
+            \ shared by every /api/v1 endpoint)"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 403 when the caller's token is valid but the account\
+            \ has no product access yet (BearerJwtAuthentication#authorize_product_access,\
+            \ shared by every /api/v1 endpoint)"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 404 when the record or dataset does not exist
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 409 when the warehouse was rebuilt since the cursor
+            was issued (GENERATION_CHANGED)
+      security:
+      - ApiBearerJwt: []
+      summary: Rare disease family members
+      tags:
+      - rare_diseases
   /api/v1/rare_diseases/{id}/rare_disease_genes:
     get:
       operationId: rare_diseases.rare_disease_genes
@@ -116043,6 +116265,609 @@ components:
         rows:
           items:
             $ref: '#/components/schemas/PatientOrganisationRow'
+          type: array
+        total:
+          description: "The exact count of the filtered rows on an ungrouped read,\
+            \ carried by the cursor; null when grouped."
+          nullable: true
+          type: integer
+        next_cursor:
+          nullable: true
+          type: string
+        sort:
+          items:
+            type: string
+          type: array
+        filters:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+        group_by:
+          items:
+            type: string
+          type: array
+        measures:
+          items:
+            type: string
+          type: array
+        attribution:
+          items:
+            $ref: '#/components/schemas/DatasetAttribution'
+          type: array
+        source_credit:
+          type: string
+        withheld_tiers:
+          items:
+            type: string
+          type: array
+        withheld_columns:
+          items:
+            type: string
+          type: array
+        freshness:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_freshness'
+        build:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_build'
+        build_state:
+          $ref: '#/components/schemas/DatasetBuildState'
+        restriction:
+          additionalProperties: true
+          nullable: true
+          type: object
+      required:
+      - columns
+      - dataset
+      - rows
+      type: object
+    RareDiseaseFamiliesRow:
+      additionalProperties: true
+      description: "One row of the rare_disease_families dataset: one row per disease\
+        \ family (a MONDO term). A grouped request returns the group columns and the\
+        \ measures instead, as additional properties."
+      example:
+        organisation_serves_count: 7
+        family_id: family_id
+        disease_count: 1
+        disease_with_organisation_count: 5
+        mondo_depth: 0
+        source_url: source_url
+        parent_is_listed: true
+        organisation_count: 2
+        license_name: license_name
+        source_release: source_release
+        parent_kind: parent_kind
+        parent_condition_ui: parent_condition_ui
+        attribution: attribution
+        child_family_count: 5
+        parent_orpha_code: parent_orpha_code
+        member_count: 6
+        family_name: family_name
+        slug: slug
+      properties:
+        family_id:
+          description: The family's MONDO identifier (MONDO:0005298). The key of rare_disease_family_members.
+          nullable: true
+          type: string
+        family_name:
+          description: "The MONDO term's name as filed, with its own capitalisation\
+            \ and any oddities."
+          nullable: true
+          type: string
+        slug:
+          description: "A stable lower-case name for the family, the same rule as\
+            \ the rare disease slug; the MONDO digits are appended when two families\
+            \ would share one."
+          nullable: true
+          type: string
+        mondo_depth:
+          description: "The family term's shortest distance to a MONDO root, in subClassOf\
+            \ steps."
+          format: int32
+          nullable: true
+          type: integer
+        member_count:
+          description: "How many active rare diseases sit strictly below the family,\
+            \ on either membership basis."
+          format: int32
+          nullable: true
+          type: integer
+        disease_count:
+          description: "member_count plus the family's own Orphanet concept or concepts,\
+            \ counted once each."
+          format: int32
+          nullable: true
+          type: integer
+        disease_with_organisation_count:
+          description: "Of disease_count, how many rare diseases at least one organisation\
+            \ declares."
+          format: int32
+          nullable: true
+          type: integer
+        child_family_count:
+          description: "How many MONDO terms in the graph are a direct child of the\
+            \ family's term, families or not."
+          format: int32
+          nullable: true
+          type: integer
+        parent_kind:
+          description: "What the family's own term is: rare_disease (an active Orphanet\
+            \ concept), condition (a MeSH condition with no such concept) or mondo_term\
+            \ (neither)."
+          nullable: true
+          type: string
+        parent_orpha_code:
+          description: The ORPHA code of the family's own term when it is an active
+            Orphanet concept; null otherwise.
+          nullable: true
+          type: string
+        parent_condition_ui:
+          description: "The MeSH condition id the family's own term cross-references,\
+            \ where one resolves; null otherwise."
+          nullable: true
+          type: string
+        parent_is_listed:
+          description: "True when the family's own term has a page on findsupportfor.com:\
+            \ an active Orphanet concept, or a condition the organisation search has\
+            \ covered. False for a bare MONDO term and for a condition not yet searched."
+          nullable: true
+          type: boolean
+        organisation_count:
+          description: "Distinct patient organisations that declare a disease in the\
+            \ family (or the family's own condition when it is listed), each counted\
+            \ once however many of the diseases it declares."
+          format: int32
+          nullable: true
+          type: integer
+        organisation_serves_count:
+          description: "Of organisation_count, those with at least one declared edge\
+            \ in the family judged as serving people with the disease; the rest are\
+            \ unclear or not yet judged and are still counted in organisation_count."
+          format: int32
+          nullable: true
+          type: integer
+        source_release:
+          description: The MONDO release the family was read from.
+          nullable: true
+          type: string
+        source_url:
+          description: The URL of the MONDO source the row was read from.
+          nullable: true
+          type: string
+        license_name:
+          description: The licence of the MONDO release.
+          nullable: true
+          type: string
+        attribution:
+          description: The attribution line the sources require (the Orphanet alignment
+            and the MONDO release); quote it with any figure taken from the row.
+          nullable: true
+          type: string
+      type: object
+    RareDiseaseFamiliesResponse:
+      example:
+        next_cursor: next_cursor
+        source_credit: source_credit
+        build_state:
+          generation: generation
+          last_loaded: last_loaded
+          built: true
+        object_type: object_type
+        columns:
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        sort:
+        - sort
+        - sort
+        filters:
+        - key: ""
+        - key: ""
+        rows:
+        - organisation_serves_count: 7
+          family_id: family_id
+          disease_count: 1
+          disease_with_organisation_count: 5
+          mondo_depth: 0
+          source_url: source_url
+          parent_is_listed: true
+          organisation_count: 2
+          license_name: license_name
+          source_release: source_release
+          parent_kind: parent_kind
+          parent_condition_ui: parent_condition_ui
+          attribution: attribution
+          child_family_count: 5
+          parent_orpha_code: parent_orpha_code
+          member_count: 6
+          family_name: family_name
+          slug: slug
+        - organisation_serves_count: 7
+          family_id: family_id
+          disease_count: 1
+          disease_with_organisation_count: 5
+          mondo_depth: 0
+          source_url: source_url
+          parent_is_listed: true
+          organisation_count: 2
+          license_name: license_name
+          source_release: source_release
+          parent_kind: parent_kind
+          parent_condition_ui: parent_condition_ui
+          attribution: attribution
+          child_family_count: 5
+          parent_orpha_code: parent_orpha_code
+          member_count: 6
+          family_name: family_name
+          slug: slug
+        freshness:
+          last_loaded: last_loaded
+          source: source
+        total: 9
+        measures:
+        - measures
+        - measures
+        build:
+          generation: generation
+          fingerprint: fingerprint
+        scope:
+          group_id: group_id
+          group_name: group_name
+          kind: company
+        withheld_columns:
+        - withheld_columns
+        - withheld_columns
+        attribution:
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        restriction:
+          key: ""
+        group_by:
+        - group_by
+        - group_by
+        grain: grain
+        id: id
+        dataset: dataset
+        withheld_tiers:
+        - withheld_tiers
+        - withheld_tiers
+      properties:
+        dataset:
+          type: string
+        grain:
+          type: string
+        object_type:
+          nullable: true
+          type: string
+        id:
+          nullable: true
+          type: string
+        scope:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_scope'
+        columns:
+          items:
+            $ref: '#/components/schemas/DatasetColumn'
+          type: array
+        rows:
+          items:
+            $ref: '#/components/schemas/RareDiseaseFamiliesRow'
+          type: array
+        total:
+          description: "The exact count of the filtered rows on an ungrouped read,\
+            \ carried by the cursor; null when grouped."
+          nullable: true
+          type: integer
+        next_cursor:
+          nullable: true
+          type: string
+        sort:
+          items:
+            type: string
+          type: array
+        filters:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+        group_by:
+          items:
+            type: string
+          type: array
+        measures:
+          items:
+            type: string
+          type: array
+        attribution:
+          items:
+            $ref: '#/components/schemas/DatasetAttribution'
+          type: array
+        source_credit:
+          type: string
+        withheld_tiers:
+          items:
+            type: string
+          type: array
+        withheld_columns:
+          items:
+            type: string
+          type: array
+        freshness:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_freshness'
+        build:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_build'
+        build_state:
+          $ref: '#/components/schemas/DatasetBuildState'
+        restriction:
+          additionalProperties: true
+          nullable: true
+          type: object
+      required:
+      - columns
+      - dataset
+      - rows
+      type: object
+    RareDiseaseFamilyMembersRow:
+      additionalProperties: true
+      description: "One row of the rare_disease_family_members dataset: one row per\
+        \ (family, rare disease below it). A grouped request returns the group columns\
+        \ and the measures instead, as additional properties."
+      example:
+        family_id: family_id
+        concept_type: concept_type
+        orpha_code: orpha_code
+        onset_labels:
+        - onset_labels
+        - onset_labels
+        source_url: source_url
+        classification_orpha_code: classification_orpha_code
+        license_name: license_name
+        source_release: source_release
+        min_distance: 0
+        membership_basis: membership_basis
+        classification_label: classification_label
+        is_primary_family: true
+        attribution: attribution
+        family_name: family_name
+        preferred_name: preferred_name
+        inheritance_labels:
+        - inheritance_labels
+        - inheritance_labels
+        family_member_id: family_member_id
+      properties:
+        family_member_id:
+          description: "The identifier of the (family, disease) pair."
+          nullable: true
+          type: string
+        orpha_code:
+          description: The ORPHA code of the member disease. The entry key of the
+            rare_diseases object type.
+          nullable: true
+          type: string
+        family_id:
+          description: "The MONDO identifier of the family, the key of rare_disease_families."
+          nullable: true
+          type: string
+        family_name:
+          description: The family's name as MONDO files it.
+          nullable: true
+          type: string
+        preferred_name:
+          description: The member disease's preferred English name.
+          nullable: true
+          type: string
+        concept_type:
+          description: "What kind of Orphanet concept the member is (group, disease\
+            \ or subtype); null when the source gives none."
+          nullable: true
+          type: string
+        min_distance:
+          description: "How far below the family the disease sits, at least 1."
+          format: int32
+          nullable: true
+          type: integer
+        membership_basis:
+          description: "How the disease reaches the family: mondo_exact (its own Exact\
+            \ MONDO term is below the family) or ordo_parent (it has no such term,\
+            \ and the nearest Orphanet parent that has one is below the family)."
+          nullable: true
+          type: string
+        is_primary_family:
+          description: True for the one family of this disease its page links to (see
+            the dataset notes for the rule).
+          nullable: true
+          type: boolean
+        onset_labels:
+          description: "The ages of onset Orphanet states for the disease, in life-stage\
+            \ order; null when it states none."
+          items:
+            type: string
+          nullable: true
+          type: array
+        inheritance_labels:
+          description: The inheritance modes Orphanet states for the disease; null
+            when it states none.
+          items:
+            type: string
+          nullable: true
+          type: array
+        classification_label:
+          description: Orphanet's broad classification of the disease (its preferential
+            parent in the Orphanet linearisation); null when it has none.
+          nullable: true
+          type: string
+        classification_orpha_code:
+          description: The ORPHA code of the classification concept.
+          nullable: true
+          type: string
+        source_release:
+          description: The MONDO release the membership was read from.
+          nullable: true
+          type: string
+        source_url:
+          description: The URL of the MONDO source the row was read from.
+          nullable: true
+          type: string
+        license_name:
+          description: The licence of the MONDO release.
+          nullable: true
+          type: string
+        attribution:
+          description: The attribution line the sources require; quote it with any
+            figure taken from the row.
+          nullable: true
+          type: string
+      type: object
+    RareDiseaseFamilyMembersResponse:
+      example:
+        next_cursor: next_cursor
+        source_credit: source_credit
+        build_state:
+          generation: generation
+          last_loaded: last_loaded
+          built: true
+        object_type: object_type
+        columns:
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        sort:
+        - sort
+        - sort
+        filters:
+        - key: ""
+        - key: ""
+        rows:
+        - family_id: family_id
+          concept_type: concept_type
+          orpha_code: orpha_code
+          onset_labels:
+          - onset_labels
+          - onset_labels
+          source_url: source_url
+          classification_orpha_code: classification_orpha_code
+          license_name: license_name
+          source_release: source_release
+          min_distance: 0
+          membership_basis: membership_basis
+          classification_label: classification_label
+          is_primary_family: true
+          attribution: attribution
+          family_name: family_name
+          preferred_name: preferred_name
+          inheritance_labels:
+          - inheritance_labels
+          - inheritance_labels
+          family_member_id: family_member_id
+        - family_id: family_id
+          concept_type: concept_type
+          orpha_code: orpha_code
+          onset_labels:
+          - onset_labels
+          - onset_labels
+          source_url: source_url
+          classification_orpha_code: classification_orpha_code
+          license_name: license_name
+          source_release: source_release
+          min_distance: 0
+          membership_basis: membership_basis
+          classification_label: classification_label
+          is_primary_family: true
+          attribution: attribution
+          family_name: family_name
+          preferred_name: preferred_name
+          inheritance_labels:
+          - inheritance_labels
+          - inheritance_labels
+          family_member_id: family_member_id
+        freshness:
+          last_loaded: last_loaded
+          source: source
+        total: 6
+        measures:
+        - measures
+        - measures
+        build:
+          generation: generation
+          fingerprint: fingerprint
+        scope:
+          group_id: group_id
+          group_name: group_name
+          kind: company
+        withheld_columns:
+        - withheld_columns
+        - withheld_columns
+        attribution:
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        restriction:
+          key: ""
+        group_by:
+        - group_by
+        - group_by
+        grain: grain
+        id: id
+        dataset: dataset
+        withheld_tiers:
+        - withheld_tiers
+        - withheld_tiers
+      properties:
+        dataset:
+          type: string
+        grain:
+          type: string
+        object_type:
+          nullable: true
+          type: string
+        id:
+          nullable: true
+          type: string
+        scope:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_scope'
+        columns:
+          items:
+            $ref: '#/components/schemas/DatasetColumn'
+          type: array
+        rows:
+          items:
+            $ref: '#/components/schemas/RareDiseaseFamilyMembersRow'
           type: array
         total:
           description: "The exact count of the filtered rows on an ungrouped read,\
