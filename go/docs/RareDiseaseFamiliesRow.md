@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **ParentIsListed** | Pointer to **NullableBool** | True when the family&#39;s own term has a page on findsupportfor.com: an active Orphanet concept, or a condition the organisation search has covered. False for a bare MONDO term and for a condition not yet searched. | [optional] 
 **OrganisationCount** | Pointer to **NullableInt32** | Distinct patient organisations that declare a disease in the family (or the family&#39;s own condition when it is listed), each counted once however many of the diseases it declares. | [optional] 
 **OrganisationServesCount** | Pointer to **NullableInt32** | Of organisation_count, those with at least one declared edge in the family judged as serving people with the disease; the rest are unclear or not yet judged and are still counted in organisation_count. | [optional] 
+**FamilyOrganisationCount** | Pointer to **NullableInt32** | Of organisation_count, the organisations that declare the family&#39;s own disease (an Orphanet concept whose MONDO term is the family, or the family&#39;s own condition when it is listed), as against only a disease below it. The rows are on rare_disease_family_organisations. | [optional] 
 **SourceRelease** | Pointer to **NullableString** | The MONDO release the family was read from. | [optional] 
 **SourceUrl** | Pointer to **NullableString** | The URL of the MONDO source the row was read from. | [optional] 
 **LicenseName** | Pointer to **NullableString** | The licence of the MONDO release. | [optional] 
@@ -532,6 +533,41 @@ HasOrganisationServesCount returns a boolean if a field has been set.
 `func (o *RareDiseaseFamiliesRow) UnsetOrganisationServesCount()`
 
 UnsetOrganisationServesCount ensures that no value is present for OrganisationServesCount, not even an explicit nil
+### GetFamilyOrganisationCount
+
+`func (o *RareDiseaseFamiliesRow) GetFamilyOrganisationCount() int32`
+
+GetFamilyOrganisationCount returns the FamilyOrganisationCount field if non-nil, zero value otherwise.
+
+### GetFamilyOrganisationCountOk
+
+`func (o *RareDiseaseFamiliesRow) GetFamilyOrganisationCountOk() (*int32, bool)`
+
+GetFamilyOrganisationCountOk returns a tuple with the FamilyOrganisationCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFamilyOrganisationCount
+
+`func (o *RareDiseaseFamiliesRow) SetFamilyOrganisationCount(v int32)`
+
+SetFamilyOrganisationCount sets FamilyOrganisationCount field to given value.
+
+### HasFamilyOrganisationCount
+
+`func (o *RareDiseaseFamiliesRow) HasFamilyOrganisationCount() bool`
+
+HasFamilyOrganisationCount returns a boolean if a field has been set.
+
+### SetFamilyOrganisationCountNil
+
+`func (o *RareDiseaseFamiliesRow) SetFamilyOrganisationCountNil(b bool)`
+
+ SetFamilyOrganisationCountNil sets the value for FamilyOrganisationCount to be an explicit nil
+
+### UnsetFamilyOrganisationCount
+`func (o *RareDiseaseFamiliesRow) UnsetFamilyOrganisationCount()`
+
+UnsetFamilyOrganisationCount ensures that no value is present for FamilyOrganisationCount, not even an explicit nil
 ### GetSourceRelease
 
 `func (o *RareDiseaseFamiliesRow) GetSourceRelease() string`

@@ -5,8 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CompanyId** | Pointer to **NullableString** | The company key (company:&lt;key&gt;). | [optional] 
-**CompanyName** | Pointer to **NullableString** | The company&#39;s display name: its own legal entity&#39;s name where one is known. | [optional] 
-**NameBasis** | Pointer to **NullableString** | Which source supplied the name: gleif_legal_name, edgar_registrant, ror, edgar_current_name or sponsor_display_name. | [optional] 
+**CompanyName** | Pointer to **NullableString** | The company&#39;s display name: a curated common name where one has been chosen (name_basis curated_common_name), else its own legal entity&#39;s name where one is known, title-cased when the source spells it fully upper-case (legal forms and a short list of acronyms keep their capitals). | [optional] 
+**NameBasis** | Pointer to **NullableString** | Which source supplied the name: gleif_legal_name, edgar_registrant, ror, edgar_current_name, sponsor_display_name or curated_common_name. | [optional] 
+**RegistryName** | Pointer to **NullableString** | The registry-derived name of the company, before any curated common name replaced it and as the source spelled it: it differs from company_name where the source spelling is fully upper-case (company_name is title-cased) or a curated common name replaced it. | [optional] 
 **Country** | Pointer to **NullableString** | Country of the company&#39;s own legal entity, as the source states it. | [optional] 
 **OrgType** | Pointer to **NullableString** | The organization type of the company&#39;s representative record: Academic, Government, Hospital, Industry, Nonprofit or Other (from the Research Organization Registry (ROR) record or the filing), or the lowercase tags investor and manufacturer that mark a minted adviser or manufacturer record. | [optional] 
 **OrgKinds** | Pointer to **[]string** | The roles the company&#39;s organizations play (Manufacturer, Sponsor and so on). | [optional] 
@@ -155,6 +156,41 @@ HasNameBasis returns a boolean if a field has been set.
 `func (o *CompaniesRow) UnsetNameBasis()`
 
 UnsetNameBasis ensures that no value is present for NameBasis, not even an explicit nil
+### GetRegistryName
+
+`func (o *CompaniesRow) GetRegistryName() string`
+
+GetRegistryName returns the RegistryName field if non-nil, zero value otherwise.
+
+### GetRegistryNameOk
+
+`func (o *CompaniesRow) GetRegistryNameOk() (*string, bool)`
+
+GetRegistryNameOk returns a tuple with the RegistryName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRegistryName
+
+`func (o *CompaniesRow) SetRegistryName(v string)`
+
+SetRegistryName sets RegistryName field to given value.
+
+### HasRegistryName
+
+`func (o *CompaniesRow) HasRegistryName() bool`
+
+HasRegistryName returns a boolean if a field has been set.
+
+### SetRegistryNameNil
+
+`func (o *CompaniesRow) SetRegistryNameNil(b bool)`
+
+ SetRegistryNameNil sets the value for RegistryName to be an explicit nil
+
+### UnsetRegistryName
+`func (o *CompaniesRow) UnsetRegistryName()`
+
+UnsetRegistryName ensures that no value is present for RegistryName, not even an explicit nil
 ### GetCountry
 
 `func (o *CompaniesRow) GetCountry() string`

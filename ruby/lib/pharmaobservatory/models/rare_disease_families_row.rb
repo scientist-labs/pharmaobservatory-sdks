@@ -58,6 +58,9 @@ module PharmaObservatory
     # Of organisation_count, those with at least one declared edge in the family judged as serving people with the disease; the rest are unclear or not yet judged and are still counted in organisation_count.
     attr_accessor :organisation_serves_count
 
+    # Of organisation_count, the organisations that declare the family's own disease (an Orphanet concept whose MONDO term is the family, or the family's own condition when it is listed), as against only a disease below it. The rows are on rare_disease_family_organisations.
+    attr_accessor :family_organisation_count
+
     # The MONDO release the family was read from.
     attr_accessor :source_release
 
@@ -87,6 +90,7 @@ module PharmaObservatory
         :'parent_is_listed' => :'parent_is_listed',
         :'organisation_count' => :'organisation_count',
         :'organisation_serves_count' => :'organisation_serves_count',
+        :'family_organisation_count' => :'family_organisation_count',
         :'source_release' => :'source_release',
         :'source_url' => :'source_url',
         :'license_name' => :'license_name',
@@ -121,6 +125,7 @@ module PharmaObservatory
         :'parent_is_listed' => :'Boolean',
         :'organisation_count' => :'Integer',
         :'organisation_serves_count' => :'Integer',
+        :'family_organisation_count' => :'Integer',
         :'source_release' => :'String',
         :'source_url' => :'String',
         :'license_name' => :'String',
@@ -145,6 +150,7 @@ module PharmaObservatory
         :'parent_is_listed',
         :'organisation_count',
         :'organisation_serves_count',
+        :'family_organisation_count',
         :'source_release',
         :'source_url',
         :'license_name',
@@ -224,6 +230,10 @@ module PharmaObservatory
         self.organisation_serves_count = attributes[:'organisation_serves_count']
       end
 
+      if attributes.key?(:'family_organisation_count')
+        self.family_organisation_count = attributes[:'family_organisation_count']
+      end
+
       if attributes.key?(:'source_release')
         self.source_release = attributes[:'source_release']
       end
@@ -275,6 +285,7 @@ module PharmaObservatory
           parent_is_listed == o.parent_is_listed &&
           organisation_count == o.organisation_count &&
           organisation_serves_count == o.organisation_serves_count &&
+          family_organisation_count == o.family_organisation_count &&
           source_release == o.source_release &&
           source_url == o.source_url &&
           license_name == o.license_name &&
@@ -290,7 +301,7 @@ module PharmaObservatory
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [family_id, family_name, slug, mondo_depth, member_count, disease_count, disease_with_organisation_count, child_family_count, parent_kind, parent_orpha_code, parent_condition_ui, parent_is_listed, organisation_count, organisation_serves_count, source_release, source_url, license_name, attribution].hash
+      [family_id, family_name, slug, mondo_depth, member_count, disease_count, disease_with_organisation_count, child_family_count, parent_kind, parent_orpha_code, parent_condition_ui, parent_is_listed, organisation_count, organisation_serves_count, family_organisation_count, source_release, source_url, license_name, attribution].hash
     end
 
     # Builds the object from hash

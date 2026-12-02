@@ -21,10 +21,12 @@ var _ MappedNullable = &CompaniesRow{}
 type CompaniesRow struct {
 	// The company key (company:<key>).
 	CompanyId NullableString `json:"company_id,omitempty"`
-	// The company's display name: its own legal entity's name where one is known.
+	// The company's display name: a curated common name where one has been chosen (name_basis curated_common_name), else its own legal entity's name where one is known, title-cased when the source spells it fully upper-case (legal forms and a short list of acronyms keep their capitals).
 	CompanyName NullableString `json:"company_name,omitempty"`
-	// Which source supplied the name: gleif_legal_name, edgar_registrant, ror, edgar_current_name or sponsor_display_name.
+	// Which source supplied the name: gleif_legal_name, edgar_registrant, ror, edgar_current_name, sponsor_display_name or curated_common_name.
 	NameBasis NullableString `json:"name_basis,omitempty"`
+	// The registry-derived name of the company, before any curated common name replaced it and as the source spelled it: it differs from company_name where the source spelling is fully upper-case (company_name is title-cased) or a curated common name replaced it.
+	RegistryName NullableString `json:"registry_name,omitempty"`
 	// Country of the company's own legal entity, as the source states it.
 	Country NullableString `json:"country,omitempty"`
 	// The organization type of the company's representative record: Academic, Government, Hospital, Industry, Nonprofit or Other (from the Research Organization Registry (ROR) record or the filing), or the lowercase tags investor and manufacturer that mark a minted adviser or manufacturer record.
@@ -217,6 +219,48 @@ func (o *CompaniesRow) SetNameBasisNil() {
 // UnsetNameBasis ensures that no value is present for NameBasis, not even an explicit nil
 func (o *CompaniesRow) UnsetNameBasis() {
 	o.NameBasis.Unset()
+}
+
+// GetRegistryName returns the RegistryName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CompaniesRow) GetRegistryName() string {
+	if o == nil || IsNil(o.RegistryName.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.RegistryName.Get()
+}
+
+// GetRegistryNameOk returns a tuple with the RegistryName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CompaniesRow) GetRegistryNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RegistryName.Get(), o.RegistryName.IsSet()
+}
+
+// HasRegistryName returns a boolean if a field has been set.
+func (o *CompaniesRow) HasRegistryName() bool {
+	if o != nil && o.RegistryName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRegistryName gets a reference to the given NullableString and assigns it to the RegistryName field.
+func (o *CompaniesRow) SetRegistryName(v string) {
+	o.RegistryName.Set(&v)
+}
+// SetRegistryNameNil sets the value for RegistryName to be an explicit nil
+func (o *CompaniesRow) SetRegistryNameNil() {
+	o.RegistryName.Set(nil)
+}
+
+// UnsetRegistryName ensures that no value is present for RegistryName, not even an explicit nil
+func (o *CompaniesRow) UnsetRegistryName() {
+	o.RegistryName.Unset()
 }
 
 // GetCountry returns the Country field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1195,6 +1239,9 @@ func (o CompaniesRow) ToMap() (map[string]interface{}, error) {
 	if o.NameBasis.IsSet() {
 		toSerialize["name_basis"] = o.NameBasis.Get()
 	}
+	if o.RegistryName.IsSet() {
+		toSerialize["registry_name"] = o.RegistryName.Get()
+	}
 	if o.Country.IsSet() {
 		toSerialize["country"] = o.Country.Get()
 	}
@@ -1289,6 +1336,7 @@ func (o *CompaniesRow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "company_id")
 		delete(additionalProperties, "company_name")
 		delete(additionalProperties, "name_basis")
+		delete(additionalProperties, "registry_name")
 		delete(additionalProperties, "country")
 		delete(additionalProperties, "org_type")
 		delete(additionalProperties, "org_kinds")

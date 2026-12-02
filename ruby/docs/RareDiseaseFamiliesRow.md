@@ -18,6 +18,7 @@
 | **parent_is_listed** | **Boolean** | True when the family&#39;s own term has a page on findsupportfor.com: an active Orphanet concept, or a condition the organisation search has covered. False for a bare MONDO term and for a condition not yet searched. | [optional] |
 | **organisation_count** | **Integer** | Distinct patient organisations that declare a disease in the family (or the family&#39;s own condition when it is listed), each counted once however many of the diseases it declares. | [optional] |
 | **organisation_serves_count** | **Integer** | Of organisation_count, those with at least one declared edge in the family judged as serving people with the disease; the rest are unclear or not yet judged and are still counted in organisation_count. | [optional] |
+| **family_organisation_count** | **Integer** | Of organisation_count, the organisations that declare the family&#39;s own disease (an Orphanet concept whose MONDO term is the family, or the family&#39;s own condition when it is listed), as against only a disease below it. The rows are on rare_disease_family_organisations. | [optional] |
 | **source_release** | **String** | The MONDO release the family was read from. | [optional] |
 | **source_url** | **String** | The URL of the MONDO source the row was read from. | [optional] |
 | **license_name** | **String** | The licence of the MONDO release. | [optional] |
@@ -43,6 +44,7 @@ instance = PharmaObservatory::RareDiseaseFamiliesRow.new(
   parent_is_listed: null,
   organisation_count: null,
   organisation_serves_count: null,
+  family_organisation_count: null,
   source_release: null,
   source_url: null,
   license_name: null,

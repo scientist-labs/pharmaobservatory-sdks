@@ -56,6 +56,9 @@ pub struct RareDiseaseFamiliesRow {
     /// Of organisation_count, those with at least one declared edge in the family judged as serving people with the disease; the rest are unclear or not yet judged and are still counted in organisation_count.
     #[serde(rename = "organisation_serves_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub organisation_serves_count: Option<Option<i32>>,
+    /// Of organisation_count, the organisations that declare the family's own disease (an Orphanet concept whose MONDO term is the family, or the family's own condition when it is listed), as against only a disease below it. The rows are on rare_disease_family_organisations.
+    #[serde(rename = "family_organisation_count", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub family_organisation_count: Option<Option<i32>>,
     /// The MONDO release the family was read from.
     #[serde(rename = "source_release", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub source_release: Option<Option<String>>,
@@ -88,6 +91,7 @@ impl RareDiseaseFamiliesRow {
             parent_is_listed: None,
             organisation_count: None,
             organisation_serves_count: None,
+            family_organisation_count: None,
             source_release: None,
             source_url: None,
             license_name: None,
