@@ -331,6 +331,8 @@ docs/RareDiseaseFamiliesResponse.md
 docs/RareDiseaseFamiliesRow.md
 docs/RareDiseaseFamilyMembersResponse.md
 docs/RareDiseaseFamilyMembersRow.md
+docs/RareDiseaseFamilyOrganisationsResponse.md
+docs/RareDiseaseFamilyOrganisationsRow.md
 docs/RareDiseaseGenesResponse.md
 docs/RareDiseaseGenesRow.md
 docs/RareDiseaseHierarchyResponse.md
@@ -910,6 +912,8 @@ lib/pharmaobservatory/models/rare_disease_families_response.rb
 lib/pharmaobservatory/models/rare_disease_families_row.rb
 lib/pharmaobservatory/models/rare_disease_family_members_response.rb
 lib/pharmaobservatory/models/rare_disease_family_members_row.rb
+lib/pharmaobservatory/models/rare_disease_family_organisations_response.rb
+lib/pharmaobservatory/models/rare_disease_family_organisations_row.rb
 lib/pharmaobservatory/models/rare_disease_genes_response.rb
 lib/pharmaobservatory/models/rare_disease_genes_row.rb
 lib/pharmaobservatory/models/rare_disease_hierarchy_response.rb
@@ -1474,6 +1478,8 @@ spec/models/rare_disease_families_response_spec.rb
 spec/models/rare_disease_families_row_spec.rb
 spec/models/rare_disease_family_members_response_spec.rb
 spec/models/rare_disease_family_members_row_spec.rb
+spec/models/rare_disease_family_organisations_response_spec.rb
+spec/models/rare_disease_family_organisations_row_spec.rb
 spec/models/rare_disease_genes_response_spec.rb
 spec/models/rare_disease_genes_row_spec.rb
 spec/models/rare_disease_hierarchy_response_spec.rb

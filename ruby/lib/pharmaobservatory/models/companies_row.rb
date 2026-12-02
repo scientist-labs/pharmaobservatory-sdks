@@ -19,11 +19,14 @@ module PharmaObservatory
     # The company key (company:<key>).
     attr_accessor :company_id
 
-    # The company's display name: its own legal entity's name where one is known.
+    # The company's display name: a curated common name where one has been chosen (name_basis curated_common_name), else its own legal entity's name where one is known, title-cased when the source spells it fully upper-case (legal forms and a short list of acronyms keep their capitals).
     attr_accessor :company_name
 
-    # Which source supplied the name: gleif_legal_name, edgar_registrant, ror, edgar_current_name or sponsor_display_name.
+    # Which source supplied the name: gleif_legal_name, edgar_registrant, ror, edgar_current_name, sponsor_display_name or curated_common_name.
     attr_accessor :name_basis
+
+    # The registry-derived name of the company, before any curated common name replaced it and as the source spelled it: it differs from company_name where the source spelling is fully upper-case (company_name is title-cased) or a curated common name replaced it.
+    attr_accessor :registry_name
 
     # Country of the company's own legal entity, as the source states it.
     attr_accessor :country
@@ -100,6 +103,7 @@ module PharmaObservatory
         :'company_id' => :'company_id',
         :'company_name' => :'company_name',
         :'name_basis' => :'name_basis',
+        :'registry_name' => :'registry_name',
         :'country' => :'country',
         :'org_type' => :'org_type',
         :'org_kinds' => :'org_kinds',
@@ -142,6 +146,7 @@ module PharmaObservatory
         :'company_id' => :'String',
         :'company_name' => :'String',
         :'name_basis' => :'String',
+        :'registry_name' => :'String',
         :'country' => :'String',
         :'org_type' => :'String',
         :'org_kinds' => :'Array<String>',
@@ -174,6 +179,7 @@ module PharmaObservatory
         :'company_id',
         :'company_name',
         :'name_basis',
+        :'registry_name',
         :'country',
         :'org_type',
         :'org_kinds',
@@ -226,6 +232,10 @@ module PharmaObservatory
 
       if attributes.key?(:'name_basis')
         self.name_basis = attributes[:'name_basis']
+      end
+
+      if attributes.key?(:'registry_name')
+        self.registry_name = attributes[:'registry_name']
       end
 
       if attributes.key?(:'country')
@@ -346,6 +356,7 @@ module PharmaObservatory
           company_id == o.company_id &&
           company_name == o.company_name &&
           name_basis == o.name_basis &&
+          registry_name == o.registry_name &&
           country == o.country &&
           org_type == o.org_type &&
           org_kinds == o.org_kinds &&
@@ -380,7 +391,7 @@ module PharmaObservatory
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [company_id, company_name, name_basis, country, org_type, org_kinds, edgar_cik, edgar_ticker, representative_org_id, parent_company_id, parent_company_name, part_of_since, part_of_since_precision, group_id, group_name, rollup_depth, n_legal_entities, n_member_companies, num_lead_trials, num_collaborator_trials, num_trials, total_lead_enrollment, num_recent_lead_trials, activity_score, is_admitted, has_public_page].hash
+      [company_id, company_name, name_basis, registry_name, country, org_type, org_kinds, edgar_cik, edgar_ticker, representative_org_id, parent_company_id, parent_company_name, part_of_since, part_of_since_precision, group_id, group_name, rollup_depth, n_legal_entities, n_member_companies, num_lead_trials, num_collaborator_trials, num_trials, total_lead_enrollment, num_recent_lead_trials, activity_score, is_admitted, has_public_page].hash
     end
 
     # Builds the object from hash

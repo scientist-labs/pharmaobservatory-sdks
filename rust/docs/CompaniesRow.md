@@ -5,8 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **company_id** | Option<**String**> | The company key (company:<key>). | [optional]
-**company_name** | Option<**String**> | The company's display name: its own legal entity's name where one is known. | [optional]
-**name_basis** | Option<**String**> | Which source supplied the name: gleif_legal_name, edgar_registrant, ror, edgar_current_name or sponsor_display_name. | [optional]
+**company_name** | Option<**String**> | The company's display name: a curated common name where one has been chosen (name_basis curated_common_name), else its own legal entity's name where one is known, title-cased when the source spells it fully upper-case (legal forms and a short list of acronyms keep their capitals). | [optional]
+**name_basis** | Option<**String**> | Which source supplied the name: gleif_legal_name, edgar_registrant, ror, edgar_current_name, sponsor_display_name or curated_common_name. | [optional]
+**registry_name** | Option<**String**> | The registry-derived name of the company, before any curated common name replaced it and as the source spelled it: it differs from company_name where the source spelling is fully upper-case (company_name is title-cased) or a curated common name replaced it. | [optional]
 **country** | Option<**String**> | Country of the company's own legal entity, as the source states it. | [optional]
 **org_type** | Option<**String**> | The organization type of the company's representative record: Academic, Government, Hospital, Industry, Nonprofit or Other (from the Research Organization Registry (ROR) record or the filing), or the lowercase tags investor and manufacturer that mark a minted adviser or manufacturer record. | [optional]
 **org_kinds** | Option<**Vec<String>**> | The roles the company's organizations play (Manufacturer, Sponsor and so on). | [optional]

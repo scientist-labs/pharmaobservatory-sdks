@@ -357,6 +357,8 @@ docs/RareDiseaseFamiliesResponse.md
 docs/RareDiseaseFamiliesRow.md
 docs/RareDiseaseFamilyMembersResponse.md
 docs/RareDiseaseFamilyMembersRow.md
+docs/RareDiseaseFamilyOrganisationsResponse.md
+docs/RareDiseaseFamilyOrganisationsRow.md
 docs/RareDiseaseGenesResponse.md
 docs/RareDiseaseGenesRow.md
 docs/RareDiseaseHierarchyResponse.md
@@ -908,6 +910,8 @@ model_rare_disease_families_response.go
 model_rare_disease_families_row.go
 model_rare_disease_family_members_response.go
 model_rare_disease_family_members_row.go
+model_rare_disease_family_organisations_response.go
+model_rare_disease_family_organisations_row.go
 model_rare_disease_genes_response.go
 model_rare_disease_genes_row.go
 model_rare_disease_hierarchy_response.go

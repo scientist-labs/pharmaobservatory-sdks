@@ -47,6 +47,8 @@ type RareDiseaseFamiliesRow struct {
 	OrganisationCount NullableInt32 `json:"organisation_count,omitempty"`
 	// Of organisation_count, those with at least one declared edge in the family judged as serving people with the disease; the rest are unclear or not yet judged and are still counted in organisation_count.
 	OrganisationServesCount NullableInt32 `json:"organisation_serves_count,omitempty"`
+	// Of organisation_count, the organisations that declare the family's own disease (an Orphanet concept whose MONDO term is the family, or the family's own condition when it is listed), as against only a disease below it. The rows are on rare_disease_family_organisations.
+	FamilyOrganisationCount NullableInt32 `json:"family_organisation_count,omitempty"`
 	// The MONDO release the family was read from.
 	SourceRelease NullableString `json:"source_release,omitempty"`
 	// The URL of the MONDO source the row was read from.
@@ -665,6 +667,48 @@ func (o *RareDiseaseFamiliesRow) UnsetOrganisationServesCount() {
 	o.OrganisationServesCount.Unset()
 }
 
+// GetFamilyOrganisationCount returns the FamilyOrganisationCount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RareDiseaseFamiliesRow) GetFamilyOrganisationCount() int32 {
+	if o == nil || IsNil(o.FamilyOrganisationCount.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.FamilyOrganisationCount.Get()
+}
+
+// GetFamilyOrganisationCountOk returns a tuple with the FamilyOrganisationCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RareDiseaseFamiliesRow) GetFamilyOrganisationCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FamilyOrganisationCount.Get(), o.FamilyOrganisationCount.IsSet()
+}
+
+// HasFamilyOrganisationCount returns a boolean if a field has been set.
+func (o *RareDiseaseFamiliesRow) HasFamilyOrganisationCount() bool {
+	if o != nil && o.FamilyOrganisationCount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFamilyOrganisationCount gets a reference to the given NullableInt32 and assigns it to the FamilyOrganisationCount field.
+func (o *RareDiseaseFamiliesRow) SetFamilyOrganisationCount(v int32) {
+	o.FamilyOrganisationCount.Set(&v)
+}
+// SetFamilyOrganisationCountNil sets the value for FamilyOrganisationCount to be an explicit nil
+func (o *RareDiseaseFamiliesRow) SetFamilyOrganisationCountNil() {
+	o.FamilyOrganisationCount.Set(nil)
+}
+
+// UnsetFamilyOrganisationCount ensures that no value is present for FamilyOrganisationCount, not even an explicit nil
+func (o *RareDiseaseFamiliesRow) UnsetFamilyOrganisationCount() {
+	o.FamilyOrganisationCount.Unset()
+}
+
 // GetSourceRelease returns the SourceRelease field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *RareDiseaseFamiliesRow) GetSourceRelease() string {
 	if o == nil || IsNil(o.SourceRelease.Get()) {
@@ -885,6 +929,9 @@ func (o RareDiseaseFamiliesRow) ToMap() (map[string]interface{}, error) {
 	if o.OrganisationServesCount.IsSet() {
 		toSerialize["organisation_serves_count"] = o.OrganisationServesCount.Get()
 	}
+	if o.FamilyOrganisationCount.IsSet() {
+		toSerialize["family_organisation_count"] = o.FamilyOrganisationCount.Get()
+	}
 	if o.SourceRelease.IsSet() {
 		toSerialize["source_release"] = o.SourceRelease.Get()
 	}
@@ -933,6 +980,7 @@ func (o *RareDiseaseFamiliesRow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "parent_is_listed")
 		delete(additionalProperties, "organisation_count")
 		delete(additionalProperties, "organisation_serves_count")
+		delete(additionalProperties, "family_organisation_count")
 		delete(additionalProperties, "source_release")
 		delete(additionalProperties, "source_url")
 		delete(additionalProperties, "license_name")

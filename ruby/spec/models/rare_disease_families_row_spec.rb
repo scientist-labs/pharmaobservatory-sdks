@@ -111,6 +111,12 @@ describe PharmaObservatory::RareDiseaseFamiliesRow do
     end
   end
 
+  describe 'test attribute "family_organisation_count"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   describe 'test attribute "source_release"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
