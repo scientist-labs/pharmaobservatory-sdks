@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** | Legal-entity level: the organization record. | [optional] |
-| **org_name** | **String** | The organization&#39;s name. | [optional] |
+| **org_name** | **String** | The organization record&#39;s display name. | [optional] |
 | **company_id** | **String** | Company level: the company (null when unresolved). | [optional] |
 | **company_name** | **String** | Display name of the company. | [optional] |
 | **group_id** | **String** | Group level: the current ultimate parent; a root&#39;s group is itself. | [optional] |

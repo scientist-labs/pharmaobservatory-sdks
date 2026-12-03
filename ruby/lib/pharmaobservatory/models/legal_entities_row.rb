@@ -19,7 +19,7 @@ module PharmaObservatory
     # The organization record id: a registered legal entity (edgar:, ror:) or a name-resolved sponsor (sponsor:).
     attr_accessor :org_id
 
-    # The organization's name.
+    # The organization record's display name.
     attr_accessor :org_name
 
     # True for a sponsor resolved from a filed name alone rather than from a registration.

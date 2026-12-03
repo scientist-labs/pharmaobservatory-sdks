@@ -31,7 +31,7 @@ module PharmaObservatory
     # The issuer's SEC Central Index Key (CIK), ten digits. Null for a row only the investor's website names.
     attr_accessor :issuer_cik
 
-    # The company's name: its organization record's name, else the SEC company name, else the name as printed on the investor's page.
+    # The company's name: its organization record's display name, else the SEC company name, else the name as printed on the investor's page.
     attr_accessor :issuer_name
 
     # The company's name as printed on the investor's own portfolio page. Null for a row only SEC filings name.

@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **TrialId** | Pointer to **NullableString** | The ClinicalTrials.gov NCT id, the id the trials datasets use. | [optional] 
 **MaxPhase** | Pointer to **NullableInt32** | The furthest phase the program (drug and indication) reached, 0 to 4 (0 is phase not reported). | [optional] 
 **SponsorOrgId** | Pointer to **NullableString** | Legal-entity level: the trial&#39;s lead sponsor organization as filed; null when it does not resolve. | [optional] 
-**SponsorName** | Pointer to **NullableString** | The lead sponsor&#39;s name as filed. | [optional] 
+**SponsorName** | Pointer to **NullableString** | The lead sponsor organization record&#39;s display name. | [optional] 
 **SponsorCompanyId** | Pointer to **NullableString** | Company level: the company the lead sponsor organization belongs to; null when none. | [optional] 
 **SponsorCompanyName** | Pointer to **NullableString** | Display name of the sponsor&#39;s company. | [optional] 
 **SponsorGroupId** | Pointer to **NullableString** | Group level: the sponsor&#39;s current ultimate parent company; a root company&#39;s group is itself. | [optional] 

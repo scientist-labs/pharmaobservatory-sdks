@@ -55,7 +55,7 @@ module PharmaObservatory
     # Legal-entity level: the trial's lead sponsor organization as filed; null when it does not resolve.
     attr_accessor :sponsor_org_id
 
-    # The lead sponsor's name as filed.
+    # The lead sponsor organization record's display name.
     attr_accessor :sponsor_name
 
     # Company level: the company the lead sponsor organization belongs to; null when none.

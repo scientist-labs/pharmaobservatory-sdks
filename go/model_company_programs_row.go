@@ -21,7 +21,7 @@ var _ MappedNullable = &CompanyProgramsRow{}
 type CompanyProgramsRow struct {
 	// Legal-entity level: the lead sponsor's organization record.
 	SponsorOrgId NullableString `json:"sponsor_org_id,omitempty"`
-	// The sponsor's organization name.
+	// The sponsor organization record's display name.
 	SponsorName NullableString `json:"sponsor_name,omitempty"`
 	// Company level: the sponsor's company (null when unresolved).
 	SponsorCompanyId NullableString `json:"sponsor_company_id,omitempty"`

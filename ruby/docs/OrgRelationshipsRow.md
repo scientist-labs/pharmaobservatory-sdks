@@ -5,13 +5,13 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **subject_org_id** | **String** | Legal-entity level: the subject&#39;s organization record. | [optional] |
-| **subject_name** | **String** | The organization&#39;s name as filed. | [optional] |
+| **subject_name** | **String** | The subject organization record&#39;s display name. | [optional] |
 | **subject_company_id** | **String** | Company level: the subject&#39;s company (null when unresolved). | [optional] |
 | **subject_company_name** | **String** | Display name of the subject&#39;s company. | [optional] |
 | **subject_group_id** | **String** | Group level: the subject&#39;s current ultimate parent; a root&#39;s group is itself. | [optional] |
 | **subject_group_name** | **String** | Display name of the subject&#39;s group. | [optional] |
 | **object_org_id** | **String** | Legal-entity level: the object&#39;s organization record. | [optional] |
-| **object_name** | **String** | The organization&#39;s name as filed. | [optional] |
+| **object_name** | **String** | The object organization record&#39;s display name. | [optional] |
 | **object_company_id** | **String** | Company level: the object&#39;s company (null when unresolved). | [optional] |
 | **object_company_name** | **String** | Display name of the object&#39;s company. | [optional] |
 | **object_group_id** | **String** | Group level: the object&#39;s current ultimate parent; a root&#39;s group is itself. | [optional] |

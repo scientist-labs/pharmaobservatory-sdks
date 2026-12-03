@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **BiomarkerId** | Pointer to **NullableString** | The biomarker key. | [optional] 
 **BiomarkerDisplayName** | Pointer to **NullableString** | The biomarker&#39;s display name. | [optional] 
 **BiomarkerKind** | Pointer to **NullableString** | The kind of biomarker the evidence is filed against. | [optional] 
-**OrganizationName** | Pointer to **NullableString** | The organization that can supply the evidence, as the source names it (null when the source names none that resolved). | [optional] 
+**OrganizationName** | Pointer to **NullableString** | The organization that can supply the evidence, by its record&#39;s display name (null when the source names none that resolved). | [optional] 
 **OrganizationOrgId** | Pointer to **NullableString** | Legal-entity level: the organization record (null when unresolved). | [optional] 
 **OrganizationCompanyId** | Pointer to **NullableString** | Company level: the organization&#39;s company (null when unresolved). | [optional] 
 **OrganizationCompanyName** | Pointer to **NullableString** | Display name of the organization&#39;s company. | [optional] 

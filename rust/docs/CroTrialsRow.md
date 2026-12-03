@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **trial_id** | Option<**String**> | The trial's ClinicalTrials.gov registry id (NCT, National Clinical Trial, number). | [optional]
 **vendor_org_id** | Option<**String**> | Legal-entity level: the contract research organization's organization record, as filed. | [optional]
-**vendor_name** | Option<**String**> | The organization's name as filed. | [optional]
+**vendor_name** | Option<**String**> | The vendor organization record's display name. | [optional]
 **vendor_company_id** | Option<**String**> | Company level: the contract research organization's company (null when unresolved). Group by this column for the company leaderboard. | [optional]
 **vendor_company_name** | Option<**String**> | Display name of the contract research organization's company. | [optional]
 **vendor_group_id** | Option<**String**> | Group level: the contract research organization's current ultimate parent; a root's group is itself. | [optional]

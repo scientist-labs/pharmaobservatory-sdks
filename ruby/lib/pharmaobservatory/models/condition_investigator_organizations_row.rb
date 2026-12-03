@@ -22,7 +22,7 @@ module PharmaObservatory
     # The condition's MeSH name.
     attr_accessor :condition_name
 
-    # The organization's name in the registry that resolved it (ROR, else SEC EDGAR), never the investigator's affiliation text as filed.
+    # The organization record's display name: the registry's name for it (ROR, else SEC EDGAR), or its curated common name where it is the head organization of a company that has one. Never the investigator's affiliation text as filed.
     attr_accessor :organization_name
 
     # Legal-entity level: the organization record the investigators' affiliation resolved to.

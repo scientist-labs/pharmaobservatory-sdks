@@ -17,7 +17,7 @@ pub struct OrgRelationshipsRow {
     /// Legal-entity level: the subject's organization record.
     #[serde(rename = "subject_org_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub subject_org_id: Option<Option<String>>,
-    /// The organization's name as filed.
+    /// The subject organization record's display name.
     #[serde(rename = "subject_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub subject_name: Option<Option<String>>,
     /// Company level: the subject's company (null when unresolved).
@@ -35,7 +35,7 @@ pub struct OrgRelationshipsRow {
     /// Legal-entity level: the object's organization record.
     #[serde(rename = "object_org_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub object_org_id: Option<Option<String>>,
-    /// The organization's name as filed.
+    /// The object organization record's display name.
     #[serde(rename = "object_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub object_name: Option<Option<String>>,
     /// Company level: the object's company (null when unresolved).

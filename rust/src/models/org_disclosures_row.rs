@@ -17,7 +17,7 @@ pub struct OrgDisclosuresRow {
     /// Legal-entity level: the organization record.
     #[serde(rename = "org_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub org_id: Option<Option<String>>,
-    /// The organization's name.
+    /// The organization record's display name.
     #[serde(rename = "org_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub org_name: Option<Option<String>>,
     /// Company level: the company (null when unresolved).

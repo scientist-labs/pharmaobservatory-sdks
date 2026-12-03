@@ -28,7 +28,7 @@ type RareDiseaseOrganizationsRow struct {
 	OrphaCode NullableString `json:"orpha_code,omitempty"`
 	// The disease's preferred English name.
 	DiseaseName NullableString `json:"disease_name,omitempty"`
-	// The organization's name as filed.
+	// The organization record's display name.
 	OrganizationName NullableString `json:"organization_name,omitempty"`
 	// Legal-entity level: the organization record the assertion is on.
 	OrganizationOrgId NullableString `json:"organization_org_id,omitempty"`

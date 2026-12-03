@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **company_key_kind** | Option<**String**> | What company_key is: org, cik or investor_site. | [optional]
 **sources** | Option<**Vec<String>**> | Where the row comes from: sec_edgar (S-1 and 424B holder tables), investor_site (the investor's own portfolio page), or both. | [optional]
 **issuer_cik** | Option<**String**> | The issuer's SEC Central Index Key (CIK), ten digits. Null for a row only the investor's website names. | [optional]
-**issuer_name** | Option<**String**> | The company's name: its organization record's name, else the SEC company name, else the name as printed on the investor's page. | [optional]
+**issuer_name** | Option<**String**> | The company's name: its organization record's display name, else the SEC company name, else the name as printed on the investor's page. | [optional]
 **company_name_as_listed** | Option<**String**> | The company's name as printed on the investor's own portfolio page. Null for a row only SEC filings name. | [optional]
 **company_website_url** | Option<**String**> | The company's website as linked on the investor's own portfolio page. Null when the page gave none. | [optional]
 **issuer_org_id** | Option<**String**> | Legal-entity level: the company's organization record (null when unresolved). | [optional]

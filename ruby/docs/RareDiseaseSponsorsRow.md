@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **orpha_code** | **String** | The ORPHA code of the disease, the digits in the web page address (/rare-diseases/558). The entry key of the rare_diseases object type. | [optional] |
-| **sponsor_name** | **String** | The sponsor&#39;s name as filed in the registry. | [optional] |
+| **sponsor_name** | **String** | The sponsor organization record&#39;s display name; the name as filed in the registry where the sponsor resolved to no record. | [optional] |
 | **sponsor_org_id** | **String** | Legal-entity level: the organization record the sponsor resolved to. | [optional] |
 | **sponsor_company_id** | **String** | Company level: the sponsor&#39;s company (null when unresolved). | [optional] |
 | **sponsor_company_name** | **String** | Display name of the sponsor&#39;s company. | [optional] |

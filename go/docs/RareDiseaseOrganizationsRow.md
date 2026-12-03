@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **AssertionId** | Pointer to **NullableString** | The identifier of the assertion. | [optional] 
 **OrphaCode** | Pointer to **NullableString** | The ORPHA code of the disease, the digits in the web page address (/rare-diseases/558). The entry key of the rare_diseases object type. | [optional] 
 **DiseaseName** | Pointer to **NullableString** | The disease&#39;s preferred English name. | [optional] 
-**OrganizationName** | Pointer to **NullableString** | The organization&#39;s name as filed. | [optional] 
+**OrganizationName** | Pointer to **NullableString** | The organization record&#39;s display name. | [optional] 
 **OrganizationOrgId** | Pointer to **NullableString** | Legal-entity level: the organization record the assertion is on. | [optional] 
 **OrganizationCompanyId** | Pointer to **NullableString** | Company level: the organization&#39;s company (null when unresolved). | [optional] 
 **OrganizationCompanyName** | Pointer to **NullableString** | Display name of the organization&#39;s company. | [optional] 

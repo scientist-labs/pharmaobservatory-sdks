@@ -28,7 +28,7 @@ module PharmaObservatory
     # The disease's preferred English name.
     attr_accessor :disease_name
 
-    # The organization's name as filed.
+    # The organization record's display name.
     attr_accessor :organization_name
 
     # Legal-entity level: the organization record the assertion is on.

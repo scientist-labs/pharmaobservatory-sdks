@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** | The organization record id: a registered legal entity (edgar:, ror:) or a name-resolved sponsor (sponsor:). | [optional] |
-| **org_name** | **String** | The organization&#39;s name. | [optional] |
+| **org_name** | **String** | The organization record&#39;s display name. | [optional] |
 | **is_name_resolved_sponsor** | **Boolean** | True for a sponsor resolved from a filed name alone rather than from a registration. | [optional] |
 | **org_origin** | **String** | How the organization record was minted. | [optional] |
 | **country** | **String** | Country as the source states it. | [optional] |

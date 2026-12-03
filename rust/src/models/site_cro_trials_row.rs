@@ -23,7 +23,7 @@ pub struct SiteCroTrialsRow {
     /// Legal-entity level: the CRO's organization record.
     #[serde(rename = "cro_org_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub cro_org_id: Option<Option<String>>,
-    /// The CRO organization's name.
+    /// The CRO organization record's display name.
     #[serde(rename = "cro_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub cro_name: Option<Option<String>>,
     /// Company level: the company the CRO belongs to (null when unresolved).

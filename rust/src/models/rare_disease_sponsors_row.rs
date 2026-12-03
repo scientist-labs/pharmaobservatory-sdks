@@ -17,7 +17,7 @@ pub struct RareDiseaseSponsorsRow {
     /// The ORPHA code of the disease, the digits in the web page address (/rare-diseases/558). The entry key of the rare_diseases object type.
     #[serde(rename = "orpha_code", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub orpha_code: Option<Option<String>>,
-    /// The sponsor's name as filed in the registry.
+    /// The sponsor organization record's display name; the name as filed in the registry where the sponsor resolved to no record.
     #[serde(rename = "sponsor_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub sponsor_name: Option<Option<String>>,
     /// Legal-entity level: the organization record the sponsor resolved to.

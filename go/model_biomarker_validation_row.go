@@ -31,7 +31,7 @@ type BiomarkerValidationRow struct {
 	BiomarkerDisplayName NullableString `json:"biomarker_display_name,omitempty"`
 	// The kind of biomarker the evidence is filed against.
 	BiomarkerKind NullableString `json:"biomarker_kind,omitempty"`
-	// The organization that can supply the evidence, as the source names it (null when the source names none that resolved).
+	// The organization that can supply the evidence, by its record's display name (null when the source names none that resolved).
 	OrganizationName NullableString `json:"organization_name,omitempty"`
 	// Legal-entity level: the organization record (null when unresolved).
 	OrganizationOrgId NullableString `json:"organization_org_id,omitempty"`

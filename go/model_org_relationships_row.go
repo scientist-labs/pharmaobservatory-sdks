@@ -22,7 +22,7 @@ var _ MappedNullable = &OrgRelationshipsRow{}
 type OrgRelationshipsRow struct {
 	// Legal-entity level: the subject's organization record.
 	SubjectOrgId NullableString `json:"subject_org_id,omitempty"`
-	// The organization's name as filed.
+	// The subject organization record's display name.
 	SubjectName NullableString `json:"subject_name,omitempty"`
 	// Company level: the subject's company (null when unresolved).
 	SubjectCompanyId NullableString `json:"subject_company_id,omitempty"`
@@ -34,7 +34,7 @@ type OrgRelationshipsRow struct {
 	SubjectGroupName NullableString `json:"subject_group_name,omitempty"`
 	// Legal-entity level: the object's organization record.
 	ObjectOrgId NullableString `json:"object_org_id,omitempty"`
-	// The organization's name as filed.
+	// The object organization record's display name.
 	ObjectName NullableString `json:"object_name,omitempty"`
 	// Company level: the object's company (null when unresolved).
 	ObjectCompanyId NullableString `json:"object_company_id,omitempty"`

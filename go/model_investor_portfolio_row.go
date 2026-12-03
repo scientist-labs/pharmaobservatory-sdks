@@ -30,7 +30,7 @@ type InvestorPortfolioRow struct {
 	Sources []string `json:"sources,omitempty"`
 	// The issuer's SEC Central Index Key (CIK), ten digits. Null for a row only the investor's website names.
 	IssuerCik NullableString `json:"issuer_cik,omitempty"`
-	// The company's name: its organization record's name, else the SEC company name, else the name as printed on the investor's page.
+	// The company's name: its organization record's display name, else the SEC company name, else the name as printed on the investor's page.
 	IssuerName NullableString `json:"issuer_name,omitempty"`
 	// The company's name as printed on the investor's own portfolio page. Null for a row only SEC filings name.
 	CompanyNameAsListed NullableString `json:"company_name_as_listed,omitempty"`

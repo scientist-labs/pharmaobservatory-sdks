@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **CompanyKeyKind** | Pointer to **NullableString** | What company_key is: org, cik or investor_site. | [optional] 
 **Sources** | Pointer to **[]string** | Where the row comes from: sec_edgar (S-1 and 424B holder tables), investor_site (the investor&#39;s own portfolio page), or both. | [optional] 
 **IssuerCik** | Pointer to **NullableString** | The issuer&#39;s SEC Central Index Key (CIK), ten digits. Null for a row only the investor&#39;s website names. | [optional] 
-**IssuerName** | Pointer to **NullableString** | The company&#39;s name: its organization record&#39;s name, else the SEC company name, else the name as printed on the investor&#39;s page. | [optional] 
+**IssuerName** | Pointer to **NullableString** | The company&#39;s name: its organization record&#39;s display name, else the SEC company name, else the name as printed on the investor&#39;s page. | [optional] 
 **CompanyNameAsListed** | Pointer to **NullableString** | The company&#39;s name as printed on the investor&#39;s own portfolio page. Null for a row only SEC filings name. | [optional] 
 **CompanyWebsiteUrl** | Pointer to **NullableString** | The company&#39;s website as linked on the investor&#39;s own portfolio page. Null when the page gave none. | [optional] 
 **IssuerOrgId** | Pointer to **NullableString** | Legal-entity level: the company&#39;s organization record (null when unresolved). | [optional] 

@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **sponsor_org_id** | **String** | Legal-entity level: the lead sponsor&#39;s organization record. | [optional] |
-| **sponsor_name** | **String** | The sponsor&#39;s organization name. | [optional] |
+| **sponsor_name** | **String** | The sponsor organization record&#39;s display name. | [optional] |
 | **sponsor_company_id** | **String** | Company level: the sponsor&#39;s company (null when unresolved). | [optional] |
 | **sponsor_company_name** | **String** | Display name of the sponsor&#39;s company. | [optional] |
 | **sponsor_group_id** | **String** | Group level: the sponsor&#39;s current ultimate parent; a root&#39;s group is itself. | [optional] |

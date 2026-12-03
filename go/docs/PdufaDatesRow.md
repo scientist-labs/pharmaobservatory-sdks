@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **DrugName** | Pointer to **NullableString** | The drug name as filed. | [optional] 
 **DrugId** | Pointer to **NullableString** | The drug key. | [optional] 
 **MoleculeId** | Pointer to **NullableString** | The molecule key, the resolved drug of the calendar entry and the entry key for the drugs object type (null when the drug name did not resolve to a drug). | [optional] 
-**SponsorName** | Pointer to **NullableString** | The sponsor name as filed. | [optional] 
+**SponsorName** | Pointer to **NullableString** | The sponsor organization record&#39;s display name; the company name the calendar source printed where the sponsor resolved to no record. | [optional] 
 **SponsorOrgId** | Pointer to **NullableString** | Legal-entity level: the organization record the sponsor resolved to (null when unresolved). | [optional] 
 **SponsorCompanyId** | Pointer to **NullableString** | Company level: the company the sponsor belongs to (null when unresolved). | [optional] 
 **SponsorCompanyName** | Pointer to **NullableString** | Display name of the sponsor&#39;s company. | [optional] 

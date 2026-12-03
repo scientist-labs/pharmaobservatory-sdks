@@ -25,7 +25,7 @@ module PharmaObservatory
     # Legal-entity level: the CRO's organization record.
     attr_accessor :cro_org_id
 
-    # The CRO organization's name.
+    # The CRO organization record's display name.
     attr_accessor :cro_name
 
     # Company level: the company the CRO belongs to (null when unresolved).

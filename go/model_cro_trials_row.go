@@ -23,7 +23,7 @@ type CroTrialsRow struct {
 	TrialId NullableString `json:"trial_id,omitempty"`
 	// Legal-entity level: the contract research organization's organization record, as filed.
 	VendorOrgId NullableString `json:"vendor_org_id,omitempty"`
-	// The organization's name as filed.
+	// The vendor organization record's display name.
 	VendorName NullableString `json:"vendor_name,omitempty"`
 	// Company level: the contract research organization's company (null when unresolved). Group by this column for the company leaderboard.
 	VendorCompanyId NullableString `json:"vendor_company_id,omitempty"`

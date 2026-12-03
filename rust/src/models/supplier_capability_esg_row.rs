@@ -20,7 +20,7 @@ pub struct SupplierCapabilityEsgRow {
     /// Legal-entity level: the contract research organization's organization record.
     #[serde(rename = "vendor_org_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub vendor_org_id: Option<Option<String>>,
-    /// The organization's name as filed.
+    /// The vendor organization record's display name.
     #[serde(rename = "vendor_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub vendor_name: Option<Option<String>>,
     /// Company level: the contract research organization's company (null when unresolved).

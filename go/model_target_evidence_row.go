@@ -45,7 +45,7 @@ type TargetEvidenceRow struct {
 	MaxPhase NullableInt32 `json:"max_phase,omitempty"`
 	// Legal-entity level: the trial's lead sponsor organization as filed; null when it does not resolve.
 	SponsorOrgId NullableString `json:"sponsor_org_id,omitempty"`
-	// The lead sponsor's name as filed.
+	// The lead sponsor organization record's display name.
 	SponsorName NullableString `json:"sponsor_name,omitempty"`
 	// Company level: the company the lead sponsor organization belongs to; null when none.
 	SponsorCompanyId NullableString `json:"sponsor_company_id,omitempty"`

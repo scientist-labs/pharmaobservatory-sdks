@@ -45,7 +45,7 @@ type PdufaDatesRow struct {
 	DrugId NullableString `json:"drug_id,omitempty"`
 	// The molecule key, the resolved drug of the calendar entry and the entry key for the drugs object type (null when the drug name did not resolve to a drug).
 	MoleculeId NullableString `json:"molecule_id,omitempty"`
-	// The sponsor name as filed.
+	// The sponsor organization record's display name; the company name the calendar source printed where the sponsor resolved to no record.
 	SponsorName NullableString `json:"sponsor_name,omitempty"`
 	// Legal-entity level: the organization record the sponsor resolved to (null when unresolved).
 	SponsorOrgId NullableString `json:"sponsor_org_id,omitempty"`
