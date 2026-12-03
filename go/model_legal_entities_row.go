@@ -21,7 +21,7 @@ var _ MappedNullable = &LegalEntitiesRow{}
 type LegalEntitiesRow struct {
 	// The organization record id: a registered legal entity (edgar:, ror:) or a name-resolved sponsor (sponsor:).
 	OrgId NullableString `json:"org_id,omitempty"`
-	// The organization's name.
+	// The organization record's display name.
 	OrgName NullableString `json:"org_name,omitempty"`
 	// True for a sponsor resolved from a filed name alone rather than from a registration.
 	IsNameResolvedSponsor NullableBool `json:"is_name_resolved_sponsor,omitempty"`

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **OrgId** | Pointer to **NullableString** | Legal-entity level: the organization record. | [optional] 
-**OrgName** | Pointer to **NullableString** | The organization&#39;s name. | [optional] 
+**OrgName** | Pointer to **NullableString** | The organization record&#39;s display name. | [optional] 
 **CompanyId** | Pointer to **NullableString** | Company level: the company (null when unresolved). | [optional] 
 **CompanyName** | Pointer to **NullableString** | Display name of the company. | [optional] 
 **GroupId** | Pointer to **NullableString** | Group level: the current ultimate parent; a root&#39;s group is itself. | [optional] 

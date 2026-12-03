@@ -32,7 +32,7 @@ pub struct BiomarkerValidationRow {
     /// The kind of biomarker the evidence is filed against.
     #[serde(rename = "biomarker_kind", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub biomarker_kind: Option<Option<String>>,
-    /// The organization that can supply the evidence, as the source names it (null when the source names none that resolved).
+    /// The organization that can supply the evidence, by its record's display name (null when the source names none that resolved).
     #[serde(rename = "organization_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub organization_name: Option<Option<String>>,
     /// Legal-entity level: the organization record (null when unresolved).

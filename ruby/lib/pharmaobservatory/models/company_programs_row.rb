@@ -19,7 +19,7 @@ module PharmaObservatory
     # Legal-entity level: the lead sponsor's organization record.
     attr_accessor :sponsor_org_id
 
-    # The sponsor's organization name.
+    # The sponsor organization record's display name.
     attr_accessor :sponsor_name
 
     # Company level: the sponsor's company (null when unresolved).

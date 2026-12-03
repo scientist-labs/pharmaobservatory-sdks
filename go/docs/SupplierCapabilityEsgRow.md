@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **TrialId** | Pointer to **NullableString** | The trial&#39;s ClinicalTrials.gov registry id (NCT, National Clinical Trial, number). | [optional] 
 **VendorOrgId** | Pointer to **NullableString** | Legal-entity level: the contract research organization&#39;s organization record. | [optional] 
-**VendorName** | Pointer to **NullableString** | The organization&#39;s name as filed. | [optional] 
+**VendorName** | Pointer to **NullableString** | The vendor organization record&#39;s display name. | [optional] 
 **VendorCompanyId** | Pointer to **NullableString** | Company level: the contract research organization&#39;s company (null when unresolved). | [optional] 
 **VendorCompanyName** | Pointer to **NullableString** | Display name of the contract research organization&#39;s company. | [optional] 
 **VendorGroupId** | Pointer to **NullableString** | Group level: the contract research organization&#39;s current ultimate parent; a root&#39;s group is itself. | [optional] 

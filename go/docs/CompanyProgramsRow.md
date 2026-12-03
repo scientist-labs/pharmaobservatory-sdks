@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **SponsorOrgId** | Pointer to **NullableString** | Legal-entity level: the lead sponsor&#39;s organization record. | [optional] 
-**SponsorName** | Pointer to **NullableString** | The sponsor&#39;s organization name. | [optional] 
+**SponsorName** | Pointer to **NullableString** | The sponsor organization record&#39;s display name. | [optional] 
 **SponsorCompanyId** | Pointer to **NullableString** | Company level: the sponsor&#39;s company (null when unresolved). | [optional] 
 **SponsorCompanyName** | Pointer to **NullableString** | Display name of the sponsor&#39;s company. | [optional] 
 **SponsorGroupId** | Pointer to **NullableString** | Group level: the sponsor&#39;s current ultimate parent; a root&#39;s group is itself. | [optional] 

@@ -26,7 +26,7 @@ pub struct RareDiseaseOrganizationsRow {
     /// The disease's preferred English name.
     #[serde(rename = "disease_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub disease_name: Option<Option<String>>,
-    /// The organization's name as filed.
+    /// The organization record's display name.
     #[serde(rename = "organization_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub organization_name: Option<Option<String>>,
     /// Legal-entity level: the organization record the assertion is on.

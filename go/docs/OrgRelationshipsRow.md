@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **SubjectOrgId** | Pointer to **NullableString** | Legal-entity level: the subject&#39;s organization record. | [optional] 
-**SubjectName** | Pointer to **NullableString** | The organization&#39;s name as filed. | [optional] 
+**SubjectName** | Pointer to **NullableString** | The subject organization record&#39;s display name. | [optional] 
 **SubjectCompanyId** | Pointer to **NullableString** | Company level: the subject&#39;s company (null when unresolved). | [optional] 
 **SubjectCompanyName** | Pointer to **NullableString** | Display name of the subject&#39;s company. | [optional] 
 **SubjectGroupId** | Pointer to **NullableString** | Group level: the subject&#39;s current ultimate parent; a root&#39;s group is itself. | [optional] 
 **SubjectGroupName** | Pointer to **NullableString** | Display name of the subject&#39;s group. | [optional] 
 **ObjectOrgId** | Pointer to **NullableString** | Legal-entity level: the object&#39;s organization record. | [optional] 
-**ObjectName** | Pointer to **NullableString** | The organization&#39;s name as filed. | [optional] 
+**ObjectName** | Pointer to **NullableString** | The object organization record&#39;s display name. | [optional] 
 **ObjectCompanyId** | Pointer to **NullableString** | Company level: the object&#39;s company (null when unresolved). | [optional] 
 **ObjectCompanyName** | Pointer to **NullableString** | Display name of the object&#39;s company. | [optional] 
 **ObjectGroupId** | Pointer to **NullableString** | Group level: the object&#39;s current ultimate parent; a root&#39;s group is itself. | [optional] 

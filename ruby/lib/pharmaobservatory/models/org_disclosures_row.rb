@@ -19,7 +19,7 @@ module PharmaObservatory
     # Legal-entity level: the organization record.
     attr_accessor :org_id
 
-    # The organization's name.
+    # The organization record's display name.
     attr_accessor :org_name
 
     # Company level: the company (null when unresolved).

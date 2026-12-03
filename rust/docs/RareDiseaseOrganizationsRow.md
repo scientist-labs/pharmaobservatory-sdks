@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **assertion_id** | Option<**String**> | The identifier of the assertion. | [optional]
 **orpha_code** | Option<**String**> | The ORPHA code of the disease, the digits in the web page address (/rare-diseases/558). The entry key of the rare_diseases object type. | [optional]
 **disease_name** | Option<**String**> | The disease's preferred English name. | [optional]
-**organization_name** | Option<**String**> | The organization's name as filed. | [optional]
+**organization_name** | Option<**String**> | The organization record's display name. | [optional]
 **organization_org_id** | Option<**String**> | Legal-entity level: the organization record the assertion is on. | [optional]
 **organization_company_id** | Option<**String**> | Company level: the organization's company (null when unresolved). | [optional]
 **organization_company_name** | Option<**String**> | Display name of the organization's company. | [optional]

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **OrgId** | Pointer to **NullableString** | The organization record id: a registered legal entity (edgar:, ror:) or a name-resolved sponsor (sponsor:). | [optional] 
-**OrgName** | Pointer to **NullableString** | The organization&#39;s name. | [optional] 
+**OrgName** | Pointer to **NullableString** | The organization record&#39;s display name. | [optional] 
 **IsNameResolvedSponsor** | Pointer to **NullableBool** | True for a sponsor resolved from a filed name alone rather than from a registration. | [optional] 
 **OrgOrigin** | Pointer to **NullableString** | How the organization record was minted. | [optional] 
 **Country** | Pointer to **NullableString** | Country as the source states it. | [optional] 

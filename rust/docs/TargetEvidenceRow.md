@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **trial_id** | Option<**String**> | The ClinicalTrials.gov NCT id, the id the trials datasets use. | [optional]
 **max_phase** | Option<**i32**> | The furthest phase the program (drug and indication) reached, 0 to 4 (0 is phase not reported). | [optional]
 **sponsor_org_id** | Option<**String**> | Legal-entity level: the trial's lead sponsor organization as filed; null when it does not resolve. | [optional]
-**sponsor_name** | Option<**String**> | The lead sponsor's name as filed. | [optional]
+**sponsor_name** | Option<**String**> | The lead sponsor organization record's display name. | [optional]
 **sponsor_company_id** | Option<**String**> | Company level: the company the lead sponsor organization belongs to; null when none. | [optional]
 **sponsor_company_name** | Option<**String**> | Display name of the sponsor's company. | [optional]
 **sponsor_group_id** | Option<**String**> | Group level: the sponsor's current ultimate parent company; a root company's group is itself. | [optional]

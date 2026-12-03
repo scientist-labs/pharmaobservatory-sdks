@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **OrphaCode** | Pointer to **NullableString** | The ORPHA code of the disease, the digits in the web page address (/rare-diseases/558). The entry key of the rare_diseases object type. | [optional] 
-**SponsorName** | Pointer to **NullableString** | The sponsor&#39;s name as filed in the registry. | [optional] 
+**SponsorName** | Pointer to **NullableString** | The sponsor organization record&#39;s display name; the name as filed in the registry where the sponsor resolved to no record. | [optional] 
 **SponsorOrgId** | Pointer to **NullableString** | Legal-entity level: the organization record the sponsor resolved to. | [optional] 
 **SponsorCompanyId** | Pointer to **NullableString** | Company level: the sponsor&#39;s company (null when unresolved). | [optional] 
 **SponsorCompanyName** | Pointer to **NullableString** | Display name of the sponsor&#39;s company. | [optional] 

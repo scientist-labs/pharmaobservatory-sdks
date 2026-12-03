@@ -55,7 +55,7 @@ module PharmaObservatory
     # The molecule key, the resolved drug of the calendar entry and the entry key for the drugs object type (null when the drug name did not resolve to a drug).
     attr_accessor :molecule_id
 
-    # The sponsor name as filed.
+    # The sponsor organization record's display name; the company name the calendar source printed where the sponsor resolved to no record.
     attr_accessor :sponsor_name
 
     # Legal-entity level: the organization record the sponsor resolved to (null when unresolved).

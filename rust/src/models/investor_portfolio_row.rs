@@ -29,7 +29,7 @@ pub struct InvestorPortfolioRow {
     /// The issuer's SEC Central Index Key (CIK), ten digits. Null for a row only the investor's website names.
     #[serde(rename = "issuer_cik", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub issuer_cik: Option<Option<String>>,
-    /// The company's name: its organization record's name, else the SEC company name, else the name as printed on the investor's page.
+    /// The company's name: its organization record's display name, else the SEC company name, else the name as printed on the investor's page.
     #[serde(rename = "issuer_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub issuer_name: Option<Option<String>>,
     /// The company's name as printed on the investor's own portfolio page. Null for a row only SEC filings name.

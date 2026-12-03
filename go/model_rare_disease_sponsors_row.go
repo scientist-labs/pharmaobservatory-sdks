@@ -21,7 +21,7 @@ var _ MappedNullable = &RareDiseaseSponsorsRow{}
 type RareDiseaseSponsorsRow struct {
 	// The ORPHA code of the disease, the digits in the web page address (/rare-diseases/558). The entry key of the rare_diseases object type.
 	OrphaCode NullableString `json:"orpha_code,omitempty"`
-	// The sponsor's name as filed in the registry.
+	// The sponsor organization record's display name; the name as filed in the registry where the sponsor resolved to no record.
 	SponsorName NullableString `json:"sponsor_name,omitempty"`
 	// Legal-entity level: the organization record the sponsor resolved to.
 	SponsorOrgId NullableString `json:"sponsor_org_id,omitempty"`

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **biomarker_id** | Option<**String**> | The biomarker key. | [optional]
 **biomarker_display_name** | Option<**String**> | The biomarker's display name. | [optional]
 **biomarker_kind** | Option<**String**> | The kind of biomarker the evidence is filed against. | [optional]
-**organization_name** | Option<**String**> | The organization that can supply the evidence, as the source names it (null when the source names none that resolved). | [optional]
+**organization_name** | Option<**String**> | The organization that can supply the evidence, by its record's display name (null when the source names none that resolved). | [optional]
 **organization_org_id** | Option<**String**> | Legal-entity level: the organization record (null when unresolved). | [optional]
 **organization_company_id** | Option<**String**> | Company level: the organization's company (null when unresolved). | [optional]
 **organization_company_name** | Option<**String**> | Display name of the organization's company. | [optional]

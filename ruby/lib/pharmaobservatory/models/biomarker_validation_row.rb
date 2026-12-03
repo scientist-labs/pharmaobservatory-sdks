@@ -34,7 +34,7 @@ module PharmaObservatory
     # The kind of biomarker the evidence is filed against.
     attr_accessor :biomarker_kind
 
-    # The organization that can supply the evidence, as the source names it (null when the source names none that resolved).
+    # The organization that can supply the evidence, by its record's display name (null when the source names none that resolved).
     attr_accessor :organization_name
 
     # Legal-entity level: the organization record (null when unresolved).

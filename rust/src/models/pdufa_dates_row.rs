@@ -53,7 +53,7 @@ pub struct PdufaDatesRow {
     /// The molecule key, the resolved drug of the calendar entry and the entry key for the drugs object type (null when the drug name did not resolve to a drug).
     #[serde(rename = "molecule_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub molecule_id: Option<Option<String>>,
-    /// The sponsor name as filed.
+    /// The sponsor organization record's display name; the company name the calendar source printed where the sponsor resolved to no record.
     #[serde(rename = "sponsor_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub sponsor_name: Option<Option<String>>,
     /// Legal-entity level: the organization record the sponsor resolved to (null when unresolved).

@@ -6,7 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **condition_id** | **String** | The condition&#39;s MeSH descriptor id, the id in the conditions page address (D001943). The entry key of the conditions object type. | [optional] |
 | **condition_name** | **String** | The condition&#39;s MeSH name. | [optional] |
-| **organization_name** | **String** | The organization&#39;s name in the registry that resolved it (ROR, else SEC EDGAR), never the investigator&#39;s affiliation text as filed. | [optional] |
+| **organization_name** | **String** | The organization record&#39;s display name: the registry&#39;s name for it (ROR, else SEC EDGAR), or its curated common name where it is the head organization of a company that has one. Never the investigator&#39;s affiliation text as filed. | [optional] |
 | **organization_org_id** | **String** | Legal-entity level: the organization record the investigators&#39; affiliation resolved to. | [optional] |
 | **organization_company_id** | **String** | Company level: the company the organization belongs to (null when unresolved). | [optional] |
 | **organization_company_name** | **String** | Display name of the organization&#39;s company. | [optional] |

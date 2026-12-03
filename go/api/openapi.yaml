@@ -44447,8 +44447,8 @@ components:
           nullable: true
           type: string
         organization_name:
-          description: "The organization that can supply the evidence, as the source\
-            \ names it (null when the source names none that resolved)."
+          description: "The organization that can supply the evidence, by its record's\
+            \ display name (null when the source names none that resolved)."
           nullable: true
           type: string
         organization_org_id:
@@ -47962,7 +47962,7 @@ components:
           nullable: true
           type: string
         sponsor_name:
-          description: The sponsor's organization name.
+          description: The sponsor organization record's display name.
           nullable: true
           type: string
         sponsor_company_id:
@@ -52730,7 +52730,7 @@ components:
           nullable: true
           type: string
         sponsor_name:
-          description: The sponsor's organization name.
+          description: The sponsor organization record's display name.
           nullable: true
           type: string
         sponsor_company_id:
@@ -55624,8 +55624,10 @@ components:
           nullable: true
           type: string
         organization_name:
-          description: "The organization's name in the registry that resolved it (ROR,\
-            \ else SEC EDGAR), never the investigator's affiliation text as filed."
+          description: "The organization record's display name: the registry's name\
+            \ for it (ROR, else SEC EDGAR), or its curated common name where it is\
+            \ the head organization of a company that has one. Never the investigator's\
+            \ affiliation text as filed."
           nullable: true
           type: string
         organization_org_id:
@@ -58919,7 +58921,7 @@ components:
           nullable: true
           type: string
         vendor_name:
-          description: The organization's name as filed.
+          description: The vendor organization record's display name.
           nullable: true
           type: string
         vendor_company_id:
@@ -71714,8 +71716,9 @@ components:
           nullable: true
           type: string
         issuer_name:
-          description: "The company's name: its organization record's name, else the\
-            \ SEC company name, else the name as printed on the investor's page."
+          description: "The company's name: its organization record's display name,\
+            \ else the SEC company name, else the name as printed on the investor's\
+            \ page."
           nullable: true
           type: string
         company_name_as_listed:
@@ -72694,7 +72697,7 @@ components:
           nullable: true
           type: string
         org_name:
-          description: The organization's name.
+          description: The organization record's display name.
           nullable: true
           type: string
         is_name_resolved_sponsor:
@@ -73867,7 +73870,7 @@ components:
           nullable: true
           type: string
         org_name:
-          description: The organization's name.
+          description: The organization record's display name.
           nullable: true
           type: string
         company_id:
@@ -74192,7 +74195,7 @@ components:
           nullable: true
           type: string
         subject_name:
-          description: The organization's name as filed.
+          description: The subject organization record's display name.
           nullable: true
           type: string
         subject_company_id:
@@ -74217,7 +74220,7 @@ components:
           nullable: true
           type: string
         object_name:
-          description: The organization's name as filed.
+          description: The object organization record's display name.
           nullable: true
           type: string
         object_company_id:
@@ -76600,7 +76603,8 @@ components:
           nullable: true
           type: string
         sponsor_name:
-          description: The sponsor name as filed.
+          description: The sponsor organization record's display name; the company
+            name the calendar source printed where the sponsor resolved to no record.
           nullable: true
           type: string
         sponsor_org_id:
@@ -76884,7 +76888,7 @@ components:
           nullable: true
           type: string
         sponsor_name:
-          description: The sponsor's organization name.
+          description: The sponsor organization record's display name.
           nullable: true
           type: string
         sponsor_company_id:
@@ -81316,7 +81320,7 @@ components:
           nullable: true
           type: string
         organization_name:
-          description: The organization's name as filed.
+          description: The organization record's display name.
           nullable: true
           type: string
         organization_org_id:
@@ -83031,7 +83035,8 @@ components:
           nullable: true
           type: string
         sponsor_name:
-          description: The sponsor's name as filed in the registry.
+          description: The sponsor organization record's display name; the name as
+            filed in the registry where the sponsor resolved to no record.
           nullable: true
           type: string
         sponsor_org_id:
@@ -96058,7 +96063,7 @@ components:
           nullable: true
           type: string
         cro_name:
-          description: The CRO organization's name.
+          description: The CRO organization record's display name.
           nullable: true
           type: string
         cro_company_id:
@@ -100470,7 +100475,7 @@ components:
           nullable: true
           type: string
         vendor_name:
-          description: The organization's name as filed.
+          description: The vendor organization record's display name.
           nullable: true
           type: string
         vendor_company_id:
@@ -102835,7 +102840,7 @@ components:
           nullable: true
           type: string
         sponsor_name:
-          description: The lead sponsor's name as filed.
+          description: The lead sponsor organization record's display name.
           nullable: true
           type: string
         sponsor_company_id:

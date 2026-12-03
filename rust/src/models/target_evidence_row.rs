@@ -53,7 +53,7 @@ pub struct TargetEvidenceRow {
     /// Legal-entity level: the trial's lead sponsor organization as filed; null when it does not resolve.
     #[serde(rename = "sponsor_org_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub sponsor_org_id: Option<Option<String>>,
-    /// The lead sponsor's name as filed.
+    /// The lead sponsor organization record's display name.
     #[serde(rename = "sponsor_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub sponsor_name: Option<Option<String>>,
     /// Company level: the company the lead sponsor organization belongs to; null when none.

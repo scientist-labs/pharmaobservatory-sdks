@@ -17,7 +17,7 @@ pub struct LegalEntitiesRow {
     /// The organization record id: a registered legal entity (edgar:, ror:) or a name-resolved sponsor (sponsor:).
     #[serde(rename = "org_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub org_id: Option<Option<String>>,
-    /// The organization's name.
+    /// The organization record's display name.
     #[serde(rename = "org_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub org_name: Option<Option<String>>,
     /// True for a sponsor resolved from a filed name alone rather than from a registration.

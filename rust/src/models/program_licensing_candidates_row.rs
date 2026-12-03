@@ -17,7 +17,7 @@ pub struct ProgramLicensingCandidatesRow {
     /// Legal-entity level: the lead sponsor's organization record.
     #[serde(rename = "sponsor_org_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub sponsor_org_id: Option<Option<String>>,
-    /// The sponsor's organization name.
+    /// The sponsor organization record's display name.
     #[serde(rename = "sponsor_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub sponsor_name: Option<Option<String>>,
     /// Company level: the sponsor's company (null when unresolved).

@@ -25,7 +25,7 @@ type SiteCroTrialsRow struct {
 	TrialId NullableString `json:"trial_id,omitempty"`
 	// Legal-entity level: the CRO's organization record.
 	CroOrgId NullableString `json:"cro_org_id,omitempty"`
-	// The CRO organization's name.
+	// The CRO organization record's display name.
 	CroName NullableString `json:"cro_name,omitempty"`
 	// Company level: the company the CRO belongs to (null when unresolved).
 	CroCompanyId NullableString `json:"cro_company_id,omitempty"`

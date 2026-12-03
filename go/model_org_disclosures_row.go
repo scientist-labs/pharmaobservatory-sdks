@@ -21,7 +21,7 @@ var _ MappedNullable = &OrgDisclosuresRow{}
 type OrgDisclosuresRow struct {
 	// Legal-entity level: the organization record.
 	OrgId NullableString `json:"org_id,omitempty"`
-	// The organization's name.
+	// The organization record's display name.
 	OrgName NullableString `json:"org_name,omitempty"`
 	// Company level: the company (null when unresolved).
 	CompanyId NullableString `json:"company_id,omitempty"`

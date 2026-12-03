@@ -22,7 +22,7 @@ module PharmaObservatory
     # Legal-entity level: the contract research organization's organization record, as filed.
     attr_accessor :vendor_org_id
 
-    # The organization's name as filed.
+    # The vendor organization record's display name.
     attr_accessor :vendor_name
 
     # Company level: the contract research organization's company (null when unresolved). Group by this column for the company leaderboard.

@@ -20,7 +20,7 @@ pub struct ConditionInvestigatorOrganizationsRow {
     /// The condition's MeSH name.
     #[serde(rename = "condition_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub condition_name: Option<Option<String>>,
-    /// The organization's name in the registry that resolved it (ROR, else SEC EDGAR), never the investigator's affiliation text as filed.
+    /// The organization record's display name: the registry's name for it (ROR, else SEC EDGAR), or its curated common name where it is the head organization of a company that has one. Never the investigator's affiliation text as filed.
     #[serde(rename = "organization_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub organization_name: Option<Option<String>>,
     /// Legal-entity level: the organization record the investigators' affiliation resolved to.

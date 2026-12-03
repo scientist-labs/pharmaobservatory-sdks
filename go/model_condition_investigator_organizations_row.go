@@ -23,7 +23,7 @@ type ConditionInvestigatorOrganizationsRow struct {
 	ConditionId NullableString `json:"condition_id,omitempty"`
 	// The condition's MeSH name.
 	ConditionName NullableString `json:"condition_name,omitempty"`
-	// The organization's name in the registry that resolved it (ROR, else SEC EDGAR), never the investigator's affiliation text as filed.
+	// The organization record's display name: the registry's name for it (ROR, else SEC EDGAR), or its curated common name where it is the head organization of a company that has one. Never the investigator's affiliation text as filed.
 	OrganizationName NullableString `json:"organization_name,omitempty"`
 	// Legal-entity level: the organization record the investigators' affiliation resolved to.
 	OrganizationOrgId NullableString `json:"organization_org_id,omitempty"`
