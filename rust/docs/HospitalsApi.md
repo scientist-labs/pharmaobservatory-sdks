@@ -4,18 +4,18 @@ All URIs are relative to *https://pharmaobservatory.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**hospitals_period_get**](HospitalsApi.md#hospitals_period_get) | **GET** /api/v1/hospitals/{id} | One hospital
-[**hospitals_period_hospital_beds_yearly**](HospitalsApi.md#hospitals_period_hospital_beds_yearly) | **GET** /api/v1/hospitals/{id}/hospital_beds_yearly | Hospital beds by year
-[**hospitals_period_hospital_facility_changes**](HospitalsApi.md#hospitals_period_hospital_facility_changes) | **GET** /api/v1/hospitals/{id}/hospital_facility_changes | Hospital facility changes
-[**hospitals_period_investigator_hospitals**](HospitalsApi.md#hospitals_period_investigator_hospitals) | **GET** /api/v1/hospitals/{id}/investigator_hospitals | Investigator hospital affiliations
-[**hospitals_period_list**](HospitalsApi.md#hospitals_period_list) | **GET** /api/v1/hospitals | List hospitals
-[**hospitals_period_site_hospitals**](HospitalsApi.md#hospitals_period_site_hospitals) | **GET** /api/v1/hospitals/{id}/site_hospitals | Site hospitals
+[**hospitals_get**](HospitalsApi.md#hospitals_get) | **GET** /api/v1/hospitals/{id} | One hospital
+[**hospitals_hospital_beds_yearly**](HospitalsApi.md#hospitals_hospital_beds_yearly) | **GET** /api/v1/hospitals/{id}/hospital_beds_yearly | Hospital beds by year
+[**hospitals_hospital_facility_changes**](HospitalsApi.md#hospitals_hospital_facility_changes) | **GET** /api/v1/hospitals/{id}/hospital_facility_changes | Hospital facility changes
+[**hospitals_investigator_hospitals**](HospitalsApi.md#hospitals_investigator_hospitals) | **GET** /api/v1/hospitals/{id}/investigator_hospitals | Investigator hospital affiliations
+[**hospitals_list**](HospitalsApi.md#hospitals_list) | **GET** /api/v1/hospitals | List hospitals
+[**hospitals_site_hospitals**](HospitalsApi.md#hospitals_site_hospitals) | **GET** /api/v1/hospitals/{id}/site_hospitals | Site hospitals
 
 
 
-## hospitals_period_get
+## hospitals_get
 
-> models::HospitalsRecord hospitals_period_get(id)
+> models::HospitalsRecord hospitals_get(id)
 One hospital
 
 ### Parameters
@@ -41,9 +41,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## hospitals_period_hospital_beds_yearly
+## hospitals_hospital_beds_yearly
 
-> models::HospitalBedsYearlyResponse hospitals_period_hospital_beds_yearly(id, cursor, limit, sort, group_by, measure)
+> models::HospitalBedsYearlyResponse hospitals_hospital_beds_yearly(id, cursor, limit, sort, group_by, measure)
 Hospital beds by year
 
 ### Parameters
@@ -74,9 +74,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## hospitals_period_hospital_facility_changes
+## hospitals_hospital_facility_changes
 
-> models::HospitalFacilityChangesResponse hospitals_period_hospital_facility_changes(id, cursor, limit, sort, group_by, measure)
+> models::HospitalFacilityChangesResponse hospitals_hospital_facility_changes(id, cursor, limit, sort, group_by, measure)
 Hospital facility changes
 
 ### Parameters
@@ -107,9 +107,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## hospitals_period_investigator_hospitals
+## hospitals_investigator_hospitals
 
-> models::InvestigatorHospitalsResponse hospitals_period_investigator_hospitals(id, cursor, limit, sort, group_by, measure)
+> models::InvestigatorHospitalsResponse hospitals_investigator_hospitals(id, cursor, limit, sort, group_by, measure)
 Investigator hospital affiliations
 
 ### Parameters
@@ -140,9 +140,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## hospitals_period_list
+## hospitals_list
 
-> models::HospitalsResponse hospitals_period_list(cursor, limit, sort, group_by, measure)
+> models::HospitalsResponse hospitals_list(cursor, limit, sort, group_by, measure)
 List hospitals
 
 ### Parameters
@@ -172,9 +172,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## hospitals_period_site_hospitals
+## hospitals_site_hospitals
 
-> models::SiteHospitalsResponse hospitals_period_site_hospitals(id, cursor, limit, sort, group_by, measure)
+> models::SiteHospitalsResponse hospitals_site_hospitals(id, cursor, limit, sort, group_by, measure)
 Site hospitals
 
 ### Parameters

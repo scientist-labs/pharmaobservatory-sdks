@@ -4,24 +4,24 @@ All URIs are relative to *https://pharmaobservatory.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**suppliers_period_get**](SuppliersApi.md#suppliers_period_get) | **GET** /api/v1/suppliers/{id} | One supplier
-[**suppliers_period_list**](SuppliersApi.md#suppliers_period_list) | **GET** /api/v1/suppliers | List suppliers
-[**suppliers_period_provider_biomarker_capability**](SuppliersApi.md#suppliers_period_provider_biomarker_capability) | **GET** /api/v1/suppliers/{id}/provider_biomarker_capability | Supplier biomarker capability
-[**suppliers_period_provider_biomarker_capability_summary**](SuppliersApi.md#suppliers_period_provider_biomarker_capability_summary) | **GET** /api/v1/suppliers/{id}/provider_biomarker_capability_summary | Supplier biomarker capability, summarised
-[**suppliers_period_provider_clia_licensure**](SuppliersApi.md#suppliers_period_provider_clia_licensure) | **GET** /api/v1/suppliers/{id}/provider_clia_licensure | Supplier CLIA laboratory licensure
-[**suppliers_period_provider_rwd_delivery**](SuppliersApi.md#suppliers_period_provider_rwd_delivery) | **GET** /api/v1/suppliers/{id}/provider_rwd_delivery | RX provider real-world data study delivery track record (HMA-EMA catalogue)
-[**suppliers_period_provider_rwd_delivery_study**](SuppliersApi.md#suppliers_period_provider_rwd_delivery_study) | **GET** /api/v1/suppliers/{id}/provider_rwd_delivery_study | RX provider real-world data study final-report dates below the floor (HMA-EMA catalogue)
-[**suppliers_period_provider_rwd_footprint**](SuppliersApi.md#suppliers_period_provider_rwd_footprint) | **GET** /api/v1/suppliers/{id}/provider_rwd_footprint | Supplier real-world data footprint (HMA-EMA catalogue)
-[**suppliers_period_rwd_us_network_memberships**](SuppliersApi.md#suppliers_period_rwd_us_network_memberships) | **GET** /api/v1/suppliers/{id}/rwd_us_network_memberships | US real-world data network membership (N3C)
-[**suppliers_period_supplier_rwd_declarations**](SuppliersApi.md#suppliers_period_supplier_rwd_declarations) | **GET** /api/v1/suppliers/{id}/supplier_rwd_declarations | Supplier declared real-world data facts
-[**suppliers_period_supplier_services**](SuppliersApi.md#suppliers_period_supplier_services) | **GET** /api/v1/suppliers/{id}/supplier_services | Supplier services
-[**suppliers_period_supplier_sites**](SuppliersApi.md#suppliers_period_supplier_sites) | **GET** /api/v1/suppliers/{id}/supplier_sites | Supplier sites
+[**suppliers_get**](SuppliersApi.md#suppliers_get) | **GET** /api/v1/suppliers/{id} | One supplier
+[**suppliers_list**](SuppliersApi.md#suppliers_list) | **GET** /api/v1/suppliers | List suppliers
+[**suppliers_provider_biomarker_capability**](SuppliersApi.md#suppliers_provider_biomarker_capability) | **GET** /api/v1/suppliers/{id}/provider_biomarker_capability | Supplier biomarker capability
+[**suppliers_provider_biomarker_capability_summary**](SuppliersApi.md#suppliers_provider_biomarker_capability_summary) | **GET** /api/v1/suppliers/{id}/provider_biomarker_capability_summary | Supplier biomarker capability, summarised
+[**suppliers_provider_clia_licensure**](SuppliersApi.md#suppliers_provider_clia_licensure) | **GET** /api/v1/suppliers/{id}/provider_clia_licensure | Supplier CLIA laboratory licensure
+[**suppliers_provider_rwd_delivery**](SuppliersApi.md#suppliers_provider_rwd_delivery) | **GET** /api/v1/suppliers/{id}/provider_rwd_delivery | RX provider real-world data study delivery track record (HMA-EMA catalogue)
+[**suppliers_provider_rwd_delivery_study**](SuppliersApi.md#suppliers_provider_rwd_delivery_study) | **GET** /api/v1/suppliers/{id}/provider_rwd_delivery_study | RX provider real-world data study final-report dates below the floor (HMA-EMA catalogue)
+[**suppliers_provider_rwd_footprint**](SuppliersApi.md#suppliers_provider_rwd_footprint) | **GET** /api/v1/suppliers/{id}/provider_rwd_footprint | Supplier real-world data footprint (HMA-EMA catalogue)
+[**suppliers_rwd_us_network_memberships**](SuppliersApi.md#suppliers_rwd_us_network_memberships) | **GET** /api/v1/suppliers/{id}/rwd_us_network_memberships | US real-world data network membership (N3C)
+[**suppliers_supplier_rwd_declarations**](SuppliersApi.md#suppliers_supplier_rwd_declarations) | **GET** /api/v1/suppliers/{id}/supplier_rwd_declarations | Supplier declared real-world data facts
+[**suppliers_supplier_services**](SuppliersApi.md#suppliers_supplier_services) | **GET** /api/v1/suppliers/{id}/supplier_services | Supplier services
+[**suppliers_supplier_sites**](SuppliersApi.md#suppliers_supplier_sites) | **GET** /api/v1/suppliers/{id}/supplier_sites | Supplier sites
 
 
 
-## suppliers_period_get
+## suppliers_get
 
-> models::SuppliersRecord suppliers_period_get(id)
+> models::SuppliersRecord suppliers_get(id)
 One supplier
 
 ### Parameters
@@ -47,9 +47,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## suppliers_period_list
+## suppliers_list
 
-> models::SuppliersResponse suppliers_period_list(cursor, limit, sort, group_by, measure)
+> models::SuppliersResponse suppliers_list(cursor, limit, sort, group_by, measure)
 List suppliers
 
 ### Parameters
@@ -79,9 +79,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## suppliers_period_provider_biomarker_capability
+## suppliers_provider_biomarker_capability
 
-> models::ProviderBiomarkerCapabilityResponse suppliers_period_provider_biomarker_capability(id, cursor, limit, sort, group_by, measure)
+> models::ProviderBiomarkerCapabilityResponse suppliers_provider_biomarker_capability(id, cursor, limit, sort, group_by, measure)
 Supplier biomarker capability
 
 ### Parameters
@@ -112,9 +112,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## suppliers_period_provider_biomarker_capability_summary
+## suppliers_provider_biomarker_capability_summary
 
-> models::ProviderBiomarkerCapabilitySummaryResponse suppliers_period_provider_biomarker_capability_summary(id, cursor, limit, sort, group_by, measure)
+> models::ProviderBiomarkerCapabilitySummaryResponse suppliers_provider_biomarker_capability_summary(id, cursor, limit, sort, group_by, measure)
 Supplier biomarker capability, summarised
 
 ### Parameters
@@ -145,9 +145,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## suppliers_period_provider_clia_licensure
+## suppliers_provider_clia_licensure
 
-> models::ProviderCliaLicensureResponse suppliers_period_provider_clia_licensure(id, cursor, limit, sort, group_by, measure)
+> models::ProviderCliaLicensureResponse suppliers_provider_clia_licensure(id, cursor, limit, sort, group_by, measure)
 Supplier CLIA laboratory licensure
 
 ### Parameters
@@ -178,9 +178,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## suppliers_period_provider_rwd_delivery
+## suppliers_provider_rwd_delivery
 
-> models::ProviderRwdDeliveryResponse suppliers_period_provider_rwd_delivery(id, cursor, limit, sort, group_by, measure)
+> models::ProviderRwdDeliveryResponse suppliers_provider_rwd_delivery(id, cursor, limit, sort, group_by, measure)
 RX provider real-world data study delivery track record (HMA-EMA catalogue)
 
 ### Parameters
@@ -211,9 +211,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## suppliers_period_provider_rwd_delivery_study
+## suppliers_provider_rwd_delivery_study
 
-> models::ProviderRwdDeliveryStudyResponse suppliers_period_provider_rwd_delivery_study(id, cursor, limit, sort, group_by, measure)
+> models::ProviderRwdDeliveryStudyResponse suppliers_provider_rwd_delivery_study(id, cursor, limit, sort, group_by, measure)
 RX provider real-world data study final-report dates below the floor (HMA-EMA catalogue)
 
 ### Parameters
@@ -244,9 +244,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## suppliers_period_provider_rwd_footprint
+## suppliers_provider_rwd_footprint
 
-> models::ProviderRwdFootprintResponse suppliers_period_provider_rwd_footprint(id, cursor, limit, sort, group_by, measure)
+> models::ProviderRwdFootprintResponse suppliers_provider_rwd_footprint(id, cursor, limit, sort, group_by, measure)
 Supplier real-world data footprint (HMA-EMA catalogue)
 
 ### Parameters
@@ -277,9 +277,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## suppliers_period_rwd_us_network_memberships
+## suppliers_rwd_us_network_memberships
 
-> models::RwdUsNetworkMembershipsResponse suppliers_period_rwd_us_network_memberships(id, cursor, limit, sort, group_by, measure)
+> models::RwdUsNetworkMembershipsResponse suppliers_rwd_us_network_memberships(id, cursor, limit, sort, group_by, measure)
 US real-world data network membership (N3C)
 
 ### Parameters
@@ -310,9 +310,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## suppliers_period_supplier_rwd_declarations
+## suppliers_supplier_rwd_declarations
 
-> models::SupplierRwdDeclarationsResponse suppliers_period_supplier_rwd_declarations(id, cursor, limit, sort, group_by, measure)
+> models::SupplierRwdDeclarationsResponse suppliers_supplier_rwd_declarations(id, cursor, limit, sort, group_by, measure)
 Supplier declared real-world data facts
 
 ### Parameters
@@ -343,9 +343,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## suppliers_period_supplier_services
+## suppliers_supplier_services
 
-> models::SupplierServicesResponse suppliers_period_supplier_services(id, cursor, limit, sort, group_by, measure)
+> models::SupplierServicesResponse suppliers_supplier_services(id, cursor, limit, sort, group_by, measure)
 Supplier services
 
 ### Parameters
@@ -376,9 +376,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## suppliers_period_supplier_sites
+## suppliers_supplier_sites
 
-> models::SupplierSitesResponse suppliers_period_supplier_sites(id, cursor, limit, sort, group_by, measure)
+> models::SupplierSitesResponse suppliers_supplier_sites(id, cursor, limit, sort, group_by, measure)
 Supplier sites
 
 ### Parameters

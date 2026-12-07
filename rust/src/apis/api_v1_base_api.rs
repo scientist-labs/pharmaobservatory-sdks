@@ -15,17 +15,17 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`api_v1_whoami_get`]
+/// struct for typed errors of method [`whoami`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ApiV1WhoamiGetError {
+pub enum WhoamiError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     UnknownValue(serde_json::Value),
 }
 
 
-pub async fn api_v1_whoami_get(configuration: &configuration::Configuration, ) -> Result<models::ApiV1WhoamiGet200Response, Error<ApiV1WhoamiGetError>> {
+pub async fn whoami(configuration: &configuration::Configuration, ) -> Result<models::Whoami200Response, Error<WhoamiError>> {
 
     let uri_str = format!("{}/api/v1/whoami", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
@@ -52,12 +52,12 @@ pub async fn api_v1_whoami_get(configuration: &configuration::Configuration, ) -
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ApiV1WhoamiGet200Response`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ApiV1WhoamiGet200Response`")))),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::Whoami200Response`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::Whoami200Response`")))),
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ApiV1WhoamiGetError> = serde_json::from_str(&content).ok();
+        let entity: Option<WhoamiError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

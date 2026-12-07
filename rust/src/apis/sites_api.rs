@@ -15,20 +15,20 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`sites_period_get`]
+/// struct for typed errors of method [`sites_get`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SitesPeriodGetError {
+pub enum SitesGetError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     Status404(models::QueryError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`sites_period_list`]
+/// struct for typed errors of method [`sites_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SitesPeriodListError {
+pub enum SitesListError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -37,10 +37,10 @@ pub enum SitesPeriodListError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`sites_period_site_beds_yearly`]
+/// struct for typed errors of method [`sites_site_beds_yearly`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SitesPeriodSiteBedsYearlyError {
+pub enum SitesSiteBedsYearlyError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -49,10 +49,10 @@ pub enum SitesPeriodSiteBedsYearlyError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`sites_period_site_cro_trials`]
+/// struct for typed errors of method [`sites_site_cro_trials`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SitesPeriodSiteCroTrialsError {
+pub enum SitesSiteCroTrialsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -61,10 +61,10 @@ pub enum SitesPeriodSiteCroTrialsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`sites_period_site_hospitals`]
+/// struct for typed errors of method [`sites_site_hospitals`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SitesPeriodSiteHospitalsError {
+pub enum SitesSiteHospitalsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -73,10 +73,10 @@ pub enum SitesPeriodSiteHospitalsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`sites_period_site_investigators`]
+/// struct for typed errors of method [`sites_site_investigators`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SitesPeriodSiteInvestigatorsError {
+pub enum SitesSiteInvestigatorsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -85,10 +85,10 @@ pub enum SitesPeriodSiteInvestigatorsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`sites_period_site_trial_conditions`]
+/// struct for typed errors of method [`sites_site_trial_conditions`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SitesPeriodSiteTrialConditionsError {
+pub enum SitesSiteTrialConditionsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -97,10 +97,10 @@ pub enum SitesPeriodSiteTrialConditionsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`sites_period_site_trial_drugs`]
+/// struct for typed errors of method [`sites_site_trial_drugs`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SitesPeriodSiteTrialDrugsError {
+pub enum SitesSiteTrialDrugsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -109,10 +109,10 @@ pub enum SitesPeriodSiteTrialDrugsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`sites_period_site_trials`]
+/// struct for typed errors of method [`sites_site_trials`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SitesPeriodSiteTrialsError {
+pub enum SitesSiteTrialsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -122,7 +122,7 @@ pub enum SitesPeriodSiteTrialsError {
 }
 
 
-pub async fn sites_period_get(configuration: &configuration::Configuration, id: &str) -> Result<models::SitesRecord, Error<SitesPeriodGetError>> {
+pub async fn sites_get(configuration: &configuration::Configuration, id: &str) -> Result<models::SitesRecord, Error<SitesGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
 
@@ -156,12 +156,12 @@ pub async fn sites_period_get(configuration: &configuration::Configuration, id: 
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SitesPeriodGetError> = serde_json::from_str(&content).ok();
+        let entity: Option<SitesGetError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn sites_period_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SitesResponse, Error<SitesPeriodListError>> {
+pub async fn sites_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SitesResponse, Error<SitesListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_cursor = cursor;
     let p_limit = limit;
@@ -214,12 +214,12 @@ pub async fn sites_period_list(configuration: &configuration::Configuration, cur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SitesPeriodListError> = serde_json::from_str(&content).ok();
+        let entity: Option<SitesListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn sites_period_site_beds_yearly(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SiteBedsYearlyResponse, Error<SitesPeriodSiteBedsYearlyError>> {
+pub async fn sites_site_beds_yearly(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SiteBedsYearlyResponse, Error<SitesSiteBedsYearlyError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -273,12 +273,12 @@ pub async fn sites_period_site_beds_yearly(configuration: &configuration::Config
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SitesPeriodSiteBedsYearlyError> = serde_json::from_str(&content).ok();
+        let entity: Option<SitesSiteBedsYearlyError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn sites_period_site_cro_trials(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SiteCroTrialsResponse, Error<SitesPeriodSiteCroTrialsError>> {
+pub async fn sites_site_cro_trials(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SiteCroTrialsResponse, Error<SitesSiteCroTrialsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -332,12 +332,12 @@ pub async fn sites_period_site_cro_trials(configuration: &configuration::Configu
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SitesPeriodSiteCroTrialsError> = serde_json::from_str(&content).ok();
+        let entity: Option<SitesSiteCroTrialsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn sites_period_site_hospitals(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SiteHospitalsResponse, Error<SitesPeriodSiteHospitalsError>> {
+pub async fn sites_site_hospitals(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SiteHospitalsResponse, Error<SitesSiteHospitalsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -391,12 +391,12 @@ pub async fn sites_period_site_hospitals(configuration: &configuration::Configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SitesPeriodSiteHospitalsError> = serde_json::from_str(&content).ok();
+        let entity: Option<SitesSiteHospitalsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn sites_period_site_investigators(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SiteInvestigatorsResponse, Error<SitesPeriodSiteInvestigatorsError>> {
+pub async fn sites_site_investigators(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SiteInvestigatorsResponse, Error<SitesSiteInvestigatorsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -450,12 +450,12 @@ pub async fn sites_period_site_investigators(configuration: &configuration::Conf
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SitesPeriodSiteInvestigatorsError> = serde_json::from_str(&content).ok();
+        let entity: Option<SitesSiteInvestigatorsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn sites_period_site_trial_conditions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SiteTrialConditionsResponse, Error<SitesPeriodSiteTrialConditionsError>> {
+pub async fn sites_site_trial_conditions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SiteTrialConditionsResponse, Error<SitesSiteTrialConditionsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -509,12 +509,12 @@ pub async fn sites_period_site_trial_conditions(configuration: &configuration::C
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SitesPeriodSiteTrialConditionsError> = serde_json::from_str(&content).ok();
+        let entity: Option<SitesSiteTrialConditionsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn sites_period_site_trial_drugs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SiteTrialDrugsResponse, Error<SitesPeriodSiteTrialDrugsError>> {
+pub async fn sites_site_trial_drugs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SiteTrialDrugsResponse, Error<SitesSiteTrialDrugsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -568,12 +568,12 @@ pub async fn sites_period_site_trial_drugs(configuration: &configuration::Config
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SitesPeriodSiteTrialDrugsError> = serde_json::from_str(&content).ok();
+        let entity: Option<SitesSiteTrialDrugsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn sites_period_site_trials(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SiteTrialsResponse, Error<SitesPeriodSiteTrialsError>> {
+pub async fn sites_site_trials(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SiteTrialsResponse, Error<SitesSiteTrialsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -627,7 +627,7 @@ pub async fn sites_period_site_trials(configuration: &configuration::Configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SitesPeriodSiteTrialsError> = serde_json::from_str(&content).ok();
+        let entity: Option<SitesSiteTrialsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

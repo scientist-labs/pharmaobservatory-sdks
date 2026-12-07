@@ -15,10 +15,10 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`targets_period_biomarker_evidence`]
+/// struct for typed errors of method [`targets_biomarker_evidence`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum TargetsPeriodBiomarkerEvidenceError {
+pub enum TargetsBiomarkerEvidenceError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -27,10 +27,10 @@ pub enum TargetsPeriodBiomarkerEvidenceError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`targets_period_company_targets`]
+/// struct for typed errors of method [`targets_company_targets`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum TargetsPeriodCompanyTargetsError {
+pub enum TargetsCompanyTargetsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -39,20 +39,20 @@ pub enum TargetsPeriodCompanyTargetsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`targets_period_get`]
+/// struct for typed errors of method [`targets_get`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum TargetsPeriodGetError {
+pub enum TargetsGetError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     Status404(models::QueryError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`targets_period_list`]
+/// struct for typed errors of method [`targets_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum TargetsPeriodListError {
+pub enum TargetsListError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -61,10 +61,10 @@ pub enum TargetsPeriodListError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`targets_period_target_associations`]
+/// struct for typed errors of method [`targets_target_associations`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum TargetsPeriodTargetAssociationsError {
+pub enum TargetsTargetAssociationsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -73,10 +73,10 @@ pub enum TargetsPeriodTargetAssociationsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`targets_period_target_crowding`]
+/// struct for typed errors of method [`targets_target_crowding`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum TargetsPeriodTargetCrowdingError {
+pub enum TargetsTargetCrowdingError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -85,10 +85,10 @@ pub enum TargetsPeriodTargetCrowdingError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`targets_period_target_drugs`]
+/// struct for typed errors of method [`targets_target_drugs`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum TargetsPeriodTargetDrugsError {
+pub enum TargetsTargetDrugsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -97,10 +97,10 @@ pub enum TargetsPeriodTargetDrugsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`targets_period_target_evidence`]
+/// struct for typed errors of method [`targets_target_evidence`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum TargetsPeriodTargetEvidenceError {
+pub enum TargetsTargetEvidenceError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -109,10 +109,10 @@ pub enum TargetsPeriodTargetEvidenceError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`targets_period_target_investigators`]
+/// struct for typed errors of method [`targets_target_investigators`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum TargetsPeriodTargetInvestigatorsError {
+pub enum TargetsTargetInvestigatorsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -121,10 +121,10 @@ pub enum TargetsPeriodTargetInvestigatorsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`targets_period_target_literature`]
+/// struct for typed errors of method [`targets_target_literature`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum TargetsPeriodTargetLiteratureError {
+pub enum TargetsTargetLiteratureError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -133,10 +133,10 @@ pub enum TargetsPeriodTargetLiteratureError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`targets_period_target_literature_orgs`]
+/// struct for typed errors of method [`targets_target_literature_orgs`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum TargetsPeriodTargetLiteratureOrgsError {
+pub enum TargetsTargetLiteratureOrgsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -145,10 +145,10 @@ pub enum TargetsPeriodTargetLiteratureOrgsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`targets_period_target_literature_people`]
+/// struct for typed errors of method [`targets_target_literature_people`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum TargetsPeriodTargetLiteraturePeopleError {
+pub enum TargetsTargetLiteraturePeopleError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -157,10 +157,10 @@ pub enum TargetsPeriodTargetLiteraturePeopleError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`targets_period_target_patent_mentions`]
+/// struct for typed errors of method [`targets_target_patent_mentions`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum TargetsPeriodTargetPatentMentionsError {
+pub enum TargetsTargetPatentMentionsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -169,10 +169,10 @@ pub enum TargetsPeriodTargetPatentMentionsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`targets_period_target_programs`]
+/// struct for typed errors of method [`targets_target_programs`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum TargetsPeriodTargetProgramsError {
+pub enum TargetsTargetProgramsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -181,10 +181,10 @@ pub enum TargetsPeriodTargetProgramsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`targets_period_target_publications`]
+/// struct for typed errors of method [`targets_target_publications`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum TargetsPeriodTargetPublicationsError {
+pub enum TargetsTargetPublicationsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -193,10 +193,10 @@ pub enum TargetsPeriodTargetPublicationsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`targets_period_target_regulatory_precedent`]
+/// struct for typed errors of method [`targets_target_regulatory_precedent`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum TargetsPeriodTargetRegulatoryPrecedentError {
+pub enum TargetsTargetRegulatoryPrecedentError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -205,10 +205,10 @@ pub enum TargetsPeriodTargetRegulatoryPrecedentError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`targets_period_target_trials`]
+/// struct for typed errors of method [`targets_target_trials`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum TargetsPeriodTargetTrialsError {
+pub enum TargetsTargetTrialsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -218,7 +218,7 @@ pub enum TargetsPeriodTargetTrialsError {
 }
 
 
-pub async fn targets_period_biomarker_evidence(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerEvidenceResponse, Error<TargetsPeriodBiomarkerEvidenceError>> {
+pub async fn targets_biomarker_evidence(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerEvidenceResponse, Error<TargetsBiomarkerEvidenceError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -272,12 +272,12 @@ pub async fn targets_period_biomarker_evidence(configuration: &configuration::Co
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<TargetsPeriodBiomarkerEvidenceError> = serde_json::from_str(&content).ok();
+        let entity: Option<TargetsBiomarkerEvidenceError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn targets_period_company_targets(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CompanyTargetsResponse, Error<TargetsPeriodCompanyTargetsError>> {
+pub async fn targets_company_targets(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CompanyTargetsResponse, Error<TargetsCompanyTargetsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -331,12 +331,12 @@ pub async fn targets_period_company_targets(configuration: &configuration::Confi
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<TargetsPeriodCompanyTargetsError> = serde_json::from_str(&content).ok();
+        let entity: Option<TargetsCompanyTargetsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn targets_period_get(configuration: &configuration::Configuration, id: &str) -> Result<models::TargetsRecord, Error<TargetsPeriodGetError>> {
+pub async fn targets_get(configuration: &configuration::Configuration, id: &str) -> Result<models::TargetsRecord, Error<TargetsGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
 
@@ -370,12 +370,12 @@ pub async fn targets_period_get(configuration: &configuration::Configuration, id
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<TargetsPeriodGetError> = serde_json::from_str(&content).ok();
+        let entity: Option<TargetsGetError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn targets_period_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetsResponse, Error<TargetsPeriodListError>> {
+pub async fn targets_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetsResponse, Error<TargetsListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_cursor = cursor;
     let p_limit = limit;
@@ -428,12 +428,12 @@ pub async fn targets_period_list(configuration: &configuration::Configuration, c
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<TargetsPeriodListError> = serde_json::from_str(&content).ok();
+        let entity: Option<TargetsListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn targets_period_target_associations(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetAssociationsResponse, Error<TargetsPeriodTargetAssociationsError>> {
+pub async fn targets_target_associations(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetAssociationsResponse, Error<TargetsTargetAssociationsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -487,12 +487,12 @@ pub async fn targets_period_target_associations(configuration: &configuration::C
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<TargetsPeriodTargetAssociationsError> = serde_json::from_str(&content).ok();
+        let entity: Option<TargetsTargetAssociationsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn targets_period_target_crowding(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetCrowdingResponse, Error<TargetsPeriodTargetCrowdingError>> {
+pub async fn targets_target_crowding(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetCrowdingResponse, Error<TargetsTargetCrowdingError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -546,12 +546,12 @@ pub async fn targets_period_target_crowding(configuration: &configuration::Confi
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<TargetsPeriodTargetCrowdingError> = serde_json::from_str(&content).ok();
+        let entity: Option<TargetsTargetCrowdingError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn targets_period_target_drugs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetDrugsResponse, Error<TargetsPeriodTargetDrugsError>> {
+pub async fn targets_target_drugs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetDrugsResponse, Error<TargetsTargetDrugsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -605,12 +605,12 @@ pub async fn targets_period_target_drugs(configuration: &configuration::Configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<TargetsPeriodTargetDrugsError> = serde_json::from_str(&content).ok();
+        let entity: Option<TargetsTargetDrugsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn targets_period_target_evidence(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetEvidenceResponse, Error<TargetsPeriodTargetEvidenceError>> {
+pub async fn targets_target_evidence(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetEvidenceResponse, Error<TargetsTargetEvidenceError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -664,12 +664,12 @@ pub async fn targets_period_target_evidence(configuration: &configuration::Confi
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<TargetsPeriodTargetEvidenceError> = serde_json::from_str(&content).ok();
+        let entity: Option<TargetsTargetEvidenceError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn targets_period_target_investigators(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetInvestigatorsResponse, Error<TargetsPeriodTargetInvestigatorsError>> {
+pub async fn targets_target_investigators(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetInvestigatorsResponse, Error<TargetsTargetInvestigatorsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -723,12 +723,12 @@ pub async fn targets_period_target_investigators(configuration: &configuration::
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<TargetsPeriodTargetInvestigatorsError> = serde_json::from_str(&content).ok();
+        let entity: Option<TargetsTargetInvestigatorsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn targets_period_target_literature(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetLiteratureResponse, Error<TargetsPeriodTargetLiteratureError>> {
+pub async fn targets_target_literature(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetLiteratureResponse, Error<TargetsTargetLiteratureError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -782,12 +782,12 @@ pub async fn targets_period_target_literature(configuration: &configuration::Con
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<TargetsPeriodTargetLiteratureError> = serde_json::from_str(&content).ok();
+        let entity: Option<TargetsTargetLiteratureError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn targets_period_target_literature_orgs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetLiteratureOrgsResponse, Error<TargetsPeriodTargetLiteratureOrgsError>> {
+pub async fn targets_target_literature_orgs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetLiteratureOrgsResponse, Error<TargetsTargetLiteratureOrgsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -841,12 +841,12 @@ pub async fn targets_period_target_literature_orgs(configuration: &configuration
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<TargetsPeriodTargetLiteratureOrgsError> = serde_json::from_str(&content).ok();
+        let entity: Option<TargetsTargetLiteratureOrgsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn targets_period_target_literature_people(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetLiteraturePeopleResponse, Error<TargetsPeriodTargetLiteraturePeopleError>> {
+pub async fn targets_target_literature_people(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetLiteraturePeopleResponse, Error<TargetsTargetLiteraturePeopleError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -900,12 +900,12 @@ pub async fn targets_period_target_literature_people(configuration: &configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<TargetsPeriodTargetLiteraturePeopleError> = serde_json::from_str(&content).ok();
+        let entity: Option<TargetsTargetLiteraturePeopleError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn targets_period_target_patent_mentions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetPatentMentionsResponse, Error<TargetsPeriodTargetPatentMentionsError>> {
+pub async fn targets_target_patent_mentions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetPatentMentionsResponse, Error<TargetsTargetPatentMentionsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -959,12 +959,12 @@ pub async fn targets_period_target_patent_mentions(configuration: &configuration
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<TargetsPeriodTargetPatentMentionsError> = serde_json::from_str(&content).ok();
+        let entity: Option<TargetsTargetPatentMentionsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn targets_period_target_programs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetProgramsResponse, Error<TargetsPeriodTargetProgramsError>> {
+pub async fn targets_target_programs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetProgramsResponse, Error<TargetsTargetProgramsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1018,12 +1018,12 @@ pub async fn targets_period_target_programs(configuration: &configuration::Confi
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<TargetsPeriodTargetProgramsError> = serde_json::from_str(&content).ok();
+        let entity: Option<TargetsTargetProgramsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn targets_period_target_publications(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetPublicationsResponse, Error<TargetsPeriodTargetPublicationsError>> {
+pub async fn targets_target_publications(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetPublicationsResponse, Error<TargetsTargetPublicationsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1077,12 +1077,12 @@ pub async fn targets_period_target_publications(configuration: &configuration::C
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<TargetsPeriodTargetPublicationsError> = serde_json::from_str(&content).ok();
+        let entity: Option<TargetsTargetPublicationsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn targets_period_target_regulatory_precedent(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetRegulatoryPrecedentResponse, Error<TargetsPeriodTargetRegulatoryPrecedentError>> {
+pub async fn targets_target_regulatory_precedent(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetRegulatoryPrecedentResponse, Error<TargetsTargetRegulatoryPrecedentError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1136,12 +1136,12 @@ pub async fn targets_period_target_regulatory_precedent(configuration: &configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<TargetsPeriodTargetRegulatoryPrecedentError> = serde_json::from_str(&content).ok();
+        let entity: Option<TargetsTargetRegulatoryPrecedentError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn targets_period_target_trials(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetTrialsResponse, Error<TargetsPeriodTargetTrialsError>> {
+pub async fn targets_target_trials(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetTrialsResponse, Error<TargetsTargetTrialsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1195,7 +1195,7 @@ pub async fn targets_period_target_trials(configuration: &configuration::Configu
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<TargetsPeriodTargetTrialsError> = serde_json::from_str(&content).ok();
+        let entity: Option<TargetsTargetTrialsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

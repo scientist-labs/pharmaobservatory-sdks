@@ -15,20 +15,20 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`rwd_networks_period_get`]
+/// struct for typed errors of method [`rwd_networks_get`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdNetworksPeriodGetError {
+pub enum RwdNetworksGetError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     Status404(models::QueryError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rwd_networks_period_list`]
+/// struct for typed errors of method [`rwd_networks_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdNetworksPeriodListError {
+pub enum RwdNetworksListError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -38,7 +38,7 @@ pub enum RwdNetworksPeriodListError {
 }
 
 
-pub async fn rwd_networks_period_get(configuration: &configuration::Configuration, id: i32) -> Result<models::RwdNetworksRecord, Error<RwdNetworksPeriodGetError>> {
+pub async fn rwd_networks_get(configuration: &configuration::Configuration, id: i32) -> Result<models::RwdNetworksRecord, Error<RwdNetworksGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
 
@@ -72,12 +72,12 @@ pub async fn rwd_networks_period_get(configuration: &configuration::Configuratio
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdNetworksPeriodGetError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdNetworksGetError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rwd_networks_period_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdNetworksResponse, Error<RwdNetworksPeriodListError>> {
+pub async fn rwd_networks_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdNetworksResponse, Error<RwdNetworksListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_cursor = cursor;
     let p_limit = limit;
@@ -130,7 +130,7 @@ pub async fn rwd_networks_period_list(configuration: &configuration::Configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdNetworksPeriodListError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdNetworksListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

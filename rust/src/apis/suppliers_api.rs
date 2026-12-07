@@ -15,20 +15,20 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`suppliers_period_get`]
+/// struct for typed errors of method [`suppliers_get`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SuppliersPeriodGetError {
+pub enum SuppliersGetError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     Status404(models::QueryError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`suppliers_period_list`]
+/// struct for typed errors of method [`suppliers_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SuppliersPeriodListError {
+pub enum SuppliersListError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -37,10 +37,10 @@ pub enum SuppliersPeriodListError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`suppliers_period_provider_biomarker_capability`]
+/// struct for typed errors of method [`suppliers_provider_biomarker_capability`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SuppliersPeriodProviderBiomarkerCapabilityError {
+pub enum SuppliersProviderBiomarkerCapabilityError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -49,10 +49,10 @@ pub enum SuppliersPeriodProviderBiomarkerCapabilityError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`suppliers_period_provider_biomarker_capability_summary`]
+/// struct for typed errors of method [`suppliers_provider_biomarker_capability_summary`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SuppliersPeriodProviderBiomarkerCapabilitySummaryError {
+pub enum SuppliersProviderBiomarkerCapabilitySummaryError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -61,10 +61,10 @@ pub enum SuppliersPeriodProviderBiomarkerCapabilitySummaryError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`suppliers_period_provider_clia_licensure`]
+/// struct for typed errors of method [`suppliers_provider_clia_licensure`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SuppliersPeriodProviderCliaLicensureError {
+pub enum SuppliersProviderCliaLicensureError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -73,10 +73,10 @@ pub enum SuppliersPeriodProviderCliaLicensureError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`suppliers_period_provider_rwd_delivery`]
+/// struct for typed errors of method [`suppliers_provider_rwd_delivery`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SuppliersPeriodProviderRwdDeliveryError {
+pub enum SuppliersProviderRwdDeliveryError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -85,10 +85,10 @@ pub enum SuppliersPeriodProviderRwdDeliveryError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`suppliers_period_provider_rwd_delivery_study`]
+/// struct for typed errors of method [`suppliers_provider_rwd_delivery_study`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SuppliersPeriodProviderRwdDeliveryStudyError {
+pub enum SuppliersProviderRwdDeliveryStudyError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -97,10 +97,10 @@ pub enum SuppliersPeriodProviderRwdDeliveryStudyError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`suppliers_period_provider_rwd_footprint`]
+/// struct for typed errors of method [`suppliers_provider_rwd_footprint`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SuppliersPeriodProviderRwdFootprintError {
+pub enum SuppliersProviderRwdFootprintError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -109,10 +109,10 @@ pub enum SuppliersPeriodProviderRwdFootprintError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`suppliers_period_rwd_us_network_memberships`]
+/// struct for typed errors of method [`suppliers_rwd_us_network_memberships`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SuppliersPeriodRwdUsNetworkMembershipsError {
+pub enum SuppliersRwdUsNetworkMembershipsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -121,10 +121,10 @@ pub enum SuppliersPeriodRwdUsNetworkMembershipsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`suppliers_period_supplier_rwd_declarations`]
+/// struct for typed errors of method [`suppliers_supplier_rwd_declarations`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SuppliersPeriodSupplierRwdDeclarationsError {
+pub enum SuppliersSupplierRwdDeclarationsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -133,10 +133,10 @@ pub enum SuppliersPeriodSupplierRwdDeclarationsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`suppliers_period_supplier_services`]
+/// struct for typed errors of method [`suppliers_supplier_services`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SuppliersPeriodSupplierServicesError {
+pub enum SuppliersSupplierServicesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -145,10 +145,10 @@ pub enum SuppliersPeriodSupplierServicesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`suppliers_period_supplier_sites`]
+/// struct for typed errors of method [`suppliers_supplier_sites`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SuppliersPeriodSupplierSitesError {
+pub enum SuppliersSupplierSitesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -158,7 +158,7 @@ pub enum SuppliersPeriodSupplierSitesError {
 }
 
 
-pub async fn suppliers_period_get(configuration: &configuration::Configuration, id: i32) -> Result<models::SuppliersRecord, Error<SuppliersPeriodGetError>> {
+pub async fn suppliers_get(configuration: &configuration::Configuration, id: i32) -> Result<models::SuppliersRecord, Error<SuppliersGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
 
@@ -192,12 +192,12 @@ pub async fn suppliers_period_get(configuration: &configuration::Configuration, 
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SuppliersPeriodGetError> = serde_json::from_str(&content).ok();
+        let entity: Option<SuppliersGetError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn suppliers_period_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SuppliersResponse, Error<SuppliersPeriodListError>> {
+pub async fn suppliers_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SuppliersResponse, Error<SuppliersListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_cursor = cursor;
     let p_limit = limit;
@@ -250,12 +250,12 @@ pub async fn suppliers_period_list(configuration: &configuration::Configuration,
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SuppliersPeriodListError> = serde_json::from_str(&content).ok();
+        let entity: Option<SuppliersListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn suppliers_period_provider_biomarker_capability(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProviderBiomarkerCapabilityResponse, Error<SuppliersPeriodProviderBiomarkerCapabilityError>> {
+pub async fn suppliers_provider_biomarker_capability(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProviderBiomarkerCapabilityResponse, Error<SuppliersProviderBiomarkerCapabilityError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -309,12 +309,12 @@ pub async fn suppliers_period_provider_biomarker_capability(configuration: &conf
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SuppliersPeriodProviderBiomarkerCapabilityError> = serde_json::from_str(&content).ok();
+        let entity: Option<SuppliersProviderBiomarkerCapabilityError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn suppliers_period_provider_biomarker_capability_summary(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProviderBiomarkerCapabilitySummaryResponse, Error<SuppliersPeriodProviderBiomarkerCapabilitySummaryError>> {
+pub async fn suppliers_provider_biomarker_capability_summary(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProviderBiomarkerCapabilitySummaryResponse, Error<SuppliersProviderBiomarkerCapabilitySummaryError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -368,12 +368,12 @@ pub async fn suppliers_period_provider_biomarker_capability_summary(configuratio
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SuppliersPeriodProviderBiomarkerCapabilitySummaryError> = serde_json::from_str(&content).ok();
+        let entity: Option<SuppliersProviderBiomarkerCapabilitySummaryError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn suppliers_period_provider_clia_licensure(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProviderCliaLicensureResponse, Error<SuppliersPeriodProviderCliaLicensureError>> {
+pub async fn suppliers_provider_clia_licensure(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProviderCliaLicensureResponse, Error<SuppliersProviderCliaLicensureError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -427,12 +427,12 @@ pub async fn suppliers_period_provider_clia_licensure(configuration: &configurat
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SuppliersPeriodProviderCliaLicensureError> = serde_json::from_str(&content).ok();
+        let entity: Option<SuppliersProviderCliaLicensureError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn suppliers_period_provider_rwd_delivery(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProviderRwdDeliveryResponse, Error<SuppliersPeriodProviderRwdDeliveryError>> {
+pub async fn suppliers_provider_rwd_delivery(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProviderRwdDeliveryResponse, Error<SuppliersProviderRwdDeliveryError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -486,12 +486,12 @@ pub async fn suppliers_period_provider_rwd_delivery(configuration: &configuratio
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SuppliersPeriodProviderRwdDeliveryError> = serde_json::from_str(&content).ok();
+        let entity: Option<SuppliersProviderRwdDeliveryError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn suppliers_period_provider_rwd_delivery_study(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProviderRwdDeliveryStudyResponse, Error<SuppliersPeriodProviderRwdDeliveryStudyError>> {
+pub async fn suppliers_provider_rwd_delivery_study(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProviderRwdDeliveryStudyResponse, Error<SuppliersProviderRwdDeliveryStudyError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -545,12 +545,12 @@ pub async fn suppliers_period_provider_rwd_delivery_study(configuration: &config
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SuppliersPeriodProviderRwdDeliveryStudyError> = serde_json::from_str(&content).ok();
+        let entity: Option<SuppliersProviderRwdDeliveryStudyError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn suppliers_period_provider_rwd_footprint(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProviderRwdFootprintResponse, Error<SuppliersPeriodProviderRwdFootprintError>> {
+pub async fn suppliers_provider_rwd_footprint(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProviderRwdFootprintResponse, Error<SuppliersProviderRwdFootprintError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -604,12 +604,12 @@ pub async fn suppliers_period_provider_rwd_footprint(configuration: &configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SuppliersPeriodProviderRwdFootprintError> = serde_json::from_str(&content).ok();
+        let entity: Option<SuppliersProviderRwdFootprintError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn suppliers_period_rwd_us_network_memberships(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdUsNetworkMembershipsResponse, Error<SuppliersPeriodRwdUsNetworkMembershipsError>> {
+pub async fn suppliers_rwd_us_network_memberships(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdUsNetworkMembershipsResponse, Error<SuppliersRwdUsNetworkMembershipsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -663,12 +663,12 @@ pub async fn suppliers_period_rwd_us_network_memberships(configuration: &configu
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SuppliersPeriodRwdUsNetworkMembershipsError> = serde_json::from_str(&content).ok();
+        let entity: Option<SuppliersRwdUsNetworkMembershipsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn suppliers_period_supplier_rwd_declarations(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SupplierRwdDeclarationsResponse, Error<SuppliersPeriodSupplierRwdDeclarationsError>> {
+pub async fn suppliers_supplier_rwd_declarations(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SupplierRwdDeclarationsResponse, Error<SuppliersSupplierRwdDeclarationsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -722,12 +722,12 @@ pub async fn suppliers_period_supplier_rwd_declarations(configuration: &configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SuppliersPeriodSupplierRwdDeclarationsError> = serde_json::from_str(&content).ok();
+        let entity: Option<SuppliersSupplierRwdDeclarationsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn suppliers_period_supplier_services(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SupplierServicesResponse, Error<SuppliersPeriodSupplierServicesError>> {
+pub async fn suppliers_supplier_services(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SupplierServicesResponse, Error<SuppliersSupplierServicesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -781,12 +781,12 @@ pub async fn suppliers_period_supplier_services(configuration: &configuration::C
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SuppliersPeriodSupplierServicesError> = serde_json::from_str(&content).ok();
+        let entity: Option<SuppliersSupplierServicesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn suppliers_period_supplier_sites(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SupplierSitesResponse, Error<SuppliersPeriodSupplierSitesError>> {
+pub async fn suppliers_supplier_sites(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SupplierSitesResponse, Error<SuppliersSupplierSitesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -840,7 +840,7 @@ pub async fn suppliers_period_supplier_sites(configuration: &configuration::Conf
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SuppliersPeriodSupplierSitesError> = serde_json::from_str(&content).ok();
+        let entity: Option<SuppliersSupplierSitesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

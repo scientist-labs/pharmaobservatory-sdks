@@ -15,20 +15,20 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`rwd_sources_period_get`]
+/// struct for typed errors of method [`rwd_sources_get`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdSourcesPeriodGetError {
+pub enum RwdSourcesGetError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     Status404(models::QueryError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rwd_sources_period_list`]
+/// struct for typed errors of method [`rwd_sources_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdSourcesPeriodListError {
+pub enum RwdSourcesListError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -37,10 +37,10 @@ pub enum RwdSourcesPeriodListError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rwd_sources_period_rwd_source_age_bands`]
+/// struct for typed errors of method [`rwd_sources_rwd_source_age_bands`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdSourcesPeriodRwdSourceAgeBandsError {
+pub enum RwdSourcesRwdSourceAgeBandsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -49,10 +49,10 @@ pub enum RwdSourcesPeriodRwdSourceAgeBandsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rwd_sources_period_rwd_source_conditions`]
+/// struct for typed errors of method [`rwd_sources_rwd_source_conditions`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdSourcesPeriodRwdSourceConditionsError {
+pub enum RwdSourcesRwdSourceConditionsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -61,10 +61,10 @@ pub enum RwdSourcesPeriodRwdSourceConditionsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rwd_sources_period_rwd_source_etl_mappings`]
+/// struct for typed errors of method [`rwd_sources_rwd_source_etl_mappings`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdSourcesPeriodRwdSourceEtlMappingsError {
+pub enum RwdSourcesRwdSourceEtlMappingsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -73,10 +73,10 @@ pub enum RwdSourcesPeriodRwdSourceEtlMappingsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rwd_sources_period_rwd_source_linkages`]
+/// struct for typed errors of method [`rwd_sources_rwd_source_linkages`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdSourcesPeriodRwdSourceLinkagesError {
+pub enum RwdSourcesRwdSourceLinkagesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -85,10 +85,10 @@ pub enum RwdSourcesPeriodRwdSourceLinkagesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rwd_sources_period_rwd_source_types`]
+/// struct for typed errors of method [`rwd_sources_rwd_source_types`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdSourcesPeriodRwdSourceTypesError {
+pub enum RwdSourcesRwdSourceTypesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -97,10 +97,10 @@ pub enum RwdSourcesPeriodRwdSourceTypesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rwd_sources_period_rwd_source_vocabularies`]
+/// struct for typed errors of method [`rwd_sources_rwd_source_vocabularies`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdSourcesPeriodRwdSourceVocabulariesError {
+pub enum RwdSourcesRwdSourceVocabulariesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -109,10 +109,10 @@ pub enum RwdSourcesPeriodRwdSourceVocabulariesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rwd_sources_period_rwd_study_data_sources`]
+/// struct for typed errors of method [`rwd_sources_rwd_study_data_sources`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdSourcesPeriodRwdStudyDataSourcesError {
+pub enum RwdSourcesRwdStudyDataSourcesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -122,7 +122,7 @@ pub enum RwdSourcesPeriodRwdStudyDataSourcesError {
 }
 
 
-pub async fn rwd_sources_period_get(configuration: &configuration::Configuration, id: i32) -> Result<models::RwdSourcesRecord, Error<RwdSourcesPeriodGetError>> {
+pub async fn rwd_sources_get(configuration: &configuration::Configuration, id: i32) -> Result<models::RwdSourcesRecord, Error<RwdSourcesGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
 
@@ -156,12 +156,12 @@ pub async fn rwd_sources_period_get(configuration: &configuration::Configuration
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdSourcesPeriodGetError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdSourcesGetError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rwd_sources_period_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdSourcesResponse, Error<RwdSourcesPeriodListError>> {
+pub async fn rwd_sources_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdSourcesResponse, Error<RwdSourcesListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_cursor = cursor;
     let p_limit = limit;
@@ -214,12 +214,12 @@ pub async fn rwd_sources_period_list(configuration: &configuration::Configuratio
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdSourcesPeriodListError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdSourcesListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rwd_sources_period_rwd_source_age_bands(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdSourceAgeBandsResponse, Error<RwdSourcesPeriodRwdSourceAgeBandsError>> {
+pub async fn rwd_sources_rwd_source_age_bands(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdSourceAgeBandsResponse, Error<RwdSourcesRwdSourceAgeBandsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -273,12 +273,12 @@ pub async fn rwd_sources_period_rwd_source_age_bands(configuration: &configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdSourcesPeriodRwdSourceAgeBandsError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdSourcesRwdSourceAgeBandsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rwd_sources_period_rwd_source_conditions(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdSourceConditionsResponse, Error<RwdSourcesPeriodRwdSourceConditionsError>> {
+pub async fn rwd_sources_rwd_source_conditions(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdSourceConditionsResponse, Error<RwdSourcesRwdSourceConditionsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -332,12 +332,12 @@ pub async fn rwd_sources_period_rwd_source_conditions(configuration: &configurat
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdSourcesPeriodRwdSourceConditionsError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdSourcesRwdSourceConditionsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rwd_sources_period_rwd_source_etl_mappings(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdSourceEtlMappingsResponse, Error<RwdSourcesPeriodRwdSourceEtlMappingsError>> {
+pub async fn rwd_sources_rwd_source_etl_mappings(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdSourceEtlMappingsResponse, Error<RwdSourcesRwdSourceEtlMappingsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -391,12 +391,12 @@ pub async fn rwd_sources_period_rwd_source_etl_mappings(configuration: &configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdSourcesPeriodRwdSourceEtlMappingsError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdSourcesRwdSourceEtlMappingsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rwd_sources_period_rwd_source_linkages(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdSourceLinkagesResponse, Error<RwdSourcesPeriodRwdSourceLinkagesError>> {
+pub async fn rwd_sources_rwd_source_linkages(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdSourceLinkagesResponse, Error<RwdSourcesRwdSourceLinkagesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -450,12 +450,12 @@ pub async fn rwd_sources_period_rwd_source_linkages(configuration: &configuratio
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdSourcesPeriodRwdSourceLinkagesError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdSourcesRwdSourceLinkagesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rwd_sources_period_rwd_source_types(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdSourceTypesResponse, Error<RwdSourcesPeriodRwdSourceTypesError>> {
+pub async fn rwd_sources_rwd_source_types(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdSourceTypesResponse, Error<RwdSourcesRwdSourceTypesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -509,12 +509,12 @@ pub async fn rwd_sources_period_rwd_source_types(configuration: &configuration::
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdSourcesPeriodRwdSourceTypesError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdSourcesRwdSourceTypesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rwd_sources_period_rwd_source_vocabularies(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdSourceVocabulariesResponse, Error<RwdSourcesPeriodRwdSourceVocabulariesError>> {
+pub async fn rwd_sources_rwd_source_vocabularies(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdSourceVocabulariesResponse, Error<RwdSourcesRwdSourceVocabulariesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -568,12 +568,12 @@ pub async fn rwd_sources_period_rwd_source_vocabularies(configuration: &configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdSourcesPeriodRwdSourceVocabulariesError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdSourcesRwdSourceVocabulariesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rwd_sources_period_rwd_study_data_sources(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdStudyDataSourcesResponse, Error<RwdSourcesPeriodRwdStudyDataSourcesError>> {
+pub async fn rwd_sources_rwd_study_data_sources(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdStudyDataSourcesResponse, Error<RwdSourcesRwdStudyDataSourcesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -627,7 +627,7 @@ pub async fn rwd_sources_period_rwd_study_data_sources(configuration: &configura
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdSourcesPeriodRwdStudyDataSourcesError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdSourcesRwdStudyDataSourcesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

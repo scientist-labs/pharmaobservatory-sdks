@@ -37,6 +37,8 @@ type SupplierSitesRow struct {
 	Latitude NullableFloat32 `json:"latitude,omitempty"`
 	// Longitude of the site.
 	Longitude NullableFloat32 `json:"longitude,omitempty"`
+	// How finely the coordinates place the site: rooftop, postal, city, region or country_centroid. Coarser than postal is an approximate position (a city, region or country centre), not the site's own address.
+	GeoPrecision NullableString `json:"geo_precision,omitempty"`
 	// The supplier's company type, repeated on each of its sites.
 	CompanyType NullableString `json:"company_type,omitempty"`
 	// The supplier's service areas, repeated on each of its sites. Filter with 'Biology' = ANY(service_areas).
@@ -445,6 +447,48 @@ func (o *SupplierSitesRow) UnsetLongitude() {
 	o.Longitude.Unset()
 }
 
+// GetGeoPrecision returns the GeoPrecision field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SupplierSitesRow) GetGeoPrecision() string {
+	if o == nil || IsNil(o.GeoPrecision.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.GeoPrecision.Get()
+}
+
+// GetGeoPrecisionOk returns a tuple with the GeoPrecision field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SupplierSitesRow) GetGeoPrecisionOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GeoPrecision.Get(), o.GeoPrecision.IsSet()
+}
+
+// HasGeoPrecision returns a boolean if a field has been set.
+func (o *SupplierSitesRow) HasGeoPrecision() bool {
+	if o != nil && o.GeoPrecision.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGeoPrecision gets a reference to the given NullableString and assigns it to the GeoPrecision field.
+func (o *SupplierSitesRow) SetGeoPrecision(v string) {
+	o.GeoPrecision.Set(&v)
+}
+// SetGeoPrecisionNil sets the value for GeoPrecision to be an explicit nil
+func (o *SupplierSitesRow) SetGeoPrecisionNil() {
+	o.GeoPrecision.Set(nil)
+}
+
+// UnsetGeoPrecision ensures that no value is present for GeoPrecision, not even an explicit nil
+func (o *SupplierSitesRow) UnsetGeoPrecision() {
+	o.GeoPrecision.Unset()
+}
+
 // GetCompanyType returns the CompanyType field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *SupplierSitesRow) GetCompanyType() string {
 	if o == nil || IsNil(o.CompanyType.Get()) {
@@ -641,6 +685,9 @@ func (o SupplierSitesRow) ToMap() (map[string]interface{}, error) {
 	if o.Longitude.IsSet() {
 		toSerialize["longitude"] = o.Longitude.Get()
 	}
+	if o.GeoPrecision.IsSet() {
+		toSerialize["geo_precision"] = o.GeoPrecision.Get()
+	}
 	if o.CompanyType.IsSet() {
 		toSerialize["company_type"] = o.CompanyType.Get()
 	}
@@ -684,6 +731,7 @@ func (o *SupplierSitesRow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "country")
 		delete(additionalProperties, "latitude")
 		delete(additionalProperties, "longitude")
+		delete(additionalProperties, "geo_precision")
 		delete(additionalProperties, "company_type")
 		delete(additionalProperties, "service_areas")
 		delete(additionalProperties, "hq_country")

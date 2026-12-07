@@ -41,6 +41,9 @@ pub struct SupplierSitesRow {
     /// Longitude of the site.
     #[serde(rename = "longitude", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub longitude: Option<Option<f64>>,
+    /// How finely the coordinates place the site: rooftop, postal, city, region or country_centroid. Coarser than postal is an approximate position (a city, region or country centre), not the site's own address.
+    #[serde(rename = "geo_precision", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub geo_precision: Option<Option<String>>,
     /// The supplier's company type, repeated on each of its sites.
     #[serde(rename = "company_type", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub company_type: Option<Option<String>>,
@@ -68,6 +71,7 @@ impl SupplierSitesRow {
             country: None,
             latitude: None,
             longitude: None,
+            geo_precision: None,
             company_type: None,
             service_areas: None,
             hq_country: None,

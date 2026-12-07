@@ -15,10 +15,10 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`query_period_result`]
+/// struct for typed errors of method [`query_result`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum QueryPeriodResultError {
+pub enum QueryResultError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -26,10 +26,10 @@ pub enum QueryPeriodResultError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`query_period_run`]
+/// struct for typed errors of method [`query_run`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum QueryPeriodRunError {
+pub enum QueryRunError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -37,7 +37,7 @@ pub enum QueryPeriodRunError {
 }
 
 
-pub async fn query_period_result(configuration: &configuration::Configuration, result_id: &str, cursor: Option<&str>) -> Result<models::ResultPage, Error<QueryPeriodResultError>> {
+pub async fn query_result(configuration: &configuration::Configuration, result_id: &str, cursor: Option<&str>) -> Result<models::ResultPage, Error<QueryResultError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_result_id = result_id;
     let p_cursor = cursor;
@@ -75,12 +75,12 @@ pub async fn query_period_result(configuration: &configuration::Configuration, r
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<QueryPeriodResultError> = serde_json::from_str(&content).ok();
+        let entity: Option<QueryResultError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn query_period_run(configuration: &configuration::Configuration, query_run_request: Option<models::QueryRunRequest>) -> Result<models::QueryResponse, Error<QueryPeriodRunError>> {
+pub async fn query_run(configuration: &configuration::Configuration, query_run_request: Option<models::QueryRunRequest>) -> Result<models::QueryResponse, Error<QueryRunError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_run_request = query_run_request;
 
@@ -115,7 +115,7 @@ pub async fn query_period_run(configuration: &configuration::Configuration, quer
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<QueryPeriodRunError> = serde_json::from_str(&content).ok();
+        let entity: Option<QueryRunError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

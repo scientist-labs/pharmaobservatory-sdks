@@ -4,35 +4,35 @@ All URIs are relative to *https://pharmaobservatory.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**biomarkers_period_biomarker_allele_frequencies**](BiomarkersApi.md#biomarkers_period_biomarker_allele_frequencies) | **GET** /api/v1/biomarkers/{id}/biomarker_allele_frequencies | Population allele frequency of protein variants (gnomAD)
-[**biomarkers_period_biomarker_assay_evidence**](BiomarkersApi.md#biomarkers_period_biomarker_assay_evidence) | **GET** /api/v1/biomarkers/{id}/biomarker_assay_evidence | Biomarker assay evidence from the literature
-[**biomarkers_period_biomarker_assay_providers**](BiomarkersApi.md#biomarkers_period_biomarker_assay_providers) | **GET** /api/v1/biomarkers/{id}/biomarker_assay_providers | Biomarker assay providers (from validating papers)
-[**biomarkers_period_biomarker_assay_whitespace**](BiomarkersApi.md#biomarkers_period_biomarker_assay_whitespace) | **GET** /api/v1/biomarkers/{id}/biomarker_assay_whitespace | Biomarker assay whitespace (evidence against supplier supply)
-[**biomarkers_period_biomarker_bqp_assertions**](BiomarkersApi.md#biomarkers_period_biomarker_bqp_assertions) | **GET** /api/v1/biomarkers/{id}/biomarker_bqp_assertions | FDA biomarker qualification projects
-[**biomarkers_period_biomarker_cdx_assertions**](BiomarkersApi.md#biomarkers_period_biomarker_cdx_assertions) | **GET** /api/v1/biomarkers/{id}/biomarker_cdx_assertions | FDA companion diagnostic assertions
-[**biomarkers_period_biomarker_evidence**](BiomarkersApi.md#biomarkers_period_biomarker_evidence) | **GET** /api/v1/biomarkers/{id}/biomarker_evidence | Biomarker evidence
-[**biomarkers_period_biomarker_evidence_by_year**](BiomarkersApi.md#biomarkers_period_biomarker_evidence_by_year) | **GET** /api/v1/biomarkers/{id}/biomarker_evidence_by_year | Biomarker evidence by year (trial and publication mentions)
-[**biomarkers_period_biomarker_literature**](BiomarkersApi.md#biomarkers_period_biomarker_literature) | **GET** /api/v1/biomarkers/{id}/biomarker_literature | Trial-cited literature mentions
-[**biomarkers_period_biomarker_literature_all**](BiomarkersApi.md#biomarkers_period_biomarker_literature_all) | **GET** /api/v1/biomarkers/{id}/biomarker_literature_all | Biomarker literature, all MeSH-indexed papers (2016 onward)
-[**biomarkers_period_biomarker_literature_orgs**](BiomarkersApi.md#biomarkers_period_biomarker_literature_orgs) | **GET** /api/v1/biomarkers/{id}/biomarker_literature_orgs | Biomarker literature, most active institutions
-[**biomarkers_period_biomarker_literature_people**](BiomarkersApi.md#biomarkers_period_biomarker_literature_people) | **GET** /api/v1/biomarkers/{id}/biomarker_literature_people | Biomarker literature, most active authors
-[**biomarkers_period_biomarker_publishing_companies**](BiomarkersApi.md#biomarkers_period_biomarker_publishing_companies) | **GET** /api/v1/biomarkers/{id}/biomarker_publishing_companies | Companies publishing on a biomarker
-[**biomarkers_period_biomarker_relations**](BiomarkersApi.md#biomarkers_period_biomarker_relations) | **GET** /api/v1/biomarkers/{id}/biomarker_relations | Literature-extracted relations
-[**biomarkers_period_biomarker_sample_coverage**](BiomarkersApi.md#biomarkers_period_biomarker_sample_coverage) | **GET** /api/v1/biomarkers/{id}/biomarker_sample_coverage | Human sample screening coverage (GDC)
-[**biomarkers_period_biomarker_sample_prevalence**](BiomarkersApi.md#biomarkers_period_biomarker_sample_prevalence) | **GET** /api/v1/biomarkers/{id}/biomarker_sample_prevalence | Human sample screening reference (GDC cohorts)
-[**biomarkers_period_biomarker_traversal_status**](BiomarkersApi.md#biomarkers_period_biomarker_traversal_status) | **GET** /api/v1/biomarkers/{id}/biomarker_traversal_status | Biomarker coverage by traversal
-[**biomarkers_period_biomarker_validation**](BiomarkersApi.md#biomarkers_period_biomarker_validation) | **GET** /api/v1/biomarkers/{id}/biomarker_validation | Biomarker validation ladder
-[**biomarkers_period_biomarker_variant_mentions**](BiomarkersApi.md#biomarkers_period_biomarker_variant_mentions) | **GET** /api/v1/biomarkers/{id}/biomarker_variant_mentions | Protein variant mentions
-[**biomarkers_period_get**](BiomarkersApi.md#biomarkers_period_get) | **GET** /api/v1/biomarkers/{id} | One biomarker
-[**biomarkers_period_list**](BiomarkersApi.md#biomarkers_period_list) | **GET** /api/v1/biomarkers | List biomarkers
-[**biomarkers_period_provider_biomarker_capability**](BiomarkersApi.md#biomarkers_period_provider_biomarker_capability) | **GET** /api/v1/biomarkers/{id}/provider_biomarker_capability | Supplier biomarker capability
-[**biomarkers_period_provider_biomarker_capability_summary**](BiomarkersApi.md#biomarkers_period_provider_biomarker_capability_summary) | **GET** /api/v1/biomarkers/{id}/provider_biomarker_capability_summary | Supplier biomarker capability, summarised
+[**biomarkers_biomarker_allele_frequencies**](BiomarkersApi.md#biomarkers_biomarker_allele_frequencies) | **GET** /api/v1/biomarkers/{id}/biomarker_allele_frequencies | Population allele frequency of protein variants (gnomAD)
+[**biomarkers_biomarker_assay_evidence**](BiomarkersApi.md#biomarkers_biomarker_assay_evidence) | **GET** /api/v1/biomarkers/{id}/biomarker_assay_evidence | Biomarker assay evidence from the literature
+[**biomarkers_biomarker_assay_providers**](BiomarkersApi.md#biomarkers_biomarker_assay_providers) | **GET** /api/v1/biomarkers/{id}/biomarker_assay_providers | Biomarker assay providers (from validating papers)
+[**biomarkers_biomarker_assay_whitespace**](BiomarkersApi.md#biomarkers_biomarker_assay_whitespace) | **GET** /api/v1/biomarkers/{id}/biomarker_assay_whitespace | Biomarker assay whitespace (evidence against supplier supply)
+[**biomarkers_biomarker_bqp_assertions**](BiomarkersApi.md#biomarkers_biomarker_bqp_assertions) | **GET** /api/v1/biomarkers/{id}/biomarker_bqp_assertions | FDA biomarker qualification projects
+[**biomarkers_biomarker_cdx_assertions**](BiomarkersApi.md#biomarkers_biomarker_cdx_assertions) | **GET** /api/v1/biomarkers/{id}/biomarker_cdx_assertions | FDA companion diagnostic assertions
+[**biomarkers_biomarker_evidence**](BiomarkersApi.md#biomarkers_biomarker_evidence) | **GET** /api/v1/biomarkers/{id}/biomarker_evidence | Biomarker evidence
+[**biomarkers_biomarker_evidence_by_year**](BiomarkersApi.md#biomarkers_biomarker_evidence_by_year) | **GET** /api/v1/biomarkers/{id}/biomarker_evidence_by_year | Biomarker evidence by year (trial and publication mentions)
+[**biomarkers_biomarker_literature**](BiomarkersApi.md#biomarkers_biomarker_literature) | **GET** /api/v1/biomarkers/{id}/biomarker_literature | Trial-cited literature mentions
+[**biomarkers_biomarker_literature_all**](BiomarkersApi.md#biomarkers_biomarker_literature_all) | **GET** /api/v1/biomarkers/{id}/biomarker_literature_all | Biomarker literature, all MeSH-indexed papers (2016 onward)
+[**biomarkers_biomarker_literature_orgs**](BiomarkersApi.md#biomarkers_biomarker_literature_orgs) | **GET** /api/v1/biomarkers/{id}/biomarker_literature_orgs | Biomarker literature, most active institutions
+[**biomarkers_biomarker_literature_people**](BiomarkersApi.md#biomarkers_biomarker_literature_people) | **GET** /api/v1/biomarkers/{id}/biomarker_literature_people | Biomarker literature, most active authors
+[**biomarkers_biomarker_publishing_companies**](BiomarkersApi.md#biomarkers_biomarker_publishing_companies) | **GET** /api/v1/biomarkers/{id}/biomarker_publishing_companies | Companies publishing on a biomarker
+[**biomarkers_biomarker_relations**](BiomarkersApi.md#biomarkers_biomarker_relations) | **GET** /api/v1/biomarkers/{id}/biomarker_relations | Literature-extracted relations
+[**biomarkers_biomarker_sample_coverage**](BiomarkersApi.md#biomarkers_biomarker_sample_coverage) | **GET** /api/v1/biomarkers/{id}/biomarker_sample_coverage | Human sample screening coverage (GDC)
+[**biomarkers_biomarker_sample_prevalence**](BiomarkersApi.md#biomarkers_biomarker_sample_prevalence) | **GET** /api/v1/biomarkers/{id}/biomarker_sample_prevalence | Human sample screening reference (GDC cohorts)
+[**biomarkers_biomarker_traversal_status**](BiomarkersApi.md#biomarkers_biomarker_traversal_status) | **GET** /api/v1/biomarkers/{id}/biomarker_traversal_status | Biomarker coverage by traversal
+[**biomarkers_biomarker_validation**](BiomarkersApi.md#biomarkers_biomarker_validation) | **GET** /api/v1/biomarkers/{id}/biomarker_validation | Biomarker validation ladder
+[**biomarkers_biomarker_variant_mentions**](BiomarkersApi.md#biomarkers_biomarker_variant_mentions) | **GET** /api/v1/biomarkers/{id}/biomarker_variant_mentions | Protein variant mentions
+[**biomarkers_get**](BiomarkersApi.md#biomarkers_get) | **GET** /api/v1/biomarkers/{id} | One biomarker
+[**biomarkers_list**](BiomarkersApi.md#biomarkers_list) | **GET** /api/v1/biomarkers | List biomarkers
+[**biomarkers_provider_biomarker_capability**](BiomarkersApi.md#biomarkers_provider_biomarker_capability) | **GET** /api/v1/biomarkers/{id}/provider_biomarker_capability | Supplier biomarker capability
+[**biomarkers_provider_biomarker_capability_summary**](BiomarkersApi.md#biomarkers_provider_biomarker_capability_summary) | **GET** /api/v1/biomarkers/{id}/provider_biomarker_capability_summary | Supplier biomarker capability, summarised
 
 
 
-## biomarkers_period_biomarker_allele_frequencies
+## biomarkers_biomarker_allele_frequencies
 
-> models::BiomarkerAlleleFrequenciesResponse biomarkers_period_biomarker_allele_frequencies(id, cursor, limit, sort, group_by, measure)
+> models::BiomarkerAlleleFrequenciesResponse biomarkers_biomarker_allele_frequencies(id, cursor, limit, sort, group_by, measure)
 Population allele frequency of protein variants (gnomAD)
 
 ### Parameters
@@ -63,9 +63,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_biomarker_assay_evidence
+## biomarkers_biomarker_assay_evidence
 
-> models::BiomarkerAssayEvidenceResponse biomarkers_period_biomarker_assay_evidence(id, cursor, limit, sort, group_by, measure)
+> models::BiomarkerAssayEvidenceResponse biomarkers_biomarker_assay_evidence(id, cursor, limit, sort, group_by, measure)
 Biomarker assay evidence from the literature
 
 ### Parameters
@@ -96,9 +96,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_biomarker_assay_providers
+## biomarkers_biomarker_assay_providers
 
-> models::BiomarkerAssayProvidersResponse biomarkers_period_biomarker_assay_providers(id, cursor, limit, sort, group_by, measure)
+> models::BiomarkerAssayProvidersResponse biomarkers_biomarker_assay_providers(id, cursor, limit, sort, group_by, measure)
 Biomarker assay providers (from validating papers)
 
 ### Parameters
@@ -129,9 +129,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_biomarker_assay_whitespace
+## biomarkers_biomarker_assay_whitespace
 
-> models::BiomarkerAssayWhitespaceResponse biomarkers_period_biomarker_assay_whitespace(id, cursor, limit, sort, group_by, measure)
+> models::BiomarkerAssayWhitespaceResponse biomarkers_biomarker_assay_whitespace(id, cursor, limit, sort, group_by, measure)
 Biomarker assay whitespace (evidence against supplier supply)
 
 ### Parameters
@@ -162,9 +162,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_biomarker_bqp_assertions
+## biomarkers_biomarker_bqp_assertions
 
-> models::BiomarkerBqpAssertionsResponse biomarkers_period_biomarker_bqp_assertions(id, cursor, limit, sort, group_by, measure)
+> models::BiomarkerBqpAssertionsResponse biomarkers_biomarker_bqp_assertions(id, cursor, limit, sort, group_by, measure)
 FDA biomarker qualification projects
 
 ### Parameters
@@ -195,9 +195,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_biomarker_cdx_assertions
+## biomarkers_biomarker_cdx_assertions
 
-> models::BiomarkerCdxAssertionsResponse biomarkers_period_biomarker_cdx_assertions(id, cursor, limit, sort, group_by, measure)
+> models::BiomarkerCdxAssertionsResponse biomarkers_biomarker_cdx_assertions(id, cursor, limit, sort, group_by, measure)
 FDA companion diagnostic assertions
 
 ### Parameters
@@ -228,9 +228,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_biomarker_evidence
+## biomarkers_biomarker_evidence
 
-> models::BiomarkerEvidenceResponse biomarkers_period_biomarker_evidence(id, cursor, limit, sort, group_by, measure)
+> models::BiomarkerEvidenceResponse biomarkers_biomarker_evidence(id, cursor, limit, sort, group_by, measure)
 Biomarker evidence
 
 ### Parameters
@@ -261,9 +261,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_biomarker_evidence_by_year
+## biomarkers_biomarker_evidence_by_year
 
-> models::BiomarkerEvidenceByYearResponse biomarkers_period_biomarker_evidence_by_year(id, cursor, limit, sort, group_by, measure)
+> models::BiomarkerEvidenceByYearResponse biomarkers_biomarker_evidence_by_year(id, cursor, limit, sort, group_by, measure)
 Biomarker evidence by year (trial and publication mentions)
 
 ### Parameters
@@ -294,9 +294,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_biomarker_literature
+## biomarkers_biomarker_literature
 
-> models::BiomarkerLiteratureResponse biomarkers_period_biomarker_literature(id, cursor, limit, sort, group_by, measure)
+> models::BiomarkerLiteratureResponse biomarkers_biomarker_literature(id, cursor, limit, sort, group_by, measure)
 Trial-cited literature mentions
 
 ### Parameters
@@ -327,9 +327,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_biomarker_literature_all
+## biomarkers_biomarker_literature_all
 
-> models::BiomarkerLiteratureAllResponse biomarkers_period_biomarker_literature_all(id, cursor, limit, sort, group_by, measure)
+> models::BiomarkerLiteratureAllResponse biomarkers_biomarker_literature_all(id, cursor, limit, sort, group_by, measure)
 Biomarker literature, all MeSH-indexed papers (2016 onward)
 
 ### Parameters
@@ -360,9 +360,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_biomarker_literature_orgs
+## biomarkers_biomarker_literature_orgs
 
-> models::BiomarkerLiteratureOrgsResponse biomarkers_period_biomarker_literature_orgs(id, cursor, limit, sort, group_by, measure)
+> models::BiomarkerLiteratureOrgsResponse biomarkers_biomarker_literature_orgs(id, cursor, limit, sort, group_by, measure)
 Biomarker literature, most active institutions
 
 ### Parameters
@@ -393,9 +393,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_biomarker_literature_people
+## biomarkers_biomarker_literature_people
 
-> models::BiomarkerLiteraturePeopleResponse biomarkers_period_biomarker_literature_people(id, cursor, limit, sort, group_by, measure)
+> models::BiomarkerLiteraturePeopleResponse biomarkers_biomarker_literature_people(id, cursor, limit, sort, group_by, measure)
 Biomarker literature, most active authors
 
 ### Parameters
@@ -426,9 +426,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_biomarker_publishing_companies
+## biomarkers_biomarker_publishing_companies
 
-> models::BiomarkerPublishingCompaniesResponse biomarkers_period_biomarker_publishing_companies(id, cursor, limit, sort, group_by, measure)
+> models::BiomarkerPublishingCompaniesResponse biomarkers_biomarker_publishing_companies(id, cursor, limit, sort, group_by, measure)
 Companies publishing on a biomarker
 
 ### Parameters
@@ -459,9 +459,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_biomarker_relations
+## biomarkers_biomarker_relations
 
-> models::BiomarkerRelationsResponse biomarkers_period_biomarker_relations(id, cursor, limit, sort, group_by, measure)
+> models::BiomarkerRelationsResponse biomarkers_biomarker_relations(id, cursor, limit, sort, group_by, measure)
 Literature-extracted relations
 
 ### Parameters
@@ -492,9 +492,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_biomarker_sample_coverage
+## biomarkers_biomarker_sample_coverage
 
-> models::BiomarkerSampleCoverageResponse biomarkers_period_biomarker_sample_coverage(id, cursor, limit, sort, group_by, measure)
+> models::BiomarkerSampleCoverageResponse biomarkers_biomarker_sample_coverage(id, cursor, limit, sort, group_by, measure)
 Human sample screening coverage (GDC)
 
 ### Parameters
@@ -525,9 +525,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_biomarker_sample_prevalence
+## biomarkers_biomarker_sample_prevalence
 
-> models::BiomarkerSamplePrevalenceResponse biomarkers_period_biomarker_sample_prevalence(id, cursor, limit, sort, group_by, measure)
+> models::BiomarkerSamplePrevalenceResponse biomarkers_biomarker_sample_prevalence(id, cursor, limit, sort, group_by, measure)
 Human sample screening reference (GDC cohorts)
 
 ### Parameters
@@ -558,9 +558,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_biomarker_traversal_status
+## biomarkers_biomarker_traversal_status
 
-> models::BiomarkerTraversalStatusResponse biomarkers_period_biomarker_traversal_status(id, cursor, limit, sort, group_by, measure)
+> models::BiomarkerTraversalStatusResponse biomarkers_biomarker_traversal_status(id, cursor, limit, sort, group_by, measure)
 Biomarker coverage by traversal
 
 ### Parameters
@@ -591,9 +591,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_biomarker_validation
+## biomarkers_biomarker_validation
 
-> models::BiomarkerValidationResponse biomarkers_period_biomarker_validation(id, cursor, limit, sort, group_by, measure)
+> models::BiomarkerValidationResponse biomarkers_biomarker_validation(id, cursor, limit, sort, group_by, measure)
 Biomarker validation ladder
 
 ### Parameters
@@ -624,9 +624,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_biomarker_variant_mentions
+## biomarkers_biomarker_variant_mentions
 
-> models::BiomarkerVariantMentionsResponse biomarkers_period_biomarker_variant_mentions(id, cursor, limit, sort, group_by, measure)
+> models::BiomarkerVariantMentionsResponse biomarkers_biomarker_variant_mentions(id, cursor, limit, sort, group_by, measure)
 Protein variant mentions
 
 ### Parameters
@@ -657,9 +657,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_get
+## biomarkers_get
 
-> models::BiomarkersRecord biomarkers_period_get(id)
+> models::BiomarkersRecord biomarkers_get(id)
 One biomarker
 
 ### Parameters
@@ -685,9 +685,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_list
+## biomarkers_list
 
-> models::BiomarkersResponse biomarkers_period_list(cursor, limit, sort, group_by, measure)
+> models::BiomarkersResponse biomarkers_list(cursor, limit, sort, group_by, measure)
 List biomarkers
 
 ### Parameters
@@ -717,9 +717,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_provider_biomarker_capability
+## biomarkers_provider_biomarker_capability
 
-> models::ProviderBiomarkerCapabilityResponse biomarkers_period_provider_biomarker_capability(id, cursor, limit, sort, group_by, measure)
+> models::ProviderBiomarkerCapabilityResponse biomarkers_provider_biomarker_capability(id, cursor, limit, sort, group_by, measure)
 Supplier biomarker capability
 
 ### Parameters
@@ -750,9 +750,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## biomarkers_period_provider_biomarker_capability_summary
+## biomarkers_provider_biomarker_capability_summary
 
-> models::ProviderBiomarkerCapabilitySummaryResponse biomarkers_period_provider_biomarker_capability_summary(id, cursor, limit, sort, group_by, measure)
+> models::ProviderBiomarkerCapabilitySummaryResponse biomarkers_provider_biomarker_capability_summary(id, cursor, limit, sort, group_by, measure)
 Supplier biomarker capability, summarised
 
 ### Parameters

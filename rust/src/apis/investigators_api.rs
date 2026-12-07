@@ -15,10 +15,10 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`investigators_period_biomarker_literature_people`]
+/// struct for typed errors of method [`investigators_biomarker_literature_people`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestigatorsPeriodBiomarkerLiteraturePeopleError {
+pub enum InvestigatorsBiomarkerLiteraturePeopleError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -27,10 +27,10 @@ pub enum InvestigatorsPeriodBiomarkerLiteraturePeopleError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investigators_period_condition_literature_people`]
+/// struct for typed errors of method [`investigators_condition_literature_people`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestigatorsPeriodConditionLiteraturePeopleError {
+pub enum InvestigatorsConditionLiteraturePeopleError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -39,10 +39,10 @@ pub enum InvestigatorsPeriodConditionLiteraturePeopleError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investigators_period_drug_investigators`]
+/// struct for typed errors of method [`investigators_drug_investigators`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestigatorsPeriodDrugInvestigatorsError {
+pub enum InvestigatorsDrugInvestigatorsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -51,20 +51,20 @@ pub enum InvestigatorsPeriodDrugInvestigatorsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investigators_period_get`]
+/// struct for typed errors of method [`investigators_get`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestigatorsPeriodGetError {
+pub enum InvestigatorsGetError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     Status404(models::QueryError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investigators_period_investigator_conditions`]
+/// struct for typed errors of method [`investigators_investigator_conditions`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestigatorsPeriodInvestigatorConditionsError {
+pub enum InvestigatorsInvestigatorConditionsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -73,10 +73,10 @@ pub enum InvestigatorsPeriodInvestigatorConditionsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investigators_period_investigator_debarments`]
+/// struct for typed errors of method [`investigators_investigator_debarments`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestigatorsPeriodInvestigatorDebarmentsError {
+pub enum InvestigatorsInvestigatorDebarmentsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -85,10 +85,10 @@ pub enum InvestigatorsPeriodInvestigatorDebarmentsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investigators_period_investigator_hospitals`]
+/// struct for typed errors of method [`investigators_investigator_hospitals`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestigatorsPeriodInvestigatorHospitalsError {
+pub enum InvestigatorsInvestigatorHospitalsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -97,10 +97,10 @@ pub enum InvestigatorsPeriodInvestigatorHospitalsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investigators_period_investigator_inspections`]
+/// struct for typed errors of method [`investigators_investigator_inspections`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestigatorsPeriodInvestigatorInspectionsError {
+pub enum InvestigatorsInvestigatorInspectionsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -109,10 +109,10 @@ pub enum InvestigatorsPeriodInvestigatorInspectionsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investigators_period_investigator_publications`]
+/// struct for typed errors of method [`investigators_investigator_publications`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestigatorsPeriodInvestigatorPublicationsError {
+pub enum InvestigatorsInvestigatorPublicationsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -121,10 +121,10 @@ pub enum InvestigatorsPeriodInvestigatorPublicationsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investigators_period_investigator_topics`]
+/// struct for typed errors of method [`investigators_investigator_topics`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestigatorsPeriodInvestigatorTopicsError {
+pub enum InvestigatorsInvestigatorTopicsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -133,10 +133,10 @@ pub enum InvestigatorsPeriodInvestigatorTopicsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investigators_period_investigator_trials`]
+/// struct for typed errors of method [`investigators_investigator_trials`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestigatorsPeriodInvestigatorTrialsError {
+pub enum InvestigatorsInvestigatorTrialsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -145,10 +145,10 @@ pub enum InvestigatorsPeriodInvestigatorTrialsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investigators_period_list`]
+/// struct for typed errors of method [`investigators_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestigatorsPeriodListError {
+pub enum InvestigatorsListError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -157,10 +157,10 @@ pub enum InvestigatorsPeriodListError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investigators_period_org_literature_people`]
+/// struct for typed errors of method [`investigators_org_literature_people`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestigatorsPeriodOrgLiteraturePeopleError {
+pub enum InvestigatorsOrgLiteraturePeopleError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -169,10 +169,10 @@ pub enum InvestigatorsPeriodOrgLiteraturePeopleError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investigators_period_rare_disease_investigators`]
+/// struct for typed errors of method [`investigators_rare_disease_investigators`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestigatorsPeriodRareDiseaseInvestigatorsError {
+pub enum InvestigatorsRareDiseaseInvestigatorsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -181,10 +181,10 @@ pub enum InvestigatorsPeriodRareDiseaseInvestigatorsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investigators_period_rwd_us_network_projects`]
+/// struct for typed errors of method [`investigators_rwd_us_network_projects`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestigatorsPeriodRwdUsNetworkProjectsError {
+pub enum InvestigatorsRwdUsNetworkProjectsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -193,10 +193,10 @@ pub enum InvestigatorsPeriodRwdUsNetworkProjectsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investigators_period_site_investigators`]
+/// struct for typed errors of method [`investigators_site_investigators`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestigatorsPeriodSiteInvestigatorsError {
+pub enum InvestigatorsSiteInvestigatorsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -205,10 +205,10 @@ pub enum InvestigatorsPeriodSiteInvestigatorsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investigators_period_target_investigators`]
+/// struct for typed errors of method [`investigators_target_investigators`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestigatorsPeriodTargetInvestigatorsError {
+pub enum InvestigatorsTargetInvestigatorsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -217,10 +217,10 @@ pub enum InvestigatorsPeriodTargetInvestigatorsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investigators_period_target_literature_people`]
+/// struct for typed errors of method [`investigators_target_literature_people`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestigatorsPeriodTargetLiteraturePeopleError {
+pub enum InvestigatorsTargetLiteraturePeopleError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -229,10 +229,10 @@ pub enum InvestigatorsPeriodTargetLiteraturePeopleError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investigators_period_trial_kols`]
+/// struct for typed errors of method [`investigators_trial_kols`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestigatorsPeriodTrialKolsError {
+pub enum InvestigatorsTrialKolsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -242,7 +242,7 @@ pub enum InvestigatorsPeriodTrialKolsError {
 }
 
 
-pub async fn investigators_period_biomarker_literature_people(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerLiteraturePeopleResponse, Error<InvestigatorsPeriodBiomarkerLiteraturePeopleError>> {
+pub async fn investigators_biomarker_literature_people(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerLiteraturePeopleResponse, Error<InvestigatorsBiomarkerLiteraturePeopleError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -296,12 +296,12 @@ pub async fn investigators_period_biomarker_literature_people(configuration: &co
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestigatorsPeriodBiomarkerLiteraturePeopleError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestigatorsBiomarkerLiteraturePeopleError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investigators_period_condition_literature_people(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionLiteraturePeopleResponse, Error<InvestigatorsPeriodConditionLiteraturePeopleError>> {
+pub async fn investigators_condition_literature_people(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionLiteraturePeopleResponse, Error<InvestigatorsConditionLiteraturePeopleError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -355,12 +355,12 @@ pub async fn investigators_period_condition_literature_people(configuration: &co
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestigatorsPeriodConditionLiteraturePeopleError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestigatorsConditionLiteraturePeopleError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investigators_period_drug_investigators(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugInvestigatorsResponse, Error<InvestigatorsPeriodDrugInvestigatorsError>> {
+pub async fn investigators_drug_investigators(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugInvestigatorsResponse, Error<InvestigatorsDrugInvestigatorsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -414,12 +414,12 @@ pub async fn investigators_period_drug_investigators(configuration: &configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestigatorsPeriodDrugInvestigatorsError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestigatorsDrugInvestigatorsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investigators_period_get(configuration: &configuration::Configuration, id: &str) -> Result<models::InvestigatorsRecord, Error<InvestigatorsPeriodGetError>> {
+pub async fn investigators_get(configuration: &configuration::Configuration, id: &str) -> Result<models::InvestigatorsRecord, Error<InvestigatorsGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
 
@@ -453,12 +453,12 @@ pub async fn investigators_period_get(configuration: &configuration::Configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestigatorsPeriodGetError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestigatorsGetError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investigators_period_investigator_conditions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestigatorConditionsResponse, Error<InvestigatorsPeriodInvestigatorConditionsError>> {
+pub async fn investigators_investigator_conditions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestigatorConditionsResponse, Error<InvestigatorsInvestigatorConditionsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -512,12 +512,12 @@ pub async fn investigators_period_investigator_conditions(configuration: &config
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestigatorsPeriodInvestigatorConditionsError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestigatorsInvestigatorConditionsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investigators_period_investigator_debarments(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestigatorDebarmentsResponse, Error<InvestigatorsPeriodInvestigatorDebarmentsError>> {
+pub async fn investigators_investigator_debarments(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestigatorDebarmentsResponse, Error<InvestigatorsInvestigatorDebarmentsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -571,12 +571,12 @@ pub async fn investigators_period_investigator_debarments(configuration: &config
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestigatorsPeriodInvestigatorDebarmentsError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestigatorsInvestigatorDebarmentsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investigators_period_investigator_hospitals(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestigatorHospitalsResponse, Error<InvestigatorsPeriodInvestigatorHospitalsError>> {
+pub async fn investigators_investigator_hospitals(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestigatorHospitalsResponse, Error<InvestigatorsInvestigatorHospitalsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -630,12 +630,12 @@ pub async fn investigators_period_investigator_hospitals(configuration: &configu
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestigatorsPeriodInvestigatorHospitalsError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestigatorsInvestigatorHospitalsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investigators_period_investigator_inspections(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestigatorInspectionsResponse, Error<InvestigatorsPeriodInvestigatorInspectionsError>> {
+pub async fn investigators_investigator_inspections(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestigatorInspectionsResponse, Error<InvestigatorsInvestigatorInspectionsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -689,12 +689,12 @@ pub async fn investigators_period_investigator_inspections(configuration: &confi
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestigatorsPeriodInvestigatorInspectionsError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestigatorsInvestigatorInspectionsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investigators_period_investigator_publications(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestigatorPublicationsResponse, Error<InvestigatorsPeriodInvestigatorPublicationsError>> {
+pub async fn investigators_investigator_publications(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestigatorPublicationsResponse, Error<InvestigatorsInvestigatorPublicationsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -748,12 +748,12 @@ pub async fn investigators_period_investigator_publications(configuration: &conf
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestigatorsPeriodInvestigatorPublicationsError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestigatorsInvestigatorPublicationsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investigators_period_investigator_topics(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestigatorTopicsResponse, Error<InvestigatorsPeriodInvestigatorTopicsError>> {
+pub async fn investigators_investigator_topics(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestigatorTopicsResponse, Error<InvestigatorsInvestigatorTopicsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -807,12 +807,12 @@ pub async fn investigators_period_investigator_topics(configuration: &configurat
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestigatorsPeriodInvestigatorTopicsError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestigatorsInvestigatorTopicsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investigators_period_investigator_trials(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestigatorTrialsResponse, Error<InvestigatorsPeriodInvestigatorTrialsError>> {
+pub async fn investigators_investigator_trials(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestigatorTrialsResponse, Error<InvestigatorsInvestigatorTrialsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -866,12 +866,12 @@ pub async fn investigators_period_investigator_trials(configuration: &configurat
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestigatorsPeriodInvestigatorTrialsError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestigatorsInvestigatorTrialsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investigators_period_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestigatorsResponse, Error<InvestigatorsPeriodListError>> {
+pub async fn investigators_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestigatorsResponse, Error<InvestigatorsListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_cursor = cursor;
     let p_limit = limit;
@@ -924,12 +924,12 @@ pub async fn investigators_period_list(configuration: &configuration::Configurat
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestigatorsPeriodListError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestigatorsListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investigators_period_org_literature_people(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OrgLiteraturePeopleResponse, Error<InvestigatorsPeriodOrgLiteraturePeopleError>> {
+pub async fn investigators_org_literature_people(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OrgLiteraturePeopleResponse, Error<InvestigatorsOrgLiteraturePeopleError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -983,12 +983,12 @@ pub async fn investigators_period_org_literature_people(configuration: &configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestigatorsPeriodOrgLiteraturePeopleError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestigatorsOrgLiteraturePeopleError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investigators_period_rare_disease_investigators(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseInvestigatorsResponse, Error<InvestigatorsPeriodRareDiseaseInvestigatorsError>> {
+pub async fn investigators_rare_disease_investigators(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseInvestigatorsResponse, Error<InvestigatorsRareDiseaseInvestigatorsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1042,12 +1042,12 @@ pub async fn investigators_period_rare_disease_investigators(configuration: &con
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestigatorsPeriodRareDiseaseInvestigatorsError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestigatorsRareDiseaseInvestigatorsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investigators_period_rwd_us_network_projects(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdUsNetworkProjectsResponse, Error<InvestigatorsPeriodRwdUsNetworkProjectsError>> {
+pub async fn investigators_rwd_us_network_projects(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdUsNetworkProjectsResponse, Error<InvestigatorsRwdUsNetworkProjectsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1101,12 +1101,12 @@ pub async fn investigators_period_rwd_us_network_projects(configuration: &config
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestigatorsPeriodRwdUsNetworkProjectsError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestigatorsRwdUsNetworkProjectsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investigators_period_site_investigators(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SiteInvestigatorsResponse, Error<InvestigatorsPeriodSiteInvestigatorsError>> {
+pub async fn investigators_site_investigators(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SiteInvestigatorsResponse, Error<InvestigatorsSiteInvestigatorsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1160,12 +1160,12 @@ pub async fn investigators_period_site_investigators(configuration: &configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestigatorsPeriodSiteInvestigatorsError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestigatorsSiteInvestigatorsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investigators_period_target_investigators(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetInvestigatorsResponse, Error<InvestigatorsPeriodTargetInvestigatorsError>> {
+pub async fn investigators_target_investigators(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetInvestigatorsResponse, Error<InvestigatorsTargetInvestigatorsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1219,12 +1219,12 @@ pub async fn investigators_period_target_investigators(configuration: &configura
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestigatorsPeriodTargetInvestigatorsError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestigatorsTargetInvestigatorsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investigators_period_target_literature_people(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetLiteraturePeopleResponse, Error<InvestigatorsPeriodTargetLiteraturePeopleError>> {
+pub async fn investigators_target_literature_people(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TargetLiteraturePeopleResponse, Error<InvestigatorsTargetLiteraturePeopleError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1278,12 +1278,12 @@ pub async fn investigators_period_target_literature_people(configuration: &confi
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestigatorsPeriodTargetLiteraturePeopleError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestigatorsTargetLiteraturePeopleError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investigators_period_trial_kols(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TrialKolsResponse, Error<InvestigatorsPeriodTrialKolsError>> {
+pub async fn investigators_trial_kols(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TrialKolsResponse, Error<InvestigatorsTrialKolsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1337,7 +1337,7 @@ pub async fn investigators_period_trial_kols(configuration: &configuration::Conf
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestigatorsPeriodTrialKolsError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestigatorsTrialKolsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

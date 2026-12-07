@@ -4,21 +4,21 @@ All URIs are relative to *https://pharmaobservatory.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**sites_period_get**](SitesApi.md#sites_period_get) | **GET** /api/v1/sites/{id} | One site
-[**sites_period_list**](SitesApi.md#sites_period_list) | **GET** /api/v1/sites | List sites
-[**sites_period_site_beds_yearly**](SitesApi.md#sites_period_site_beds_yearly) | **GET** /api/v1/sites/{id}/site_beds_yearly | Site beds by year
-[**sites_period_site_cro_trials**](SitesApi.md#sites_period_site_cro_trials) | **GET** /api/v1/sites/{id}/site_cro_trials | Site CRO trials
-[**sites_period_site_hospitals**](SitesApi.md#sites_period_site_hospitals) | **GET** /api/v1/sites/{id}/site_hospitals | Site hospitals
-[**sites_period_site_investigators**](SitesApi.md#sites_period_site_investigators) | **GET** /api/v1/sites/{id}/site_investigators | Site investigators
-[**sites_period_site_trial_conditions**](SitesApi.md#sites_period_site_trial_conditions) | **GET** /api/v1/sites/{id}/site_trial_conditions | Site trial conditions
-[**sites_period_site_trial_drugs**](SitesApi.md#sites_period_site_trial_drugs) | **GET** /api/v1/sites/{id}/site_trial_drugs | Site trial drugs
-[**sites_period_site_trials**](SitesApi.md#sites_period_site_trials) | **GET** /api/v1/sites/{id}/site_trials | Site trials
+[**sites_get**](SitesApi.md#sites_get) | **GET** /api/v1/sites/{id} | One site
+[**sites_list**](SitesApi.md#sites_list) | **GET** /api/v1/sites | List sites
+[**sites_site_beds_yearly**](SitesApi.md#sites_site_beds_yearly) | **GET** /api/v1/sites/{id}/site_beds_yearly | Site beds by year
+[**sites_site_cro_trials**](SitesApi.md#sites_site_cro_trials) | **GET** /api/v1/sites/{id}/site_cro_trials | Site CRO trials
+[**sites_site_hospitals**](SitesApi.md#sites_site_hospitals) | **GET** /api/v1/sites/{id}/site_hospitals | Site hospitals
+[**sites_site_investigators**](SitesApi.md#sites_site_investigators) | **GET** /api/v1/sites/{id}/site_investigators | Site investigators
+[**sites_site_trial_conditions**](SitesApi.md#sites_site_trial_conditions) | **GET** /api/v1/sites/{id}/site_trial_conditions | Site trial conditions
+[**sites_site_trial_drugs**](SitesApi.md#sites_site_trial_drugs) | **GET** /api/v1/sites/{id}/site_trial_drugs | Site trial drugs
+[**sites_site_trials**](SitesApi.md#sites_site_trials) | **GET** /api/v1/sites/{id}/site_trials | Site trials
 
 
 
-## sites_period_get
+## sites_get
 
-> models::SitesRecord sites_period_get(id)
+> models::SitesRecord sites_get(id)
 One site
 
 ### Parameters
@@ -44,9 +44,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## sites_period_list
+## sites_list
 
-> models::SitesResponse sites_period_list(cursor, limit, sort, group_by, measure)
+> models::SitesResponse sites_list(cursor, limit, sort, group_by, measure)
 List sites
 
 ### Parameters
@@ -76,9 +76,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## sites_period_site_beds_yearly
+## sites_site_beds_yearly
 
-> models::SiteBedsYearlyResponse sites_period_site_beds_yearly(id, cursor, limit, sort, group_by, measure)
+> models::SiteBedsYearlyResponse sites_site_beds_yearly(id, cursor, limit, sort, group_by, measure)
 Site beds by year
 
 ### Parameters
@@ -109,9 +109,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## sites_period_site_cro_trials
+## sites_site_cro_trials
 
-> models::SiteCroTrialsResponse sites_period_site_cro_trials(id, cursor, limit, sort, group_by, measure)
+> models::SiteCroTrialsResponse sites_site_cro_trials(id, cursor, limit, sort, group_by, measure)
 Site CRO trials
 
 ### Parameters
@@ -142,9 +142,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## sites_period_site_hospitals
+## sites_site_hospitals
 
-> models::SiteHospitalsResponse sites_period_site_hospitals(id, cursor, limit, sort, group_by, measure)
+> models::SiteHospitalsResponse sites_site_hospitals(id, cursor, limit, sort, group_by, measure)
 Site hospitals
 
 ### Parameters
@@ -175,9 +175,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## sites_period_site_investigators
+## sites_site_investigators
 
-> models::SiteInvestigatorsResponse sites_period_site_investigators(id, cursor, limit, sort, group_by, measure)
+> models::SiteInvestigatorsResponse sites_site_investigators(id, cursor, limit, sort, group_by, measure)
 Site investigators
 
 ### Parameters
@@ -208,9 +208,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## sites_period_site_trial_conditions
+## sites_site_trial_conditions
 
-> models::SiteTrialConditionsResponse sites_period_site_trial_conditions(id, cursor, limit, sort, group_by, measure)
+> models::SiteTrialConditionsResponse sites_site_trial_conditions(id, cursor, limit, sort, group_by, measure)
 Site trial conditions
 
 ### Parameters
@@ -241,9 +241,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## sites_period_site_trial_drugs
+## sites_site_trial_drugs
 
-> models::SiteTrialDrugsResponse sites_period_site_trial_drugs(id, cursor, limit, sort, group_by, measure)
+> models::SiteTrialDrugsResponse sites_site_trial_drugs(id, cursor, limit, sort, group_by, measure)
 Site trial drugs
 
 ### Parameters
@@ -274,9 +274,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## sites_period_site_trials
+## sites_site_trials
 
-> models::SiteTrialsResponse sites_period_site_trials(id, cursor, limit, sort, group_by, measure)
+> models::SiteTrialsResponse sites_site_trials(id, cursor, limit, sort, group_by, measure)
 Site trials
 
 ### Parameters

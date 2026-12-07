@@ -15,47 +15,47 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`changes_period_list`]
+/// struct for typed errors of method [`changes_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ChangesPeriodListError {
+pub enum ChangesListError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`subscriptions_period_create`]
+/// struct for typed errors of method [`subscriptions_create`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SubscriptionsPeriodCreateError {
+pub enum SubscriptionsCreateError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`subscriptions_period_delete`]
+/// struct for typed errors of method [`subscriptions_delete`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SubscriptionsPeriodDeleteError {
+pub enum SubscriptionsDeleteError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     Status404(models::QueryError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`subscriptions_period_list`]
+/// struct for typed errors of method [`subscriptions_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum SubscriptionsPeriodListError {
+pub enum SubscriptionsListError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     UnknownValue(serde_json::Value),
 }
 
 
-pub async fn changes_period_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>) -> Result<models::ChangesList200Response, Error<ChangesPeriodListError>> {
+pub async fn changes_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>) -> Result<models::ChangesList200Response, Error<ChangesListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_cursor = cursor;
     let p_limit = limit;
@@ -96,12 +96,12 @@ pub async fn changes_period_list(configuration: &configuration::Configuration, c
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ChangesPeriodListError> = serde_json::from_str(&content).ok();
+        let entity: Option<ChangesListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn subscriptions_period_create(configuration: &configuration::Configuration, subscriptions_create_request: Option<models::SubscriptionsCreateRequest>) -> Result<models::SubscriptionsCreate201Response, Error<SubscriptionsPeriodCreateError>> {
+pub async fn subscriptions_create(configuration: &configuration::Configuration, subscriptions_create_request: Option<models::SubscriptionsCreateRequest>) -> Result<models::SubscriptionsCreate201Response, Error<SubscriptionsCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_subscriptions_create_request = subscriptions_create_request;
 
@@ -136,12 +136,12 @@ pub async fn subscriptions_period_create(configuration: &configuration::Configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SubscriptionsPeriodCreateError> = serde_json::from_str(&content).ok();
+        let entity: Option<SubscriptionsCreateError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn subscriptions_period_delete(configuration: &configuration::Configuration, id: i32) -> Result<models::SubscriptionsDelete200Response, Error<SubscriptionsPeriodDeleteError>> {
+pub async fn subscriptions_delete(configuration: &configuration::Configuration, id: i32) -> Result<models::SubscriptionsDelete200Response, Error<SubscriptionsDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
 
@@ -175,12 +175,12 @@ pub async fn subscriptions_period_delete(configuration: &configuration::Configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SubscriptionsPeriodDeleteError> = serde_json::from_str(&content).ok();
+        let entity: Option<SubscriptionsDeleteError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn subscriptions_period_list(configuration: &configuration::Configuration, ) -> Result<models::SubscriptionsList200Response, Error<SubscriptionsPeriodListError>> {
+pub async fn subscriptions_list(configuration: &configuration::Configuration, ) -> Result<models::SubscriptionsList200Response, Error<SubscriptionsListError>> {
 
     let uri_str = format!("{}/api/v1/subscriptions", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
@@ -212,7 +212,7 @@ pub async fn subscriptions_period_list(configuration: &configuration::Configurat
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<SubscriptionsPeriodListError> = serde_json::from_str(&content).ok();
+        let entity: Option<SubscriptionsListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

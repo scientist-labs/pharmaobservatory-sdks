@@ -15,10 +15,10 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`drugs_period_brand_companies`]
+/// struct for typed errors of method [`drugs_brand_companies`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodBrandCompaniesError {
+pub enum DrugsBrandCompaniesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -27,10 +27,10 @@ pub enum DrugsPeriodBrandCompaniesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_brand_revenue`]
+/// struct for typed errors of method [`drugs_brand_revenue`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodBrandRevenueError {
+pub enum DrugsBrandRevenueError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -39,10 +39,10 @@ pub enum DrugsPeriodBrandRevenueError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_catalysts`]
+/// struct for typed errors of method [`drugs_catalysts`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodCatalystsError {
+pub enum DrugsCatalystsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -51,10 +51,10 @@ pub enum DrugsPeriodCatalystsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_drug_approvals`]
+/// struct for typed errors of method [`drugs_drug_approvals`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodDrugApprovalsError {
+pub enum DrugsDrugApprovalsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -63,10 +63,10 @@ pub enum DrugsPeriodDrugApprovalsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_drug_asp_codes`]
+/// struct for typed errors of method [`drugs_drug_asp_codes`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodDrugAspCodesError {
+pub enum DrugsDrugAspCodesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -75,10 +75,10 @@ pub enum DrugsPeriodDrugAspCodesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_drug_brands`]
+/// struct for typed errors of method [`drugs_drug_brands`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodDrugBrandsError {
+pub enum DrugsDrugBrandsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -87,10 +87,10 @@ pub enum DrugsPeriodDrugBrandsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_drug_combinations`]
+/// struct for typed errors of method [`drugs_drug_combinations`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodDrugCombinationsError {
+pub enum DrugsDrugCombinationsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -99,10 +99,10 @@ pub enum DrugsPeriodDrugCombinationsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_drug_declared_patents`]
+/// struct for typed errors of method [`drugs_drug_declared_patents`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodDrugDeclaredPatentsError {
+pub enum DrugsDrugDeclaredPatentsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -111,10 +111,10 @@ pub enum DrugsPeriodDrugDeclaredPatentsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_drug_investigators`]
+/// struct for typed errors of method [`drugs_drug_investigators`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodDrugInvestigatorsError {
+pub enum DrugsDrugInvestigatorsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -123,10 +123,10 @@ pub enum DrugsPeriodDrugInvestigatorsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_drug_label_safety`]
+/// struct for typed errors of method [`drugs_drug_label_safety`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodDrugLabelSafetyError {
+pub enum DrugsDrugLabelSafetyError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -135,10 +135,10 @@ pub enum DrugsPeriodDrugLabelSafetyError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_drug_medicare_spend`]
+/// struct for typed errors of method [`drugs_drug_medicare_spend`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodDrugMedicareSpendError {
+pub enum DrugsDrugMedicareSpendError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -147,10 +147,10 @@ pub enum DrugsPeriodDrugMedicareSpendError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_drug_patent_cliff`]
+/// struct for typed errors of method [`drugs_drug_patent_cliff`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodDrugPatentCliffError {
+pub enum DrugsDrugPatentCliffError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -159,10 +159,10 @@ pub enum DrugsPeriodDrugPatentCliffError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_drug_patent_mentions`]
+/// struct for typed errors of method [`drugs_drug_patent_mentions`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodDrugPatentMentionsError {
+pub enum DrugsDrugPatentMentionsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -171,10 +171,10 @@ pub enum DrugsPeriodDrugPatentMentionsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_drug_patent_owners`]
+/// struct for typed errors of method [`drugs_drug_patent_owners`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodDrugPatentOwnersError {
+pub enum DrugsDrugPatentOwnersError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -183,10 +183,10 @@ pub enum DrugsPeriodDrugPatentOwnersError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_drug_pricing`]
+/// struct for typed errors of method [`drugs_drug_pricing`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodDrugPricingError {
+pub enum DrugsDrugPricingError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -195,10 +195,10 @@ pub enum DrugsPeriodDrugPricingError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_drug_recalls`]
+/// struct for typed errors of method [`drugs_drug_recalls`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodDrugRecallsError {
+pub enum DrugsDrugRecallsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -207,10 +207,10 @@ pub enum DrugsPeriodDrugRecallsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_drug_regulatory`]
+/// struct for typed errors of method [`drugs_drug_regulatory`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodDrugRegulatoryError {
+pub enum DrugsDrugRegulatoryError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -219,10 +219,10 @@ pub enum DrugsPeriodDrugRegulatoryError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_drug_sites`]
+/// struct for typed errors of method [`drugs_drug_sites`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodDrugSitesError {
+pub enum DrugsDrugSitesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -231,10 +231,10 @@ pub enum DrugsPeriodDrugSitesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_drug_targets`]
+/// struct for typed errors of method [`drugs_drug_targets`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodDrugTargetsError {
+pub enum DrugsDrugTargetsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -243,10 +243,10 @@ pub enum DrugsPeriodDrugTargetsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_drug_trial_conditions`]
+/// struct for typed errors of method [`drugs_drug_trial_conditions`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodDrugTrialConditionsError {
+pub enum DrugsDrugTrialConditionsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -255,10 +255,10 @@ pub enum DrugsPeriodDrugTrialConditionsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_drug_trials`]
+/// struct for typed errors of method [`drugs_drug_trials`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodDrugTrialsError {
+pub enum DrugsDrugTrialsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -267,10 +267,10 @@ pub enum DrugsPeriodDrugTrialsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_drug_variants`]
+/// struct for typed errors of method [`drugs_drug_variants`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodDrugVariantsError {
+pub enum DrugsDrugVariantsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -279,20 +279,20 @@ pub enum DrugsPeriodDrugVariantsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_get`]
+/// struct for typed errors of method [`drugs_get`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodGetError {
+pub enum DrugsGetError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     Status404(models::QueryError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_list`]
+/// struct for typed errors of method [`drugs_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodListError {
+pub enum DrugsListError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -301,10 +301,10 @@ pub enum DrugsPeriodListError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_pdufa_dates`]
+/// struct for typed errors of method [`drugs_pdufa_dates`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodPdufaDatesError {
+pub enum DrugsPdufaDatesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -313,10 +313,10 @@ pub enum DrugsPeriodPdufaDatesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_programs`]
+/// struct for typed errors of method [`drugs_programs`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodProgramsError {
+pub enum DrugsProgramsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -325,10 +325,10 @@ pub enum DrugsPeriodProgramsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_sec_pdufa_dates`]
+/// struct for typed errors of method [`drugs_sec_pdufa_dates`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodSecPdufaDatesError {
+pub enum DrugsSecPdufaDatesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -337,10 +337,10 @@ pub enum DrugsPeriodSecPdufaDatesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`drugs_period_trial_drugs`]
+/// struct for typed errors of method [`drugs_trial_drugs`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DrugsPeriodTrialDrugsError {
+pub enum DrugsTrialDrugsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -350,7 +350,7 @@ pub enum DrugsPeriodTrialDrugsError {
 }
 
 
-pub async fn drugs_period_brand_companies(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BrandCompaniesResponse, Error<DrugsPeriodBrandCompaniesError>> {
+pub async fn drugs_brand_companies(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BrandCompaniesResponse, Error<DrugsBrandCompaniesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -404,12 +404,12 @@ pub async fn drugs_period_brand_companies(configuration: &configuration::Configu
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodBrandCompaniesError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsBrandCompaniesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_brand_revenue(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BrandRevenueResponse, Error<DrugsPeriodBrandRevenueError>> {
+pub async fn drugs_brand_revenue(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BrandRevenueResponse, Error<DrugsBrandRevenueError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -463,12 +463,12 @@ pub async fn drugs_period_brand_revenue(configuration: &configuration::Configura
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodBrandRevenueError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsBrandRevenueError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_catalysts(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CatalystsResponse, Error<DrugsPeriodCatalystsError>> {
+pub async fn drugs_catalysts(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CatalystsResponse, Error<DrugsCatalystsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -522,12 +522,12 @@ pub async fn drugs_period_catalysts(configuration: &configuration::Configuration
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodCatalystsError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsCatalystsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_drug_approvals(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugApprovalsResponse, Error<DrugsPeriodDrugApprovalsError>> {
+pub async fn drugs_drug_approvals(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugApprovalsResponse, Error<DrugsDrugApprovalsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -581,12 +581,12 @@ pub async fn drugs_period_drug_approvals(configuration: &configuration::Configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodDrugApprovalsError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsDrugApprovalsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_drug_asp_codes(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugAspCodesResponse, Error<DrugsPeriodDrugAspCodesError>> {
+pub async fn drugs_drug_asp_codes(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugAspCodesResponse, Error<DrugsDrugAspCodesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -640,12 +640,12 @@ pub async fn drugs_period_drug_asp_codes(configuration: &configuration::Configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodDrugAspCodesError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsDrugAspCodesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_drug_brands(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugBrandsResponse, Error<DrugsPeriodDrugBrandsError>> {
+pub async fn drugs_drug_brands(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugBrandsResponse, Error<DrugsDrugBrandsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -699,12 +699,12 @@ pub async fn drugs_period_drug_brands(configuration: &configuration::Configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodDrugBrandsError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsDrugBrandsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_drug_combinations(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugCombinationsResponse, Error<DrugsPeriodDrugCombinationsError>> {
+pub async fn drugs_drug_combinations(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugCombinationsResponse, Error<DrugsDrugCombinationsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -758,12 +758,12 @@ pub async fn drugs_period_drug_combinations(configuration: &configuration::Confi
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodDrugCombinationsError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsDrugCombinationsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_drug_declared_patents(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugDeclaredPatentsResponse, Error<DrugsPeriodDrugDeclaredPatentsError>> {
+pub async fn drugs_drug_declared_patents(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugDeclaredPatentsResponse, Error<DrugsDrugDeclaredPatentsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -817,12 +817,12 @@ pub async fn drugs_period_drug_declared_patents(configuration: &configuration::C
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodDrugDeclaredPatentsError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsDrugDeclaredPatentsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_drug_investigators(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugInvestigatorsResponse, Error<DrugsPeriodDrugInvestigatorsError>> {
+pub async fn drugs_drug_investigators(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugInvestigatorsResponse, Error<DrugsDrugInvestigatorsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -876,12 +876,12 @@ pub async fn drugs_period_drug_investigators(configuration: &configuration::Conf
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodDrugInvestigatorsError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsDrugInvestigatorsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_drug_label_safety(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugLabelSafetyResponse, Error<DrugsPeriodDrugLabelSafetyError>> {
+pub async fn drugs_drug_label_safety(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugLabelSafetyResponse, Error<DrugsDrugLabelSafetyError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -935,12 +935,12 @@ pub async fn drugs_period_drug_label_safety(configuration: &configuration::Confi
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodDrugLabelSafetyError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsDrugLabelSafetyError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_drug_medicare_spend(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugMedicareSpendResponse, Error<DrugsPeriodDrugMedicareSpendError>> {
+pub async fn drugs_drug_medicare_spend(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugMedicareSpendResponse, Error<DrugsDrugMedicareSpendError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -994,12 +994,12 @@ pub async fn drugs_period_drug_medicare_spend(configuration: &configuration::Con
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodDrugMedicareSpendError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsDrugMedicareSpendError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_drug_patent_cliff(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugPatentCliffResponse, Error<DrugsPeriodDrugPatentCliffError>> {
+pub async fn drugs_drug_patent_cliff(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugPatentCliffResponse, Error<DrugsDrugPatentCliffError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1053,12 +1053,12 @@ pub async fn drugs_period_drug_patent_cliff(configuration: &configuration::Confi
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodDrugPatentCliffError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsDrugPatentCliffError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_drug_patent_mentions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugPatentMentionsResponse, Error<DrugsPeriodDrugPatentMentionsError>> {
+pub async fn drugs_drug_patent_mentions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugPatentMentionsResponse, Error<DrugsDrugPatentMentionsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1112,12 +1112,12 @@ pub async fn drugs_period_drug_patent_mentions(configuration: &configuration::Co
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodDrugPatentMentionsError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsDrugPatentMentionsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_drug_patent_owners(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugPatentOwnersResponse, Error<DrugsPeriodDrugPatentOwnersError>> {
+pub async fn drugs_drug_patent_owners(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugPatentOwnersResponse, Error<DrugsDrugPatentOwnersError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1171,12 +1171,12 @@ pub async fn drugs_period_drug_patent_owners(configuration: &configuration::Conf
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodDrugPatentOwnersError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsDrugPatentOwnersError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_drug_pricing(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugPricingResponse, Error<DrugsPeriodDrugPricingError>> {
+pub async fn drugs_drug_pricing(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugPricingResponse, Error<DrugsDrugPricingError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1230,12 +1230,12 @@ pub async fn drugs_period_drug_pricing(configuration: &configuration::Configurat
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodDrugPricingError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsDrugPricingError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_drug_recalls(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugRecallsResponse, Error<DrugsPeriodDrugRecallsError>> {
+pub async fn drugs_drug_recalls(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugRecallsResponse, Error<DrugsDrugRecallsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1289,12 +1289,12 @@ pub async fn drugs_period_drug_recalls(configuration: &configuration::Configurat
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodDrugRecallsError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsDrugRecallsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_drug_regulatory(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugRegulatoryResponse, Error<DrugsPeriodDrugRegulatoryError>> {
+pub async fn drugs_drug_regulatory(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugRegulatoryResponse, Error<DrugsDrugRegulatoryError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1348,12 +1348,12 @@ pub async fn drugs_period_drug_regulatory(configuration: &configuration::Configu
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodDrugRegulatoryError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsDrugRegulatoryError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_drug_sites(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugSitesResponse, Error<DrugsPeriodDrugSitesError>> {
+pub async fn drugs_drug_sites(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugSitesResponse, Error<DrugsDrugSitesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1407,12 +1407,12 @@ pub async fn drugs_period_drug_sites(configuration: &configuration::Configuratio
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodDrugSitesError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsDrugSitesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_drug_targets(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugTargetsResponse, Error<DrugsPeriodDrugTargetsError>> {
+pub async fn drugs_drug_targets(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugTargetsResponse, Error<DrugsDrugTargetsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1466,12 +1466,12 @@ pub async fn drugs_period_drug_targets(configuration: &configuration::Configurat
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodDrugTargetsError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsDrugTargetsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_drug_trial_conditions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugTrialConditionsResponse, Error<DrugsPeriodDrugTrialConditionsError>> {
+pub async fn drugs_drug_trial_conditions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugTrialConditionsResponse, Error<DrugsDrugTrialConditionsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1525,12 +1525,12 @@ pub async fn drugs_period_drug_trial_conditions(configuration: &configuration::C
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodDrugTrialConditionsError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsDrugTrialConditionsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_drug_trials(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugTrialsResponse, Error<DrugsPeriodDrugTrialsError>> {
+pub async fn drugs_drug_trials(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugTrialsResponse, Error<DrugsDrugTrialsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1584,12 +1584,12 @@ pub async fn drugs_period_drug_trials(configuration: &configuration::Configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodDrugTrialsError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsDrugTrialsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_drug_variants(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugVariantsResponse, Error<DrugsPeriodDrugVariantsError>> {
+pub async fn drugs_drug_variants(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugVariantsResponse, Error<DrugsDrugVariantsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1643,12 +1643,12 @@ pub async fn drugs_period_drug_variants(configuration: &configuration::Configura
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodDrugVariantsError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsDrugVariantsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_get(configuration: &configuration::Configuration, id: &str) -> Result<models::DrugsRecord, Error<DrugsPeriodGetError>> {
+pub async fn drugs_get(configuration: &configuration::Configuration, id: &str) -> Result<models::DrugsRecord, Error<DrugsGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
 
@@ -1682,12 +1682,12 @@ pub async fn drugs_period_get(configuration: &configuration::Configuration, id: 
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodGetError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsGetError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugsResponse, Error<DrugsPeriodListError>> {
+pub async fn drugs_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugsResponse, Error<DrugsListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_cursor = cursor;
     let p_limit = limit;
@@ -1740,12 +1740,12 @@ pub async fn drugs_period_list(configuration: &configuration::Configuration, cur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodListError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_pdufa_dates(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::PdufaDatesResponse, Error<DrugsPeriodPdufaDatesError>> {
+pub async fn drugs_pdufa_dates(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::PdufaDatesResponse, Error<DrugsPdufaDatesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1799,12 +1799,12 @@ pub async fn drugs_period_pdufa_dates(configuration: &configuration::Configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodPdufaDatesError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsPdufaDatesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_programs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProgramsResponse, Error<DrugsPeriodProgramsError>> {
+pub async fn drugs_programs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProgramsResponse, Error<DrugsProgramsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1858,12 +1858,12 @@ pub async fn drugs_period_programs(configuration: &configuration::Configuration,
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodProgramsError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsProgramsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_sec_pdufa_dates(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SecPdufaDatesResponse, Error<DrugsPeriodSecPdufaDatesError>> {
+pub async fn drugs_sec_pdufa_dates(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SecPdufaDatesResponse, Error<DrugsSecPdufaDatesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1917,12 +1917,12 @@ pub async fn drugs_period_sec_pdufa_dates(configuration: &configuration::Configu
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodSecPdufaDatesError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsSecPdufaDatesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn drugs_period_trial_drugs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TrialDrugsResponse, Error<DrugsPeriodTrialDrugsError>> {
+pub async fn drugs_trial_drugs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::TrialDrugsResponse, Error<DrugsTrialDrugsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1976,7 +1976,7 @@ pub async fn drugs_period_trial_drugs(configuration: &configuration::Configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DrugsPeriodTrialDrugsError> = serde_json::from_str(&content).ok();
+        let entity: Option<DrugsTrialDrugsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

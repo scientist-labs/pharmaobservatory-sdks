@@ -4,16 +4,16 @@ All URIs are relative to *https://pharmaobservatory.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**changes_period_list**](SubscriptionsApi.md#changes_period_list) | **GET** /api/v1/changes | Changes since a cursor
-[**subscriptions_period_create**](SubscriptionsApi.md#subscriptions_period_create) | **POST** /api/v1/subscriptions | Follow an entity or a dataset query
-[**subscriptions_period_delete**](SubscriptionsApi.md#subscriptions_period_delete) | **DELETE** /api/v1/subscriptions/{id} | Stop following
-[**subscriptions_period_list**](SubscriptionsApi.md#subscriptions_period_list) | **GET** /api/v1/subscriptions | List your subscriptions
+[**changes_list**](SubscriptionsApi.md#changes_list) | **GET** /api/v1/changes | Changes since a cursor
+[**subscriptions_create**](SubscriptionsApi.md#subscriptions_create) | **POST** /api/v1/subscriptions | Follow an entity or a dataset query
+[**subscriptions_delete**](SubscriptionsApi.md#subscriptions_delete) | **DELETE** /api/v1/subscriptions/{id} | Stop following
+[**subscriptions_list**](SubscriptionsApi.md#subscriptions_list) | **GET** /api/v1/subscriptions | List your subscriptions
 
 
 
-## changes_period_list
+## changes_list
 
-> models::ChangesList200Response changes_period_list(cursor, limit)
+> models::ChangesList200Response changes_list(cursor, limit)
 Changes since a cursor
 
 ### Parameters
@@ -40,9 +40,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## subscriptions_period_create
+## subscriptions_create
 
-> models::SubscriptionsCreate201Response subscriptions_period_create(subscriptions_create_request)
+> models::SubscriptionsCreate201Response subscriptions_create(subscriptions_create_request)
 Follow an entity or a dataset query
 
 ### Parameters
@@ -68,9 +68,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## subscriptions_period_delete
+## subscriptions_delete
 
-> models::SubscriptionsDelete200Response subscriptions_period_delete(id)
+> models::SubscriptionsDelete200Response subscriptions_delete(id)
 Stop following
 
 ### Parameters
@@ -96,9 +96,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## subscriptions_period_list
+## subscriptions_list
 
-> models::SubscriptionsList200Response subscriptions_period_list()
+> models::SubscriptionsList200Response subscriptions_list()
 List your subscriptions
 
 ### Parameters

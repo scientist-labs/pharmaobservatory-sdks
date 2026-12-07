@@ -4,13 +4,13 @@ All URIs are relative to *https://pharmaobservatory.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**api_v1_whoami_get**](ApiV1BaseApi.md#api_v1_whoami_get) | **GET** /api/v1/whoami | whoami
+[**whoami**](ApiV1BaseApi.md#whoami) | **GET** /api/v1/whoami | whoami
 
 
 
-## api_v1_whoami_get
+## whoami
 
-> models::ApiV1WhoamiGet200Response api_v1_whoami_get()
+> models::Whoami200Response whoami()
 whoami
 
 ### Parameters
@@ -19,7 +19,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**models::ApiV1WhoamiGet200Response**](_api_v1_whoami_get_200_response.md)
+[**models::Whoami200Response**](whoami_200_response.md)
 
 ### Authorization
 

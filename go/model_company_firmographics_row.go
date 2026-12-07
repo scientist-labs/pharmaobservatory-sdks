@@ -33,11 +33,13 @@ type CompanyFirmographicsRow struct {
 	FoundedYearSource NullableString `json:"founded_year_source,omitempty"`
 	// public when an organization record of the company carries an SEC filer id (not a Form D-only filer), else private.
 	Status NullableString `json:"status,omitempty"`
-	// Headquarters city: GLEIF, then SEC filing business address, then ROR, then Wikidata.
+	// Headquarters city: ROR, then SEC filing business address, then GLEIF headquarters address, then Wikidata. City, region and country come from one source row.
 	HqCity NullableString `json:"hq_city,omitempty"`
 	// The source that supplied hq city.
 	HqCitySource NullableString `json:"hq_city_source,omitempty"`
-	// Headquarters country: GLEIF, then ROR, then Wikidata.
+	// Headquarters state or province (the bare subdivision code, e.g. NC; not the supplier world region), from the same source row as hq_city. Null when that source carries no subdivision.
+	HqSubdivision NullableString `json:"hq_subdivision,omitempty"`
+	// Headquarters country, from the same source row as hq_city.
 	HqCountry NullableString `json:"hq_country,omitempty"`
 	// The source that supplied hq country.
 	HqCountrySource NullableString `json:"hq_country_source,omitempty"`
@@ -481,6 +483,48 @@ func (o *CompanyFirmographicsRow) SetHqCitySourceNil() {
 // UnsetHqCitySource ensures that no value is present for HqCitySource, not even an explicit nil
 func (o *CompanyFirmographicsRow) UnsetHqCitySource() {
 	o.HqCitySource.Unset()
+}
+
+// GetHqSubdivision returns the HqSubdivision field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CompanyFirmographicsRow) GetHqSubdivision() string {
+	if o == nil || IsNil(o.HqSubdivision.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.HqSubdivision.Get()
+}
+
+// GetHqSubdivisionOk returns a tuple with the HqSubdivision field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CompanyFirmographicsRow) GetHqSubdivisionOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.HqSubdivision.Get(), o.HqSubdivision.IsSet()
+}
+
+// HasHqSubdivision returns a boolean if a field has been set.
+func (o *CompanyFirmographicsRow) HasHqSubdivision() bool {
+	if o != nil && o.HqSubdivision.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHqSubdivision gets a reference to the given NullableString and assigns it to the HqSubdivision field.
+func (o *CompanyFirmographicsRow) SetHqSubdivision(v string) {
+	o.HqSubdivision.Set(&v)
+}
+// SetHqSubdivisionNil sets the value for HqSubdivision to be an explicit nil
+func (o *CompanyFirmographicsRow) SetHqSubdivisionNil() {
+	o.HqSubdivision.Set(nil)
+}
+
+// UnsetHqSubdivision ensures that no value is present for HqSubdivision, not even an explicit nil
+func (o *CompanyFirmographicsRow) UnsetHqSubdivision() {
+	o.HqSubdivision.Unset()
 }
 
 // GetHqCountry returns the HqCountry field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1477,6 +1521,9 @@ func (o CompanyFirmographicsRow) ToMap() (map[string]interface{}, error) {
 	if o.HqCitySource.IsSet() {
 		toSerialize["hq_city_source"] = o.HqCitySource.Get()
 	}
+	if o.HqSubdivision.IsSet() {
+		toSerialize["hq_subdivision"] = o.HqSubdivision.Get()
+	}
 	if o.HqCountry.IsSet() {
 		toSerialize["hq_country"] = o.HqCountry.Get()
 	}
@@ -1577,6 +1624,7 @@ func (o *CompanyFirmographicsRow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "hq_city")
 		delete(additionalProperties, "hq_city_source")
+		delete(additionalProperties, "hq_subdivision")
 		delete(additionalProperties, "hq_country")
 		delete(additionalProperties, "hq_country_source")
 		delete(additionalProperties, "primary_industry")

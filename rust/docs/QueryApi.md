@@ -4,14 +4,14 @@ All URIs are relative to *https://pharmaobservatory.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**query_period_result**](QueryApi.md#query_period_result) | **GET** /api/v1/results/{result_id} | Page a stored result
-[**query_period_run**](QueryApi.md#query_period_run) | **POST** /api/v1/query | Run a SQL query
+[**query_result**](QueryApi.md#query_result) | **GET** /api/v1/results/{result_id} | Page a stored result
+[**query_run**](QueryApi.md#query_run) | **POST** /api/v1/query | Run a SQL query
 
 
 
-## query_period_result
+## query_result
 
-> models::ResultPage query_period_result(result_id, cursor)
+> models::ResultPage query_result(result_id, cursor)
 Page a stored result
 
 ### Parameters
@@ -38,9 +38,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## query_period_run
+## query_run
 
-> models::QueryResponse query_period_run(query_run_request)
+> models::QueryResponse query_run(query_run_request)
 Run a SQL query
 
 ### Parameters

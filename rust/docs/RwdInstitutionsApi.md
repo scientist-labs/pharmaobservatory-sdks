@@ -4,15 +4,15 @@ All URIs are relative to *https://pharmaobservatory.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**rwd_institutions_period_get**](RwdInstitutionsApi.md#rwd_institutions_period_get) | **GET** /api/v1/rwd_institutions/{id} | One real-world data register institution
-[**rwd_institutions_period_list**](RwdInstitutionsApi.md#rwd_institutions_period_list) | **GET** /api/v1/rwd_institutions | List real-world data register institutions
-[**rwd_institutions_period_provider_rwd_footprint**](RwdInstitutionsApi.md#rwd_institutions_period_provider_rwd_footprint) | **GET** /api/v1/rwd_institutions/{id}/provider_rwd_footprint | Supplier real-world data footprint (HMA-EMA catalogue)
+[**rwd_institutions_get**](RwdInstitutionsApi.md#rwd_institutions_get) | **GET** /api/v1/rwd_institutions/{id} | One real-world data register institution
+[**rwd_institutions_list**](RwdInstitutionsApi.md#rwd_institutions_list) | **GET** /api/v1/rwd_institutions | List real-world data register institutions
+[**rwd_institutions_provider_rwd_footprint**](RwdInstitutionsApi.md#rwd_institutions_provider_rwd_footprint) | **GET** /api/v1/rwd_institutions/{id}/provider_rwd_footprint | Supplier real-world data footprint (HMA-EMA catalogue)
 
 
 
-## rwd_institutions_period_get
+## rwd_institutions_get
 
-> models::RwdInstitutionsRecord rwd_institutions_period_get(id)
+> models::RwdInstitutionsRecord rwd_institutions_get(id)
 One real-world data register institution
 
 ### Parameters
@@ -38,9 +38,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## rwd_institutions_period_list
+## rwd_institutions_list
 
-> models::RwdInstitutionsResponse rwd_institutions_period_list(cursor, limit, sort, group_by, measure)
+> models::RwdInstitutionsResponse rwd_institutions_list(cursor, limit, sort, group_by, measure)
 List real-world data register institutions
 
 ### Parameters
@@ -70,9 +70,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## rwd_institutions_period_provider_rwd_footprint
+## rwd_institutions_provider_rwd_footprint
 
-> models::ProviderRwdFootprintResponse rwd_institutions_period_provider_rwd_footprint(id, cursor, limit, sort, group_by, measure)
+> models::ProviderRwdFootprintResponse rwd_institutions_provider_rwd_footprint(id, cursor, limit, sort, group_by, measure)
 Supplier real-world data footprint (HMA-EMA catalogue)
 
 ### Parameters

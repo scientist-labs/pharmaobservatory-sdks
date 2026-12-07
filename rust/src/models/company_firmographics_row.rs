@@ -35,13 +35,16 @@ pub struct CompanyFirmographicsRow {
     /// public when an organization record of the company carries an SEC filer id (not a Form D-only filer), else private.
     #[serde(rename = "status", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub status: Option<Option<String>>,
-    /// Headquarters city: GLEIF, then SEC filing business address, then ROR, then Wikidata.
+    /// Headquarters city: ROR, then SEC filing business address, then GLEIF headquarters address, then Wikidata. City, region and country come from one source row.
     #[serde(rename = "hq_city", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub hq_city: Option<Option<String>>,
     /// The source that supplied hq city.
     #[serde(rename = "hq_city_source", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub hq_city_source: Option<Option<String>>,
-    /// Headquarters country: GLEIF, then ROR, then Wikidata.
+    /// Headquarters state or province (the bare subdivision code, e.g. NC; not the supplier world region), from the same source row as hq_city. Null when that source carries no subdivision.
+    #[serde(rename = "hq_subdivision", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub hq_subdivision: Option<Option<String>>,
+    /// Headquarters country, from the same source row as hq_city.
     #[serde(rename = "hq_country", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub hq_country: Option<Option<String>>,
     /// The source that supplied hq country.
@@ -125,6 +128,7 @@ impl CompanyFirmographicsRow {
             status: None,
             hq_city: None,
             hq_city_source: None,
+            hq_subdivision: None,
             hq_country: None,
             hq_country_source: None,
             primary_industry: None,
