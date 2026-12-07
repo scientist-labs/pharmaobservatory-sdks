@@ -15,20 +15,20 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`rwd_registers_period_get`]
+/// struct for typed errors of method [`rwd_registers_get`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdRegistersPeriodGetError {
+pub enum RwdRegistersGetError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     Status404(models::QueryError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rwd_registers_period_list`]
+/// struct for typed errors of method [`rwd_registers_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdRegistersPeriodListError {
+pub enum RwdRegistersListError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -37,10 +37,10 @@ pub enum RwdRegistersPeriodListError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rwd_registers_period_rwd_coverage`]
+/// struct for typed errors of method [`rwd_registers_rwd_coverage`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdRegistersPeriodRwdCoverageError {
+pub enum RwdRegistersRwdCoverageError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -49,10 +49,10 @@ pub enum RwdRegistersPeriodRwdCoverageError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rwd_registers_period_rwd_withheld_fields`]
+/// struct for typed errors of method [`rwd_registers_rwd_withheld_fields`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdRegistersPeriodRwdWithheldFieldsError {
+pub enum RwdRegistersRwdWithheldFieldsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -62,7 +62,7 @@ pub enum RwdRegistersPeriodRwdWithheldFieldsError {
 }
 
 
-pub async fn rwd_registers_period_get(configuration: &configuration::Configuration, id: &str) -> Result<models::RwdRegistersRecord, Error<RwdRegistersPeriodGetError>> {
+pub async fn rwd_registers_get(configuration: &configuration::Configuration, id: &str) -> Result<models::RwdRegistersRecord, Error<RwdRegistersGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
 
@@ -96,12 +96,12 @@ pub async fn rwd_registers_period_get(configuration: &configuration::Configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdRegistersPeriodGetError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdRegistersGetError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rwd_registers_period_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdRegisterProvenanceResponse, Error<RwdRegistersPeriodListError>> {
+pub async fn rwd_registers_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdRegisterProvenanceResponse, Error<RwdRegistersListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_cursor = cursor;
     let p_limit = limit;
@@ -154,12 +154,12 @@ pub async fn rwd_registers_period_list(configuration: &configuration::Configurat
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdRegistersPeriodListError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdRegistersListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rwd_registers_period_rwd_coverage(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdCoverageResponse, Error<RwdRegistersPeriodRwdCoverageError>> {
+pub async fn rwd_registers_rwd_coverage(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdCoverageResponse, Error<RwdRegistersRwdCoverageError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -213,12 +213,12 @@ pub async fn rwd_registers_period_rwd_coverage(configuration: &configuration::Co
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdRegistersPeriodRwdCoverageError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdRegistersRwdCoverageError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rwd_registers_period_rwd_withheld_fields(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdWithheldFieldsResponse, Error<RwdRegistersPeriodRwdWithheldFieldsError>> {
+pub async fn rwd_registers_rwd_withheld_fields(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdWithheldFieldsResponse, Error<RwdRegistersRwdWithheldFieldsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -272,7 +272,7 @@ pub async fn rwd_registers_period_rwd_withheld_fields(configuration: &configurat
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdRegistersPeriodRwdWithheldFieldsError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdRegistersRwdWithheldFieldsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

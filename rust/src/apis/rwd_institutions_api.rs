@@ -15,20 +15,20 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`rwd_institutions_period_get`]
+/// struct for typed errors of method [`rwd_institutions_get`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdInstitutionsPeriodGetError {
+pub enum RwdInstitutionsGetError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     Status404(models::QueryError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rwd_institutions_period_list`]
+/// struct for typed errors of method [`rwd_institutions_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdInstitutionsPeriodListError {
+pub enum RwdInstitutionsListError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -37,10 +37,10 @@ pub enum RwdInstitutionsPeriodListError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rwd_institutions_period_provider_rwd_footprint`]
+/// struct for typed errors of method [`rwd_institutions_provider_rwd_footprint`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdInstitutionsPeriodProviderRwdFootprintError {
+pub enum RwdInstitutionsProviderRwdFootprintError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -50,7 +50,7 @@ pub enum RwdInstitutionsPeriodProviderRwdFootprintError {
 }
 
 
-pub async fn rwd_institutions_period_get(configuration: &configuration::Configuration, id: i32) -> Result<models::RwdInstitutionsRecord, Error<RwdInstitutionsPeriodGetError>> {
+pub async fn rwd_institutions_get(configuration: &configuration::Configuration, id: i32) -> Result<models::RwdInstitutionsRecord, Error<RwdInstitutionsGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
 
@@ -84,12 +84,12 @@ pub async fn rwd_institutions_period_get(configuration: &configuration::Configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdInstitutionsPeriodGetError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdInstitutionsGetError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rwd_institutions_period_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdInstitutionsResponse, Error<RwdInstitutionsPeriodListError>> {
+pub async fn rwd_institutions_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdInstitutionsResponse, Error<RwdInstitutionsListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_cursor = cursor;
     let p_limit = limit;
@@ -142,12 +142,12 @@ pub async fn rwd_institutions_period_list(configuration: &configuration::Configu
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdInstitutionsPeriodListError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdInstitutionsListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rwd_institutions_period_provider_rwd_footprint(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProviderRwdFootprintResponse, Error<RwdInstitutionsPeriodProviderRwdFootprintError>> {
+pub async fn rwd_institutions_provider_rwd_footprint(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProviderRwdFootprintResponse, Error<RwdInstitutionsProviderRwdFootprintError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -201,7 +201,7 @@ pub async fn rwd_institutions_period_provider_rwd_footprint(configuration: &conf
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdInstitutionsPeriodProviderRwdFootprintError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdInstitutionsProviderRwdFootprintError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

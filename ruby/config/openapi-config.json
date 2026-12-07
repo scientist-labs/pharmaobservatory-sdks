@@ -6,7 +6,7 @@
   "classPrefix": "PharmaObservatory",
   "parameterNaming": "camelCase",
   "generateAliasAsModel": false,
-  "gemVersion": "0.1.31",
+  "gemVersion": "0.1.32",
   "gemAuthor": "Scientist.com",
   "gemAuthorEmail": "support@scientist.com",
   "gemHomepage": "https://pharmaobservatory.com",

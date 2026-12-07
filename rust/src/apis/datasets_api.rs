@@ -15,27 +15,27 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`datasets_period_get`]
+/// struct for typed errors of method [`datasets_get`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DatasetsPeriodGetError {
+pub enum DatasetsGetError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     Status404(models::QueryError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`datasets_period_list`]
+/// struct for typed errors of method [`datasets_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DatasetsPeriodListError {
+pub enum DatasetsListError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     UnknownValue(serde_json::Value),
 }
 
 
-pub async fn datasets_period_get(configuration: &configuration::Configuration, name: &str) -> Result<std::collections::HashMap<String, serde_json::Value>, Error<DatasetsPeriodGetError>> {
+pub async fn datasets_get(configuration: &configuration::Configuration, name: &str) -> Result<std::collections::HashMap<String, serde_json::Value>, Error<DatasetsGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_name = name;
 
@@ -69,12 +69,12 @@ pub async fn datasets_period_get(configuration: &configuration::Configuration, n
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DatasetsPeriodGetError> = serde_json::from_str(&content).ok();
+        let entity: Option<DatasetsGetError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn datasets_period_list(configuration: &configuration::Configuration, ) -> Result<models::DatasetSummaryList, Error<DatasetsPeriodListError>> {
+pub async fn datasets_list(configuration: &configuration::Configuration, ) -> Result<models::DatasetSummaryList, Error<DatasetsListError>> {
 
     let uri_str = format!("{}/api/v1/datasets", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
@@ -106,7 +106,7 @@ pub async fn datasets_period_list(configuration: &configuration::Configuration, 
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<DatasetsPeriodListError> = serde_json::from_str(&content).ok();
+        let entity: Option<DatasetsListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

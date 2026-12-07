@@ -21,18 +21,18 @@ module PharmaObservatory
     end
     # whoami
     # @param [Hash] opts the optional parameters
-    # @return [ApiV1WhoamiGet200Response]
-    def api_v1_whoami_get(opts = {})
-      data, _status_code, _headers = api_v1_whoami_get_with_http_info(opts)
+    # @return [Whoami200Response]
+    def whoami(opts = {})
+      data, _status_code, _headers = whoami_with_http_info(opts)
       data
     end
 
     # whoami
     # @param [Hash] opts the optional parameters
-    # @return [Array<(ApiV1WhoamiGet200Response, Integer, Hash)>] ApiV1WhoamiGet200Response data, response status code and response headers
-    def api_v1_whoami_get_with_http_info(opts = {})
+    # @return [Array<(Whoami200Response, Integer, Hash)>] Whoami200Response data, response status code and response headers
+    def whoami_with_http_info(opts = {})
       if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: ApiV1BaseApi.api_v1_whoami_get ...'
+        @api_client.config.logger.debug 'Calling API: ApiV1BaseApi.whoami ...'
       end
       # resource path
       local_var_path = '/api/v1/whoami'
@@ -52,13 +52,13 @@ module PharmaObservatory
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'ApiV1WhoamiGet200Response'
+      return_type = opts[:debug_return_type] || 'Whoami200Response'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['ApiBearerJwt']
 
       new_options = opts.merge(
-        :operation => :"ApiV1BaseApi.api_v1_whoami_get",
+        :operation => :"ApiV1BaseApi.whoami",
         :header_params => header_params,
         :query_params => query_params,
         :form_params => form_params,
@@ -69,7 +69,7 @@ module PharmaObservatory
 
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: ApiV1BaseApi#api_v1_whoami_get\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+        @api_client.config.logger.debug "API called: ApiV1BaseApi#whoami\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

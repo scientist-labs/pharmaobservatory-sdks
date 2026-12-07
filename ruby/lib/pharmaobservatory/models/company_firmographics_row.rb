@@ -37,13 +37,16 @@ module PharmaObservatory
     # public when an organization record of the company carries an SEC filer id (not a Form D-only filer), else private.
     attr_accessor :status
 
-    # Headquarters city: GLEIF, then SEC filing business address, then ROR, then Wikidata.
+    # Headquarters city: ROR, then SEC filing business address, then GLEIF headquarters address, then Wikidata. City, region and country come from one source row.
     attr_accessor :hq_city
 
     # The source that supplied hq city.
     attr_accessor :hq_city_source
 
-    # Headquarters country: GLEIF, then ROR, then Wikidata.
+    # Headquarters state or province (the bare subdivision code, e.g. NC; not the supplier world region), from the same source row as hq_city. Null when that source carries no subdivision.
+    attr_accessor :hq_subdivision
+
+    # Headquarters country, from the same source row as hq_city.
     attr_accessor :hq_country
 
     # The source that supplied hq country.
@@ -124,6 +127,7 @@ module PharmaObservatory
         :'status' => :'status',
         :'hq_city' => :'hq_city',
         :'hq_city_source' => :'hq_city_source',
+        :'hq_subdivision' => :'hq_subdivision',
         :'hq_country' => :'hq_country',
         :'hq_country_source' => :'hq_country_source',
         :'primary_industry' => :'primary_industry',
@@ -172,6 +176,7 @@ module PharmaObservatory
         :'status' => :'String',
         :'hq_city' => :'String',
         :'hq_city_source' => :'String',
+        :'hq_subdivision' => :'String',
         :'hq_country' => :'String',
         :'hq_country_source' => :'String',
         :'primary_industry' => :'String',
@@ -210,6 +215,7 @@ module PharmaObservatory
         :'status',
         :'hq_city',
         :'hq_city_source',
+        :'hq_subdivision',
         :'hq_country',
         :'hq_country_source',
         :'primary_industry',
@@ -286,6 +292,10 @@ module PharmaObservatory
 
       if attributes.key?(:'hq_city_source')
         self.hq_city_source = attributes[:'hq_city_source']
+      end
+
+      if attributes.key?(:'hq_subdivision')
+        self.hq_subdivision = attributes[:'hq_subdivision']
       end
 
       if attributes.key?(:'hq_country')
@@ -412,6 +422,7 @@ module PharmaObservatory
           status == o.status &&
           hq_city == o.hq_city &&
           hq_city_source == o.hq_city_source &&
+          hq_subdivision == o.hq_subdivision &&
           hq_country == o.hq_country &&
           hq_country_source == o.hq_country_source &&
           primary_industry == o.primary_industry &&
@@ -446,7 +457,7 @@ module PharmaObservatory
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [company_id, company_name, group_id, group_name, founded_year, founded_year_source, status, hq_city, hq_city_source, hq_country, hq_country_source, primary_industry, primary_industry_source, website, website_source, employees, employees_source, employees_as_of, verticals, verticals_source, legal_name, legal_name_source, corporate_parent, corporate_parent_source, legal_form, legal_form_source, wikidata_qid, wikipedia_url, linkedin, x_handle, facebook, short_description].hash
+      [company_id, company_name, group_id, group_name, founded_year, founded_year_source, status, hq_city, hq_city_source, hq_subdivision, hq_country, hq_country_source, primary_industry, primary_industry_source, website, website_source, employees, employees_source, employees_as_of, verticals, verticals_source, legal_name, legal_name_source, corporate_parent, corporate_parent_source, legal_form, legal_form_source, wikidata_qid, wikipedia_url, linkedin, x_handle, facebook, short_description].hash
     end
 
     # Builds the object from hash

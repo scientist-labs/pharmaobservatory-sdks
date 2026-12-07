@@ -4,23 +4,23 @@ All URIs are relative to *https://pharmaobservatory.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**investors_period_get**](InvestorsApi.md#investors_period_get) | **GET** /api/v1/investors/{id} | One investor
-[**investors_period_institutional_holdings**](InvestorsApi.md#investors_period_institutional_holdings) | **GET** /api/v1/investors/{id}/institutional_holdings | Institutional holdings (SEC Form 13F)
-[**investors_period_investment_graph_edges**](InvestorsApi.md#investors_period_investment_graph_edges) | **GET** /api/v1/investors/{id}/investment_graph_edges | Investment graph edges
-[**investors_period_investment_graph_node_edges**](InvestorsApi.md#investors_period_investment_graph_node_edges) | **GET** /api/v1/investors/{id}/investment_graph_node_edges | Investment graph edges by node (one row per endpoint)
-[**investors_period_investment_graph_nodes**](InvestorsApi.md#investors_period_investment_graph_nodes) | **GET** /api/v1/investors/{id}/investment_graph_nodes | Investment graph nodes
-[**investors_period_investor_funds**](InvestorsApi.md#investors_period_investor_funds) | **GET** /api/v1/investors/{id}/investor_funds | Investor private funds by type
-[**investors_period_investor_portfolio**](InvestorsApi.md#investors_period_investor_portfolio) | **GET** /api/v1/investors/{id}/investor_portfolio | Investor portfolio (offering filings and investor websites)
-[**investors_period_investor_private_funds**](InvestorsApi.md#investors_period_investor_private_funds) | **GET** /api/v1/investors/{id}/investor_private_funds | Investor private funds
-[**investors_period_list**](InvestorsApi.md#investors_period_list) | **GET** /api/v1/investors | List investors
-[**investors_period_managers**](InvestorsApi.md#investors_period_managers) | **GET** /api/v1/investors/{id}/managers | Institutional managers (SEC Form 13F)
-[**investors_period_ownership_positions**](InvestorsApi.md#investors_period_ownership_positions) | **GET** /api/v1/investors/{id}/ownership_positions | Ownership and control positions
+[**investors_get**](InvestorsApi.md#investors_get) | **GET** /api/v1/investors/{id} | One investor
+[**investors_institutional_holdings**](InvestorsApi.md#investors_institutional_holdings) | **GET** /api/v1/investors/{id}/institutional_holdings | Institutional holdings (SEC Form 13F)
+[**investors_investment_graph_edges**](InvestorsApi.md#investors_investment_graph_edges) | **GET** /api/v1/investors/{id}/investment_graph_edges | Investment graph edges
+[**investors_investment_graph_node_edges**](InvestorsApi.md#investors_investment_graph_node_edges) | **GET** /api/v1/investors/{id}/investment_graph_node_edges | Investment graph edges by node (one row per endpoint)
+[**investors_investment_graph_nodes**](InvestorsApi.md#investors_investment_graph_nodes) | **GET** /api/v1/investors/{id}/investment_graph_nodes | Investment graph nodes
+[**investors_investor_funds**](InvestorsApi.md#investors_investor_funds) | **GET** /api/v1/investors/{id}/investor_funds | Investor private funds by type
+[**investors_investor_portfolio**](InvestorsApi.md#investors_investor_portfolio) | **GET** /api/v1/investors/{id}/investor_portfolio | Investor portfolio (offering filings and investor websites)
+[**investors_investor_private_funds**](InvestorsApi.md#investors_investor_private_funds) | **GET** /api/v1/investors/{id}/investor_private_funds | Investor private funds
+[**investors_list**](InvestorsApi.md#investors_list) | **GET** /api/v1/investors | List investors
+[**investors_managers**](InvestorsApi.md#investors_managers) | **GET** /api/v1/investors/{id}/managers | Institutional managers (SEC Form 13F)
+[**investors_ownership_positions**](InvestorsApi.md#investors_ownership_positions) | **GET** /api/v1/investors/{id}/ownership_positions | Ownership and control positions
 
 
 
-## investors_period_get
+## investors_get
 
-> models::InvestorsRecord investors_period_get(id)
+> models::InvestorsRecord investors_get(id)
 One investor
 
 ### Parameters
@@ -46,9 +46,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## investors_period_institutional_holdings
+## investors_institutional_holdings
 
-> models::InstitutionalHoldingsResponse investors_period_institutional_holdings(id, cursor, limit, sort, group_by, measure)
+> models::InstitutionalHoldingsResponse investors_institutional_holdings(id, cursor, limit, sort, group_by, measure)
 Institutional holdings (SEC Form 13F)
 
 ### Parameters
@@ -79,9 +79,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## investors_period_investment_graph_edges
+## investors_investment_graph_edges
 
-> models::InvestmentGraphEdgesResponse investors_period_investment_graph_edges(id, cursor, limit, sort, group_by, measure)
+> models::InvestmentGraphEdgesResponse investors_investment_graph_edges(id, cursor, limit, sort, group_by, measure)
 Investment graph edges
 
 ### Parameters
@@ -112,9 +112,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## investors_period_investment_graph_node_edges
+## investors_investment_graph_node_edges
 
-> models::InvestmentGraphNodeEdgesResponse investors_period_investment_graph_node_edges(id, cursor, limit, sort, group_by, measure)
+> models::InvestmentGraphNodeEdgesResponse investors_investment_graph_node_edges(id, cursor, limit, sort, group_by, measure)
 Investment graph edges by node (one row per endpoint)
 
 ### Parameters
@@ -145,9 +145,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## investors_period_investment_graph_nodes
+## investors_investment_graph_nodes
 
-> models::InvestmentGraphNodesResponse investors_period_investment_graph_nodes(id, cursor, limit, sort, group_by, measure)
+> models::InvestmentGraphNodesResponse investors_investment_graph_nodes(id, cursor, limit, sort, group_by, measure)
 Investment graph nodes
 
 ### Parameters
@@ -178,9 +178,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## investors_period_investor_funds
+## investors_investor_funds
 
-> models::InvestorFundsResponse investors_period_investor_funds(id, cursor, limit, sort, group_by, measure)
+> models::InvestorFundsResponse investors_investor_funds(id, cursor, limit, sort, group_by, measure)
 Investor private funds by type
 
 ### Parameters
@@ -211,9 +211,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## investors_period_investor_portfolio
+## investors_investor_portfolio
 
-> models::InvestorPortfolioResponse investors_period_investor_portfolio(id, cursor, limit, sort, group_by, measure)
+> models::InvestorPortfolioResponse investors_investor_portfolio(id, cursor, limit, sort, group_by, measure)
 Investor portfolio (offering filings and investor websites)
 
 ### Parameters
@@ -244,9 +244,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## investors_period_investor_private_funds
+## investors_investor_private_funds
 
-> models::InvestorPrivateFundsResponse investors_period_investor_private_funds(id, cursor, limit, sort, group_by, measure)
+> models::InvestorPrivateFundsResponse investors_investor_private_funds(id, cursor, limit, sort, group_by, measure)
 Investor private funds
 
 ### Parameters
@@ -277,9 +277,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## investors_period_list
+## investors_list
 
-> models::InvestorsResponse investors_period_list(cursor, limit, sort, group_by, measure)
+> models::InvestorsResponse investors_list(cursor, limit, sort, group_by, measure)
 List investors
 
 ### Parameters
@@ -309,9 +309,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## investors_period_managers
+## investors_managers
 
-> models::ManagersResponse investors_period_managers(id, cursor, limit, sort, group_by, measure)
+> models::ManagersResponse investors_managers(id, cursor, limit, sort, group_by, measure)
 Institutional managers (SEC Form 13F)
 
 ### Parameters
@@ -342,9 +342,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## investors_period_ownership_positions
+## investors_ownership_positions
 
-> models::OwnershipPositionsResponse investors_period_ownership_positions(id, cursor, limit, sort, group_by, measure)
+> models::OwnershipPositionsResponse investors_ownership_positions(id, cursor, limit, sort, group_by, measure)
 Ownership and control positions
 
 ### Parameters

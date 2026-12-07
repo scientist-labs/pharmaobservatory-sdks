@@ -11,9 +11,10 @@
 | **founded_year** | **Integer** | The earliest of the ROR and Wikidata founding years, else our provider profile, else the GLEIF entity creation year last (GLEIF dates re-registrations and reused shells wrongly). | [optional] |
 | **founded_year_source** | **String** | The source that supplied founded year. | [optional] |
 | **status** | **String** | public when an organization record of the company carries an SEC filer id (not a Form D-only filer), else private. | [optional] |
-| **hq_city** | **String** | Headquarters city: GLEIF, then SEC filing business address, then ROR, then Wikidata. | [optional] |
+| **hq_city** | **String** | Headquarters city: ROR, then SEC filing business address, then GLEIF headquarters address, then Wikidata. City, region and country come from one source row. | [optional] |
 | **hq_city_source** | **String** | The source that supplied hq city. | [optional] |
-| **hq_country** | **String** | Headquarters country: GLEIF, then ROR, then Wikidata. | [optional] |
+| **hq_subdivision** | **String** | Headquarters state or province (the bare subdivision code, e.g. NC; not the supplier world region), from the same source row as hq_city. Null when that source carries no subdivision. | [optional] |
+| **hq_country** | **String** | Headquarters country, from the same source row as hq_city. | [optional] |
 | **hq_country_source** | **String** | The source that supplied hq country. | [optional] |
 | **primary_industry** | **String** | Primary industry: SEC standard industrial classification description, then ROR organization type, then Wikidata industry. | [optional] |
 | **primary_industry_source** | **String** | The source that supplied primary industry. | [optional] |
@@ -52,6 +53,7 @@ instance = PharmaObservatory::CompanyFirmographicsRow.new(
   status: null,
   hq_city: null,
   hq_city_source: null,
+  hq_subdivision: null,
   hq_country: null,
   hq_country_source: null,
   primary_industry: null,

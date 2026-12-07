@@ -4,16 +4,16 @@ All URIs are relative to *https://pharmaobservatory.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**rwd_registers_period_get**](RwdRegistersApi.md#rwd_registers_period_get) | **GET** /api/v1/rwd_registers/{id} | One real-world data register
-[**rwd_registers_period_list**](RwdRegistersApi.md#rwd_registers_period_list) | **GET** /api/v1/rwd_registers | List real-world data registers
-[**rwd_registers_period_rwd_coverage**](RwdRegistersApi.md#rwd_registers_period_rwd_coverage) | **GET** /api/v1/rwd_registers/{id}/rwd_coverage | HMA-EMA catalogue denominator chains
-[**rwd_registers_period_rwd_withheld_fields**](RwdRegistersApi.md#rwd_registers_period_rwd_withheld_fields) | **GET** /api/v1/rwd_registers/{id}/rwd_withheld_fields | HMA-EMA catalogue columns withheld from publication
+[**rwd_registers_get**](RwdRegistersApi.md#rwd_registers_get) | **GET** /api/v1/rwd_registers/{id} | One real-world data register
+[**rwd_registers_list**](RwdRegistersApi.md#rwd_registers_list) | **GET** /api/v1/rwd_registers | List real-world data registers
+[**rwd_registers_rwd_coverage**](RwdRegistersApi.md#rwd_registers_rwd_coverage) | **GET** /api/v1/rwd_registers/{id}/rwd_coverage | HMA-EMA catalogue denominator chains
+[**rwd_registers_rwd_withheld_fields**](RwdRegistersApi.md#rwd_registers_rwd_withheld_fields) | **GET** /api/v1/rwd_registers/{id}/rwd_withheld_fields | HMA-EMA catalogue columns withheld from publication
 
 
 
-## rwd_registers_period_get
+## rwd_registers_get
 
-> models::RwdRegistersRecord rwd_registers_period_get(id)
+> models::RwdRegistersRecord rwd_registers_get(id)
 One real-world data register
 
 ### Parameters
@@ -39,9 +39,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## rwd_registers_period_list
+## rwd_registers_list
 
-> models::RwdRegisterProvenanceResponse rwd_registers_period_list(cursor, limit, sort, group_by, measure)
+> models::RwdRegisterProvenanceResponse rwd_registers_list(cursor, limit, sort, group_by, measure)
 List real-world data registers
 
 ### Parameters
@@ -71,9 +71,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## rwd_registers_period_rwd_coverage
+## rwd_registers_rwd_coverage
 
-> models::RwdCoverageResponse rwd_registers_period_rwd_coverage(id, cursor, limit, sort, group_by, measure)
+> models::RwdCoverageResponse rwd_registers_rwd_coverage(id, cursor, limit, sort, group_by, measure)
 HMA-EMA catalogue denominator chains
 
 ### Parameters
@@ -104,9 +104,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## rwd_registers_period_rwd_withheld_fields
+## rwd_registers_rwd_withheld_fields
 
-> models::RwdWithheldFieldsResponse rwd_registers_period_rwd_withheld_fields(id, cursor, limit, sort, group_by, measure)
+> models::RwdWithheldFieldsResponse rwd_registers_rwd_withheld_fields(id, cursor, limit, sort, group_by, measure)
 HMA-EMA catalogue columns withheld from publication
 
 ### Parameters

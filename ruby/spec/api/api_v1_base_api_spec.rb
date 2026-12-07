@@ -32,11 +32,11 @@ describe 'ApiV1BaseApi' do
     end
   end
 
-  # unit tests for api_v1_whoami_get
+  # unit tests for whoami
   # whoami
   # @param [Hash] opts the optional parameters
-  # @return [ApiV1WhoamiGet200Response]
-  describe 'api_v1_whoami_get test' do
+  # @return [Whoami200Response]
+  describe 'whoami test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end

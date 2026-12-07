@@ -4,12 +4,12 @@ All URIs are relative to *https://pharmaobservatory.com*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
-| [**api_v1_whoami_get**](ApiV1BaseApi.md#api_v1_whoami_get) | **GET** /api/v1/whoami | whoami |
+| [**whoami**](ApiV1BaseApi.md#whoami) | **GET** /api/v1/whoami | whoami |
 
 
-## api_v1_whoami_get
+## whoami
 
-> <ApiV1WhoamiGet200Response> api_v1_whoami_get
+> <Whoami200Response> whoami
 
 whoami
 
@@ -28,28 +28,28 @@ api_instance = PharmaObservatory::ApiV1BaseApi.new
 
 begin
   # whoami
-  result = api_instance.api_v1_whoami_get
+  result = api_instance.whoami
   p result
 rescue PharmaObservatory::ApiError => e
-  puts "Error when calling ApiV1BaseApi->api_v1_whoami_get: #{e}"
+  puts "Error when calling ApiV1BaseApi->whoami: #{e}"
 end
 ```
 
-#### Using the api_v1_whoami_get_with_http_info variant
+#### Using the whoami_with_http_info variant
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ApiV1WhoamiGet200Response>, Integer, Hash)> api_v1_whoami_get_with_http_info
+> <Array(<Whoami200Response>, Integer, Hash)> whoami_with_http_info
 
 ```ruby
 begin
   # whoami
-  data, status_code, headers = api_instance.api_v1_whoami_get_with_http_info
+  data, status_code, headers = api_instance.whoami_with_http_info
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <ApiV1WhoamiGet200Response>
+  p data # => <Whoami200Response>
 rescue PharmaObservatory::ApiError => e
-  puts "Error when calling ApiV1BaseApi->api_v1_whoami_get_with_http_info: #{e}"
+  puts "Error when calling ApiV1BaseApi->whoami_with_http_info: #{e}"
 end
 ```
 
@@ -59,7 +59,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**ApiV1WhoamiGet200Response**](ApiV1WhoamiGet200Response.md)
+[**Whoami200Response**](Whoami200Response.md)
 
 ### Authorization
 

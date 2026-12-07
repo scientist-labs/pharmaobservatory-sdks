@@ -11,9 +11,10 @@ Name | Type | Description | Notes
 **FoundedYear** | Pointer to **NullableInt32** | The earliest of the ROR and Wikidata founding years, else our provider profile, else the GLEIF entity creation year last (GLEIF dates re-registrations and reused shells wrongly). | [optional] 
 **FoundedYearSource** | Pointer to **NullableString** | The source that supplied founded year. | [optional] 
 **Status** | Pointer to **NullableString** | public when an organization record of the company carries an SEC filer id (not a Form D-only filer), else private. | [optional] 
-**HqCity** | Pointer to **NullableString** | Headquarters city: GLEIF, then SEC filing business address, then ROR, then Wikidata. | [optional] 
+**HqCity** | Pointer to **NullableString** | Headquarters city: ROR, then SEC filing business address, then GLEIF headquarters address, then Wikidata. City, region and country come from one source row. | [optional] 
 **HqCitySource** | Pointer to **NullableString** | The source that supplied hq city. | [optional] 
-**HqCountry** | Pointer to **NullableString** | Headquarters country: GLEIF, then ROR, then Wikidata. | [optional] 
+**HqSubdivision** | Pointer to **NullableString** | Headquarters state or province (the bare subdivision code, e.g. NC; not the supplier world region), from the same source row as hq_city. Null when that source carries no subdivision. | [optional] 
+**HqCountry** | Pointer to **NullableString** | Headquarters country, from the same source row as hq_city. | [optional] 
 **HqCountrySource** | Pointer to **NullableString** | The source that supplied hq country. | [optional] 
 **PrimaryIndustry** | Pointer to **NullableString** | Primary industry: SEC standard industrial classification description, then ROR organization type, then Wikidata industry. | [optional] 
 **PrimaryIndustrySource** | Pointer to **NullableString** | The source that supplied primary industry. | [optional] 
@@ -371,6 +372,41 @@ HasHqCitySource returns a boolean if a field has been set.
 `func (o *CompanyFirmographicsRow) UnsetHqCitySource()`
 
 UnsetHqCitySource ensures that no value is present for HqCitySource, not even an explicit nil
+### GetHqSubdivision
+
+`func (o *CompanyFirmographicsRow) GetHqSubdivision() string`
+
+GetHqSubdivision returns the HqSubdivision field if non-nil, zero value otherwise.
+
+### GetHqSubdivisionOk
+
+`func (o *CompanyFirmographicsRow) GetHqSubdivisionOk() (*string, bool)`
+
+GetHqSubdivisionOk returns a tuple with the HqSubdivision field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHqSubdivision
+
+`func (o *CompanyFirmographicsRow) SetHqSubdivision(v string)`
+
+SetHqSubdivision sets HqSubdivision field to given value.
+
+### HasHqSubdivision
+
+`func (o *CompanyFirmographicsRow) HasHqSubdivision() bool`
+
+HasHqSubdivision returns a boolean if a field has been set.
+
+### SetHqSubdivisionNil
+
+`func (o *CompanyFirmographicsRow) SetHqSubdivisionNil(b bool)`
+
+ SetHqSubdivisionNil sets the value for HqSubdivision to be an explicit nil
+
+### UnsetHqSubdivision
+`func (o *CompanyFirmographicsRow) UnsetHqSubdivision()`
+
+UnsetHqSubdivision ensures that no value is present for HqSubdivision, not even an explicit nil
 ### GetHqCountry
 
 `func (o *CompanyFirmographicsRow) GetHqCountry() string`

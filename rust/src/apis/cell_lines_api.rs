@@ -15,20 +15,20 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`cell_lines_period_get`]
+/// struct for typed errors of method [`cell_lines_get`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum CellLinesPeriodGetError {
+pub enum CellLinesGetError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     Status404(models::QueryError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`cell_lines_period_list`]
+/// struct for typed errors of method [`cell_lines_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum CellLinesPeriodListError {
+pub enum CellLinesListError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -38,7 +38,7 @@ pub enum CellLinesPeriodListError {
 }
 
 
-pub async fn cell_lines_period_get(configuration: &configuration::Configuration, id: &str) -> Result<models::CellLinesRecord, Error<CellLinesPeriodGetError>> {
+pub async fn cell_lines_get(configuration: &configuration::Configuration, id: &str) -> Result<models::CellLinesRecord, Error<CellLinesGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
 
@@ -72,12 +72,12 @@ pub async fn cell_lines_period_get(configuration: &configuration::Configuration,
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<CellLinesPeriodGetError> = serde_json::from_str(&content).ok();
+        let entity: Option<CellLinesGetError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn cell_lines_period_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CellLinesResponse, Error<CellLinesPeriodListError>> {
+pub async fn cell_lines_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CellLinesResponse, Error<CellLinesListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_cursor = cursor;
     let p_limit = limit;
@@ -130,7 +130,7 @@ pub async fn cell_lines_period_list(configuration: &configuration::Configuration
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<CellLinesPeriodListError> = serde_json::from_str(&content).ok();
+        let entity: Option<CellLinesListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

@@ -10,7 +10,7 @@ servers:
 paths:
   /api/v1/biomarkers:
     get:
-      operationId: biomarkers.list
+      operationId: biomarkers_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -113,7 +113,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}:
     get:
-      operationId: biomarkers.get
+      operationId: biomarkers_get
       parameters:
       - example: ESR1
         explode: false
@@ -161,7 +161,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}/biomarker_allele_frequencies:
     get:
-      operationId: biomarkers.biomarker_allele_frequencies
+      operationId: biomarkers_biomarker_allele_frequencies
       parameters:
       - example: ESR1
         explode: false
@@ -273,7 +273,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}/biomarker_assay_evidence:
     get:
-      operationId: biomarkers.biomarker_assay_evidence
+      operationId: biomarkers_biomarker_assay_evidence
       parameters:
       - example: ESR1
         explode: false
@@ -384,7 +384,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}/biomarker_assay_providers:
     get:
-      operationId: biomarkers.biomarker_assay_providers
+      operationId: biomarkers_biomarker_assay_providers
       parameters:
       - example: ESR1
         explode: false
@@ -495,7 +495,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}/biomarker_assay_whitespace:
     get:
-      operationId: biomarkers.biomarker_assay_whitespace
+      operationId: biomarkers_biomarker_assay_whitespace
       parameters:
       - example: ESR1
         explode: false
@@ -607,7 +607,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}/biomarker_bqp_assertions:
     get:
-      operationId: biomarkers.biomarker_bqp_assertions
+      operationId: biomarkers_biomarker_bqp_assertions
       parameters:
       - example: ESR1
         explode: false
@@ -718,7 +718,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}/biomarker_cdx_assertions:
     get:
-      operationId: biomarkers.biomarker_cdx_assertions
+      operationId: biomarkers_biomarker_cdx_assertions
       parameters:
       - example: ESR1
         explode: false
@@ -829,7 +829,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}/biomarker_evidence:
     get:
-      operationId: biomarkers.biomarker_evidence
+      operationId: biomarkers_biomarker_evidence
       parameters:
       - example: ESR1
         explode: false
@@ -940,7 +940,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}/biomarker_evidence_by_year:
     get:
-      operationId: biomarkers.biomarker_evidence_by_year
+      operationId: biomarkers_biomarker_evidence_by_year
       parameters:
       - example: ESR1
         explode: false
@@ -1052,7 +1052,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}/biomarker_literature:
     get:
-      operationId: biomarkers.biomarker_literature
+      operationId: biomarkers_biomarker_literature
       parameters:
       - example: ESR1
         explode: false
@@ -1163,7 +1163,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}/biomarker_literature_all:
     get:
-      operationId: biomarkers.biomarker_literature_all
+      operationId: biomarkers_biomarker_literature_all
       parameters:
       - example: ESR1
         explode: false
@@ -1274,7 +1274,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}/biomarker_literature_orgs:
     get:
-      operationId: biomarkers.biomarker_literature_orgs
+      operationId: biomarkers_biomarker_literature_orgs
       parameters:
       - example: ESR1
         explode: false
@@ -1385,7 +1385,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}/biomarker_literature_people:
     get:
-      operationId: biomarkers.biomarker_literature_people
+      operationId: biomarkers_biomarker_literature_people
       parameters:
       - example: ESR1
         explode: false
@@ -1496,7 +1496,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}/biomarker_publishing_companies:
     get:
-      operationId: biomarkers.biomarker_publishing_companies
+      operationId: biomarkers_biomarker_publishing_companies
       parameters:
       - example: ESR1
         explode: false
@@ -1607,7 +1607,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}/biomarker_relations:
     get:
-      operationId: biomarkers.biomarker_relations
+      operationId: biomarkers_biomarker_relations
       parameters:
       - example: ESR1
         explode: false
@@ -1718,7 +1718,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}/biomarker_sample_coverage:
     get:
-      operationId: biomarkers.biomarker_sample_coverage
+      operationId: biomarkers_biomarker_sample_coverage
       parameters:
       - example: ESR1
         explode: false
@@ -1829,7 +1829,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}/biomarker_sample_prevalence:
     get:
-      operationId: biomarkers.biomarker_sample_prevalence
+      operationId: biomarkers_biomarker_sample_prevalence
       parameters:
       - example: ESR1
         explode: false
@@ -1940,7 +1940,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}/biomarker_traversal_status:
     get:
-      operationId: biomarkers.biomarker_traversal_status
+      operationId: biomarkers_biomarker_traversal_status
       parameters:
       - example: ESR1
         explode: false
@@ -2051,7 +2051,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}/biomarker_validation:
     get:
-      operationId: biomarkers.biomarker_validation
+      operationId: biomarkers_biomarker_validation
       parameters:
       - example: ESR1
         explode: false
@@ -2162,7 +2162,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}/biomarker_variant_mentions:
     get:
-      operationId: biomarkers.biomarker_variant_mentions
+      operationId: biomarkers_biomarker_variant_mentions
       parameters:
       - example: ESR1
         explode: false
@@ -2273,7 +2273,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}/provider_biomarker_capability:
     get:
-      operationId: biomarkers.provider_biomarker_capability
+      operationId: biomarkers_provider_biomarker_capability
       parameters:
       - example: ESR1
         explode: false
@@ -2384,7 +2384,7 @@ paths:
       - biomarkers
   /api/v1/biomarkers/{id}/provider_biomarker_capability_summary:
     get:
-      operationId: biomarkers.provider_biomarker_capability_summary
+      operationId: biomarkers_provider_biomarker_capability_summary
       parameters:
       - example: ESR1
         explode: false
@@ -2496,7 +2496,7 @@ paths:
       - biomarkers
   /api/v1/cell_lines:
     get:
-      operationId: cell_lines.list
+      operationId: cell_lines_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -2599,7 +2599,7 @@ paths:
       - cell_lines
   /api/v1/cell_lines/{id}:
     get:
-      operationId: cell_lines.get
+      operationId: cell_lines_get
       parameters:
       - example: SCI-CONF
         explode: false
@@ -2647,7 +2647,7 @@ paths:
       - cell_lines
   /api/v1/changes:
     get:
-      operationId: changes.list
+      operationId: changes_list
       parameters:
       - example: eyJ2IjoyLCJvIjoiMjAyNi0wNS0wNFQwMDowMDowMC4wMDAwMDBaIiwiaSI6MH0
         explode: true
@@ -2708,7 +2708,7 @@ paths:
       - subscriptions
   /api/v1/companies:
     get:
-      operationId: companies.list
+      operationId: companies_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -2811,7 +2811,7 @@ paths:
       - companies
   /api/v1/companies/{id}:
     get:
-      operationId: companies.get
+      operationId: companies_get
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -2859,7 +2859,7 @@ paths:
       - companies
   /api/v1/companies/{id}/animal_welfare_assurances:
     get:
-      operationId: companies.animal_welfare_assurances
+      operationId: companies_animal_welfare_assurances
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -2981,7 +2981,7 @@ paths:
       - companies
   /api/v1/companies/{id}/biomarker_bqp_assertions:
     get:
-      operationId: companies.biomarker_bqp_assertions
+      operationId: companies_biomarker_bqp_assertions
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -3103,7 +3103,7 @@ paths:
       - companies
   /api/v1/companies/{id}/biomarker_cdx_assertions:
     get:
-      operationId: companies.biomarker_cdx_assertions
+      operationId: companies_biomarker_cdx_assertions
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -3225,7 +3225,7 @@ paths:
       - companies
   /api/v1/companies/{id}/biomarker_publishing_companies:
     get:
-      operationId: companies.biomarker_publishing_companies
+      operationId: companies_biomarker_publishing_companies
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -3347,7 +3347,7 @@ paths:
       - companies
   /api/v1/companies/{id}/biomarker_validation:
     get:
-      operationId: companies.biomarker_validation
+      operationId: companies_biomarker_validation
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -3469,7 +3469,7 @@ paths:
       - companies
   /api/v1/companies/{id}/catalysts:
     get:
-      operationId: companies.catalysts
+      operationId: companies_catalysts
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -3593,7 +3593,7 @@ paths:
       - companies
   /api/v1/companies/{id}/clia_certificates:
     get:
-      operationId: companies.clia_certificates
+      operationId: companies_clia_certificates
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -3715,7 +3715,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_asset_collisions:
     get:
-      operationId: companies.company_asset_collisions
+      operationId: companies_company_asset_collisions
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -3838,7 +3838,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_assets:
     get:
-      operationId: companies.company_assets
+      operationId: companies_company_assets
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -3960,7 +3960,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_biomarker_capability:
     get:
-      operationId: companies.company_biomarker_capability
+      operationId: companies_company_biomarker_capability
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -4082,7 +4082,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_collaborators:
     get:
-      operationId: companies.company_collaborators
+      operationId: companies_company_collaborators
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -4205,7 +4205,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_competitor_activity:
     get:
-      operationId: companies.company_competitor_activity
+      operationId: companies_company_competitor_activity
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -4328,7 +4328,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_competitors:
     get:
-      operationId: companies.company_competitors
+      operationId: companies_company_competitors
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -4452,7 +4452,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_cosponsors:
     get:
-      operationId: companies.company_cosponsors
+      operationId: companies_company_cosponsors
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -4575,7 +4575,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_financials:
     get:
-      operationId: companies.company_financials
+      operationId: companies_company_financials
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -4697,7 +4697,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_firmographics:
     get:
-      operationId: companies.company_firmographics
+      operationId: companies_company_firmographics
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -4819,7 +4819,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_funding_events:
     get:
-      operationId: companies.company_funding_events
+      operationId: companies_company_funding_events
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -4941,7 +4941,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_funding_summary:
     get:
-      operationId: companies.company_funding_summary
+      operationId: companies_company_funding_summary
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -5063,7 +5063,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_market_collisions:
     get:
-      operationId: companies.company_market_collisions
+      operationId: companies_company_market_collisions
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -5187,7 +5187,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_members:
     get:
-      operationId: companies.company_members
+      operationId: companies_company_members
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -5309,7 +5309,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_peer_profile:
     get:
-      operationId: companies.company_peer_profile
+      operationId: companies_company_peer_profile
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -5431,7 +5431,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_peers:
     get:
-      operationId: companies.company_peers
+      operationId: companies_company_peers
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -5553,7 +5553,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_programs:
     get:
-      operationId: companies.company_programs
+      operationId: companies_company_programs
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -5675,7 +5675,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_rare_disease_declarations:
     get:
-      operationId: companies.company_rare_disease_declarations
+      operationId: companies_company_rare_disease_declarations
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -5797,7 +5797,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_targets:
     get:
-      operationId: companies.company_targets
+      operationId: companies_company_targets
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -5919,7 +5919,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_timeline:
     get:
-      operationId: companies.company_timeline
+      operationId: companies_company_timeline
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -6041,7 +6041,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_trial_geography:
     get:
-      operationId: companies.company_trial_geography
+      operationId: companies_company_trial_geography
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -6163,7 +6163,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_trial_sites:
     get:
-      operationId: companies.company_trial_sites
+      operationId: companies_company_trial_sites
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -6285,7 +6285,7 @@ paths:
       - companies
   /api/v1/companies/{id}/company_us_patents:
     get:
-      operationId: companies.company_us_patents
+      operationId: companies_company_us_patents
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -6407,7 +6407,7 @@ paths:
       - companies
   /api/v1/companies/{id}/cro_footprint:
     get:
-      operationId: companies.cro_footprint
+      operationId: companies_cro_footprint
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -6529,7 +6529,7 @@ paths:
       - companies
   /api/v1/companies/{id}/cro_trials:
     get:
-      operationId: companies.cro_trials
+      operationId: companies_cro_trials
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -6651,7 +6651,7 @@ paths:
       - companies
   /api/v1/companies/{id}/debarments:
     get:
-      operationId: companies.debarments
+      operationId: companies_debarments
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -6773,7 +6773,7 @@ paths:
       - companies
   /api/v1/companies/{id}/drug_patent_cliff:
     get:
-      operationId: companies.drug_patent_cliff
+      operationId: companies_drug_patent_cliff
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -6895,7 +6895,7 @@ paths:
       - companies
   /api/v1/companies/{id}/enforcement_events:
     get:
-      operationId: companies.enforcement_events
+      operationId: companies_enforcement_events
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -7017,7 +7017,7 @@ paths:
       - companies
   /api/v1/companies/{id}/gxp_facilities:
     get:
-      operationId: companies.gxp_facilities
+      operationId: companies_gxp_facilities
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -7139,7 +7139,7 @@ paths:
       - companies
   /api/v1/companies/{id}/import_refusals:
     get:
-      operationId: companies.import_refusals
+      operationId: companies_import_refusals
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -7261,7 +7261,7 @@ paths:
       - companies
   /api/v1/companies/{id}/inspection_findings:
     get:
-      operationId: companies.inspection_findings
+      operationId: companies_inspection_findings
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -7383,7 +7383,7 @@ paths:
       - companies
   /api/v1/companies/{id}/inspections:
     get:
-      operationId: companies.inspections
+      operationId: companies_inspections
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -7504,7 +7504,7 @@ paths:
       - companies
   /api/v1/companies/{id}/institutional_holdings:
     get:
-      operationId: companies.institutional_holdings
+      operationId: companies_institutional_holdings
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -7626,7 +7626,7 @@ paths:
       - companies
   /api/v1/companies/{id}/institutional_quarter_totals:
     get:
-      operationId: companies.institutional_quarter_totals
+      operationId: companies_institutional_quarter_totals
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -7748,7 +7748,7 @@ paths:
       - companies
   /api/v1/companies/{id}/investment_graph_edges:
     get:
-      operationId: companies.investment_graph_edges
+      operationId: companies_investment_graph_edges
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -7870,7 +7870,7 @@ paths:
       - companies
   /api/v1/companies/{id}/investment_graph_node_edges:
     get:
-      operationId: companies.investment_graph_node_edges
+      operationId: companies_investment_graph_node_edges
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -7993,7 +7993,7 @@ paths:
       - companies
   /api/v1/companies/{id}/investment_graph_nodes:
     get:
-      operationId: companies.investment_graph_nodes
+      operationId: companies_investment_graph_nodes
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -8115,7 +8115,7 @@ paths:
       - companies
   /api/v1/companies/{id}/investor_portfolio:
     get:
-      operationId: companies.investor_portfolio
+      operationId: companies_investor_portfolio
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -8239,7 +8239,7 @@ paths:
       - companies
   /api/v1/companies/{id}/legal_entities:
     get:
-      operationId: companies.legal_entities
+      operationId: companies_legal_entities
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -8361,7 +8361,7 @@ paths:
       - companies
   /api/v1/companies/{id}/legal_entity_sec_filings:
     get:
-      operationId: companies.legal_entity_sec_filings
+      operationId: companies_legal_entity_sec_filings
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -8483,7 +8483,7 @@ paths:
       - companies
   /api/v1/companies/{id}/org_disclosure_trend:
     get:
-      operationId: companies.org_disclosure_trend
+      operationId: companies_org_disclosure_trend
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -8605,7 +8605,7 @@ paths:
       - companies
   /api/v1/companies/{id}/org_disclosures:
     get:
-      operationId: companies.org_disclosures
+      operationId: companies_org_disclosures
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -8727,7 +8727,7 @@ paths:
       - companies
   /api/v1/companies/{id}/org_relationships:
     get:
-      operationId: companies.org_relationships
+      operationId: companies_org_relationships
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -8849,7 +8849,7 @@ paths:
       - companies
   /api/v1/companies/{id}/ownership_observations:
     get:
-      operationId: companies.ownership_observations
+      operationId: companies_ownership_observations
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -8972,7 +8972,7 @@ paths:
       - companies
   /api/v1/companies/{id}/ownership_percentages:
     get:
-      operationId: companies.ownership_percentages
+      operationId: companies_ownership_percentages
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -9095,7 +9095,7 @@ paths:
       - companies
   /api/v1/companies/{id}/ownership_positions:
     get:
-      operationId: companies.ownership_positions
+      operationId: companies_ownership_positions
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -9218,7 +9218,7 @@ paths:
       - companies
   /api/v1/companies/{id}/ownership_source_coverage:
     get:
-      operationId: companies.ownership_source_coverage
+      operationId: companies_ownership_source_coverage
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -9340,7 +9340,7 @@ paths:
       - companies
   /api/v1/companies/{id}/pdufa_dates:
     get:
-      operationId: companies.pdufa_dates
+      operationId: companies_pdufa_dates
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -9462,7 +9462,7 @@ paths:
       - companies
   /api/v1/companies/{id}/program_licensing_candidates:
     get:
-      operationId: companies.program_licensing_candidates
+      operationId: companies_program_licensing_candidates
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -9585,7 +9585,7 @@ paths:
       - companies
   /api/v1/companies/{id}/recalls:
     get:
-      operationId: companies.recalls
+      operationId: companies_recalls
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -9706,7 +9706,7 @@ paths:
       - companies
   /api/v1/companies/{id}/sbti_crosscheck:
     get:
-      operationId: companies.sbti_crosscheck
+      operationId: companies_sbti_crosscheck
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -9828,7 +9828,7 @@ paths:
       - companies
   /api/v1/companies/{id}/sec_pdufa_dates:
     get:
-      operationId: companies.sec_pdufa_dates
+      operationId: companies_sec_pdufa_dates
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -9950,7 +9950,7 @@ paths:
       - companies
   /api/v1/companies/{id}/sponsor_delivery:
     get:
-      operationId: companies.sponsor_delivery
+      operationId: companies_sponsor_delivery
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -10072,7 +10072,7 @@ paths:
       - companies
   /api/v1/companies/{id}/sponsor_patent_mentions:
     get:
-      operationId: companies.sponsor_patent_mentions
+      operationId: companies_sponsor_patent_mentions
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -10194,7 +10194,7 @@ paths:
       - companies
   /api/v1/companies/{id}/sponsor_publications:
     get:
-      operationId: companies.sponsor_publications
+      operationId: companies_sponsor_publications
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -10316,7 +10316,7 @@ paths:
       - companies
   /api/v1/companies/{id}/sponsor_recruitment_by_phase:
     get:
-      operationId: companies.sponsor_recruitment_by_phase
+      operationId: companies_sponsor_recruitment_by_phase
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -10438,7 +10438,7 @@ paths:
       - companies
   /api/v1/companies/{id}/sponsor_recruitment_duration:
     get:
-      operationId: companies.sponsor_recruitment_duration
+      operationId: companies_sponsor_recruitment_duration
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -10560,7 +10560,7 @@ paths:
       - companies
   /api/v1/companies/{id}/sponsor_trial_conditions:
     get:
-      operationId: companies.sponsor_trial_conditions
+      operationId: companies_sponsor_trial_conditions
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -10682,7 +10682,7 @@ paths:
       - companies
   /api/v1/companies/{id}/sponsor_trial_drugs:
     get:
-      operationId: companies.sponsor_trial_drugs
+      operationId: companies_sponsor_trial_drugs
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -10804,7 +10804,7 @@ paths:
       - companies
   /api/v1/companies/{id}/sponsor_trial_start_forecast:
     get:
-      operationId: companies.sponsor_trial_start_forecast
+      operationId: companies_sponsor_trial_start_forecast
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -10926,7 +10926,7 @@ paths:
       - companies
   /api/v1/companies/{id}/sponsor_trials:
     get:
-      operationId: companies.sponsor_trials
+      operationId: companies_sponsor_trials
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -11048,7 +11048,7 @@ paths:
       - companies
   /api/v1/companies/{id}/supplier_capability_esg:
     get:
-      operationId: companies.supplier_capability_esg
+      operationId: companies_supplier_capability_esg
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -11170,7 +11170,7 @@ paths:
       - companies
   /api/v1/companies/{id}/unmatched_product_revenue:
     get:
-      operationId: companies.unmatched_product_revenue
+      operationId: companies_unmatched_product_revenue
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -11292,7 +11292,7 @@ paths:
       - companies
   /api/v1/companies/{id}/untitled_letters:
     get:
-      operationId: companies.untitled_letters
+      operationId: companies_untitled_letters
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -11414,7 +11414,7 @@ paths:
       - companies
   /api/v1/companies/{id}/warning_letters:
     get:
-      operationId: companies.warning_letters
+      operationId: companies_warning_letters
       parameters:
       - example: company:c0185cf6c39a2536ad436cf6255494c0
         explode: false
@@ -11536,7 +11536,7 @@ paths:
       - companies
   /api/v1/conditions:
     get:
-      operationId: conditions.list
+      operationId: conditions_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -11639,7 +11639,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}:
     get:
-      operationId: conditions.get
+      operationId: conditions_get
       parameters:
       - example: D001523
         explode: false
@@ -11687,7 +11687,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/company_programs:
     get:
-      operationId: conditions.company_programs
+      operationId: conditions_company_programs
       parameters:
       - example: D001523
         explode: false
@@ -11798,7 +11798,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/condition_adverse_events:
     get:
-      operationId: conditions.condition_adverse_events
+      operationId: conditions_condition_adverse_events
       parameters:
       - example: D001523
         explode: false
@@ -11909,7 +11909,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/condition_burden:
     get:
-      operationId: conditions.condition_burden
+      operationId: conditions_condition_burden
       parameters:
       - example: D001523
         explode: false
@@ -12020,7 +12020,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/condition_delivery:
     get:
-      operationId: conditions.condition_delivery
+      operationId: conditions_condition_delivery
       parameters:
       - example: D001523
         explode: false
@@ -12130,7 +12130,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/condition_drugs:
     get:
-      operationId: conditions.condition_drugs
+      operationId: conditions_condition_drugs
       parameters:
       - example: D001523
         explode: false
@@ -12241,7 +12241,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/condition_investigator_organizations:
     get:
-      operationId: conditions.condition_investigator_organizations
+      operationId: conditions_condition_investigator_organizations
       parameters:
       - example: D001523
         explode: false
@@ -12353,7 +12353,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/condition_literature:
     get:
-      operationId: conditions.condition_literature
+      operationId: conditions_condition_literature
       parameters:
       - example: D001523
         explode: false
@@ -12464,7 +12464,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/condition_literature_orgs:
     get:
-      operationId: conditions.condition_literature_orgs
+      operationId: conditions_condition_literature_orgs
       parameters:
       - example: D001523
         explode: false
@@ -12575,7 +12575,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/condition_literature_people:
     get:
-      operationId: conditions.condition_literature_people
+      operationId: conditions_condition_literature_people
       parameters:
       - example: D001523
         explode: false
@@ -12686,7 +12686,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/condition_prevalence:
     get:
-      operationId: conditions.condition_prevalence
+      operationId: conditions_condition_prevalence
       parameters:
       - example: D001523
         explode: false
@@ -12797,7 +12797,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/condition_publications:
     get:
-      operationId: conditions.condition_publications
+      operationId: conditions_condition_publications
       parameters:
       - example: D001523
         explode: false
@@ -12908,7 +12908,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/condition_recruitment_by_phase:
     get:
-      operationId: conditions.condition_recruitment_by_phase
+      operationId: conditions_condition_recruitment_by_phase
       parameters:
       - example: D001523
         explode: false
@@ -13019,7 +13019,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/condition_recruitment_duration:
     get:
-      operationId: conditions.condition_recruitment_duration
+      operationId: conditions_condition_recruitment_duration
       parameters:
       - example: D001523
         explode: false
@@ -13130,7 +13130,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/condition_site_coverage:
     get:
-      operationId: conditions.condition_site_coverage
+      operationId: conditions_condition_site_coverage
       parameters:
       - example: D001523
         explode: false
@@ -13241,7 +13241,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/condition_site_years:
     get:
-      operationId: conditions.condition_site_years
+      operationId: conditions_condition_site_years
       parameters:
       - example: D001523
         explode: false
@@ -13352,7 +13352,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/condition_sites:
     get:
-      operationId: conditions.condition_sites
+      operationId: conditions_condition_sites
       parameters:
       - example: D001523
         explode: false
@@ -13463,7 +13463,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/condition_trial_start_forecast:
     get:
-      operationId: conditions.condition_trial_start_forecast
+      operationId: conditions_condition_trial_start_forecast
       parameters:
       - example: D001523
         explode: false
@@ -13574,7 +13574,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/condition_trials:
     get:
-      operationId: conditions.condition_trials
+      operationId: conditions_condition_trials
       parameters:
       - example: D001523
         explode: false
@@ -13685,7 +13685,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/investigator_conditions:
     get:
-      operationId: conditions.investigator_conditions
+      operationId: conditions_investigator_conditions
       parameters:
       - example: D001523
         explode: false
@@ -13796,7 +13796,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/patient_organisation:
     get:
-      operationId: conditions.patient_organisation
+      operationId: conditions_patient_organisation
       parameters:
       - example: D001523
         explode: false
@@ -13907,7 +13907,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/pdufa_dates:
     get:
-      operationId: conditions.pdufa_dates
+      operationId: conditions_pdufa_dates
       parameters:
       - example: D001523
         explode: false
@@ -14018,7 +14018,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/program_licensing_candidates:
     get:
-      operationId: conditions.program_licensing_candidates
+      operationId: conditions_program_licensing_candidates
       parameters:
       - example: D001523
         explode: false
@@ -14130,7 +14130,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/programs:
     get:
-      operationId: conditions.programs
+      operationId: conditions_programs
       parameters:
       - example: D001523
         explode: false
@@ -14241,7 +14241,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/rwd_source_conditions:
     get:
-      operationId: conditions.rwd_source_conditions
+      operationId: conditions_rwd_source_conditions
       parameters:
       - example: D001523
         explode: false
@@ -14353,7 +14353,7 @@ paths:
       - conditions
   /api/v1/conditions/{id}/rwd_study_conditions:
     get:
-      operationId: conditions.rwd_study_conditions
+      operationId: conditions_rwd_study_conditions
       parameters:
       - example: D001523
         explode: false
@@ -14464,7 +14464,7 @@ paths:
       - conditions
   /api/v1/datasets:
     get:
-      operationId: datasets.list
+      operationId: datasets_list
       responses:
         "200":
           content:
@@ -14496,7 +14496,7 @@ paths:
       - datasets
   /api/v1/datasets/{name}:
     get:
-      operationId: datasets.get
+      operationId: datasets_get
       parameters:
       - example: sponsor_trials
         explode: false
@@ -14542,7 +14542,7 @@ paths:
       - datasets
   /api/v1/drugs:
     get:
-      operationId: drugs.list
+      operationId: drugs_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -14644,7 +14644,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}:
     get:
-      operationId: drugs.get
+      operationId: drugs_get
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -14692,7 +14692,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/brand_companies:
     get:
-      operationId: drugs.brand_companies
+      operationId: drugs_brand_companies
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -14803,7 +14803,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/brand_revenue:
     get:
-      operationId: drugs.brand_revenue
+      operationId: drugs_brand_revenue
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -14914,7 +14914,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/catalysts:
     get:
-      operationId: drugs.catalysts
+      operationId: drugs_catalysts
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -15027,7 +15027,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/drug_approvals:
     get:
-      operationId: drugs.drug_approvals
+      operationId: drugs_drug_approvals
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -15138,7 +15138,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/drug_asp_codes:
     get:
-      operationId: drugs.drug_asp_codes
+      operationId: drugs_drug_asp_codes
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -15249,7 +15249,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/drug_brands:
     get:
-      operationId: drugs.drug_brands
+      operationId: drugs_drug_brands
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -15360,7 +15360,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/drug_combinations:
     get:
-      operationId: drugs.drug_combinations
+      operationId: drugs_drug_combinations
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -15471,7 +15471,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/drug_declared_patents:
     get:
-      operationId: drugs.drug_declared_patents
+      operationId: drugs_drug_declared_patents
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -15582,7 +15582,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/drug_investigators:
     get:
-      operationId: drugs.drug_investigators
+      operationId: drugs_drug_investigators
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -15693,7 +15693,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/drug_label_safety:
     get:
-      operationId: drugs.drug_label_safety
+      operationId: drugs_drug_label_safety
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -15804,7 +15804,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/drug_medicare_spend:
     get:
-      operationId: drugs.drug_medicare_spend
+      operationId: drugs_drug_medicare_spend
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -15915,7 +15915,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/drug_patent_cliff:
     get:
-      operationId: drugs.drug_patent_cliff
+      operationId: drugs_drug_patent_cliff
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -16026,7 +16026,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/drug_patent_mentions:
     get:
-      operationId: drugs.drug_patent_mentions
+      operationId: drugs_drug_patent_mentions
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -16137,7 +16137,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/drug_patent_owners:
     get:
-      operationId: drugs.drug_patent_owners
+      operationId: drugs_drug_patent_owners
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -16248,7 +16248,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/drug_pricing:
     get:
-      operationId: drugs.drug_pricing
+      operationId: drugs_drug_pricing
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -16359,7 +16359,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/drug_recalls:
     get:
-      operationId: drugs.drug_recalls
+      operationId: drugs_drug_recalls
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -16470,7 +16470,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/drug_regulatory:
     get:
-      operationId: drugs.drug_regulatory
+      operationId: drugs_drug_regulatory
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -16581,7 +16581,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/drug_sites:
     get:
-      operationId: drugs.drug_sites
+      operationId: drugs_drug_sites
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -16691,7 +16691,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/drug_targets:
     get:
-      operationId: drugs.drug_targets
+      operationId: drugs_drug_targets
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -16801,7 +16801,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/drug_trial_conditions:
     get:
-      operationId: drugs.drug_trial_conditions
+      operationId: drugs_drug_trial_conditions
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -16912,7 +16912,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/drug_trials:
     get:
-      operationId: drugs.drug_trials
+      operationId: drugs_drug_trials
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -17022,7 +17022,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/drug_variants:
     get:
-      operationId: drugs.drug_variants
+      operationId: drugs_drug_variants
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -17133,7 +17133,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/pdufa_dates:
     get:
-      operationId: drugs.pdufa_dates
+      operationId: drugs_pdufa_dates
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -17244,7 +17244,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/programs:
     get:
-      operationId: drugs.programs
+      operationId: drugs_programs
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -17355,7 +17355,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/sec_pdufa_dates:
     get:
-      operationId: drugs.sec_pdufa_dates
+      operationId: drugs_sec_pdufa_dates
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -17466,7 +17466,7 @@ paths:
       - drugs
   /api/v1/drugs/{id}/trial_drugs:
     get:
-      operationId: drugs.trial_drugs
+      operationId: drugs_trial_drugs
       parameters:
       - example: unii:53AXN4NNHX
         explode: false
@@ -17577,7 +17577,7 @@ paths:
       - drugs
   /api/v1/hospitals:
     get:
-      operationId: hospitals.list
+      operationId: hospitals_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -17680,7 +17680,7 @@ paths:
       - hospitals
   /api/v1/hospitals/{id}:
     get:
-      operationId: hospitals.get
+      operationId: hospitals_get
       parameters:
       - example: 12355
         explode: false
@@ -17728,7 +17728,7 @@ paths:
       - hospitals
   /api/v1/hospitals/{id}/hospital_beds_yearly:
     get:
-      operationId: hospitals.hospital_beds_yearly
+      operationId: hospitals_hospital_beds_yearly
       parameters:
       - example: 12355
         explode: false
@@ -17839,7 +17839,7 @@ paths:
       - hospitals
   /api/v1/hospitals/{id}/hospital_facility_changes:
     get:
-      operationId: hospitals.hospital_facility_changes
+      operationId: hospitals_hospital_facility_changes
       parameters:
       - example: 12355
         explode: false
@@ -17950,7 +17950,7 @@ paths:
       - hospitals
   /api/v1/hospitals/{id}/investigator_hospitals:
     get:
-      operationId: hospitals.investigator_hospitals
+      operationId: hospitals_investigator_hospitals
       parameters:
       - example: 12355
         explode: false
@@ -18061,7 +18061,7 @@ paths:
       - hospitals
   /api/v1/hospitals/{id}/site_hospitals:
     get:
-      operationId: hospitals.site_hospitals
+      operationId: hospitals_site_hospitals
       parameters:
       - example: 12355
         explode: false
@@ -18172,7 +18172,7 @@ paths:
       - hospitals
   /api/v1/investigators:
     get:
-      operationId: investigators.list
+      operationId: investigators_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -18275,7 +18275,7 @@ paths:
       - investigators
   /api/v1/investigators/{id}:
     get:
-      operationId: investigators.get
+      operationId: investigators_get
       parameters:
       - example: npi:9900000381
         explode: false
@@ -18323,7 +18323,7 @@ paths:
       - investigators
   /api/v1/investigators/{id}/biomarker_literature_people:
     get:
-      operationId: investigators.biomarker_literature_people
+      operationId: investigators_biomarker_literature_people
       parameters:
       - example: npi:9900000381
         explode: false
@@ -18434,7 +18434,7 @@ paths:
       - investigators
   /api/v1/investigators/{id}/condition_literature_people:
     get:
-      operationId: investigators.condition_literature_people
+      operationId: investigators_condition_literature_people
       parameters:
       - example: npi:9900000381
         explode: false
@@ -18545,7 +18545,7 @@ paths:
       - investigators
   /api/v1/investigators/{id}/drug_investigators:
     get:
-      operationId: investigators.drug_investigators
+      operationId: investigators_drug_investigators
       parameters:
       - example: npi:9900000381
         explode: false
@@ -18656,7 +18656,7 @@ paths:
       - investigators
   /api/v1/investigators/{id}/investigator_conditions:
     get:
-      operationId: investigators.investigator_conditions
+      operationId: investigators_investigator_conditions
       parameters:
       - example: npi:9900000381
         explode: false
@@ -18767,7 +18767,7 @@ paths:
       - investigators
   /api/v1/investigators/{id}/investigator_debarments:
     get:
-      operationId: investigators.investigator_debarments
+      operationId: investigators_investigator_debarments
       parameters:
       - example: npi:9900000381
         explode: false
@@ -18878,7 +18878,7 @@ paths:
       - investigators
   /api/v1/investigators/{id}/investigator_hospitals:
     get:
-      operationId: investigators.investigator_hospitals
+      operationId: investigators_investigator_hospitals
       parameters:
       - example: npi:9900000381
         explode: false
@@ -18989,7 +18989,7 @@ paths:
       - investigators
   /api/v1/investigators/{id}/investigator_inspections:
     get:
-      operationId: investigators.investigator_inspections
+      operationId: investigators_investigator_inspections
       parameters:
       - example: npi:9900000381
         explode: false
@@ -19101,7 +19101,7 @@ paths:
       - investigators
   /api/v1/investigators/{id}/investigator_publications:
     get:
-      operationId: investigators.investigator_publications
+      operationId: investigators_investigator_publications
       parameters:
       - example: npi:9900000381
         explode: false
@@ -19212,7 +19212,7 @@ paths:
       - investigators
   /api/v1/investigators/{id}/investigator_topics:
     get:
-      operationId: investigators.investigator_topics
+      operationId: investigators_investigator_topics
       parameters:
       - example: npi:9900000381
         explode: false
@@ -19323,7 +19323,7 @@ paths:
       - investigators
   /api/v1/investigators/{id}/investigator_trials:
     get:
-      operationId: investigators.investigator_trials
+      operationId: investigators_investigator_trials
       parameters:
       - example: npi:9900000381
         explode: false
@@ -19434,7 +19434,7 @@ paths:
       - investigators
   /api/v1/investigators/{id}/org_literature_people:
     get:
-      operationId: investigators.org_literature_people
+      operationId: investigators_org_literature_people
       parameters:
       - example: npi:9900000381
         explode: false
@@ -19545,7 +19545,7 @@ paths:
       - investigators
   /api/v1/investigators/{id}/rare_disease_investigators:
     get:
-      operationId: investigators.rare_disease_investigators
+      operationId: investigators_rare_disease_investigators
       parameters:
       - example: npi:9900000381
         explode: false
@@ -19656,7 +19656,7 @@ paths:
       - investigators
   /api/v1/investigators/{id}/rwd_us_network_projects:
     get:
-      operationId: investigators.rwd_us_network_projects
+      operationId: investigators_rwd_us_network_projects
       parameters:
       - example: npi:9900000381
         explode: false
@@ -19767,7 +19767,7 @@ paths:
       - investigators
   /api/v1/investigators/{id}/site_investigators:
     get:
-      operationId: investigators.site_investigators
+      operationId: investigators_site_investigators
       parameters:
       - example: npi:9900000381
         explode: false
@@ -19878,7 +19878,7 @@ paths:
       - investigators
   /api/v1/investigators/{id}/target_investigators:
     get:
-      operationId: investigators.target_investigators
+      operationId: investigators_target_investigators
       parameters:
       - example: npi:9900000381
         explode: false
@@ -19989,7 +19989,7 @@ paths:
       - investigators
   /api/v1/investigators/{id}/target_literature_people:
     get:
-      operationId: investigators.target_literature_people
+      operationId: investigators_target_literature_people
       parameters:
       - example: npi:9900000381
         explode: false
@@ -20100,7 +20100,7 @@ paths:
       - investigators
   /api/v1/investigators/{id}/trial_kols:
     get:
-      operationId: investigators.trial_kols
+      operationId: investigators_trial_kols
       parameters:
       - example: npi:9900000381
         explode: false
@@ -20211,7 +20211,7 @@ paths:
       - investigators
   /api/v1/investors:
     get:
-      operationId: investors.list
+      operationId: investors_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -20314,7 +20314,7 @@ paths:
       - investors
   /api/v1/investors/{id}:
     get:
-      operationId: investors.get
+      operationId: investors_get
       parameters:
       - example: adv:283882
         explode: false
@@ -20362,7 +20362,7 @@ paths:
       - investors
   /api/v1/investors/{id}/institutional_holdings:
     get:
-      operationId: investors.institutional_holdings
+      operationId: investors_institutional_holdings
       parameters:
       - example: adv:283882
         explode: false
@@ -20473,7 +20473,7 @@ paths:
       - investors
   /api/v1/investors/{id}/investment_graph_edges:
     get:
-      operationId: investors.investment_graph_edges
+      operationId: investors_investment_graph_edges
       parameters:
       - example: adv:283882
         explode: false
@@ -20584,7 +20584,7 @@ paths:
       - investors
   /api/v1/investors/{id}/investment_graph_node_edges:
     get:
-      operationId: investors.investment_graph_node_edges
+      operationId: investors_investment_graph_node_edges
       parameters:
       - example: adv:283882
         explode: false
@@ -20696,7 +20696,7 @@ paths:
       - investors
   /api/v1/investors/{id}/investment_graph_nodes:
     get:
-      operationId: investors.investment_graph_nodes
+      operationId: investors_investment_graph_nodes
       parameters:
       - example: adv:283882
         explode: false
@@ -20807,7 +20807,7 @@ paths:
       - investors
   /api/v1/investors/{id}/investor_funds:
     get:
-      operationId: investors.investor_funds
+      operationId: investors_investor_funds
       parameters:
       - example: adv:283882
         explode: false
@@ -20918,7 +20918,7 @@ paths:
       - investors
   /api/v1/investors/{id}/investor_portfolio:
     get:
-      operationId: investors.investor_portfolio
+      operationId: investors_investor_portfolio
       parameters:
       - example: adv:283882
         explode: false
@@ -21031,7 +21031,7 @@ paths:
       - investors
   /api/v1/investors/{id}/investor_private_funds:
     get:
-      operationId: investors.investor_private_funds
+      operationId: investors_investor_private_funds
       parameters:
       - example: adv:283882
         explode: false
@@ -21142,7 +21142,7 @@ paths:
       - investors
   /api/v1/investors/{id}/managers:
     get:
-      operationId: investors.managers
+      operationId: investors_managers
       parameters:
       - example: adv:283882
         explode: false
@@ -21254,7 +21254,7 @@ paths:
       - investors
   /api/v1/investors/{id}/ownership_positions:
     get:
-      operationId: investors.ownership_positions
+      operationId: investors_ownership_positions
       parameters:
       - example: adv:283882
         explode: false
@@ -21366,7 +21366,7 @@ paths:
       - investors
   /api/v1/legal_entities:
     get:
-      operationId: legal_entities.list
+      operationId: legal_entities_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -21469,7 +21469,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}:
     get:
-      operationId: legal_entities.get
+      operationId: legal_entities_get
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -21517,7 +21517,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/animal_welfare_assurances:
     get:
-      operationId: legal_entities.animal_welfare_assurances
+      operationId: legal_entities_animal_welfare_assurances
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -21628,7 +21628,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/catalysts:
     get:
-      operationId: legal_entities.catalysts
+      operationId: legal_entities_catalysts
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -21741,7 +21741,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/clia_certificates:
     get:
-      operationId: legal_entities.clia_certificates
+      operationId: legal_entities_clia_certificates
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -21852,7 +21852,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/company_assets:
     get:
-      operationId: legal_entities.company_assets
+      operationId: legal_entities_company_assets
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -21963,7 +21963,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/company_biomarker_capability:
     get:
-      operationId: legal_entities.company_biomarker_capability
+      operationId: legal_entities_company_biomarker_capability
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -22074,7 +22074,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/company_financials:
     get:
-      operationId: legal_entities.company_financials
+      operationId: legal_entities_company_financials
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -22185,7 +22185,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/company_programs:
     get:
-      operationId: legal_entities.company_programs
+      operationId: legal_entities_company_programs
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -22296,7 +22296,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/company_rare_disease_declarations:
     get:
-      operationId: legal_entities.company_rare_disease_declarations
+      operationId: legal_entities_company_rare_disease_declarations
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -22407,7 +22407,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/debarments:
     get:
-      operationId: legal_entities.debarments
+      operationId: legal_entities_debarments
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -22518,7 +22518,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/drug_patent_cliff:
     get:
-      operationId: legal_entities.drug_patent_cliff
+      operationId: legal_entities_drug_patent_cliff
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -22629,7 +22629,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/enforcement_events:
     get:
-      operationId: legal_entities.enforcement_events
+      operationId: legal_entities_enforcement_events
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -22740,7 +22740,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/gxp_facilities:
     get:
-      operationId: legal_entities.gxp_facilities
+      operationId: legal_entities_gxp_facilities
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -22851,7 +22851,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/import_refusals:
     get:
-      operationId: legal_entities.import_refusals
+      operationId: legal_entities_import_refusals
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -22962,7 +22962,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/inspection_findings:
     get:
-      operationId: legal_entities.inspection_findings
+      operationId: legal_entities_inspection_findings
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -23073,7 +23073,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/inspections:
     get:
-      operationId: legal_entities.inspections
+      operationId: legal_entities_inspections
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -23183,7 +23183,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/institutional_holdings:
     get:
-      operationId: legal_entities.institutional_holdings
+      operationId: legal_entities_institutional_holdings
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -23294,7 +23294,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/institutional_quarter_totals:
     get:
-      operationId: legal_entities.institutional_quarter_totals
+      operationId: legal_entities_institutional_quarter_totals
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -23405,7 +23405,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/investment_graph_edges:
     get:
-      operationId: legal_entities.investment_graph_edges
+      operationId: legal_entities_investment_graph_edges
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -23516,7 +23516,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/investment_graph_node_edges:
     get:
-      operationId: legal_entities.investment_graph_node_edges
+      operationId: legal_entities_investment_graph_node_edges
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -23628,7 +23628,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/investment_graph_nodes:
     get:
-      operationId: legal_entities.investment_graph_nodes
+      operationId: legal_entities_investment_graph_nodes
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -23739,7 +23739,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/investor_portfolio:
     get:
-      operationId: legal_entities.investor_portfolio
+      operationId: legal_entities_investor_portfolio
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -23852,7 +23852,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/legal_entity_sec_filings:
     get:
-      operationId: legal_entities.legal_entity_sec_filings
+      operationId: legal_entities_legal_entity_sec_filings
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -23963,7 +23963,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/org_disclosure_trend:
     get:
-      operationId: legal_entities.org_disclosure_trend
+      operationId: legal_entities_org_disclosure_trend
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -24074,7 +24074,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/org_disclosures:
     get:
-      operationId: legal_entities.org_disclosures
+      operationId: legal_entities_org_disclosures
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -24185,7 +24185,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/org_literature:
     get:
-      operationId: legal_entities.org_literature
+      operationId: legal_entities_org_literature
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -24296,7 +24296,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/org_literature_people:
     get:
-      operationId: legal_entities.org_literature_people
+      operationId: legal_entities_org_literature_people
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -24407,7 +24407,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/org_relationships:
     get:
-      operationId: legal_entities.org_relationships
+      operationId: legal_entities_org_relationships
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -24518,7 +24518,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/ownership_observations:
     get:
-      operationId: legal_entities.ownership_observations
+      operationId: legal_entities_ownership_observations
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -24630,7 +24630,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/ownership_percentages:
     get:
-      operationId: legal_entities.ownership_percentages
+      operationId: legal_entities_ownership_percentages
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -24742,7 +24742,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/ownership_positions:
     get:
-      operationId: legal_entities.ownership_positions
+      operationId: legal_entities_ownership_positions
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -24854,7 +24854,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/ownership_source_coverage:
     get:
-      operationId: legal_entities.ownership_source_coverage
+      operationId: legal_entities_ownership_source_coverage
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -24965,7 +24965,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/pdufa_dates:
     get:
-      operationId: legal_entities.pdufa_dates
+      operationId: legal_entities_pdufa_dates
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -25076,7 +25076,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/program_licensing_candidates:
     get:
-      operationId: legal_entities.program_licensing_candidates
+      operationId: legal_entities_program_licensing_candidates
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -25188,7 +25188,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/recalls:
     get:
-      operationId: legal_entities.recalls
+      operationId: legal_entities_recalls
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -25298,7 +25298,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/sbti_crosscheck:
     get:
-      operationId: legal_entities.sbti_crosscheck
+      operationId: legal_entities_sbti_crosscheck
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -25409,7 +25409,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/sec_pdufa_dates:
     get:
-      operationId: legal_entities.sec_pdufa_dates
+      operationId: legal_entities_sec_pdufa_dates
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -25520,7 +25520,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/sponsor_delivery:
     get:
-      operationId: legal_entities.sponsor_delivery
+      operationId: legal_entities_sponsor_delivery
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -25631,7 +25631,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/sponsor_patent_mentions:
     get:
-      operationId: legal_entities.sponsor_patent_mentions
+      operationId: legal_entities_sponsor_patent_mentions
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -25742,7 +25742,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/sponsor_recruitment_by_phase:
     get:
-      operationId: legal_entities.sponsor_recruitment_by_phase
+      operationId: legal_entities_sponsor_recruitment_by_phase
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -25853,7 +25853,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/sponsor_recruitment_duration:
     get:
-      operationId: legal_entities.sponsor_recruitment_duration
+      operationId: legal_entities_sponsor_recruitment_duration
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -25964,7 +25964,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/sponsor_trial_conditions:
     get:
-      operationId: legal_entities.sponsor_trial_conditions
+      operationId: legal_entities_sponsor_trial_conditions
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -26075,7 +26075,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/sponsor_trial_drugs:
     get:
-      operationId: legal_entities.sponsor_trial_drugs
+      operationId: legal_entities_sponsor_trial_drugs
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -26186,7 +26186,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/sponsor_trial_start_forecast:
     get:
-      operationId: legal_entities.sponsor_trial_start_forecast
+      operationId: legal_entities_sponsor_trial_start_forecast
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -26297,7 +26297,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/sponsor_trials:
     get:
-      operationId: legal_entities.sponsor_trials
+      operationId: legal_entities_sponsor_trials
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -26408,7 +26408,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/supplier_capability_esg:
     get:
-      operationId: legal_entities.supplier_capability_esg
+      operationId: legal_entities_supplier_capability_esg
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -26519,7 +26519,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/unmatched_product_revenue:
     get:
-      operationId: legal_entities.unmatched_product_revenue
+      operationId: legal_entities_unmatched_product_revenue
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -26630,7 +26630,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/untitled_letters:
     get:
-      operationId: legal_entities.untitled_letters
+      operationId: legal_entities_untitled_letters
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -26741,7 +26741,7 @@ paths:
       - legal_entities
   /api/v1/legal_entities/{id}/warning_letters:
     get:
-      operationId: legal_entities.warning_letters
+      operationId: legal_entities_warning_letters
       parameters:
       - example: edgar:0001114448
         explode: false
@@ -26852,7 +26852,7 @@ paths:
       - legal_entities
   /api/v1/managers:
     get:
-      operationId: managers.list
+      operationId: managers_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -26955,7 +26955,7 @@ paths:
       - managers
   /api/v1/managers/{id}:
     get:
-      operationId: managers.get
+      operationId: managers_get
       parameters:
       - example: edgar_cik:0002900005
         explode: false
@@ -27003,7 +27003,7 @@ paths:
       - managers
   /api/v1/managers/{id}/institutional_holdings:
     get:
-      operationId: managers.institutional_holdings
+      operationId: managers_institutional_holdings
       parameters:
       - example: edgar_cik:0002900005
         explode: false
@@ -27114,7 +27114,7 @@ paths:
       - managers
   /api/v1/query:
     post:
-      operationId: query.run
+      operationId: query_run
       requestBody:
         content:
           application/json:
@@ -27158,7 +27158,7 @@ paths:
       - query
   /api/v1/rare_diseases:
     get:
-      operationId: rare_diseases.list
+      operationId: rare_diseases_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -27261,7 +27261,7 @@ paths:
       - rare_diseases
   /api/v1/rare_diseases/{id}:
     get:
-      operationId: rare_diseases.get
+      operationId: rare_diseases_get
       parameters:
       - example: 95708
         explode: false
@@ -27309,7 +27309,7 @@ paths:
       - rare_diseases
   /api/v1/rare_diseases/{id}/patient_organisation:
     get:
-      operationId: rare_diseases.patient_organisation
+      operationId: rare_diseases_patient_organisation
       parameters:
       - example: 95708
         explode: false
@@ -27420,7 +27420,7 @@ paths:
       - rare_diseases
   /api/v1/rare_diseases/{id}/rare_disease_families:
     get:
-      operationId: rare_diseases.rare_disease_families
+      operationId: rare_diseases_rare_disease_families
       parameters:
       - example: 95708
         explode: false
@@ -27531,7 +27531,7 @@ paths:
       - rare_diseases
   /api/v1/rare_diseases/{id}/rare_disease_family_members:
     get:
-      operationId: rare_diseases.rare_disease_family_members
+      operationId: rare_diseases_rare_disease_family_members
       parameters:
       - example: 95708
         explode: false
@@ -27642,7 +27642,7 @@ paths:
       - rare_diseases
   /api/v1/rare_diseases/{id}/rare_disease_family_organisations:
     get:
-      operationId: rare_diseases.rare_disease_family_organisations
+      operationId: rare_diseases_rare_disease_family_organisations
       parameters:
       - example: 95708
         explode: false
@@ -27753,7 +27753,7 @@ paths:
       - rare_diseases
   /api/v1/rare_diseases/{id}/rare_disease_genes:
     get:
-      operationId: rare_diseases.rare_disease_genes
+      operationId: rare_diseases_rare_disease_genes
       parameters:
       - example: 95708
         explode: false
@@ -27864,7 +27864,7 @@ paths:
       - rare_diseases
   /api/v1/rare_diseases/{id}/rare_disease_hierarchy:
     get:
-      operationId: rare_diseases.rare_disease_hierarchy
+      operationId: rare_diseases_rare_disease_hierarchy
       parameters:
       - example: 95708
         explode: false
@@ -27975,7 +27975,7 @@ paths:
       - rare_diseases
   /api/v1/rare_diseases/{id}/rare_disease_investigator_coverage:
     get:
-      operationId: rare_diseases.rare_disease_investigator_coverage
+      operationId: rare_diseases_rare_disease_investigator_coverage
       parameters:
       - example: 95708
         explode: false
@@ -28086,7 +28086,7 @@ paths:
       - rare_diseases
   /api/v1/rare_diseases/{id}/rare_disease_investigators:
     get:
-      operationId: rare_diseases.rare_disease_investigators
+      operationId: rare_diseases_rare_disease_investigators
       parameters:
       - example: 95708
         explode: false
@@ -28197,7 +28197,7 @@ paths:
       - rare_diseases
   /api/v1/rare_diseases/{id}/rare_disease_mappings:
     get:
-      operationId: rare_diseases.rare_disease_mappings
+      operationId: rare_diseases_rare_disease_mappings
       parameters:
       - example: 95708
         explode: false
@@ -28308,7 +28308,7 @@ paths:
       - rare_diseases
   /api/v1/rare_diseases/{id}/rare_disease_organizations:
     get:
-      operationId: rare_diseases.rare_disease_organizations
+      operationId: rare_diseases_rare_disease_organizations
       parameters:
       - example: 95708
         explode: false
@@ -28419,7 +28419,7 @@ paths:
       - rare_diseases
   /api/v1/rare_diseases/{id}/rare_disease_prevalence:
     get:
-      operationId: rare_diseases.rare_disease_prevalence
+      operationId: rare_diseases_rare_disease_prevalence
       parameters:
       - example: 95708
         explode: false
@@ -28530,7 +28530,7 @@ paths:
       - rare_diseases
   /api/v1/rare_diseases/{id}/rare_disease_rarity:
     get:
-      operationId: rare_diseases.rare_disease_rarity
+      operationId: rare_diseases_rare_disease_rarity
       parameters:
       - example: 95708
         explode: false
@@ -28641,7 +28641,7 @@ paths:
       - rare_diseases
   /api/v1/rare_diseases/{id}/rare_disease_rarity_evidence:
     get:
-      operationId: rare_diseases.rare_disease_rarity_evidence
+      operationId: rare_diseases_rare_disease_rarity_evidence
       parameters:
       - example: 95708
         explode: false
@@ -28752,7 +28752,7 @@ paths:
       - rare_diseases
   /api/v1/rare_diseases/{id}/rare_disease_replacements:
     get:
-      operationId: rare_diseases.rare_disease_replacements
+      operationId: rare_diseases_rare_disease_replacements
       parameters:
       - example: 95708
         explode: false
@@ -28863,7 +28863,7 @@ paths:
       - rare_diseases
   /api/v1/rare_diseases/{id}/rare_disease_site_coverage:
     get:
-      operationId: rare_diseases.rare_disease_site_coverage
+      operationId: rare_diseases_rare_disease_site_coverage
       parameters:
       - example: 95708
         explode: false
@@ -28974,7 +28974,7 @@ paths:
       - rare_diseases
   /api/v1/rare_diseases/{id}/rare_disease_sponsors:
     get:
-      operationId: rare_diseases.rare_disease_sponsors
+      operationId: rare_diseases_rare_disease_sponsors
       parameters:
       - example: 95708
         explode: false
@@ -29085,7 +29085,7 @@ paths:
       - rare_diseases
   /api/v1/rare_diseases/{id}/rare_disease_trial_coverage:
     get:
-      operationId: rare_diseases.rare_disease_trial_coverage
+      operationId: rare_diseases_rare_disease_trial_coverage
       parameters:
       - example: 95708
         explode: false
@@ -29196,7 +29196,7 @@ paths:
       - rare_diseases
   /api/v1/rare_diseases/{id}/rare_disease_trial_sites:
     get:
-      operationId: rare_diseases.rare_disease_trial_sites
+      operationId: rare_diseases_rare_disease_trial_sites
       parameters:
       - example: 95708
         explode: false
@@ -29307,7 +29307,7 @@ paths:
       - rare_diseases
   /api/v1/rare_diseases/{id}/rare_disease_trials:
     get:
-      operationId: rare_diseases.rare_disease_trials
+      operationId: rare_diseases_rare_disease_trials
       parameters:
       - example: 95708
         explode: false
@@ -29418,7 +29418,7 @@ paths:
       - rare_diseases
   /api/v1/results/{result_id}:
     get:
-      operationId: query.result
+      operationId: query_result
       parameters:
       - example: eyJvIjoyMDB9
         explode: true
@@ -29481,7 +29481,7 @@ paths:
       - query
   /api/v1/rwd_conductors:
     get:
-      operationId: rwd_conductors.list
+      operationId: rwd_conductors_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -29584,7 +29584,7 @@ paths:
       - rwd_conductors
   /api/v1/rwd_conductors/{id}:
     get:
-      operationId: rwd_conductors.get
+      operationId: rwd_conductors_get
       parameters:
       - example: seedmark-consulting
         explode: false
@@ -29632,7 +29632,7 @@ paths:
       - rwd_conductors
   /api/v1/rwd_conductors/{id}/provider_rwd_delivery:
     get:
-      operationId: rwd_conductors.provider_rwd_delivery
+      operationId: rwd_conductors_provider_rwd_delivery
       parameters:
       - example: seedmark-consulting
         explode: false
@@ -29744,7 +29744,7 @@ paths:
       - rwd_conductors
   /api/v1/rwd_conductors/{id}/provider_rwd_delivery_study:
     get:
-      operationId: rwd_conductors.provider_rwd_delivery_study
+      operationId: rwd_conductors_provider_rwd_delivery_study
       parameters:
       - example: seedmark-consulting
         explode: false
@@ -29857,7 +29857,7 @@ paths:
       - rwd_conductors
   /api/v1/rwd_conductors/{id}/rwd_conductor_delivery:
     get:
-      operationId: rwd_conductors.rwd_conductor_delivery
+      operationId: rwd_conductors_rwd_conductor_delivery
       parameters:
       - example: seedmark-consulting
         explode: false
@@ -29968,7 +29968,7 @@ paths:
       - rwd_conductors
   /api/v1/rwd_conductors/{id}/rwd_conductor_footprint:
     get:
-      operationId: rwd_conductors.rwd_conductor_footprint
+      operationId: rwd_conductors_rwd_conductor_footprint
       parameters:
       - example: seedmark-consulting
         explode: false
@@ -30079,7 +30079,7 @@ paths:
       - rwd_conductors
   /api/v1/rwd_conductors/{id}/rwd_conductor_studies:
     get:
-      operationId: rwd_conductors.rwd_conductor_studies
+      operationId: rwd_conductors_rwd_conductor_studies
       parameters:
       - example: seedmark-consulting
         explode: false
@@ -30190,7 +30190,7 @@ paths:
       - rwd_conductors
   /api/v1/rwd_institutions:
     get:
-      operationId: rwd_institutions.list
+      operationId: rwd_institutions_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -30293,7 +30293,7 @@ paths:
       - rwd_institutions
   /api/v1/rwd_institutions/{id}:
     get:
-      operationId: rwd_institutions.get
+      operationId: rwd_institutions_get
       parameters:
       - example: 900000005
         explode: false
@@ -30341,7 +30341,7 @@ paths:
       - rwd_institutions
   /api/v1/rwd_institutions/{id}/provider_rwd_footprint:
     get:
-      operationId: rwd_institutions.provider_rwd_footprint
+      operationId: rwd_institutions_provider_rwd_footprint
       parameters:
       - example: 900000005
         explode: false
@@ -30452,7 +30452,7 @@ paths:
       - rwd_institutions
   /api/v1/rwd_networks:
     get:
-      operationId: rwd_networks.list
+      operationId: rwd_networks_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -30555,7 +30555,7 @@ paths:
       - rwd_networks
   /api/v1/rwd_networks/{id}:
     get:
-      operationId: rwd_networks.get
+      operationId: rwd_networks_get
       parameters:
       - example: 900000101
         explode: false
@@ -30603,7 +30603,7 @@ paths:
       - rwd_networks
   /api/v1/rwd_registers:
     get:
-      operationId: rwd_registers.list
+      operationId: rwd_registers_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -30706,7 +30706,7 @@ paths:
       - rwd_registers
   /api/v1/rwd_registers/{id}:
     get:
-      operationId: rwd_registers.get
+      operationId: rwd_registers_get
       parameters:
       - example: study
         explode: false
@@ -30754,7 +30754,7 @@ paths:
       - rwd_registers
   /api/v1/rwd_registers/{id}/rwd_coverage:
     get:
-      operationId: rwd_registers.rwd_coverage
+      operationId: rwd_registers_rwd_coverage
       parameters:
       - example: study
         explode: false
@@ -30865,7 +30865,7 @@ paths:
       - rwd_registers
   /api/v1/rwd_registers/{id}/rwd_withheld_fields:
     get:
-      operationId: rwd_registers.rwd_withheld_fields
+      operationId: rwd_registers_rwd_withheld_fields
       parameters:
       - example: study
         explode: false
@@ -30976,7 +30976,7 @@ paths:
       - rwd_registers
   /api/v1/rwd_sources:
     get:
-      operationId: rwd_sources.list
+      operationId: rwd_sources_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -31079,7 +31079,7 @@ paths:
       - rwd_sources
   /api/v1/rwd_sources/{id}:
     get:
-      operationId: rwd_sources.get
+      operationId: rwd_sources_get
       parameters:
       - example: 900000201
         explode: false
@@ -31127,7 +31127,7 @@ paths:
       - rwd_sources
   /api/v1/rwd_sources/{id}/rwd_source_age_bands:
     get:
-      operationId: rwd_sources.rwd_source_age_bands
+      operationId: rwd_sources_rwd_source_age_bands
       parameters:
       - example: 900000201
         explode: false
@@ -31238,7 +31238,7 @@ paths:
       - rwd_sources
   /api/v1/rwd_sources/{id}/rwd_source_conditions:
     get:
-      operationId: rwd_sources.rwd_source_conditions
+      operationId: rwd_sources_rwd_source_conditions
       parameters:
       - example: 900000201
         explode: false
@@ -31350,7 +31350,7 @@ paths:
       - rwd_sources
   /api/v1/rwd_sources/{id}/rwd_source_etl_mappings:
     get:
-      operationId: rwd_sources.rwd_source_etl_mappings
+      operationId: rwd_sources_rwd_source_etl_mappings
       parameters:
       - example: 900000201
         explode: false
@@ -31461,7 +31461,7 @@ paths:
       - rwd_sources
   /api/v1/rwd_sources/{id}/rwd_source_linkages:
     get:
-      operationId: rwd_sources.rwd_source_linkages
+      operationId: rwd_sources_rwd_source_linkages
       parameters:
       - example: 900000201
         explode: false
@@ -31572,7 +31572,7 @@ paths:
       - rwd_sources
   /api/v1/rwd_sources/{id}/rwd_source_types:
     get:
-      operationId: rwd_sources.rwd_source_types
+      operationId: rwd_sources_rwd_source_types
       parameters:
       - example: 900000201
         explode: false
@@ -31683,7 +31683,7 @@ paths:
       - rwd_sources
   /api/v1/rwd_sources/{id}/rwd_source_vocabularies:
     get:
-      operationId: rwd_sources.rwd_source_vocabularies
+      operationId: rwd_sources_rwd_source_vocabularies
       parameters:
       - example: 900000201
         explode: false
@@ -31794,7 +31794,7 @@ paths:
       - rwd_sources
   /api/v1/rwd_sources/{id}/rwd_study_data_sources:
     get:
-      operationId: rwd_sources.rwd_study_data_sources
+      operationId: rwd_sources_rwd_study_data_sources
       parameters:
       - example: 900000201
         explode: false
@@ -31905,7 +31905,7 @@ paths:
       - rwd_sources
   /api/v1/rwd_studies:
     get:
-      operationId: rwd_studies.list
+      operationId: rwd_studies_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -32008,7 +32008,7 @@ paths:
       - rwd_studies
   /api/v1/rwd_studies/{id}:
     get:
-      operationId: rwd_studies.get
+      operationId: rwd_studies_get
       parameters:
       - example: 900000301
         explode: false
@@ -32056,7 +32056,7 @@ paths:
       - rwd_studies
   /api/v1/rwd_studies/{id}/provider_rwd_footprint:
     get:
-      operationId: rwd_studies.provider_rwd_footprint
+      operationId: rwd_studies_provider_rwd_footprint
       parameters:
       - example: 900000301
         explode: false
@@ -32167,7 +32167,7 @@ paths:
       - rwd_studies
   /api/v1/rwd_studies/{id}/rwd_conductor_studies:
     get:
-      operationId: rwd_studies.rwd_conductor_studies
+      operationId: rwd_studies_rwd_conductor_studies
       parameters:
       - example: 900000301
         explode: false
@@ -32278,7 +32278,7 @@ paths:
       - rwd_studies
   /api/v1/rwd_studies/{id}/rwd_study_conditions:
     get:
-      operationId: rwd_studies.rwd_study_conditions
+      operationId: rwd_studies_rwd_study_conditions
       parameters:
       - example: 900000301
         explode: false
@@ -32389,7 +32389,7 @@ paths:
       - rwd_studies
   /api/v1/rwd_studies/{id}/rwd_study_data_sources:
     get:
-      operationId: rwd_studies.rwd_study_data_sources
+      operationId: rwd_studies_rwd_study_data_sources
       parameters:
       - example: 900000301
         explode: false
@@ -32500,7 +32500,7 @@ paths:
       - rwd_studies
   /api/v1/rwd_studies/{id}/rwd_study_drugs:
     get:
-      operationId: rwd_studies.rwd_study_drugs
+      operationId: rwd_studies_rwd_study_drugs
       parameters:
       - example: 900000301
         explode: false
@@ -32611,7 +32611,7 @@ paths:
       - rwd_studies
   /api/v1/rwd_studies/{id}/rwd_study_milestones:
     get:
-      operationId: rwd_studies.rwd_study_milestones
+      operationId: rwd_studies_rwd_study_milestones
       parameters:
       - example: 900000301
         explode: false
@@ -32722,7 +32722,7 @@ paths:
       - rwd_studies
   /api/v1/rwd_us_networks:
     get:
-      operationId: rwd_us_networks.list
+      operationId: rwd_us_networks_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -32825,7 +32825,7 @@ paths:
       - rwd_us_networks
   /api/v1/rwd_us_networks/{id}:
     get:
-      operationId: rwd_us_networks.get
+      operationId: rwd_us_networks_get
       parameters:
       - example: n3c
         explode: false
@@ -32873,7 +32873,7 @@ paths:
       - rwd_us_networks
   /api/v1/rwd_us_networks/{id}/rwd_us_network_memberships:
     get:
-      operationId: rwd_us_networks.rwd_us_network_memberships
+      operationId: rwd_us_networks_rwd_us_network_memberships
       parameters:
       - example: n3c
         explode: false
@@ -32985,7 +32985,7 @@ paths:
       - rwd_us_networks
   /api/v1/rwd_us_networks/{id}/rwd_us_network_projects:
     get:
-      operationId: rwd_us_networks.rwd_us_network_projects
+      operationId: rwd_us_networks_rwd_us_network_projects
       parameters:
       - example: n3c
         explode: false
@@ -33096,7 +33096,7 @@ paths:
       - rwd_us_networks
   /api/v1/sites:
     get:
-      operationId: sites.list
+      operationId: sites_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -33198,7 +33198,7 @@ paths:
       - sites
   /api/v1/sites/{id}:
     get:
-      operationId: sites.get
+      operationId: sites_get
       parameters:
       - example: 23c3485b8d2a74c67877558364ce64c9
         explode: false
@@ -33246,7 +33246,7 @@ paths:
       - sites
   /api/v1/sites/{id}/site_beds_yearly:
     get:
-      operationId: sites.site_beds_yearly
+      operationId: sites_site_beds_yearly
       parameters:
       - example: 23c3485b8d2a74c67877558364ce64c9
         explode: false
@@ -33357,7 +33357,7 @@ paths:
       - sites
   /api/v1/sites/{id}/site_cro_trials:
     get:
-      operationId: sites.site_cro_trials
+      operationId: sites_site_cro_trials
       parameters:
       - example: 23c3485b8d2a74c67877558364ce64c9
         explode: false
@@ -33468,7 +33468,7 @@ paths:
       - sites
   /api/v1/sites/{id}/site_hospitals:
     get:
-      operationId: sites.site_hospitals
+      operationId: sites_site_hospitals
       parameters:
       - example: 23c3485b8d2a74c67877558364ce64c9
         explode: false
@@ -33579,7 +33579,7 @@ paths:
       - sites
   /api/v1/sites/{id}/site_investigators:
     get:
-      operationId: sites.site_investigators
+      operationId: sites_site_investigators
       parameters:
       - example: 23c3485b8d2a74c67877558364ce64c9
         explode: false
@@ -33690,7 +33690,7 @@ paths:
       - sites
   /api/v1/sites/{id}/site_trial_conditions:
     get:
-      operationId: sites.site_trial_conditions
+      operationId: sites_site_trial_conditions
       parameters:
       - example: 23c3485b8d2a74c67877558364ce64c9
         explode: false
@@ -33801,7 +33801,7 @@ paths:
       - sites
   /api/v1/sites/{id}/site_trial_drugs:
     get:
-      operationId: sites.site_trial_drugs
+      operationId: sites_site_trial_drugs
       parameters:
       - example: 23c3485b8d2a74c67877558364ce64c9
         explode: false
@@ -33912,7 +33912,7 @@ paths:
       - sites
   /api/v1/sites/{id}/site_trials:
     get:
-      operationId: sites.site_trials
+      operationId: sites_site_trials
       parameters:
       - example: 23c3485b8d2a74c67877558364ce64c9
         explode: false
@@ -34022,7 +34022,7 @@ paths:
       - sites
   /api/v1/subscriptions:
     get:
-      operationId: subscriptions.list
+      operationId: subscriptions_list
       responses:
         "200":
           content:
@@ -34052,7 +34052,7 @@ paths:
       tags:
       - subscriptions
     post:
-      operationId: subscriptions.create
+      operationId: subscriptions_create
       requestBody:
         content:
           application/json:
@@ -34098,7 +34098,7 @@ paths:
       - subscriptions
   /api/v1/subscriptions/{id}:
     delete:
-      operationId: subscriptions.delete
+      operationId: subscriptions_delete
       parameters:
       - example: 4242
         explode: false
@@ -34146,7 +34146,7 @@ paths:
       - subscriptions
   /api/v1/suppliers:
     get:
-      operationId: suppliers.list
+      operationId: suppliers_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -34249,7 +34249,7 @@ paths:
       - suppliers
   /api/v1/suppliers/{id}:
     get:
-      operationId: suppliers.get
+      operationId: suppliers_get
       parameters:
       - example: 990502
         explode: false
@@ -34297,7 +34297,7 @@ paths:
       - suppliers
   /api/v1/suppliers/{id}/provider_biomarker_capability:
     get:
-      operationId: suppliers.provider_biomarker_capability
+      operationId: suppliers_provider_biomarker_capability
       parameters:
       - example: 990502
         explode: false
@@ -34408,7 +34408,7 @@ paths:
       - suppliers
   /api/v1/suppliers/{id}/provider_biomarker_capability_summary:
     get:
-      operationId: suppliers.provider_biomarker_capability_summary
+      operationId: suppliers_provider_biomarker_capability_summary
       parameters:
       - example: 990502
         explode: false
@@ -34520,7 +34520,7 @@ paths:
       - suppliers
   /api/v1/suppliers/{id}/provider_clia_licensure:
     get:
-      operationId: suppliers.provider_clia_licensure
+      operationId: suppliers_provider_clia_licensure
       parameters:
       - example: 990502
         explode: false
@@ -34631,7 +34631,7 @@ paths:
       - suppliers
   /api/v1/suppliers/{id}/provider_rwd_delivery:
     get:
-      operationId: suppliers.provider_rwd_delivery
+      operationId: suppliers_provider_rwd_delivery
       parameters:
       - example: 990502
         explode: false
@@ -34743,7 +34743,7 @@ paths:
       - suppliers
   /api/v1/suppliers/{id}/provider_rwd_delivery_study:
     get:
-      operationId: suppliers.provider_rwd_delivery_study
+      operationId: suppliers_provider_rwd_delivery_study
       parameters:
       - example: 990502
         explode: false
@@ -34856,7 +34856,7 @@ paths:
       - suppliers
   /api/v1/suppliers/{id}/provider_rwd_footprint:
     get:
-      operationId: suppliers.provider_rwd_footprint
+      operationId: suppliers_provider_rwd_footprint
       parameters:
       - example: 990502
         explode: false
@@ -34967,7 +34967,7 @@ paths:
       - suppliers
   /api/v1/suppliers/{id}/rwd_us_network_memberships:
     get:
-      operationId: suppliers.rwd_us_network_memberships
+      operationId: suppliers_rwd_us_network_memberships
       parameters:
       - example: 990502
         explode: false
@@ -35079,7 +35079,7 @@ paths:
       - suppliers
   /api/v1/suppliers/{id}/supplier_rwd_declarations:
     get:
-      operationId: suppliers.supplier_rwd_declarations
+      operationId: suppliers_supplier_rwd_declarations
       parameters:
       - example: 990502
         explode: false
@@ -35190,7 +35190,7 @@ paths:
       - suppliers
   /api/v1/suppliers/{id}/supplier_services:
     get:
-      operationId: suppliers.supplier_services
+      operationId: suppliers_supplier_services
       parameters:
       - example: 990502
         explode: false
@@ -35301,7 +35301,7 @@ paths:
       - suppliers
   /api/v1/suppliers/{id}/supplier_sites:
     get:
-      operationId: suppliers.supplier_sites
+      operationId: suppliers_supplier_sites
       parameters:
       - example: 990502
         explode: false
@@ -35412,7 +35412,7 @@ paths:
       - suppliers
   /api/v1/targets:
     get:
-      operationId: targets.list
+      operationId: targets_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -35515,7 +35515,7 @@ paths:
       - targets
   /api/v1/targets/{id}:
     get:
-      operationId: targets.get
+      operationId: targets_get
       parameters:
       - example: ENSG00000171759
         explode: false
@@ -35563,7 +35563,7 @@ paths:
       - targets
   /api/v1/targets/{id}/biomarker_evidence:
     get:
-      operationId: targets.biomarker_evidence
+      operationId: targets_biomarker_evidence
       parameters:
       - example: ENSG00000171759
         explode: false
@@ -35674,7 +35674,7 @@ paths:
       - targets
   /api/v1/targets/{id}/company_targets:
     get:
-      operationId: targets.company_targets
+      operationId: targets_company_targets
       parameters:
       - example: ENSG00000171759
         explode: false
@@ -35785,7 +35785,7 @@ paths:
       - targets
   /api/v1/targets/{id}/target_associations:
     get:
-      operationId: targets.target_associations
+      operationId: targets_target_associations
       parameters:
       - example: ENSG00000171759
         explode: false
@@ -35896,7 +35896,7 @@ paths:
       - targets
   /api/v1/targets/{id}/target_crowding:
     get:
-      operationId: targets.target_crowding
+      operationId: targets_target_crowding
       parameters:
       - example: ENSG00000171759
         explode: false
@@ -36007,7 +36007,7 @@ paths:
       - targets
   /api/v1/targets/{id}/target_drugs:
     get:
-      operationId: targets.target_drugs
+      operationId: targets_target_drugs
       parameters:
       - example: ENSG00000171759
         explode: false
@@ -36118,7 +36118,7 @@ paths:
       - targets
   /api/v1/targets/{id}/target_evidence:
     get:
-      operationId: targets.target_evidence
+      operationId: targets_target_evidence
       parameters:
       - example: ENSG00000171759
         explode: false
@@ -36229,7 +36229,7 @@ paths:
       - targets
   /api/v1/targets/{id}/target_investigators:
     get:
-      operationId: targets.target_investigators
+      operationId: targets_target_investigators
       parameters:
       - example: ENSG00000171759
         explode: false
@@ -36340,7 +36340,7 @@ paths:
       - targets
   /api/v1/targets/{id}/target_literature:
     get:
-      operationId: targets.target_literature
+      operationId: targets_target_literature
       parameters:
       - example: ENSG00000171759
         explode: false
@@ -36451,7 +36451,7 @@ paths:
       - targets
   /api/v1/targets/{id}/target_literature_orgs:
     get:
-      operationId: targets.target_literature_orgs
+      operationId: targets_target_literature_orgs
       parameters:
       - example: ENSG00000171759
         explode: false
@@ -36562,7 +36562,7 @@ paths:
       - targets
   /api/v1/targets/{id}/target_literature_people:
     get:
-      operationId: targets.target_literature_people
+      operationId: targets_target_literature_people
       parameters:
       - example: ENSG00000171759
         explode: false
@@ -36673,7 +36673,7 @@ paths:
       - targets
   /api/v1/targets/{id}/target_patent_mentions:
     get:
-      operationId: targets.target_patent_mentions
+      operationId: targets_target_patent_mentions
       parameters:
       - example: ENSG00000171759
         explode: false
@@ -36784,7 +36784,7 @@ paths:
       - targets
   /api/v1/targets/{id}/target_programs:
     get:
-      operationId: targets.target_programs
+      operationId: targets_target_programs
       parameters:
       - example: ENSG00000171759
         explode: false
@@ -36895,7 +36895,7 @@ paths:
       - targets
   /api/v1/targets/{id}/target_publications:
     get:
-      operationId: targets.target_publications
+      operationId: targets_target_publications
       parameters:
       - example: ENSG00000171759
         explode: false
@@ -37006,7 +37006,7 @@ paths:
       - targets
   /api/v1/targets/{id}/target_regulatory_precedent:
     get:
-      operationId: targets.target_regulatory_precedent
+      operationId: targets_target_regulatory_precedent
       parameters:
       - example: ENSG00000171759
         explode: false
@@ -37117,7 +37117,7 @@ paths:
       - targets
   /api/v1/targets/{id}/target_trials:
     get:
-      operationId: targets.target_trials
+      operationId: targets_target_trials
       parameters:
       - example: ENSG00000171759
         explode: false
@@ -37228,7 +37228,7 @@ paths:
       - targets
   /api/v1/trials:
     get:
-      operationId: trials.list
+      operationId: trials_list
       parameters:
       - description: The next_cursor of the previous page. Opaque; it is bound to
           the filters and the warehouse build that issued it.
@@ -37330,7 +37330,7 @@ paths:
       - trials
   /api/v1/trials/{id}:
     get:
-      operationId: trials.get
+      operationId: trials_get
       parameters:
       - example: NCT00000125
         explode: false
@@ -37378,7 +37378,7 @@ paths:
       - trials
   /api/v1/trials/{id}/cro_trials:
     get:
-      operationId: trials.cro_trials
+      operationId: trials_cro_trials
       parameters:
       - example: NCT00000125
         explode: false
@@ -37489,7 +37489,7 @@ paths:
       - trials
   /api/v1/trials/{id}/sponsor_trials:
     get:
-      operationId: trials.sponsor_trials
+      operationId: trials_sponsor_trials
       parameters:
       - example: NCT00000125
         explode: false
@@ -37600,7 +37600,7 @@ paths:
       - trials
   /api/v1/trials/{id}/trial_adverse_events:
     get:
-      operationId: trials.trial_adverse_events
+      operationId: trials_trial_adverse_events
       parameters:
       - example: NCT00000125
         explode: false
@@ -37711,7 +37711,7 @@ paths:
       - trials
   /api/v1/trials/{id}/trial_changes:
     get:
-      operationId: trials.trial_changes
+      operationId: trials_trial_changes
       parameters:
       - example: NCT00000125
         explode: false
@@ -37822,7 +37822,7 @@ paths:
       - trials
   /api/v1/trials/{id}/trial_delivery:
     get:
-      operationId: trials.trial_delivery
+      operationId: trials_trial_delivery
       parameters:
       - example: NCT00000125
         explode: false
@@ -37932,7 +37932,7 @@ paths:
       - trials
   /api/v1/trials/{id}/trial_demographics:
     get:
-      operationId: trials.trial_demographics
+      operationId: trials_trial_demographics
       parameters:
       - example: NCT00000125
         explode: false
@@ -38043,7 +38043,7 @@ paths:
       - trials
   /api/v1/trials/{id}/trial_drug_classes:
     get:
-      operationId: trials.trial_drug_classes
+      operationId: trials_trial_drug_classes
       parameters:
       - example: NCT00000125
         explode: false
@@ -38154,7 +38154,7 @@ paths:
       - trials
   /api/v1/trials/{id}/trial_drugs:
     get:
-      operationId: trials.trial_drugs
+      operationId: trials_trial_drugs
       parameters:
       - example: NCT00000125
         explode: false
@@ -38265,7 +38265,7 @@ paths:
       - trials
   /api/v1/trials/{id}/trial_enrollment_history:
     get:
-      operationId: trials.trial_enrollment_history
+      operationId: trials_trial_enrollment_history
       parameters:
       - example: NCT00000125
         explode: false
@@ -38376,7 +38376,7 @@ paths:
       - trials
   /api/v1/trials/{id}/trial_enrollment_rate:
     get:
-      operationId: trials.trial_enrollment_rate
+      operationId: trials_trial_enrollment_rate
       parameters:
       - example: NCT00000125
         explode: false
@@ -38486,7 +38486,7 @@ paths:
       - trials
   /api/v1/trials/{id}/trial_extracted_endpoints:
     get:
-      operationId: trials.trial_extracted_endpoints
+      operationId: trials_trial_extracted_endpoints
       parameters:
       - example: NCT00000125
         explode: false
@@ -38597,7 +38597,7 @@ paths:
       - trials
   /api/v1/trials/{id}/trial_kols:
     get:
-      operationId: trials.trial_kols
+      operationId: trials_trial_kols
       parameters:
       - example: NCT00000125
         explode: false
@@ -38708,7 +38708,7 @@ paths:
       - trials
   /api/v1/trials/{id}/trial_outcome_measures:
     get:
-      operationId: trials.trial_outcome_measures
+      operationId: trials_trial_outcome_measures
       parameters:
       - example: NCT00000125
         explode: false
@@ -38819,7 +38819,7 @@ paths:
       - trials
   /api/v1/trials/{id}/trial_publications:
     get:
-      operationId: trials.trial_publications
+      operationId: trials_trial_publications
       parameters:
       - example: NCT00000125
         explode: false
@@ -38930,7 +38930,7 @@ paths:
       - trials
   /api/v1/trials/{id}/trial_research_payments:
     get:
-      operationId: trials.trial_research_payments
+      operationId: trials_trial_research_payments
       parameters:
       - example: NCT00000125
         explode: false
@@ -39041,7 +39041,7 @@ paths:
       - trials
   /api/v1/trials/{id}/trial_site_history:
     get:
-      operationId: trials.trial_site_history
+      operationId: trials_trial_site_history
       parameters:
       - example: NCT00000125
         explode: false
@@ -39152,7 +39152,7 @@ paths:
       - trials
   /api/v1/trials/{id}/trial_sites:
     get:
-      operationId: trials.trial_sites
+      operationId: trials_trial_sites
       parameters:
       - example: NCT00000125
         explode: false
@@ -39264,12 +39264,13 @@ paths:
       - trials
   /api/v1/whoami:
     get:
+      operationId: whoami
       responses:
         "200":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/_api_v1_whoami_get_200_response'
+                $ref: '#/components/schemas/whoami_200_response'
           description: accepts a scope carrying other scopes alongside the REST API
             scope
         "401":
@@ -50480,6 +50481,7 @@ components:
         verticals:
         - verticals
         - verticals
+        hq_subdivision: hq_subdivision
         x_handle: x_handle
         primary_industry_source: primary_industry_source
         founded_year_source: founded_year_source
@@ -50525,16 +50527,23 @@ components:
           nullable: true
           type: string
         hq_city:
-          description: "Headquarters city: GLEIF, then SEC filing business address,\
-            \ then ROR, then Wikidata."
+          description: "Headquarters city: ROR, then SEC filing business address,\
+            \ then GLEIF headquarters address, then Wikidata. City, region and country\
+            \ come from one source row."
           nullable: true
           type: string
         hq_city_source:
           description: The source that supplied hq city.
           nullable: true
           type: string
+        hq_subdivision:
+          description: "Headquarters state or province (the bare subdivision code,\
+            \ e.g. NC; not the supplier world region), from the same source row as\
+            \ hq_city. Null when that source carries no subdivision."
+          nullable: true
+          type: string
         hq_country:
-          description: "Headquarters country: GLEIF, then ROR, then Wikidata."
+          description: "Headquarters country, from the same source row as hq_city."
           nullable: true
           type: string
         hq_country_source:
@@ -50693,6 +50702,7 @@ components:
           verticals:
           - verticals
           - verticals
+          hq_subdivision: hq_subdivision
           x_handle: x_handle
           primary_industry_source: primary_industry_source
           founded_year_source: founded_year_source
@@ -50727,6 +50737,7 @@ components:
           verticals:
           - verticals
           - verticals
+          hq_subdivision: hq_subdivision
           x_handle: x_handle
           primary_industry_source: primary_industry_source
           founded_year_source: founded_year_source
@@ -101421,6 +101432,7 @@ components:
       example:
         hq_region: hq_region
         country: country
+        geo_precision: geo_precision
         company_type: company_type
         city: city
         latitude: 0.8008281904610115
@@ -101472,6 +101484,12 @@ components:
           description: Longitude of the site.
           nullable: true
           type: number
+        geo_precision:
+          description: "How finely the coordinates place the site: rooftop, postal,\
+            \ city, region or country_centroid. Coarser than postal is an approximate\
+            \ position (a city, region or country centre), not the site's own address."
+          nullable: true
+          type: string
         company_type:
           description: "The supplier's company type, repeated on each of its sites."
           nullable: true
@@ -101527,6 +101545,7 @@ components:
         rows:
         - hq_region: hq_region
           country: country
+          geo_precision: geo_precision
           company_type: company_type
           city: city
           latitude: 0.8008281904610115
@@ -101542,6 +101561,7 @@ components:
           longitude: 6.027456183070403
         - hq_region: hq_region
           country: country
+          geo_precision: geo_precision
           company_type: company_type
           city: city
           latitude: 0.8008281904610115
@@ -110342,6 +110362,7 @@ components:
             verticals:
             - verticals
             - verticals
+            hq_subdivision: hq_subdivision
             x_handle: x_handle
             primary_industry_source: primary_industry_source
             founded_year_source: founded_year_source
@@ -117820,7 +117841,7 @@ components:
       - id
       - label
       type: object
-    _api_v1_whoami_get_200_response_limits:
+    whoami_200_response_limits:
       example:
         query_seconds_per_day: 7
         requests_per_minute: 0
@@ -117857,7 +117878,7 @@ components:
       - rows_per_day
       - rwd_catalogue_calls_per_day
       type: object
-    _api_v1_whoami_get_200_response_quota_buckets_requests_per_minute:
+    whoami_200_response_quota_buckets_requests_per_minute:
       example:
         resets_at: resets_at
         unit: unit
@@ -117886,7 +117907,7 @@ components:
       - used
       - window
       type: object
-    _api_v1_whoami_get_200_response_quota_buckets:
+    whoami_200_response_quota_buckets:
       example:
         query_seconds_per_day:
           resets_at: resets_at
@@ -117932,17 +117953,17 @@ components:
           remaining: 2
       properties:
         requests_per_minute:
-          $ref: '#/components/schemas/_api_v1_whoami_get_200_response_quota_buckets_requests_per_minute'
+          $ref: '#/components/schemas/whoami_200_response_quota_buckets_requests_per_minute'
         requests_per_day:
-          $ref: '#/components/schemas/_api_v1_whoami_get_200_response_quota_buckets_requests_per_minute'
+          $ref: '#/components/schemas/whoami_200_response_quota_buckets_requests_per_minute'
         rows_per_day:
-          $ref: '#/components/schemas/_api_v1_whoami_get_200_response_quota_buckets_requests_per_minute'
+          $ref: '#/components/schemas/whoami_200_response_quota_buckets_requests_per_minute'
         rwd_catalogue_calls_per_day:
-          $ref: '#/components/schemas/_api_v1_whoami_get_200_response_quota_buckets_requests_per_minute'
+          $ref: '#/components/schemas/whoami_200_response_quota_buckets_requests_per_minute'
         benzinga_calls_per_day:
-          $ref: '#/components/schemas/_api_v1_whoami_get_200_response_quota_buckets_requests_per_minute'
+          $ref: '#/components/schemas/whoami_200_response_quota_buckets_requests_per_minute'
         query_seconds_per_day:
-          $ref: '#/components/schemas/_api_v1_whoami_get_200_response_quota_buckets_requests_per_minute'
+          $ref: '#/components/schemas/whoami_200_response_quota_buckets_requests_per_minute'
       required:
       - benzinga_calls_per_day
       - query_seconds_per_day
@@ -117951,7 +117972,7 @@ components:
       - rows_per_day
       - rwd_catalogue_calls_per_day
       type: object
-    _api_v1_whoami_get_200_response_quota:
+    whoami_200_response_quota:
       example:
         keyed_by: keyed_by
         buckets:
@@ -118001,12 +118022,12 @@ components:
         keyed_by:
           type: string
         buckets:
-          $ref: '#/components/schemas/_api_v1_whoami_get_200_response_quota_buckets'
+          $ref: '#/components/schemas/whoami_200_response_quota_buckets'
       required:
       - buckets
       - keyed_by
       type: object
-    _api_v1_whoami_get_200_response:
+    whoami_200_response:
       example:
         sub: sub
         roles:
@@ -118089,9 +118110,9 @@ components:
         plan:
           nullable: true
         limits:
-          $ref: '#/components/schemas/_api_v1_whoami_get_200_response_limits'
+          $ref: '#/components/schemas/whoami_200_response_limits'
         quota:
-          $ref: '#/components/schemas/_api_v1_whoami_get_200_response_quota'
+          $ref: '#/components/schemas/whoami_200_response_quota'
       required:
       - ok
       - roles
@@ -118211,6 +118232,7 @@ components:
           verticals:
           - verticals
           - verticals
+          hq_subdivision: hq_subdivision
           x_handle: x_handle
           primary_industry_source: primary_industry_source
           founded_year_source: founded_year_source

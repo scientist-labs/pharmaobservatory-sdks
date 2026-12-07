@@ -22,39 +22,39 @@ import (
 // ApiV1BaseAPIService ApiV1BaseAPI service
 type ApiV1BaseAPIService service
 
-type ApiApiV1WhoamiGetRequest struct {
+type ApiWhoamiRequest struct {
 	ctx context.Context
 	ApiService *ApiV1BaseAPIService
 }
 
-func (r ApiApiV1WhoamiGetRequest) Execute() (*ApiV1WhoamiGet200Response, *http.Response, error) {
-	return r.ApiService.ApiV1WhoamiGetExecute(r)
+func (r ApiWhoamiRequest) Execute() (*Whoami200Response, *http.Response, error) {
+	return r.ApiService.WhoamiExecute(r)
 }
 
 /*
-ApiV1WhoamiGet whoami
+Whoami whoami
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiV1WhoamiGetRequest
+ @return ApiWhoamiRequest
 */
-func (a *ApiV1BaseAPIService) ApiV1WhoamiGet(ctx context.Context) ApiApiV1WhoamiGetRequest {
-	return ApiApiV1WhoamiGetRequest{
+func (a *ApiV1BaseAPIService) Whoami(ctx context.Context) ApiWhoamiRequest {
+	return ApiWhoamiRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiV1WhoamiGet200Response
-func (a *ApiV1BaseAPIService) ApiV1WhoamiGetExecute(r ApiApiV1WhoamiGetRequest) (*ApiV1WhoamiGet200Response, *http.Response, error) {
+//  @return Whoami200Response
+func (a *ApiV1BaseAPIService) WhoamiExecute(r ApiWhoamiRequest) (*Whoami200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ApiV1WhoamiGet200Response
+		localVarReturnValue  *Whoami200Response
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApiV1BaseAPIService.ApiV1WhoamiGet")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApiV1BaseAPIService.Whoami")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}

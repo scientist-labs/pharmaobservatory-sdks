@@ -15,20 +15,20 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`hospitals_period_get`]
+/// struct for typed errors of method [`hospitals_get`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum HospitalsPeriodGetError {
+pub enum HospitalsGetError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     Status404(models::QueryError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`hospitals_period_hospital_beds_yearly`]
+/// struct for typed errors of method [`hospitals_hospital_beds_yearly`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum HospitalsPeriodHospitalBedsYearlyError {
+pub enum HospitalsHospitalBedsYearlyError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -37,10 +37,10 @@ pub enum HospitalsPeriodHospitalBedsYearlyError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`hospitals_period_hospital_facility_changes`]
+/// struct for typed errors of method [`hospitals_hospital_facility_changes`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum HospitalsPeriodHospitalFacilityChangesError {
+pub enum HospitalsHospitalFacilityChangesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -49,10 +49,10 @@ pub enum HospitalsPeriodHospitalFacilityChangesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`hospitals_period_investigator_hospitals`]
+/// struct for typed errors of method [`hospitals_investigator_hospitals`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum HospitalsPeriodInvestigatorHospitalsError {
+pub enum HospitalsInvestigatorHospitalsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -61,10 +61,10 @@ pub enum HospitalsPeriodInvestigatorHospitalsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`hospitals_period_list`]
+/// struct for typed errors of method [`hospitals_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum HospitalsPeriodListError {
+pub enum HospitalsListError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -73,10 +73,10 @@ pub enum HospitalsPeriodListError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`hospitals_period_site_hospitals`]
+/// struct for typed errors of method [`hospitals_site_hospitals`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum HospitalsPeriodSiteHospitalsError {
+pub enum HospitalsSiteHospitalsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -86,7 +86,7 @@ pub enum HospitalsPeriodSiteHospitalsError {
 }
 
 
-pub async fn hospitals_period_get(configuration: &configuration::Configuration, id: i32) -> Result<models::HospitalsRecord, Error<HospitalsPeriodGetError>> {
+pub async fn hospitals_get(configuration: &configuration::Configuration, id: i32) -> Result<models::HospitalsRecord, Error<HospitalsGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
 
@@ -120,12 +120,12 @@ pub async fn hospitals_period_get(configuration: &configuration::Configuration, 
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<HospitalsPeriodGetError> = serde_json::from_str(&content).ok();
+        let entity: Option<HospitalsGetError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn hospitals_period_hospital_beds_yearly(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::HospitalBedsYearlyResponse, Error<HospitalsPeriodHospitalBedsYearlyError>> {
+pub async fn hospitals_hospital_beds_yearly(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::HospitalBedsYearlyResponse, Error<HospitalsHospitalBedsYearlyError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -179,12 +179,12 @@ pub async fn hospitals_period_hospital_beds_yearly(configuration: &configuration
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<HospitalsPeriodHospitalBedsYearlyError> = serde_json::from_str(&content).ok();
+        let entity: Option<HospitalsHospitalBedsYearlyError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn hospitals_period_hospital_facility_changes(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::HospitalFacilityChangesResponse, Error<HospitalsPeriodHospitalFacilityChangesError>> {
+pub async fn hospitals_hospital_facility_changes(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::HospitalFacilityChangesResponse, Error<HospitalsHospitalFacilityChangesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -238,12 +238,12 @@ pub async fn hospitals_period_hospital_facility_changes(configuration: &configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<HospitalsPeriodHospitalFacilityChangesError> = serde_json::from_str(&content).ok();
+        let entity: Option<HospitalsHospitalFacilityChangesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn hospitals_period_investigator_hospitals(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestigatorHospitalsResponse, Error<HospitalsPeriodInvestigatorHospitalsError>> {
+pub async fn hospitals_investigator_hospitals(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestigatorHospitalsResponse, Error<HospitalsInvestigatorHospitalsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -297,12 +297,12 @@ pub async fn hospitals_period_investigator_hospitals(configuration: &configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<HospitalsPeriodInvestigatorHospitalsError> = serde_json::from_str(&content).ok();
+        let entity: Option<HospitalsInvestigatorHospitalsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn hospitals_period_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::HospitalsResponse, Error<HospitalsPeriodListError>> {
+pub async fn hospitals_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::HospitalsResponse, Error<HospitalsListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_cursor = cursor;
     let p_limit = limit;
@@ -355,12 +355,12 @@ pub async fn hospitals_period_list(configuration: &configuration::Configuration,
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<HospitalsPeriodListError> = serde_json::from_str(&content).ok();
+        let entity: Option<HospitalsListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn hospitals_period_site_hospitals(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SiteHospitalsResponse, Error<HospitalsPeriodSiteHospitalsError>> {
+pub async fn hospitals_site_hospitals(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SiteHospitalsResponse, Error<HospitalsSiteHospitalsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -414,7 +414,7 @@ pub async fn hospitals_period_site_hospitals(configuration: &configuration::Conf
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<HospitalsPeriodSiteHospitalsError> = serde_json::from_str(&content).ok();
+        let entity: Option<HospitalsSiteHospitalsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

@@ -4,39 +4,39 @@ All URIs are relative to *https://pharmaobservatory.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**conditions_period_company_programs**](ConditionsApi.md#conditions_period_company_programs) | **GET** /api/v1/conditions/{id}/company_programs | Company programs
-[**conditions_period_condition_adverse_events**](ConditionsApi.md#conditions_period_condition_adverse_events) | **GET** /api/v1/conditions/{id}/condition_adverse_events | Condition adverse events
-[**conditions_period_condition_burden**](ConditionsApi.md#conditions_period_condition_burden) | **GET** /api/v1/conditions/{id}/condition_burden | Condition burden
-[**conditions_period_condition_delivery**](ConditionsApi.md#conditions_period_condition_delivery) | **GET** /api/v1/conditions/{id}/condition_delivery | Condition delivery
-[**conditions_period_condition_drugs**](ConditionsApi.md#conditions_period_condition_drugs) | **GET** /api/v1/conditions/{id}/condition_drugs | Condition drugs
-[**conditions_period_condition_investigator_organizations**](ConditionsApi.md#conditions_period_condition_investigator_organizations) | **GET** /api/v1/conditions/{id}/condition_investigator_organizations | Organizations of a condition's investigators
-[**conditions_period_condition_literature**](ConditionsApi.md#conditions_period_condition_literature) | **GET** /api/v1/conditions/{id}/condition_literature | Condition literature (MeSH-indexed, 2016 onward)
-[**conditions_period_condition_literature_orgs**](ConditionsApi.md#conditions_period_condition_literature_orgs) | **GET** /api/v1/conditions/{id}/condition_literature_orgs | Condition literature, most active institutions
-[**conditions_period_condition_literature_people**](ConditionsApi.md#conditions_period_condition_literature_people) | **GET** /api/v1/conditions/{id}/condition_literature_people | Condition literature, most active authors
-[**conditions_period_condition_prevalence**](ConditionsApi.md#conditions_period_condition_prevalence) | **GET** /api/v1/conditions/{id}/condition_prevalence | Condition prevalence
-[**conditions_period_condition_publications**](ConditionsApi.md#conditions_period_condition_publications) | **GET** /api/v1/conditions/{id}/condition_publications | Condition publications
-[**conditions_period_condition_recruitment_by_phase**](ConditionsApi.md#conditions_period_condition_recruitment_by_phase) | **GET** /api/v1/conditions/{id}/condition_recruitment_by_phase | Trial recruitment duration by condition and phase
-[**conditions_period_condition_recruitment_duration**](ConditionsApi.md#conditions_period_condition_recruitment_duration) | **GET** /api/v1/conditions/{id}/condition_recruitment_duration | Trial recruitment duration by condition
-[**conditions_period_condition_site_coverage**](ConditionsApi.md#conditions_period_condition_site_coverage) | **GET** /api/v1/conditions/{id}/condition_site_coverage | Condition site coverage
-[**conditions_period_condition_site_years**](ConditionsApi.md#conditions_period_condition_site_years) | **GET** /api/v1/conditions/{id}/condition_site_years | Condition site years
-[**conditions_period_condition_sites**](ConditionsApi.md#conditions_period_condition_sites) | **GET** /api/v1/conditions/{id}/condition_sites | Condition sites
-[**conditions_period_condition_trial_start_forecast**](ConditionsApi.md#conditions_period_condition_trial_start_forecast) | **GET** /api/v1/conditions/{id}/condition_trial_start_forecast | Trial-start forecast by condition
-[**conditions_period_condition_trials**](ConditionsApi.md#conditions_period_condition_trials) | **GET** /api/v1/conditions/{id}/condition_trials | Condition trials
-[**conditions_period_get**](ConditionsApi.md#conditions_period_get) | **GET** /api/v1/conditions/{id} | One condition
-[**conditions_period_investigator_conditions**](ConditionsApi.md#conditions_period_investigator_conditions) | **GET** /api/v1/conditions/{id}/investigator_conditions | Investigator conditions
-[**conditions_period_list**](ConditionsApi.md#conditions_period_list) | **GET** /api/v1/conditions | List conditions
-[**conditions_period_patient_organisation**](ConditionsApi.md#conditions_period_patient_organisation) | **GET** /api/v1/conditions/{id}/patient_organisation | Patient organisations
-[**conditions_period_pdufa_dates**](ConditionsApi.md#conditions_period_pdufa_dates) | **GET** /api/v1/conditions/{id}/pdufa_dates | FDA decision dates (PDUFA) and catalysts
-[**conditions_period_program_licensing_candidates**](ConditionsApi.md#conditions_period_program_licensing_candidates) | **GET** /api/v1/conditions/{id}/program_licensing_candidates | Program licensing candidates
-[**conditions_period_programs**](ConditionsApi.md#conditions_period_programs) | **GET** /api/v1/conditions/{id}/programs | Programs
-[**conditions_period_rwd_source_conditions**](ConditionsApi.md#conditions_period_rwd_source_conditions) | **GET** /api/v1/conditions/{id}/rwd_source_conditions | Real-world data sources named by registered studies of a condition
-[**conditions_period_rwd_study_conditions**](ConditionsApi.md#conditions_period_rwd_study_conditions) | **GET** /api/v1/conditions/{id}/rwd_study_conditions | Registered real-world data study conditions
+[**conditions_company_programs**](ConditionsApi.md#conditions_company_programs) | **GET** /api/v1/conditions/{id}/company_programs | Company programs
+[**conditions_condition_adverse_events**](ConditionsApi.md#conditions_condition_adverse_events) | **GET** /api/v1/conditions/{id}/condition_adverse_events | Condition adverse events
+[**conditions_condition_burden**](ConditionsApi.md#conditions_condition_burden) | **GET** /api/v1/conditions/{id}/condition_burden | Condition burden
+[**conditions_condition_delivery**](ConditionsApi.md#conditions_condition_delivery) | **GET** /api/v1/conditions/{id}/condition_delivery | Condition delivery
+[**conditions_condition_drugs**](ConditionsApi.md#conditions_condition_drugs) | **GET** /api/v1/conditions/{id}/condition_drugs | Condition drugs
+[**conditions_condition_investigator_organizations**](ConditionsApi.md#conditions_condition_investigator_organizations) | **GET** /api/v1/conditions/{id}/condition_investigator_organizations | Organizations of a condition's investigators
+[**conditions_condition_literature**](ConditionsApi.md#conditions_condition_literature) | **GET** /api/v1/conditions/{id}/condition_literature | Condition literature (MeSH-indexed, 2016 onward)
+[**conditions_condition_literature_orgs**](ConditionsApi.md#conditions_condition_literature_orgs) | **GET** /api/v1/conditions/{id}/condition_literature_orgs | Condition literature, most active institutions
+[**conditions_condition_literature_people**](ConditionsApi.md#conditions_condition_literature_people) | **GET** /api/v1/conditions/{id}/condition_literature_people | Condition literature, most active authors
+[**conditions_condition_prevalence**](ConditionsApi.md#conditions_condition_prevalence) | **GET** /api/v1/conditions/{id}/condition_prevalence | Condition prevalence
+[**conditions_condition_publications**](ConditionsApi.md#conditions_condition_publications) | **GET** /api/v1/conditions/{id}/condition_publications | Condition publications
+[**conditions_condition_recruitment_by_phase**](ConditionsApi.md#conditions_condition_recruitment_by_phase) | **GET** /api/v1/conditions/{id}/condition_recruitment_by_phase | Trial recruitment duration by condition and phase
+[**conditions_condition_recruitment_duration**](ConditionsApi.md#conditions_condition_recruitment_duration) | **GET** /api/v1/conditions/{id}/condition_recruitment_duration | Trial recruitment duration by condition
+[**conditions_condition_site_coverage**](ConditionsApi.md#conditions_condition_site_coverage) | **GET** /api/v1/conditions/{id}/condition_site_coverage | Condition site coverage
+[**conditions_condition_site_years**](ConditionsApi.md#conditions_condition_site_years) | **GET** /api/v1/conditions/{id}/condition_site_years | Condition site years
+[**conditions_condition_sites**](ConditionsApi.md#conditions_condition_sites) | **GET** /api/v1/conditions/{id}/condition_sites | Condition sites
+[**conditions_condition_trial_start_forecast**](ConditionsApi.md#conditions_condition_trial_start_forecast) | **GET** /api/v1/conditions/{id}/condition_trial_start_forecast | Trial-start forecast by condition
+[**conditions_condition_trials**](ConditionsApi.md#conditions_condition_trials) | **GET** /api/v1/conditions/{id}/condition_trials | Condition trials
+[**conditions_get**](ConditionsApi.md#conditions_get) | **GET** /api/v1/conditions/{id} | One condition
+[**conditions_investigator_conditions**](ConditionsApi.md#conditions_investigator_conditions) | **GET** /api/v1/conditions/{id}/investigator_conditions | Investigator conditions
+[**conditions_list**](ConditionsApi.md#conditions_list) | **GET** /api/v1/conditions | List conditions
+[**conditions_patient_organisation**](ConditionsApi.md#conditions_patient_organisation) | **GET** /api/v1/conditions/{id}/patient_organisation | Patient organisations
+[**conditions_pdufa_dates**](ConditionsApi.md#conditions_pdufa_dates) | **GET** /api/v1/conditions/{id}/pdufa_dates | FDA decision dates (PDUFA) and catalysts
+[**conditions_program_licensing_candidates**](ConditionsApi.md#conditions_program_licensing_candidates) | **GET** /api/v1/conditions/{id}/program_licensing_candidates | Program licensing candidates
+[**conditions_programs**](ConditionsApi.md#conditions_programs) | **GET** /api/v1/conditions/{id}/programs | Programs
+[**conditions_rwd_source_conditions**](ConditionsApi.md#conditions_rwd_source_conditions) | **GET** /api/v1/conditions/{id}/rwd_source_conditions | Real-world data sources named by registered studies of a condition
+[**conditions_rwd_study_conditions**](ConditionsApi.md#conditions_rwd_study_conditions) | **GET** /api/v1/conditions/{id}/rwd_study_conditions | Registered real-world data study conditions
 
 
 
-## conditions_period_company_programs
+## conditions_company_programs
 
-> models::CompanyProgramsResponse conditions_period_company_programs(id, cursor, limit, sort, group_by, measure)
+> models::CompanyProgramsResponse conditions_company_programs(id, cursor, limit, sort, group_by, measure)
 Company programs
 
 ### Parameters
@@ -67,9 +67,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_condition_adverse_events
+## conditions_condition_adverse_events
 
-> models::ConditionAdverseEventsResponse conditions_period_condition_adverse_events(id, cursor, limit, sort, group_by, measure)
+> models::ConditionAdverseEventsResponse conditions_condition_adverse_events(id, cursor, limit, sort, group_by, measure)
 Condition adverse events
 
 ### Parameters
@@ -100,9 +100,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_condition_burden
+## conditions_condition_burden
 
-> models::ConditionBurdenResponse conditions_period_condition_burden(id, cursor, limit, sort, group_by, measure)
+> models::ConditionBurdenResponse conditions_condition_burden(id, cursor, limit, sort, group_by, measure)
 Condition burden
 
 ### Parameters
@@ -133,9 +133,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_condition_delivery
+## conditions_condition_delivery
 
-> models::ConditionDeliveryResponse conditions_period_condition_delivery(id, cursor, limit, sort, group_by, measure)
+> models::ConditionDeliveryResponse conditions_condition_delivery(id, cursor, limit, sort, group_by, measure)
 Condition delivery
 
 ### Parameters
@@ -166,9 +166,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_condition_drugs
+## conditions_condition_drugs
 
-> models::ConditionDrugsResponse conditions_period_condition_drugs(id, cursor, limit, sort, group_by, measure)
+> models::ConditionDrugsResponse conditions_condition_drugs(id, cursor, limit, sort, group_by, measure)
 Condition drugs
 
 ### Parameters
@@ -199,9 +199,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_condition_investigator_organizations
+## conditions_condition_investigator_organizations
 
-> models::ConditionInvestigatorOrganizationsResponse conditions_period_condition_investigator_organizations(id, cursor, limit, sort, group_by, measure)
+> models::ConditionInvestigatorOrganizationsResponse conditions_condition_investigator_organizations(id, cursor, limit, sort, group_by, measure)
 Organizations of a condition's investigators
 
 ### Parameters
@@ -232,9 +232,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_condition_literature
+## conditions_condition_literature
 
-> models::ConditionLiteratureResponse conditions_period_condition_literature(id, cursor, limit, sort, group_by, measure)
+> models::ConditionLiteratureResponse conditions_condition_literature(id, cursor, limit, sort, group_by, measure)
 Condition literature (MeSH-indexed, 2016 onward)
 
 ### Parameters
@@ -265,9 +265,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_condition_literature_orgs
+## conditions_condition_literature_orgs
 
-> models::ConditionLiteratureOrgsResponse conditions_period_condition_literature_orgs(id, cursor, limit, sort, group_by, measure)
+> models::ConditionLiteratureOrgsResponse conditions_condition_literature_orgs(id, cursor, limit, sort, group_by, measure)
 Condition literature, most active institutions
 
 ### Parameters
@@ -298,9 +298,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_condition_literature_people
+## conditions_condition_literature_people
 
-> models::ConditionLiteraturePeopleResponse conditions_period_condition_literature_people(id, cursor, limit, sort, group_by, measure)
+> models::ConditionLiteraturePeopleResponse conditions_condition_literature_people(id, cursor, limit, sort, group_by, measure)
 Condition literature, most active authors
 
 ### Parameters
@@ -331,9 +331,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_condition_prevalence
+## conditions_condition_prevalence
 
-> models::ConditionPrevalenceResponse conditions_period_condition_prevalence(id, cursor, limit, sort, group_by, measure)
+> models::ConditionPrevalenceResponse conditions_condition_prevalence(id, cursor, limit, sort, group_by, measure)
 Condition prevalence
 
 ### Parameters
@@ -364,9 +364,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_condition_publications
+## conditions_condition_publications
 
-> models::ConditionPublicationsResponse conditions_period_condition_publications(id, cursor, limit, sort, group_by, measure)
+> models::ConditionPublicationsResponse conditions_condition_publications(id, cursor, limit, sort, group_by, measure)
 Condition publications
 
 ### Parameters
@@ -397,9 +397,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_condition_recruitment_by_phase
+## conditions_condition_recruitment_by_phase
 
-> models::ConditionRecruitmentByPhaseResponse conditions_period_condition_recruitment_by_phase(id, cursor, limit, sort, group_by, measure)
+> models::ConditionRecruitmentByPhaseResponse conditions_condition_recruitment_by_phase(id, cursor, limit, sort, group_by, measure)
 Trial recruitment duration by condition and phase
 
 ### Parameters
@@ -430,9 +430,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_condition_recruitment_duration
+## conditions_condition_recruitment_duration
 
-> models::ConditionRecruitmentDurationResponse conditions_period_condition_recruitment_duration(id, cursor, limit, sort, group_by, measure)
+> models::ConditionRecruitmentDurationResponse conditions_condition_recruitment_duration(id, cursor, limit, sort, group_by, measure)
 Trial recruitment duration by condition
 
 ### Parameters
@@ -463,9 +463,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_condition_site_coverage
+## conditions_condition_site_coverage
 
-> models::ConditionSiteCoverageResponse conditions_period_condition_site_coverage(id, cursor, limit, sort, group_by, measure)
+> models::ConditionSiteCoverageResponse conditions_condition_site_coverage(id, cursor, limit, sort, group_by, measure)
 Condition site coverage
 
 ### Parameters
@@ -496,9 +496,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_condition_site_years
+## conditions_condition_site_years
 
-> models::ConditionSiteYearsResponse conditions_period_condition_site_years(id, cursor, limit, sort, group_by, measure)
+> models::ConditionSiteYearsResponse conditions_condition_site_years(id, cursor, limit, sort, group_by, measure)
 Condition site years
 
 ### Parameters
@@ -529,9 +529,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_condition_sites
+## conditions_condition_sites
 
-> models::ConditionSitesResponse conditions_period_condition_sites(id, cursor, limit, sort, group_by, measure)
+> models::ConditionSitesResponse conditions_condition_sites(id, cursor, limit, sort, group_by, measure)
 Condition sites
 
 ### Parameters
@@ -562,9 +562,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_condition_trial_start_forecast
+## conditions_condition_trial_start_forecast
 
-> models::ConditionTrialStartForecastResponse conditions_period_condition_trial_start_forecast(id, cursor, limit, sort, group_by, measure)
+> models::ConditionTrialStartForecastResponse conditions_condition_trial_start_forecast(id, cursor, limit, sort, group_by, measure)
 Trial-start forecast by condition
 
 ### Parameters
@@ -595,9 +595,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_condition_trials
+## conditions_condition_trials
 
-> models::ConditionTrialsResponse conditions_period_condition_trials(id, cursor, limit, sort, group_by, measure)
+> models::ConditionTrialsResponse conditions_condition_trials(id, cursor, limit, sort, group_by, measure)
 Condition trials
 
 ### Parameters
@@ -628,9 +628,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_get
+## conditions_get
 
-> models::ConditionsRecord conditions_period_get(id)
+> models::ConditionsRecord conditions_get(id)
 One condition
 
 ### Parameters
@@ -656,9 +656,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_investigator_conditions
+## conditions_investigator_conditions
 
-> models::InvestigatorConditionsResponse conditions_period_investigator_conditions(id, cursor, limit, sort, group_by, measure)
+> models::InvestigatorConditionsResponse conditions_investigator_conditions(id, cursor, limit, sort, group_by, measure)
 Investigator conditions
 
 ### Parameters
@@ -689,9 +689,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_list
+## conditions_list
 
-> models::ConditionsResponse conditions_period_list(cursor, limit, sort, group_by, measure)
+> models::ConditionsResponse conditions_list(cursor, limit, sort, group_by, measure)
 List conditions
 
 ### Parameters
@@ -721,9 +721,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_patient_organisation
+## conditions_patient_organisation
 
-> models::PatientOrganisationResponse conditions_period_patient_organisation(id, cursor, limit, sort, group_by, measure)
+> models::PatientOrganisationResponse conditions_patient_organisation(id, cursor, limit, sort, group_by, measure)
 Patient organisations
 
 ### Parameters
@@ -754,9 +754,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_pdufa_dates
+## conditions_pdufa_dates
 
-> models::PdufaDatesResponse conditions_period_pdufa_dates(id, cursor, limit, sort, group_by, measure)
+> models::PdufaDatesResponse conditions_pdufa_dates(id, cursor, limit, sort, group_by, measure)
 FDA decision dates (PDUFA) and catalysts
 
 ### Parameters
@@ -787,9 +787,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_program_licensing_candidates
+## conditions_program_licensing_candidates
 
-> models::ProgramLicensingCandidatesResponse conditions_period_program_licensing_candidates(id, cursor, limit, sort, group_by, measure)
+> models::ProgramLicensingCandidatesResponse conditions_program_licensing_candidates(id, cursor, limit, sort, group_by, measure)
 Program licensing candidates
 
 ### Parameters
@@ -820,9 +820,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_programs
+## conditions_programs
 
-> models::ProgramsResponse conditions_period_programs(id, cursor, limit, sort, group_by, measure)
+> models::ProgramsResponse conditions_programs(id, cursor, limit, sort, group_by, measure)
 Programs
 
 ### Parameters
@@ -853,9 +853,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_rwd_source_conditions
+## conditions_rwd_source_conditions
 
-> models::RwdSourceConditionsResponse conditions_period_rwd_source_conditions(id, cursor, limit, sort, group_by, measure)
+> models::RwdSourceConditionsResponse conditions_rwd_source_conditions(id, cursor, limit, sort, group_by, measure)
 Real-world data sources named by registered studies of a condition
 
 ### Parameters
@@ -886,9 +886,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## conditions_period_rwd_study_conditions
+## conditions_rwd_study_conditions
 
-> models::RwdStudyConditionsResponse conditions_period_rwd_study_conditions(id, cursor, limit, sort, group_by, measure)
+> models::RwdStudyConditionsResponse conditions_rwd_study_conditions(id, cursor, limit, sort, group_by, measure)
 Registered real-world data study conditions
 
 ### Parameters

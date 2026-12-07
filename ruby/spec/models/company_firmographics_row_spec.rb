@@ -81,6 +81,12 @@ describe PharmaObservatory::CompanyFirmographicsRow do
     end
   end
 
+  describe 'test attribute "hq_subdivision"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   describe 'test attribute "hq_country"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/

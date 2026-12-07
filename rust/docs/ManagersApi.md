@@ -4,15 +4,15 @@ All URIs are relative to *https://pharmaobservatory.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**managers_period_get**](ManagersApi.md#managers_period_get) | **GET** /api/v1/managers/{id} | One form 13f manager
-[**managers_period_institutional_holdings**](ManagersApi.md#managers_period_institutional_holdings) | **GET** /api/v1/managers/{id}/institutional_holdings | Institutional holdings (SEC Form 13F)
-[**managers_period_list**](ManagersApi.md#managers_period_list) | **GET** /api/v1/managers | List form 13f managers
+[**managers_get**](ManagersApi.md#managers_get) | **GET** /api/v1/managers/{id} | One form 13f manager
+[**managers_institutional_holdings**](ManagersApi.md#managers_institutional_holdings) | **GET** /api/v1/managers/{id}/institutional_holdings | Institutional holdings (SEC Form 13F)
+[**managers_list**](ManagersApi.md#managers_list) | **GET** /api/v1/managers | List form 13f managers
 
 
 
-## managers_period_get
+## managers_get
 
-> models::ManagersRecord managers_period_get(id)
+> models::ManagersRecord managers_get(id)
 One form 13f manager
 
 ### Parameters
@@ -38,9 +38,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## managers_period_institutional_holdings
+## managers_institutional_holdings
 
-> models::InstitutionalHoldingsResponse managers_period_institutional_holdings(id, cursor, limit, sort, group_by, measure)
+> models::InstitutionalHoldingsResponse managers_institutional_holdings(id, cursor, limit, sort, group_by, measure)
 Institutional holdings (SEC Form 13F)
 
 ### Parameters
@@ -71,9 +71,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## managers_period_list
+## managers_list
 
-> models::ManagersResponse managers_period_list(cursor, limit, sort, group_by, measure)
+> models::ManagersResponse managers_list(cursor, limit, sort, group_by, measure)
 List form 13f managers
 
 ### Parameters

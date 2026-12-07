@@ -15,10 +15,10 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`legal_entities_period_animal_welfare_assurances`]
+/// struct for typed errors of method [`legal_entities_animal_welfare_assurances`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodAnimalWelfareAssurancesError {
+pub enum LegalEntitiesAnimalWelfareAssurancesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -27,10 +27,10 @@ pub enum LegalEntitiesPeriodAnimalWelfareAssurancesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_catalysts`]
+/// struct for typed errors of method [`legal_entities_catalysts`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodCatalystsError {
+pub enum LegalEntitiesCatalystsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -39,10 +39,10 @@ pub enum LegalEntitiesPeriodCatalystsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_clia_certificates`]
+/// struct for typed errors of method [`legal_entities_clia_certificates`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodCliaCertificatesError {
+pub enum LegalEntitiesCliaCertificatesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -51,10 +51,10 @@ pub enum LegalEntitiesPeriodCliaCertificatesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_company_assets`]
+/// struct for typed errors of method [`legal_entities_company_assets`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodCompanyAssetsError {
+pub enum LegalEntitiesCompanyAssetsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -63,10 +63,10 @@ pub enum LegalEntitiesPeriodCompanyAssetsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_company_biomarker_capability`]
+/// struct for typed errors of method [`legal_entities_company_biomarker_capability`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodCompanyBiomarkerCapabilityError {
+pub enum LegalEntitiesCompanyBiomarkerCapabilityError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -75,10 +75,10 @@ pub enum LegalEntitiesPeriodCompanyBiomarkerCapabilityError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_company_financials`]
+/// struct for typed errors of method [`legal_entities_company_financials`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodCompanyFinancialsError {
+pub enum LegalEntitiesCompanyFinancialsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -87,10 +87,10 @@ pub enum LegalEntitiesPeriodCompanyFinancialsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_company_programs`]
+/// struct for typed errors of method [`legal_entities_company_programs`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodCompanyProgramsError {
+pub enum LegalEntitiesCompanyProgramsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -99,10 +99,10 @@ pub enum LegalEntitiesPeriodCompanyProgramsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_company_rare_disease_declarations`]
+/// struct for typed errors of method [`legal_entities_company_rare_disease_declarations`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodCompanyRareDiseaseDeclarationsError {
+pub enum LegalEntitiesCompanyRareDiseaseDeclarationsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -111,10 +111,10 @@ pub enum LegalEntitiesPeriodCompanyRareDiseaseDeclarationsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_debarments`]
+/// struct for typed errors of method [`legal_entities_debarments`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodDebarmentsError {
+pub enum LegalEntitiesDebarmentsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -123,10 +123,10 @@ pub enum LegalEntitiesPeriodDebarmentsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_drug_patent_cliff`]
+/// struct for typed errors of method [`legal_entities_drug_patent_cliff`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodDrugPatentCliffError {
+pub enum LegalEntitiesDrugPatentCliffError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -135,10 +135,10 @@ pub enum LegalEntitiesPeriodDrugPatentCliffError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_enforcement_events`]
+/// struct for typed errors of method [`legal_entities_enforcement_events`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodEnforcementEventsError {
+pub enum LegalEntitiesEnforcementEventsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -147,20 +147,20 @@ pub enum LegalEntitiesPeriodEnforcementEventsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_get`]
+/// struct for typed errors of method [`legal_entities_get`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodGetError {
+pub enum LegalEntitiesGetError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     Status404(models::QueryError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_gxp_facilities`]
+/// struct for typed errors of method [`legal_entities_gxp_facilities`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodGxpFacilitiesError {
+pub enum LegalEntitiesGxpFacilitiesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -169,10 +169,10 @@ pub enum LegalEntitiesPeriodGxpFacilitiesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_import_refusals`]
+/// struct for typed errors of method [`legal_entities_import_refusals`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodImportRefusalsError {
+pub enum LegalEntitiesImportRefusalsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -181,10 +181,10 @@ pub enum LegalEntitiesPeriodImportRefusalsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_inspection_findings`]
+/// struct for typed errors of method [`legal_entities_inspection_findings`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodInspectionFindingsError {
+pub enum LegalEntitiesInspectionFindingsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -193,10 +193,10 @@ pub enum LegalEntitiesPeriodInspectionFindingsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_inspections`]
+/// struct for typed errors of method [`legal_entities_inspections`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodInspectionsError {
+pub enum LegalEntitiesInspectionsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -205,10 +205,10 @@ pub enum LegalEntitiesPeriodInspectionsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_institutional_holdings`]
+/// struct for typed errors of method [`legal_entities_institutional_holdings`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodInstitutionalHoldingsError {
+pub enum LegalEntitiesInstitutionalHoldingsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -217,10 +217,10 @@ pub enum LegalEntitiesPeriodInstitutionalHoldingsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_institutional_quarter_totals`]
+/// struct for typed errors of method [`legal_entities_institutional_quarter_totals`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodInstitutionalQuarterTotalsError {
+pub enum LegalEntitiesInstitutionalQuarterTotalsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -229,10 +229,10 @@ pub enum LegalEntitiesPeriodInstitutionalQuarterTotalsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_investment_graph_edges`]
+/// struct for typed errors of method [`legal_entities_investment_graph_edges`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodInvestmentGraphEdgesError {
+pub enum LegalEntitiesInvestmentGraphEdgesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -241,10 +241,10 @@ pub enum LegalEntitiesPeriodInvestmentGraphEdgesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_investment_graph_node_edges`]
+/// struct for typed errors of method [`legal_entities_investment_graph_node_edges`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodInvestmentGraphNodeEdgesError {
+pub enum LegalEntitiesInvestmentGraphNodeEdgesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -253,10 +253,10 @@ pub enum LegalEntitiesPeriodInvestmentGraphNodeEdgesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_investment_graph_nodes`]
+/// struct for typed errors of method [`legal_entities_investment_graph_nodes`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodInvestmentGraphNodesError {
+pub enum LegalEntitiesInvestmentGraphNodesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -265,10 +265,10 @@ pub enum LegalEntitiesPeriodInvestmentGraphNodesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_investor_portfolio`]
+/// struct for typed errors of method [`legal_entities_investor_portfolio`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodInvestorPortfolioError {
+pub enum LegalEntitiesInvestorPortfolioError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -277,10 +277,10 @@ pub enum LegalEntitiesPeriodInvestorPortfolioError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_legal_entity_sec_filings`]
+/// struct for typed errors of method [`legal_entities_legal_entity_sec_filings`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodLegalEntitySecFilingsError {
+pub enum LegalEntitiesLegalEntitySecFilingsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -289,10 +289,10 @@ pub enum LegalEntitiesPeriodLegalEntitySecFilingsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_list`]
+/// struct for typed errors of method [`legal_entities_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodListError {
+pub enum LegalEntitiesListError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -301,10 +301,10 @@ pub enum LegalEntitiesPeriodListError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_org_disclosure_trend`]
+/// struct for typed errors of method [`legal_entities_org_disclosure_trend`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodOrgDisclosureTrendError {
+pub enum LegalEntitiesOrgDisclosureTrendError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -313,10 +313,10 @@ pub enum LegalEntitiesPeriodOrgDisclosureTrendError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_org_disclosures`]
+/// struct for typed errors of method [`legal_entities_org_disclosures`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodOrgDisclosuresError {
+pub enum LegalEntitiesOrgDisclosuresError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -325,10 +325,10 @@ pub enum LegalEntitiesPeriodOrgDisclosuresError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_org_literature`]
+/// struct for typed errors of method [`legal_entities_org_literature`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodOrgLiteratureError {
+pub enum LegalEntitiesOrgLiteratureError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -337,10 +337,10 @@ pub enum LegalEntitiesPeriodOrgLiteratureError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_org_literature_people`]
+/// struct for typed errors of method [`legal_entities_org_literature_people`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodOrgLiteraturePeopleError {
+pub enum LegalEntitiesOrgLiteraturePeopleError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -349,10 +349,10 @@ pub enum LegalEntitiesPeriodOrgLiteraturePeopleError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_org_relationships`]
+/// struct for typed errors of method [`legal_entities_org_relationships`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodOrgRelationshipsError {
+pub enum LegalEntitiesOrgRelationshipsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -361,10 +361,10 @@ pub enum LegalEntitiesPeriodOrgRelationshipsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_ownership_observations`]
+/// struct for typed errors of method [`legal_entities_ownership_observations`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodOwnershipObservationsError {
+pub enum LegalEntitiesOwnershipObservationsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -373,10 +373,10 @@ pub enum LegalEntitiesPeriodOwnershipObservationsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_ownership_percentages`]
+/// struct for typed errors of method [`legal_entities_ownership_percentages`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodOwnershipPercentagesError {
+pub enum LegalEntitiesOwnershipPercentagesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -385,10 +385,10 @@ pub enum LegalEntitiesPeriodOwnershipPercentagesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_ownership_positions`]
+/// struct for typed errors of method [`legal_entities_ownership_positions`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodOwnershipPositionsError {
+pub enum LegalEntitiesOwnershipPositionsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -397,10 +397,10 @@ pub enum LegalEntitiesPeriodOwnershipPositionsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_ownership_source_coverage`]
+/// struct for typed errors of method [`legal_entities_ownership_source_coverage`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodOwnershipSourceCoverageError {
+pub enum LegalEntitiesOwnershipSourceCoverageError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -409,10 +409,10 @@ pub enum LegalEntitiesPeriodOwnershipSourceCoverageError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_pdufa_dates`]
+/// struct for typed errors of method [`legal_entities_pdufa_dates`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodPdufaDatesError {
+pub enum LegalEntitiesPdufaDatesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -421,10 +421,10 @@ pub enum LegalEntitiesPeriodPdufaDatesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_program_licensing_candidates`]
+/// struct for typed errors of method [`legal_entities_program_licensing_candidates`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodProgramLicensingCandidatesError {
+pub enum LegalEntitiesProgramLicensingCandidatesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -433,10 +433,10 @@ pub enum LegalEntitiesPeriodProgramLicensingCandidatesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_recalls`]
+/// struct for typed errors of method [`legal_entities_recalls`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodRecallsError {
+pub enum LegalEntitiesRecallsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -445,10 +445,10 @@ pub enum LegalEntitiesPeriodRecallsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_sbti_crosscheck`]
+/// struct for typed errors of method [`legal_entities_sbti_crosscheck`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodSbtiCrosscheckError {
+pub enum LegalEntitiesSbtiCrosscheckError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -457,10 +457,10 @@ pub enum LegalEntitiesPeriodSbtiCrosscheckError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_sec_pdufa_dates`]
+/// struct for typed errors of method [`legal_entities_sec_pdufa_dates`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodSecPdufaDatesError {
+pub enum LegalEntitiesSecPdufaDatesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -469,10 +469,10 @@ pub enum LegalEntitiesPeriodSecPdufaDatesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_sponsor_delivery`]
+/// struct for typed errors of method [`legal_entities_sponsor_delivery`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodSponsorDeliveryError {
+pub enum LegalEntitiesSponsorDeliveryError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -481,10 +481,10 @@ pub enum LegalEntitiesPeriodSponsorDeliveryError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_sponsor_patent_mentions`]
+/// struct for typed errors of method [`legal_entities_sponsor_patent_mentions`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodSponsorPatentMentionsError {
+pub enum LegalEntitiesSponsorPatentMentionsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -493,10 +493,10 @@ pub enum LegalEntitiesPeriodSponsorPatentMentionsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_sponsor_recruitment_by_phase`]
+/// struct for typed errors of method [`legal_entities_sponsor_recruitment_by_phase`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodSponsorRecruitmentByPhaseError {
+pub enum LegalEntitiesSponsorRecruitmentByPhaseError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -505,10 +505,10 @@ pub enum LegalEntitiesPeriodSponsorRecruitmentByPhaseError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_sponsor_recruitment_duration`]
+/// struct for typed errors of method [`legal_entities_sponsor_recruitment_duration`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodSponsorRecruitmentDurationError {
+pub enum LegalEntitiesSponsorRecruitmentDurationError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -517,10 +517,10 @@ pub enum LegalEntitiesPeriodSponsorRecruitmentDurationError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_sponsor_trial_conditions`]
+/// struct for typed errors of method [`legal_entities_sponsor_trial_conditions`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodSponsorTrialConditionsError {
+pub enum LegalEntitiesSponsorTrialConditionsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -529,10 +529,10 @@ pub enum LegalEntitiesPeriodSponsorTrialConditionsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_sponsor_trial_drugs`]
+/// struct for typed errors of method [`legal_entities_sponsor_trial_drugs`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodSponsorTrialDrugsError {
+pub enum LegalEntitiesSponsorTrialDrugsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -541,10 +541,10 @@ pub enum LegalEntitiesPeriodSponsorTrialDrugsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_sponsor_trial_start_forecast`]
+/// struct for typed errors of method [`legal_entities_sponsor_trial_start_forecast`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodSponsorTrialStartForecastError {
+pub enum LegalEntitiesSponsorTrialStartForecastError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -553,10 +553,10 @@ pub enum LegalEntitiesPeriodSponsorTrialStartForecastError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_sponsor_trials`]
+/// struct for typed errors of method [`legal_entities_sponsor_trials`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodSponsorTrialsError {
+pub enum LegalEntitiesSponsorTrialsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -565,10 +565,10 @@ pub enum LegalEntitiesPeriodSponsorTrialsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_supplier_capability_esg`]
+/// struct for typed errors of method [`legal_entities_supplier_capability_esg`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodSupplierCapabilityEsgError {
+pub enum LegalEntitiesSupplierCapabilityEsgError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -577,10 +577,10 @@ pub enum LegalEntitiesPeriodSupplierCapabilityEsgError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_unmatched_product_revenue`]
+/// struct for typed errors of method [`legal_entities_unmatched_product_revenue`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodUnmatchedProductRevenueError {
+pub enum LegalEntitiesUnmatchedProductRevenueError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -589,10 +589,10 @@ pub enum LegalEntitiesPeriodUnmatchedProductRevenueError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_untitled_letters`]
+/// struct for typed errors of method [`legal_entities_untitled_letters`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodUntitledLettersError {
+pub enum LegalEntitiesUntitledLettersError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -601,10 +601,10 @@ pub enum LegalEntitiesPeriodUntitledLettersError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`legal_entities_period_warning_letters`]
+/// struct for typed errors of method [`legal_entities_warning_letters`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum LegalEntitiesPeriodWarningLettersError {
+pub enum LegalEntitiesWarningLettersError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -614,7 +614,7 @@ pub enum LegalEntitiesPeriodWarningLettersError {
 }
 
 
-pub async fn legal_entities_period_animal_welfare_assurances(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::AnimalWelfareAssurancesResponse, Error<LegalEntitiesPeriodAnimalWelfareAssurancesError>> {
+pub async fn legal_entities_animal_welfare_assurances(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::AnimalWelfareAssurancesResponse, Error<LegalEntitiesAnimalWelfareAssurancesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -668,12 +668,12 @@ pub async fn legal_entities_period_animal_welfare_assurances(configuration: &con
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodAnimalWelfareAssurancesError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesAnimalWelfareAssurancesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_catalysts(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CatalystsResponse, Error<LegalEntitiesPeriodCatalystsError>> {
+pub async fn legal_entities_catalysts(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CatalystsResponse, Error<LegalEntitiesCatalystsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -727,12 +727,12 @@ pub async fn legal_entities_period_catalysts(configuration: &configuration::Conf
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodCatalystsError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesCatalystsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_clia_certificates(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CliaCertificatesResponse, Error<LegalEntitiesPeriodCliaCertificatesError>> {
+pub async fn legal_entities_clia_certificates(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CliaCertificatesResponse, Error<LegalEntitiesCliaCertificatesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -786,12 +786,12 @@ pub async fn legal_entities_period_clia_certificates(configuration: &configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodCliaCertificatesError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesCliaCertificatesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_company_assets(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CompanyAssetsResponse, Error<LegalEntitiesPeriodCompanyAssetsError>> {
+pub async fn legal_entities_company_assets(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CompanyAssetsResponse, Error<LegalEntitiesCompanyAssetsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -845,12 +845,12 @@ pub async fn legal_entities_period_company_assets(configuration: &configuration:
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodCompanyAssetsError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesCompanyAssetsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_company_biomarker_capability(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CompanyBiomarkerCapabilityResponse, Error<LegalEntitiesPeriodCompanyBiomarkerCapabilityError>> {
+pub async fn legal_entities_company_biomarker_capability(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CompanyBiomarkerCapabilityResponse, Error<LegalEntitiesCompanyBiomarkerCapabilityError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -904,12 +904,12 @@ pub async fn legal_entities_period_company_biomarker_capability(configuration: &
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodCompanyBiomarkerCapabilityError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesCompanyBiomarkerCapabilityError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_company_financials(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CompanyFinancialsResponse, Error<LegalEntitiesPeriodCompanyFinancialsError>> {
+pub async fn legal_entities_company_financials(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CompanyFinancialsResponse, Error<LegalEntitiesCompanyFinancialsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -963,12 +963,12 @@ pub async fn legal_entities_period_company_financials(configuration: &configurat
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodCompanyFinancialsError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesCompanyFinancialsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_company_programs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CompanyProgramsResponse, Error<LegalEntitiesPeriodCompanyProgramsError>> {
+pub async fn legal_entities_company_programs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CompanyProgramsResponse, Error<LegalEntitiesCompanyProgramsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1022,12 +1022,12 @@ pub async fn legal_entities_period_company_programs(configuration: &configuratio
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodCompanyProgramsError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesCompanyProgramsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_company_rare_disease_declarations(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CompanyRareDiseaseDeclarationsResponse, Error<LegalEntitiesPeriodCompanyRareDiseaseDeclarationsError>> {
+pub async fn legal_entities_company_rare_disease_declarations(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CompanyRareDiseaseDeclarationsResponse, Error<LegalEntitiesCompanyRareDiseaseDeclarationsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1081,12 +1081,12 @@ pub async fn legal_entities_period_company_rare_disease_declarations(configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodCompanyRareDiseaseDeclarationsError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesCompanyRareDiseaseDeclarationsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_debarments(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DebarmentsResponse, Error<LegalEntitiesPeriodDebarmentsError>> {
+pub async fn legal_entities_debarments(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DebarmentsResponse, Error<LegalEntitiesDebarmentsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1140,12 +1140,12 @@ pub async fn legal_entities_period_debarments(configuration: &configuration::Con
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodDebarmentsError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesDebarmentsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_drug_patent_cliff(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugPatentCliffResponse, Error<LegalEntitiesPeriodDrugPatentCliffError>> {
+pub async fn legal_entities_drug_patent_cliff(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::DrugPatentCliffResponse, Error<LegalEntitiesDrugPatentCliffError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1199,12 +1199,12 @@ pub async fn legal_entities_period_drug_patent_cliff(configuration: &configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodDrugPatentCliffError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesDrugPatentCliffError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_enforcement_events(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::EnforcementEventsResponse, Error<LegalEntitiesPeriodEnforcementEventsError>> {
+pub async fn legal_entities_enforcement_events(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::EnforcementEventsResponse, Error<LegalEntitiesEnforcementEventsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1258,12 +1258,12 @@ pub async fn legal_entities_period_enforcement_events(configuration: &configurat
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodEnforcementEventsError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesEnforcementEventsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_get(configuration: &configuration::Configuration, id: &str) -> Result<models::LegalEntitiesRecord, Error<LegalEntitiesPeriodGetError>> {
+pub async fn legal_entities_get(configuration: &configuration::Configuration, id: &str) -> Result<models::LegalEntitiesRecord, Error<LegalEntitiesGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
 
@@ -1297,12 +1297,12 @@ pub async fn legal_entities_period_get(configuration: &configuration::Configurat
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodGetError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesGetError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_gxp_facilities(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::GxpFacilitiesResponse, Error<LegalEntitiesPeriodGxpFacilitiesError>> {
+pub async fn legal_entities_gxp_facilities(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::GxpFacilitiesResponse, Error<LegalEntitiesGxpFacilitiesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1356,12 +1356,12 @@ pub async fn legal_entities_period_gxp_facilities(configuration: &configuration:
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodGxpFacilitiesError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesGxpFacilitiesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_import_refusals(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ImportRefusalsResponse, Error<LegalEntitiesPeriodImportRefusalsError>> {
+pub async fn legal_entities_import_refusals(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ImportRefusalsResponse, Error<LegalEntitiesImportRefusalsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1415,12 +1415,12 @@ pub async fn legal_entities_period_import_refusals(configuration: &configuration
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodImportRefusalsError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesImportRefusalsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_inspection_findings(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InspectionFindingsResponse, Error<LegalEntitiesPeriodInspectionFindingsError>> {
+pub async fn legal_entities_inspection_findings(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InspectionFindingsResponse, Error<LegalEntitiesInspectionFindingsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1474,12 +1474,12 @@ pub async fn legal_entities_period_inspection_findings(configuration: &configura
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodInspectionFindingsError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesInspectionFindingsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_inspections(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InspectionsResponse, Error<LegalEntitiesPeriodInspectionsError>> {
+pub async fn legal_entities_inspections(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InspectionsResponse, Error<LegalEntitiesInspectionsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1533,12 +1533,12 @@ pub async fn legal_entities_period_inspections(configuration: &configuration::Co
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodInspectionsError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesInspectionsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_institutional_holdings(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InstitutionalHoldingsResponse, Error<LegalEntitiesPeriodInstitutionalHoldingsError>> {
+pub async fn legal_entities_institutional_holdings(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InstitutionalHoldingsResponse, Error<LegalEntitiesInstitutionalHoldingsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1592,12 +1592,12 @@ pub async fn legal_entities_period_institutional_holdings(configuration: &config
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodInstitutionalHoldingsError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesInstitutionalHoldingsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_institutional_quarter_totals(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InstitutionalQuarterTotalsResponse, Error<LegalEntitiesPeriodInstitutionalQuarterTotalsError>> {
+pub async fn legal_entities_institutional_quarter_totals(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InstitutionalQuarterTotalsResponse, Error<LegalEntitiesInstitutionalQuarterTotalsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1651,12 +1651,12 @@ pub async fn legal_entities_period_institutional_quarter_totals(configuration: &
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodInstitutionalQuarterTotalsError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesInstitutionalQuarterTotalsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_investment_graph_edges(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestmentGraphEdgesResponse, Error<LegalEntitiesPeriodInvestmentGraphEdgesError>> {
+pub async fn legal_entities_investment_graph_edges(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestmentGraphEdgesResponse, Error<LegalEntitiesInvestmentGraphEdgesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1710,12 +1710,12 @@ pub async fn legal_entities_period_investment_graph_edges(configuration: &config
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodInvestmentGraphEdgesError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesInvestmentGraphEdgesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_investment_graph_node_edges(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestmentGraphNodeEdgesResponse, Error<LegalEntitiesPeriodInvestmentGraphNodeEdgesError>> {
+pub async fn legal_entities_investment_graph_node_edges(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestmentGraphNodeEdgesResponse, Error<LegalEntitiesInvestmentGraphNodeEdgesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1769,12 +1769,12 @@ pub async fn legal_entities_period_investment_graph_node_edges(configuration: &c
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodInvestmentGraphNodeEdgesError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesInvestmentGraphNodeEdgesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_investment_graph_nodes(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestmentGraphNodesResponse, Error<LegalEntitiesPeriodInvestmentGraphNodesError>> {
+pub async fn legal_entities_investment_graph_nodes(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestmentGraphNodesResponse, Error<LegalEntitiesInvestmentGraphNodesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1828,12 +1828,12 @@ pub async fn legal_entities_period_investment_graph_nodes(configuration: &config
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodInvestmentGraphNodesError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesInvestmentGraphNodesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_investor_portfolio(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestorPortfolioResponse, Error<LegalEntitiesPeriodInvestorPortfolioError>> {
+pub async fn legal_entities_investor_portfolio(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestorPortfolioResponse, Error<LegalEntitiesInvestorPortfolioError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1887,12 +1887,12 @@ pub async fn legal_entities_period_investor_portfolio(configuration: &configurat
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodInvestorPortfolioError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesInvestorPortfolioError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_legal_entity_sec_filings(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::LegalEntitySecFilingsResponse, Error<LegalEntitiesPeriodLegalEntitySecFilingsError>> {
+pub async fn legal_entities_legal_entity_sec_filings(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::LegalEntitySecFilingsResponse, Error<LegalEntitiesLegalEntitySecFilingsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1946,12 +1946,12 @@ pub async fn legal_entities_period_legal_entity_sec_filings(configuration: &conf
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodLegalEntitySecFilingsError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesLegalEntitySecFilingsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::LegalEntitiesResponse, Error<LegalEntitiesPeriodListError>> {
+pub async fn legal_entities_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::LegalEntitiesResponse, Error<LegalEntitiesListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_cursor = cursor;
     let p_limit = limit;
@@ -2004,12 +2004,12 @@ pub async fn legal_entities_period_list(configuration: &configuration::Configura
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodListError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_org_disclosure_trend(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OrgDisclosureTrendResponse, Error<LegalEntitiesPeriodOrgDisclosureTrendError>> {
+pub async fn legal_entities_org_disclosure_trend(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OrgDisclosureTrendResponse, Error<LegalEntitiesOrgDisclosureTrendError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -2063,12 +2063,12 @@ pub async fn legal_entities_period_org_disclosure_trend(configuration: &configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodOrgDisclosureTrendError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesOrgDisclosureTrendError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_org_disclosures(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OrgDisclosuresResponse, Error<LegalEntitiesPeriodOrgDisclosuresError>> {
+pub async fn legal_entities_org_disclosures(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OrgDisclosuresResponse, Error<LegalEntitiesOrgDisclosuresError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -2122,12 +2122,12 @@ pub async fn legal_entities_period_org_disclosures(configuration: &configuration
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodOrgDisclosuresError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesOrgDisclosuresError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_org_literature(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OrgLiteratureResponse, Error<LegalEntitiesPeriodOrgLiteratureError>> {
+pub async fn legal_entities_org_literature(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OrgLiteratureResponse, Error<LegalEntitiesOrgLiteratureError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -2181,12 +2181,12 @@ pub async fn legal_entities_period_org_literature(configuration: &configuration:
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodOrgLiteratureError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesOrgLiteratureError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_org_literature_people(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OrgLiteraturePeopleResponse, Error<LegalEntitiesPeriodOrgLiteraturePeopleError>> {
+pub async fn legal_entities_org_literature_people(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OrgLiteraturePeopleResponse, Error<LegalEntitiesOrgLiteraturePeopleError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -2240,12 +2240,12 @@ pub async fn legal_entities_period_org_literature_people(configuration: &configu
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodOrgLiteraturePeopleError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesOrgLiteraturePeopleError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_org_relationships(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OrgRelationshipsResponse, Error<LegalEntitiesPeriodOrgRelationshipsError>> {
+pub async fn legal_entities_org_relationships(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OrgRelationshipsResponse, Error<LegalEntitiesOrgRelationshipsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -2299,12 +2299,12 @@ pub async fn legal_entities_period_org_relationships(configuration: &configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodOrgRelationshipsError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesOrgRelationshipsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_ownership_observations(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OwnershipObservationsResponse, Error<LegalEntitiesPeriodOwnershipObservationsError>> {
+pub async fn legal_entities_ownership_observations(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OwnershipObservationsResponse, Error<LegalEntitiesOwnershipObservationsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -2358,12 +2358,12 @@ pub async fn legal_entities_period_ownership_observations(configuration: &config
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodOwnershipObservationsError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesOwnershipObservationsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_ownership_percentages(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OwnershipPercentagesResponse, Error<LegalEntitiesPeriodOwnershipPercentagesError>> {
+pub async fn legal_entities_ownership_percentages(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OwnershipPercentagesResponse, Error<LegalEntitiesOwnershipPercentagesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -2417,12 +2417,12 @@ pub async fn legal_entities_period_ownership_percentages(configuration: &configu
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodOwnershipPercentagesError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesOwnershipPercentagesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_ownership_positions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OwnershipPositionsResponse, Error<LegalEntitiesPeriodOwnershipPositionsError>> {
+pub async fn legal_entities_ownership_positions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OwnershipPositionsResponse, Error<LegalEntitiesOwnershipPositionsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -2476,12 +2476,12 @@ pub async fn legal_entities_period_ownership_positions(configuration: &configura
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodOwnershipPositionsError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesOwnershipPositionsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_ownership_source_coverage(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OwnershipSourceCoverageResponse, Error<LegalEntitiesPeriodOwnershipSourceCoverageError>> {
+pub async fn legal_entities_ownership_source_coverage(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OwnershipSourceCoverageResponse, Error<LegalEntitiesOwnershipSourceCoverageError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -2535,12 +2535,12 @@ pub async fn legal_entities_period_ownership_source_coverage(configuration: &con
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodOwnershipSourceCoverageError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesOwnershipSourceCoverageError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_pdufa_dates(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::PdufaDatesResponse, Error<LegalEntitiesPeriodPdufaDatesError>> {
+pub async fn legal_entities_pdufa_dates(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::PdufaDatesResponse, Error<LegalEntitiesPdufaDatesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -2594,12 +2594,12 @@ pub async fn legal_entities_period_pdufa_dates(configuration: &configuration::Co
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodPdufaDatesError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesPdufaDatesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_program_licensing_candidates(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProgramLicensingCandidatesResponse, Error<LegalEntitiesPeriodProgramLicensingCandidatesError>> {
+pub async fn legal_entities_program_licensing_candidates(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProgramLicensingCandidatesResponse, Error<LegalEntitiesProgramLicensingCandidatesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -2653,12 +2653,12 @@ pub async fn legal_entities_period_program_licensing_candidates(configuration: &
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodProgramLicensingCandidatesError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesProgramLicensingCandidatesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_recalls(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RecallsResponse, Error<LegalEntitiesPeriodRecallsError>> {
+pub async fn legal_entities_recalls(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RecallsResponse, Error<LegalEntitiesRecallsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -2712,12 +2712,12 @@ pub async fn legal_entities_period_recalls(configuration: &configuration::Config
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodRecallsError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesRecallsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_sbti_crosscheck(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SbtiCrosscheckResponse, Error<LegalEntitiesPeriodSbtiCrosscheckError>> {
+pub async fn legal_entities_sbti_crosscheck(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SbtiCrosscheckResponse, Error<LegalEntitiesSbtiCrosscheckError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -2771,12 +2771,12 @@ pub async fn legal_entities_period_sbti_crosscheck(configuration: &configuration
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodSbtiCrosscheckError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesSbtiCrosscheckError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_sec_pdufa_dates(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SecPdufaDatesResponse, Error<LegalEntitiesPeriodSecPdufaDatesError>> {
+pub async fn legal_entities_sec_pdufa_dates(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SecPdufaDatesResponse, Error<LegalEntitiesSecPdufaDatesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -2830,12 +2830,12 @@ pub async fn legal_entities_period_sec_pdufa_dates(configuration: &configuration
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodSecPdufaDatesError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesSecPdufaDatesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_sponsor_delivery(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SponsorDeliveryResponse, Error<LegalEntitiesPeriodSponsorDeliveryError>> {
+pub async fn legal_entities_sponsor_delivery(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SponsorDeliveryResponse, Error<LegalEntitiesSponsorDeliveryError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -2889,12 +2889,12 @@ pub async fn legal_entities_period_sponsor_delivery(configuration: &configuratio
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodSponsorDeliveryError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesSponsorDeliveryError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_sponsor_patent_mentions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SponsorPatentMentionsResponse, Error<LegalEntitiesPeriodSponsorPatentMentionsError>> {
+pub async fn legal_entities_sponsor_patent_mentions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SponsorPatentMentionsResponse, Error<LegalEntitiesSponsorPatentMentionsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -2948,12 +2948,12 @@ pub async fn legal_entities_period_sponsor_patent_mentions(configuration: &confi
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodSponsorPatentMentionsError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesSponsorPatentMentionsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_sponsor_recruitment_by_phase(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SponsorRecruitmentByPhaseResponse, Error<LegalEntitiesPeriodSponsorRecruitmentByPhaseError>> {
+pub async fn legal_entities_sponsor_recruitment_by_phase(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SponsorRecruitmentByPhaseResponse, Error<LegalEntitiesSponsorRecruitmentByPhaseError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -3007,12 +3007,12 @@ pub async fn legal_entities_period_sponsor_recruitment_by_phase(configuration: &
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodSponsorRecruitmentByPhaseError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesSponsorRecruitmentByPhaseError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_sponsor_recruitment_duration(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SponsorRecruitmentDurationResponse, Error<LegalEntitiesPeriodSponsorRecruitmentDurationError>> {
+pub async fn legal_entities_sponsor_recruitment_duration(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SponsorRecruitmentDurationResponse, Error<LegalEntitiesSponsorRecruitmentDurationError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -3066,12 +3066,12 @@ pub async fn legal_entities_period_sponsor_recruitment_duration(configuration: &
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodSponsorRecruitmentDurationError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesSponsorRecruitmentDurationError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_sponsor_trial_conditions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SponsorTrialConditionsResponse, Error<LegalEntitiesPeriodSponsorTrialConditionsError>> {
+pub async fn legal_entities_sponsor_trial_conditions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SponsorTrialConditionsResponse, Error<LegalEntitiesSponsorTrialConditionsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -3125,12 +3125,12 @@ pub async fn legal_entities_period_sponsor_trial_conditions(configuration: &conf
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodSponsorTrialConditionsError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesSponsorTrialConditionsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_sponsor_trial_drugs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SponsorTrialDrugsResponse, Error<LegalEntitiesPeriodSponsorTrialDrugsError>> {
+pub async fn legal_entities_sponsor_trial_drugs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SponsorTrialDrugsResponse, Error<LegalEntitiesSponsorTrialDrugsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -3184,12 +3184,12 @@ pub async fn legal_entities_period_sponsor_trial_drugs(configuration: &configura
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodSponsorTrialDrugsError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesSponsorTrialDrugsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_sponsor_trial_start_forecast(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SponsorTrialStartForecastResponse, Error<LegalEntitiesPeriodSponsorTrialStartForecastError>> {
+pub async fn legal_entities_sponsor_trial_start_forecast(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SponsorTrialStartForecastResponse, Error<LegalEntitiesSponsorTrialStartForecastError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -3243,12 +3243,12 @@ pub async fn legal_entities_period_sponsor_trial_start_forecast(configuration: &
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodSponsorTrialStartForecastError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesSponsorTrialStartForecastError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_sponsor_trials(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SponsorTrialsResponse, Error<LegalEntitiesPeriodSponsorTrialsError>> {
+pub async fn legal_entities_sponsor_trials(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SponsorTrialsResponse, Error<LegalEntitiesSponsorTrialsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -3302,12 +3302,12 @@ pub async fn legal_entities_period_sponsor_trials(configuration: &configuration:
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodSponsorTrialsError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesSponsorTrialsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_supplier_capability_esg(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SupplierCapabilityEsgResponse, Error<LegalEntitiesPeriodSupplierCapabilityEsgError>> {
+pub async fn legal_entities_supplier_capability_esg(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::SupplierCapabilityEsgResponse, Error<LegalEntitiesSupplierCapabilityEsgError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -3361,12 +3361,12 @@ pub async fn legal_entities_period_supplier_capability_esg(configuration: &confi
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodSupplierCapabilityEsgError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesSupplierCapabilityEsgError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_unmatched_product_revenue(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::UnmatchedProductRevenueResponse, Error<LegalEntitiesPeriodUnmatchedProductRevenueError>> {
+pub async fn legal_entities_unmatched_product_revenue(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::UnmatchedProductRevenueResponse, Error<LegalEntitiesUnmatchedProductRevenueError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -3420,12 +3420,12 @@ pub async fn legal_entities_period_unmatched_product_revenue(configuration: &con
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodUnmatchedProductRevenueError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesUnmatchedProductRevenueError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_untitled_letters(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::UntitledLettersResponse, Error<LegalEntitiesPeriodUntitledLettersError>> {
+pub async fn legal_entities_untitled_letters(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::UntitledLettersResponse, Error<LegalEntitiesUntitledLettersError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -3479,12 +3479,12 @@ pub async fn legal_entities_period_untitled_letters(configuration: &configuratio
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodUntitledLettersError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesUntitledLettersError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn legal_entities_period_warning_letters(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::WarningLettersResponse, Error<LegalEntitiesPeriodWarningLettersError>> {
+pub async fn legal_entities_warning_letters(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::WarningLettersResponse, Error<LegalEntitiesWarningLettersError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -3538,7 +3538,7 @@ pub async fn legal_entities_period_warning_letters(configuration: &configuration
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<LegalEntitiesPeriodWarningLettersError> = serde_json::from_str(&content).ok();
+        let entity: Option<LegalEntitiesWarningLettersError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

@@ -15,20 +15,20 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`rare_diseases_period_get`]
+/// struct for typed errors of method [`rare_diseases_get`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RareDiseasesPeriodGetError {
+pub enum RareDiseasesGetError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     Status404(models::QueryError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rare_diseases_period_list`]
+/// struct for typed errors of method [`rare_diseases_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RareDiseasesPeriodListError {
+pub enum RareDiseasesListError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -37,10 +37,10 @@ pub enum RareDiseasesPeriodListError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rare_diseases_period_patient_organisation`]
+/// struct for typed errors of method [`rare_diseases_patient_organisation`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RareDiseasesPeriodPatientOrganisationError {
+pub enum RareDiseasesPatientOrganisationError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -49,10 +49,10 @@ pub enum RareDiseasesPeriodPatientOrganisationError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rare_diseases_period_rare_disease_families`]
+/// struct for typed errors of method [`rare_diseases_rare_disease_families`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RareDiseasesPeriodRareDiseaseFamiliesError {
+pub enum RareDiseasesRareDiseaseFamiliesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -61,10 +61,10 @@ pub enum RareDiseasesPeriodRareDiseaseFamiliesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rare_diseases_period_rare_disease_family_members`]
+/// struct for typed errors of method [`rare_diseases_rare_disease_family_members`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RareDiseasesPeriodRareDiseaseFamilyMembersError {
+pub enum RareDiseasesRareDiseaseFamilyMembersError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -73,10 +73,10 @@ pub enum RareDiseasesPeriodRareDiseaseFamilyMembersError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rare_diseases_period_rare_disease_family_organisations`]
+/// struct for typed errors of method [`rare_diseases_rare_disease_family_organisations`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RareDiseasesPeriodRareDiseaseFamilyOrganisationsError {
+pub enum RareDiseasesRareDiseaseFamilyOrganisationsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -85,10 +85,10 @@ pub enum RareDiseasesPeriodRareDiseaseFamilyOrganisationsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rare_diseases_period_rare_disease_genes`]
+/// struct for typed errors of method [`rare_diseases_rare_disease_genes`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RareDiseasesPeriodRareDiseaseGenesError {
+pub enum RareDiseasesRareDiseaseGenesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -97,10 +97,10 @@ pub enum RareDiseasesPeriodRareDiseaseGenesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rare_diseases_period_rare_disease_hierarchy`]
+/// struct for typed errors of method [`rare_diseases_rare_disease_hierarchy`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RareDiseasesPeriodRareDiseaseHierarchyError {
+pub enum RareDiseasesRareDiseaseHierarchyError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -109,10 +109,10 @@ pub enum RareDiseasesPeriodRareDiseaseHierarchyError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rare_diseases_period_rare_disease_investigator_coverage`]
+/// struct for typed errors of method [`rare_diseases_rare_disease_investigator_coverage`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RareDiseasesPeriodRareDiseaseInvestigatorCoverageError {
+pub enum RareDiseasesRareDiseaseInvestigatorCoverageError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -121,10 +121,10 @@ pub enum RareDiseasesPeriodRareDiseaseInvestigatorCoverageError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rare_diseases_period_rare_disease_investigators`]
+/// struct for typed errors of method [`rare_diseases_rare_disease_investigators`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RareDiseasesPeriodRareDiseaseInvestigatorsError {
+pub enum RareDiseasesRareDiseaseInvestigatorsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -133,10 +133,10 @@ pub enum RareDiseasesPeriodRareDiseaseInvestigatorsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rare_diseases_period_rare_disease_mappings`]
+/// struct for typed errors of method [`rare_diseases_rare_disease_mappings`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RareDiseasesPeriodRareDiseaseMappingsError {
+pub enum RareDiseasesRareDiseaseMappingsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -145,10 +145,10 @@ pub enum RareDiseasesPeriodRareDiseaseMappingsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rare_diseases_period_rare_disease_organizations`]
+/// struct for typed errors of method [`rare_diseases_rare_disease_organizations`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RareDiseasesPeriodRareDiseaseOrganizationsError {
+pub enum RareDiseasesRareDiseaseOrganizationsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -157,10 +157,10 @@ pub enum RareDiseasesPeriodRareDiseaseOrganizationsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rare_diseases_period_rare_disease_prevalence`]
+/// struct for typed errors of method [`rare_diseases_rare_disease_prevalence`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RareDiseasesPeriodRareDiseasePrevalenceError {
+pub enum RareDiseasesRareDiseasePrevalenceError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -169,10 +169,10 @@ pub enum RareDiseasesPeriodRareDiseasePrevalenceError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rare_diseases_period_rare_disease_rarity`]
+/// struct for typed errors of method [`rare_diseases_rare_disease_rarity`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RareDiseasesPeriodRareDiseaseRarityError {
+pub enum RareDiseasesRareDiseaseRarityError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -181,10 +181,10 @@ pub enum RareDiseasesPeriodRareDiseaseRarityError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rare_diseases_period_rare_disease_rarity_evidence`]
+/// struct for typed errors of method [`rare_diseases_rare_disease_rarity_evidence`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RareDiseasesPeriodRareDiseaseRarityEvidenceError {
+pub enum RareDiseasesRareDiseaseRarityEvidenceError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -193,10 +193,10 @@ pub enum RareDiseasesPeriodRareDiseaseRarityEvidenceError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rare_diseases_period_rare_disease_replacements`]
+/// struct for typed errors of method [`rare_diseases_rare_disease_replacements`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RareDiseasesPeriodRareDiseaseReplacementsError {
+pub enum RareDiseasesRareDiseaseReplacementsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -205,10 +205,10 @@ pub enum RareDiseasesPeriodRareDiseaseReplacementsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rare_diseases_period_rare_disease_site_coverage`]
+/// struct for typed errors of method [`rare_diseases_rare_disease_site_coverage`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RareDiseasesPeriodRareDiseaseSiteCoverageError {
+pub enum RareDiseasesRareDiseaseSiteCoverageError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -217,10 +217,10 @@ pub enum RareDiseasesPeriodRareDiseaseSiteCoverageError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rare_diseases_period_rare_disease_sponsors`]
+/// struct for typed errors of method [`rare_diseases_rare_disease_sponsors`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RareDiseasesPeriodRareDiseaseSponsorsError {
+pub enum RareDiseasesRareDiseaseSponsorsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -229,10 +229,10 @@ pub enum RareDiseasesPeriodRareDiseaseSponsorsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rare_diseases_period_rare_disease_trial_coverage`]
+/// struct for typed errors of method [`rare_diseases_rare_disease_trial_coverage`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RareDiseasesPeriodRareDiseaseTrialCoverageError {
+pub enum RareDiseasesRareDiseaseTrialCoverageError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -241,10 +241,10 @@ pub enum RareDiseasesPeriodRareDiseaseTrialCoverageError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rare_diseases_period_rare_disease_trial_sites`]
+/// struct for typed errors of method [`rare_diseases_rare_disease_trial_sites`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RareDiseasesPeriodRareDiseaseTrialSitesError {
+pub enum RareDiseasesRareDiseaseTrialSitesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -253,10 +253,10 @@ pub enum RareDiseasesPeriodRareDiseaseTrialSitesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rare_diseases_period_rare_disease_trials`]
+/// struct for typed errors of method [`rare_diseases_rare_disease_trials`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RareDiseasesPeriodRareDiseaseTrialsError {
+pub enum RareDiseasesRareDiseaseTrialsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -266,7 +266,7 @@ pub enum RareDiseasesPeriodRareDiseaseTrialsError {
 }
 
 
-pub async fn rare_diseases_period_get(configuration: &configuration::Configuration, id: i32) -> Result<models::RareDiseasesRecord, Error<RareDiseasesPeriodGetError>> {
+pub async fn rare_diseases_get(configuration: &configuration::Configuration, id: i32) -> Result<models::RareDiseasesRecord, Error<RareDiseasesGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
 
@@ -300,12 +300,12 @@ pub async fn rare_diseases_period_get(configuration: &configuration::Configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RareDiseasesPeriodGetError> = serde_json::from_str(&content).ok();
+        let entity: Option<RareDiseasesGetError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rare_diseases_period_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseasesResponse, Error<RareDiseasesPeriodListError>> {
+pub async fn rare_diseases_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseasesResponse, Error<RareDiseasesListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_cursor = cursor;
     let p_limit = limit;
@@ -358,12 +358,12 @@ pub async fn rare_diseases_period_list(configuration: &configuration::Configurat
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RareDiseasesPeriodListError> = serde_json::from_str(&content).ok();
+        let entity: Option<RareDiseasesListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rare_diseases_period_patient_organisation(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::PatientOrganisationResponse, Error<RareDiseasesPeriodPatientOrganisationError>> {
+pub async fn rare_diseases_patient_organisation(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::PatientOrganisationResponse, Error<RareDiseasesPatientOrganisationError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -417,12 +417,12 @@ pub async fn rare_diseases_period_patient_organisation(configuration: &configura
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RareDiseasesPeriodPatientOrganisationError> = serde_json::from_str(&content).ok();
+        let entity: Option<RareDiseasesPatientOrganisationError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rare_diseases_period_rare_disease_families(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseFamiliesResponse, Error<RareDiseasesPeriodRareDiseaseFamiliesError>> {
+pub async fn rare_diseases_rare_disease_families(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseFamiliesResponse, Error<RareDiseasesRareDiseaseFamiliesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -476,12 +476,12 @@ pub async fn rare_diseases_period_rare_disease_families(configuration: &configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RareDiseasesPeriodRareDiseaseFamiliesError> = serde_json::from_str(&content).ok();
+        let entity: Option<RareDiseasesRareDiseaseFamiliesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rare_diseases_period_rare_disease_family_members(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseFamilyMembersResponse, Error<RareDiseasesPeriodRareDiseaseFamilyMembersError>> {
+pub async fn rare_diseases_rare_disease_family_members(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseFamilyMembersResponse, Error<RareDiseasesRareDiseaseFamilyMembersError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -535,12 +535,12 @@ pub async fn rare_diseases_period_rare_disease_family_members(configuration: &co
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RareDiseasesPeriodRareDiseaseFamilyMembersError> = serde_json::from_str(&content).ok();
+        let entity: Option<RareDiseasesRareDiseaseFamilyMembersError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rare_diseases_period_rare_disease_family_organisations(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseFamilyOrganisationsResponse, Error<RareDiseasesPeriodRareDiseaseFamilyOrganisationsError>> {
+pub async fn rare_diseases_rare_disease_family_organisations(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseFamilyOrganisationsResponse, Error<RareDiseasesRareDiseaseFamilyOrganisationsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -594,12 +594,12 @@ pub async fn rare_diseases_period_rare_disease_family_organisations(configuratio
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RareDiseasesPeriodRareDiseaseFamilyOrganisationsError> = serde_json::from_str(&content).ok();
+        let entity: Option<RareDiseasesRareDiseaseFamilyOrganisationsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rare_diseases_period_rare_disease_genes(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseGenesResponse, Error<RareDiseasesPeriodRareDiseaseGenesError>> {
+pub async fn rare_diseases_rare_disease_genes(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseGenesResponse, Error<RareDiseasesRareDiseaseGenesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -653,12 +653,12 @@ pub async fn rare_diseases_period_rare_disease_genes(configuration: &configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RareDiseasesPeriodRareDiseaseGenesError> = serde_json::from_str(&content).ok();
+        let entity: Option<RareDiseasesRareDiseaseGenesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rare_diseases_period_rare_disease_hierarchy(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseHierarchyResponse, Error<RareDiseasesPeriodRareDiseaseHierarchyError>> {
+pub async fn rare_diseases_rare_disease_hierarchy(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseHierarchyResponse, Error<RareDiseasesRareDiseaseHierarchyError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -712,12 +712,12 @@ pub async fn rare_diseases_period_rare_disease_hierarchy(configuration: &configu
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RareDiseasesPeriodRareDiseaseHierarchyError> = serde_json::from_str(&content).ok();
+        let entity: Option<RareDiseasesRareDiseaseHierarchyError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rare_diseases_period_rare_disease_investigator_coverage(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseInvestigatorCoverageResponse, Error<RareDiseasesPeriodRareDiseaseInvestigatorCoverageError>> {
+pub async fn rare_diseases_rare_disease_investigator_coverage(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseInvestigatorCoverageResponse, Error<RareDiseasesRareDiseaseInvestigatorCoverageError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -771,12 +771,12 @@ pub async fn rare_diseases_period_rare_disease_investigator_coverage(configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RareDiseasesPeriodRareDiseaseInvestigatorCoverageError> = serde_json::from_str(&content).ok();
+        let entity: Option<RareDiseasesRareDiseaseInvestigatorCoverageError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rare_diseases_period_rare_disease_investigators(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseInvestigatorsResponse, Error<RareDiseasesPeriodRareDiseaseInvestigatorsError>> {
+pub async fn rare_diseases_rare_disease_investigators(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseInvestigatorsResponse, Error<RareDiseasesRareDiseaseInvestigatorsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -830,12 +830,12 @@ pub async fn rare_diseases_period_rare_disease_investigators(configuration: &con
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RareDiseasesPeriodRareDiseaseInvestigatorsError> = serde_json::from_str(&content).ok();
+        let entity: Option<RareDiseasesRareDiseaseInvestigatorsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rare_diseases_period_rare_disease_mappings(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseMappingsResponse, Error<RareDiseasesPeriodRareDiseaseMappingsError>> {
+pub async fn rare_diseases_rare_disease_mappings(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseMappingsResponse, Error<RareDiseasesRareDiseaseMappingsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -889,12 +889,12 @@ pub async fn rare_diseases_period_rare_disease_mappings(configuration: &configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RareDiseasesPeriodRareDiseaseMappingsError> = serde_json::from_str(&content).ok();
+        let entity: Option<RareDiseasesRareDiseaseMappingsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rare_diseases_period_rare_disease_organizations(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseOrganizationsResponse, Error<RareDiseasesPeriodRareDiseaseOrganizationsError>> {
+pub async fn rare_diseases_rare_disease_organizations(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseOrganizationsResponse, Error<RareDiseasesRareDiseaseOrganizationsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -948,12 +948,12 @@ pub async fn rare_diseases_period_rare_disease_organizations(configuration: &con
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RareDiseasesPeriodRareDiseaseOrganizationsError> = serde_json::from_str(&content).ok();
+        let entity: Option<RareDiseasesRareDiseaseOrganizationsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rare_diseases_period_rare_disease_prevalence(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseasePrevalenceResponse, Error<RareDiseasesPeriodRareDiseasePrevalenceError>> {
+pub async fn rare_diseases_rare_disease_prevalence(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseasePrevalenceResponse, Error<RareDiseasesRareDiseasePrevalenceError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1007,12 +1007,12 @@ pub async fn rare_diseases_period_rare_disease_prevalence(configuration: &config
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RareDiseasesPeriodRareDiseasePrevalenceError> = serde_json::from_str(&content).ok();
+        let entity: Option<RareDiseasesRareDiseasePrevalenceError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rare_diseases_period_rare_disease_rarity(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseRarityResponse, Error<RareDiseasesPeriodRareDiseaseRarityError>> {
+pub async fn rare_diseases_rare_disease_rarity(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseRarityResponse, Error<RareDiseasesRareDiseaseRarityError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1066,12 +1066,12 @@ pub async fn rare_diseases_period_rare_disease_rarity(configuration: &configurat
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RareDiseasesPeriodRareDiseaseRarityError> = serde_json::from_str(&content).ok();
+        let entity: Option<RareDiseasesRareDiseaseRarityError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rare_diseases_period_rare_disease_rarity_evidence(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseRarityEvidenceResponse, Error<RareDiseasesPeriodRareDiseaseRarityEvidenceError>> {
+pub async fn rare_diseases_rare_disease_rarity_evidence(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseRarityEvidenceResponse, Error<RareDiseasesRareDiseaseRarityEvidenceError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1125,12 +1125,12 @@ pub async fn rare_diseases_period_rare_disease_rarity_evidence(configuration: &c
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RareDiseasesPeriodRareDiseaseRarityEvidenceError> = serde_json::from_str(&content).ok();
+        let entity: Option<RareDiseasesRareDiseaseRarityEvidenceError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rare_diseases_period_rare_disease_replacements(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseReplacementsResponse, Error<RareDiseasesPeriodRareDiseaseReplacementsError>> {
+pub async fn rare_diseases_rare_disease_replacements(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseReplacementsResponse, Error<RareDiseasesRareDiseaseReplacementsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1184,12 +1184,12 @@ pub async fn rare_diseases_period_rare_disease_replacements(configuration: &conf
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RareDiseasesPeriodRareDiseaseReplacementsError> = serde_json::from_str(&content).ok();
+        let entity: Option<RareDiseasesRareDiseaseReplacementsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rare_diseases_period_rare_disease_site_coverage(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseSiteCoverageResponse, Error<RareDiseasesPeriodRareDiseaseSiteCoverageError>> {
+pub async fn rare_diseases_rare_disease_site_coverage(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseSiteCoverageResponse, Error<RareDiseasesRareDiseaseSiteCoverageError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1243,12 +1243,12 @@ pub async fn rare_diseases_period_rare_disease_site_coverage(configuration: &con
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RareDiseasesPeriodRareDiseaseSiteCoverageError> = serde_json::from_str(&content).ok();
+        let entity: Option<RareDiseasesRareDiseaseSiteCoverageError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rare_diseases_period_rare_disease_sponsors(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseSponsorsResponse, Error<RareDiseasesPeriodRareDiseaseSponsorsError>> {
+pub async fn rare_diseases_rare_disease_sponsors(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseSponsorsResponse, Error<RareDiseasesRareDiseaseSponsorsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1302,12 +1302,12 @@ pub async fn rare_diseases_period_rare_disease_sponsors(configuration: &configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RareDiseasesPeriodRareDiseaseSponsorsError> = serde_json::from_str(&content).ok();
+        let entity: Option<RareDiseasesRareDiseaseSponsorsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rare_diseases_period_rare_disease_trial_coverage(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseTrialCoverageResponse, Error<RareDiseasesPeriodRareDiseaseTrialCoverageError>> {
+pub async fn rare_diseases_rare_disease_trial_coverage(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseTrialCoverageResponse, Error<RareDiseasesRareDiseaseTrialCoverageError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1361,12 +1361,12 @@ pub async fn rare_diseases_period_rare_disease_trial_coverage(configuration: &co
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RareDiseasesPeriodRareDiseaseTrialCoverageError> = serde_json::from_str(&content).ok();
+        let entity: Option<RareDiseasesRareDiseaseTrialCoverageError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rare_diseases_period_rare_disease_trial_sites(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseTrialSitesResponse, Error<RareDiseasesPeriodRareDiseaseTrialSitesError>> {
+pub async fn rare_diseases_rare_disease_trial_sites(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseTrialSitesResponse, Error<RareDiseasesRareDiseaseTrialSitesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1420,12 +1420,12 @@ pub async fn rare_diseases_period_rare_disease_trial_sites(configuration: &confi
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RareDiseasesPeriodRareDiseaseTrialSitesError> = serde_json::from_str(&content).ok();
+        let entity: Option<RareDiseasesRareDiseaseTrialSitesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rare_diseases_period_rare_disease_trials(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseTrialsResponse, Error<RareDiseasesPeriodRareDiseaseTrialsError>> {
+pub async fn rare_diseases_rare_disease_trials(configuration: &configuration::Configuration, id: i32, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RareDiseaseTrialsResponse, Error<RareDiseasesRareDiseaseTrialsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1479,7 +1479,7 @@ pub async fn rare_diseases_period_rare_disease_trials(configuration: &configurat
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RareDiseasesPeriodRareDiseaseTrialsError> = serde_json::from_str(&content).ok();
+        let entity: Option<RareDiseasesRareDiseaseTrialsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

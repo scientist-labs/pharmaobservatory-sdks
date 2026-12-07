@@ -4,16 +4,16 @@ All URIs are relative to *https://pharmaobservatory.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**rwd_us_networks_period_get**](RwdUsNetworksApi.md#rwd_us_networks_period_get) | **GET** /api/v1/rwd_us_networks/{id} | One us real-world data network
-[**rwd_us_networks_period_list**](RwdUsNetworksApi.md#rwd_us_networks_period_list) | **GET** /api/v1/rwd_us_networks | List us real-world data networks
-[**rwd_us_networks_period_rwd_us_network_memberships**](RwdUsNetworksApi.md#rwd_us_networks_period_rwd_us_network_memberships) | **GET** /api/v1/rwd_us_networks/{id}/rwd_us_network_memberships | US real-world data network membership (N3C)
-[**rwd_us_networks_period_rwd_us_network_projects**](RwdUsNetworksApi.md#rwd_us_networks_period_rwd_us_network_projects) | **GET** /api/v1/rwd_us_networks/{id}/rwd_us_network_projects | US real-world data network projects (N3C)
+[**rwd_us_networks_get**](RwdUsNetworksApi.md#rwd_us_networks_get) | **GET** /api/v1/rwd_us_networks/{id} | One us real-world data network
+[**rwd_us_networks_list**](RwdUsNetworksApi.md#rwd_us_networks_list) | **GET** /api/v1/rwd_us_networks | List us real-world data networks
+[**rwd_us_networks_rwd_us_network_memberships**](RwdUsNetworksApi.md#rwd_us_networks_rwd_us_network_memberships) | **GET** /api/v1/rwd_us_networks/{id}/rwd_us_network_memberships | US real-world data network membership (N3C)
+[**rwd_us_networks_rwd_us_network_projects**](RwdUsNetworksApi.md#rwd_us_networks_rwd_us_network_projects) | **GET** /api/v1/rwd_us_networks/{id}/rwd_us_network_projects | US real-world data network projects (N3C)
 
 
 
-## rwd_us_networks_period_get
+## rwd_us_networks_get
 
-> models::RwdUsNetworksRecord rwd_us_networks_period_get(id)
+> models::RwdUsNetworksRecord rwd_us_networks_get(id)
 One us real-world data network
 
 ### Parameters
@@ -39,9 +39,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## rwd_us_networks_period_list
+## rwd_us_networks_list
 
-> models::RwdUsNetworksResponse rwd_us_networks_period_list(cursor, limit, sort, group_by, measure)
+> models::RwdUsNetworksResponse rwd_us_networks_list(cursor, limit, sort, group_by, measure)
 List us real-world data networks
 
 ### Parameters
@@ -71,9 +71,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## rwd_us_networks_period_rwd_us_network_memberships
+## rwd_us_networks_rwd_us_network_memberships
 
-> models::RwdUsNetworkMembershipsResponse rwd_us_networks_period_rwd_us_network_memberships(id, cursor, limit, sort, group_by, measure)
+> models::RwdUsNetworkMembershipsResponse rwd_us_networks_rwd_us_network_memberships(id, cursor, limit, sort, group_by, measure)
 US real-world data network membership (N3C)
 
 ### Parameters
@@ -104,9 +104,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## rwd_us_networks_period_rwd_us_network_projects
+## rwd_us_networks_rwd_us_network_projects
 
-> models::RwdUsNetworkProjectsResponse rwd_us_networks_period_rwd_us_network_projects(id, cursor, limit, sort, group_by, measure)
+> models::RwdUsNetworkProjectsResponse rwd_us_networks_rwd_us_network_projects(id, cursor, limit, sort, group_by, measure)
 US real-world data network projects (N3C)
 
 ### Parameters

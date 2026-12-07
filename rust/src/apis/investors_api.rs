@@ -15,20 +15,20 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`investors_period_get`]
+/// struct for typed errors of method [`investors_get`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestorsPeriodGetError {
+pub enum InvestorsGetError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     Status404(models::QueryError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investors_period_institutional_holdings`]
+/// struct for typed errors of method [`investors_institutional_holdings`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestorsPeriodInstitutionalHoldingsError {
+pub enum InvestorsInstitutionalHoldingsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -37,10 +37,10 @@ pub enum InvestorsPeriodInstitutionalHoldingsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investors_period_investment_graph_edges`]
+/// struct for typed errors of method [`investors_investment_graph_edges`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestorsPeriodInvestmentGraphEdgesError {
+pub enum InvestorsInvestmentGraphEdgesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -49,10 +49,10 @@ pub enum InvestorsPeriodInvestmentGraphEdgesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investors_period_investment_graph_node_edges`]
+/// struct for typed errors of method [`investors_investment_graph_node_edges`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestorsPeriodInvestmentGraphNodeEdgesError {
+pub enum InvestorsInvestmentGraphNodeEdgesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -61,10 +61,10 @@ pub enum InvestorsPeriodInvestmentGraphNodeEdgesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investors_period_investment_graph_nodes`]
+/// struct for typed errors of method [`investors_investment_graph_nodes`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestorsPeriodInvestmentGraphNodesError {
+pub enum InvestorsInvestmentGraphNodesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -73,10 +73,10 @@ pub enum InvestorsPeriodInvestmentGraphNodesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investors_period_investor_funds`]
+/// struct for typed errors of method [`investors_investor_funds`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestorsPeriodInvestorFundsError {
+pub enum InvestorsInvestorFundsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -85,10 +85,10 @@ pub enum InvestorsPeriodInvestorFundsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investors_period_investor_portfolio`]
+/// struct for typed errors of method [`investors_investor_portfolio`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestorsPeriodInvestorPortfolioError {
+pub enum InvestorsInvestorPortfolioError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -97,10 +97,10 @@ pub enum InvestorsPeriodInvestorPortfolioError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investors_period_investor_private_funds`]
+/// struct for typed errors of method [`investors_investor_private_funds`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestorsPeriodInvestorPrivateFundsError {
+pub enum InvestorsInvestorPrivateFundsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -109,10 +109,10 @@ pub enum InvestorsPeriodInvestorPrivateFundsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investors_period_list`]
+/// struct for typed errors of method [`investors_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestorsPeriodListError {
+pub enum InvestorsListError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -121,10 +121,10 @@ pub enum InvestorsPeriodListError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investors_period_managers`]
+/// struct for typed errors of method [`investors_managers`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestorsPeriodManagersError {
+pub enum InvestorsManagersError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -133,10 +133,10 @@ pub enum InvestorsPeriodManagersError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`investors_period_ownership_positions`]
+/// struct for typed errors of method [`investors_ownership_positions`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum InvestorsPeriodOwnershipPositionsError {
+pub enum InvestorsOwnershipPositionsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -146,7 +146,7 @@ pub enum InvestorsPeriodOwnershipPositionsError {
 }
 
 
-pub async fn investors_period_get(configuration: &configuration::Configuration, id: &str) -> Result<models::InvestorsRecord, Error<InvestorsPeriodGetError>> {
+pub async fn investors_get(configuration: &configuration::Configuration, id: &str) -> Result<models::InvestorsRecord, Error<InvestorsGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
 
@@ -180,12 +180,12 @@ pub async fn investors_period_get(configuration: &configuration::Configuration, 
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestorsPeriodGetError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestorsGetError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investors_period_institutional_holdings(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InstitutionalHoldingsResponse, Error<InvestorsPeriodInstitutionalHoldingsError>> {
+pub async fn investors_institutional_holdings(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InstitutionalHoldingsResponse, Error<InvestorsInstitutionalHoldingsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -239,12 +239,12 @@ pub async fn investors_period_institutional_holdings(configuration: &configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestorsPeriodInstitutionalHoldingsError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestorsInstitutionalHoldingsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investors_period_investment_graph_edges(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestmentGraphEdgesResponse, Error<InvestorsPeriodInvestmentGraphEdgesError>> {
+pub async fn investors_investment_graph_edges(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestmentGraphEdgesResponse, Error<InvestorsInvestmentGraphEdgesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -298,12 +298,12 @@ pub async fn investors_period_investment_graph_edges(configuration: &configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestorsPeriodInvestmentGraphEdgesError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestorsInvestmentGraphEdgesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investors_period_investment_graph_node_edges(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestmentGraphNodeEdgesResponse, Error<InvestorsPeriodInvestmentGraphNodeEdgesError>> {
+pub async fn investors_investment_graph_node_edges(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestmentGraphNodeEdgesResponse, Error<InvestorsInvestmentGraphNodeEdgesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -357,12 +357,12 @@ pub async fn investors_period_investment_graph_node_edges(configuration: &config
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestorsPeriodInvestmentGraphNodeEdgesError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestorsInvestmentGraphNodeEdgesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investors_period_investment_graph_nodes(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestmentGraphNodesResponse, Error<InvestorsPeriodInvestmentGraphNodesError>> {
+pub async fn investors_investment_graph_nodes(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestmentGraphNodesResponse, Error<InvestorsInvestmentGraphNodesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -416,12 +416,12 @@ pub async fn investors_period_investment_graph_nodes(configuration: &configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestorsPeriodInvestmentGraphNodesError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestorsInvestmentGraphNodesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investors_period_investor_funds(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestorFundsResponse, Error<InvestorsPeriodInvestorFundsError>> {
+pub async fn investors_investor_funds(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestorFundsResponse, Error<InvestorsInvestorFundsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -475,12 +475,12 @@ pub async fn investors_period_investor_funds(configuration: &configuration::Conf
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestorsPeriodInvestorFundsError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestorsInvestorFundsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investors_period_investor_portfolio(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestorPortfolioResponse, Error<InvestorsPeriodInvestorPortfolioError>> {
+pub async fn investors_investor_portfolio(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestorPortfolioResponse, Error<InvestorsInvestorPortfolioError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -534,12 +534,12 @@ pub async fn investors_period_investor_portfolio(configuration: &configuration::
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestorsPeriodInvestorPortfolioError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestorsInvestorPortfolioError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investors_period_investor_private_funds(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestorPrivateFundsResponse, Error<InvestorsPeriodInvestorPrivateFundsError>> {
+pub async fn investors_investor_private_funds(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestorPrivateFundsResponse, Error<InvestorsInvestorPrivateFundsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -593,12 +593,12 @@ pub async fn investors_period_investor_private_funds(configuration: &configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestorsPeriodInvestorPrivateFundsError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestorsInvestorPrivateFundsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investors_period_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestorsResponse, Error<InvestorsPeriodListError>> {
+pub async fn investors_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestorsResponse, Error<InvestorsListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_cursor = cursor;
     let p_limit = limit;
@@ -651,12 +651,12 @@ pub async fn investors_period_list(configuration: &configuration::Configuration,
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestorsPeriodListError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestorsListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investors_period_managers(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ManagersResponse, Error<InvestorsPeriodManagersError>> {
+pub async fn investors_managers(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ManagersResponse, Error<InvestorsManagersError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -710,12 +710,12 @@ pub async fn investors_period_managers(configuration: &configuration::Configurat
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestorsPeriodManagersError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestorsManagersError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn investors_period_ownership_positions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OwnershipPositionsResponse, Error<InvestorsPeriodOwnershipPositionsError>> {
+pub async fn investors_ownership_positions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::OwnershipPositionsResponse, Error<InvestorsOwnershipPositionsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -769,7 +769,7 @@ pub async fn investors_period_ownership_positions(configuration: &configuration:
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<InvestorsPeriodOwnershipPositionsError> = serde_json::from_str(&content).ok();
+        let entity: Option<InvestorsOwnershipPositionsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

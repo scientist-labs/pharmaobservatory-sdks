@@ -15,20 +15,20 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`rwd_us_networks_period_get`]
+/// struct for typed errors of method [`rwd_us_networks_get`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdUsNetworksPeriodGetError {
+pub enum RwdUsNetworksGetError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     Status404(models::QueryError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rwd_us_networks_period_list`]
+/// struct for typed errors of method [`rwd_us_networks_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdUsNetworksPeriodListError {
+pub enum RwdUsNetworksListError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -37,10 +37,10 @@ pub enum RwdUsNetworksPeriodListError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rwd_us_networks_period_rwd_us_network_memberships`]
+/// struct for typed errors of method [`rwd_us_networks_rwd_us_network_memberships`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdUsNetworksPeriodRwdUsNetworkMembershipsError {
+pub enum RwdUsNetworksRwdUsNetworkMembershipsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -49,10 +49,10 @@ pub enum RwdUsNetworksPeriodRwdUsNetworkMembershipsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`rwd_us_networks_period_rwd_us_network_projects`]
+/// struct for typed errors of method [`rwd_us_networks_rwd_us_network_projects`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum RwdUsNetworksPeriodRwdUsNetworkProjectsError {
+pub enum RwdUsNetworksRwdUsNetworkProjectsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -62,7 +62,7 @@ pub enum RwdUsNetworksPeriodRwdUsNetworkProjectsError {
 }
 
 
-pub async fn rwd_us_networks_period_get(configuration: &configuration::Configuration, id: &str) -> Result<models::RwdUsNetworksRecord, Error<RwdUsNetworksPeriodGetError>> {
+pub async fn rwd_us_networks_get(configuration: &configuration::Configuration, id: &str) -> Result<models::RwdUsNetworksRecord, Error<RwdUsNetworksGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
 
@@ -96,12 +96,12 @@ pub async fn rwd_us_networks_period_get(configuration: &configuration::Configura
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdUsNetworksPeriodGetError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdUsNetworksGetError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rwd_us_networks_period_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdUsNetworksResponse, Error<RwdUsNetworksPeriodListError>> {
+pub async fn rwd_us_networks_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdUsNetworksResponse, Error<RwdUsNetworksListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_cursor = cursor;
     let p_limit = limit;
@@ -154,12 +154,12 @@ pub async fn rwd_us_networks_period_list(configuration: &configuration::Configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdUsNetworksPeriodListError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdUsNetworksListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rwd_us_networks_period_rwd_us_network_memberships(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdUsNetworkMembershipsResponse, Error<RwdUsNetworksPeriodRwdUsNetworkMembershipsError>> {
+pub async fn rwd_us_networks_rwd_us_network_memberships(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdUsNetworkMembershipsResponse, Error<RwdUsNetworksRwdUsNetworkMembershipsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -213,12 +213,12 @@ pub async fn rwd_us_networks_period_rwd_us_network_memberships(configuration: &c
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdUsNetworksPeriodRwdUsNetworkMembershipsError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdUsNetworksRwdUsNetworkMembershipsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn rwd_us_networks_period_rwd_us_network_projects(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdUsNetworkProjectsResponse, Error<RwdUsNetworksPeriodRwdUsNetworkProjectsError>> {
+pub async fn rwd_us_networks_rwd_us_network_projects(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdUsNetworkProjectsResponse, Error<RwdUsNetworksRwdUsNetworkProjectsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -272,7 +272,7 @@ pub async fn rwd_us_networks_period_rwd_us_network_projects(configuration: &conf
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<RwdUsNetworksPeriodRwdUsNetworkProjectsError> = serde_json::from_str(&content).ok();
+        let entity: Option<RwdUsNetworksRwdUsNetworkProjectsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

@@ -4,40 +4,40 @@ All URIs are relative to *https://pharmaobservatory.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**drugs_period_brand_companies**](DrugsApi.md#drugs_period_brand_companies) | **GET** /api/v1/drugs/{id}/brand_companies | Brand companies
-[**drugs_period_brand_revenue**](DrugsApi.md#drugs_period_brand_revenue) | **GET** /api/v1/drugs/{id}/brand_revenue | Brand revenue
-[**drugs_period_catalysts**](DrugsApi.md#drugs_period_catalysts) | **GET** /api/v1/drugs/{id}/catalysts | Catalysts: trial readouts, patent cliffs, FDA decision dates and press-release events
-[**drugs_period_drug_approvals**](DrugsApi.md#drugs_period_drug_approvals) | **GET** /api/v1/drugs/{id}/drug_approvals | Drug approvals
-[**drugs_period_drug_asp_codes**](DrugsApi.md#drugs_period_drug_asp_codes) | **GET** /api/v1/drugs/{id}/drug_asp_codes | Drug ASP payment limits
-[**drugs_period_drug_brands**](DrugsApi.md#drugs_period_drug_brands) | **GET** /api/v1/drugs/{id}/drug_brands | Drug brands
-[**drugs_period_drug_combinations**](DrugsApi.md#drugs_period_drug_combinations) | **GET** /api/v1/drugs/{id}/drug_combinations | Drug combinations
-[**drugs_period_drug_declared_patents**](DrugsApi.md#drugs_period_drug_declared_patents) | **GET** /api/v1/drugs/{id}/drug_declared_patents | Drug declared patents
-[**drugs_period_drug_investigators**](DrugsApi.md#drugs_period_drug_investigators) | **GET** /api/v1/drugs/{id}/drug_investigators | Investigators on a drug's trials
-[**drugs_period_drug_label_safety**](DrugsApi.md#drugs_period_drug_label_safety) | **GET** /api/v1/drugs/{id}/drug_label_safety | Drug label safety
-[**drugs_period_drug_medicare_spend**](DrugsApi.md#drugs_period_drug_medicare_spend) | **GET** /api/v1/drugs/{id}/drug_medicare_spend | Drug Medicare spend
-[**drugs_period_drug_patent_cliff**](DrugsApi.md#drugs_period_drug_patent_cliff) | **GET** /api/v1/drugs/{id}/drug_patent_cliff | Patent-cliff exposure
-[**drugs_period_drug_patent_mentions**](DrugsApi.md#drugs_period_drug_patent_mentions) | **GET** /api/v1/drugs/{id}/drug_patent_mentions | Drug patent mentions
-[**drugs_period_drug_patent_owners**](DrugsApi.md#drugs_period_drug_patent_owners) | **GET** /api/v1/drugs/{id}/drug_patent_owners | Drug patent owners
-[**drugs_period_drug_pricing**](DrugsApi.md#drugs_period_drug_pricing) | **GET** /api/v1/drugs/{id}/drug_pricing | Drug pricing (NADAC)
-[**drugs_period_drug_recalls**](DrugsApi.md#drugs_period_drug_recalls) | **GET** /api/v1/drugs/{id}/drug_recalls | Drug recalls
-[**drugs_period_drug_regulatory**](DrugsApi.md#drugs_period_drug_regulatory) | **GET** /api/v1/drugs/{id}/drug_regulatory | Drug regulatory status
-[**drugs_period_drug_sites**](DrugsApi.md#drugs_period_drug_sites) | **GET** /api/v1/drugs/{id}/drug_sites | Drug sites
-[**drugs_period_drug_targets**](DrugsApi.md#drugs_period_drug_targets) | **GET** /api/v1/drugs/{id}/drug_targets | Drug targets
-[**drugs_period_drug_trial_conditions**](DrugsApi.md#drugs_period_drug_trial_conditions) | **GET** /api/v1/drugs/{id}/drug_trial_conditions | Drug trial conditions
-[**drugs_period_drug_trials**](DrugsApi.md#drugs_period_drug_trials) | **GET** /api/v1/drugs/{id}/drug_trials | Drug trials
-[**drugs_period_drug_variants**](DrugsApi.md#drugs_period_drug_variants) | **GET** /api/v1/drugs/{id}/drug_variants | Drug variants
-[**drugs_period_get**](DrugsApi.md#drugs_period_get) | **GET** /api/v1/drugs/{id} | One drug
-[**drugs_period_list**](DrugsApi.md#drugs_period_list) | **GET** /api/v1/drugs | List drugs
-[**drugs_period_pdufa_dates**](DrugsApi.md#drugs_period_pdufa_dates) | **GET** /api/v1/drugs/{id}/pdufa_dates | FDA decision dates (PDUFA) and catalysts
-[**drugs_period_programs**](DrugsApi.md#drugs_period_programs) | **GET** /api/v1/drugs/{id}/programs | Programs
-[**drugs_period_sec_pdufa_dates**](DrugsApi.md#drugs_period_sec_pdufa_dates) | **GET** /api/v1/drugs/{id}/sec_pdufa_dates | FDA dates disclosed in SEC filings
-[**drugs_period_trial_drugs**](DrugsApi.md#drugs_period_trial_drugs) | **GET** /api/v1/drugs/{id}/trial_drugs | Trial drugs
+[**drugs_brand_companies**](DrugsApi.md#drugs_brand_companies) | **GET** /api/v1/drugs/{id}/brand_companies | Brand companies
+[**drugs_brand_revenue**](DrugsApi.md#drugs_brand_revenue) | **GET** /api/v1/drugs/{id}/brand_revenue | Brand revenue
+[**drugs_catalysts**](DrugsApi.md#drugs_catalysts) | **GET** /api/v1/drugs/{id}/catalysts | Catalysts: trial readouts, patent cliffs, FDA decision dates and press-release events
+[**drugs_drug_approvals**](DrugsApi.md#drugs_drug_approvals) | **GET** /api/v1/drugs/{id}/drug_approvals | Drug approvals
+[**drugs_drug_asp_codes**](DrugsApi.md#drugs_drug_asp_codes) | **GET** /api/v1/drugs/{id}/drug_asp_codes | Drug ASP payment limits
+[**drugs_drug_brands**](DrugsApi.md#drugs_drug_brands) | **GET** /api/v1/drugs/{id}/drug_brands | Drug brands
+[**drugs_drug_combinations**](DrugsApi.md#drugs_drug_combinations) | **GET** /api/v1/drugs/{id}/drug_combinations | Drug combinations
+[**drugs_drug_declared_patents**](DrugsApi.md#drugs_drug_declared_patents) | **GET** /api/v1/drugs/{id}/drug_declared_patents | Drug declared patents
+[**drugs_drug_investigators**](DrugsApi.md#drugs_drug_investigators) | **GET** /api/v1/drugs/{id}/drug_investigators | Investigators on a drug's trials
+[**drugs_drug_label_safety**](DrugsApi.md#drugs_drug_label_safety) | **GET** /api/v1/drugs/{id}/drug_label_safety | Drug label safety
+[**drugs_drug_medicare_spend**](DrugsApi.md#drugs_drug_medicare_spend) | **GET** /api/v1/drugs/{id}/drug_medicare_spend | Drug Medicare spend
+[**drugs_drug_patent_cliff**](DrugsApi.md#drugs_drug_patent_cliff) | **GET** /api/v1/drugs/{id}/drug_patent_cliff | Patent-cliff exposure
+[**drugs_drug_patent_mentions**](DrugsApi.md#drugs_drug_patent_mentions) | **GET** /api/v1/drugs/{id}/drug_patent_mentions | Drug patent mentions
+[**drugs_drug_patent_owners**](DrugsApi.md#drugs_drug_patent_owners) | **GET** /api/v1/drugs/{id}/drug_patent_owners | Drug patent owners
+[**drugs_drug_pricing**](DrugsApi.md#drugs_drug_pricing) | **GET** /api/v1/drugs/{id}/drug_pricing | Drug pricing (NADAC)
+[**drugs_drug_recalls**](DrugsApi.md#drugs_drug_recalls) | **GET** /api/v1/drugs/{id}/drug_recalls | Drug recalls
+[**drugs_drug_regulatory**](DrugsApi.md#drugs_drug_regulatory) | **GET** /api/v1/drugs/{id}/drug_regulatory | Drug regulatory status
+[**drugs_drug_sites**](DrugsApi.md#drugs_drug_sites) | **GET** /api/v1/drugs/{id}/drug_sites | Drug sites
+[**drugs_drug_targets**](DrugsApi.md#drugs_drug_targets) | **GET** /api/v1/drugs/{id}/drug_targets | Drug targets
+[**drugs_drug_trial_conditions**](DrugsApi.md#drugs_drug_trial_conditions) | **GET** /api/v1/drugs/{id}/drug_trial_conditions | Drug trial conditions
+[**drugs_drug_trials**](DrugsApi.md#drugs_drug_trials) | **GET** /api/v1/drugs/{id}/drug_trials | Drug trials
+[**drugs_drug_variants**](DrugsApi.md#drugs_drug_variants) | **GET** /api/v1/drugs/{id}/drug_variants | Drug variants
+[**drugs_get**](DrugsApi.md#drugs_get) | **GET** /api/v1/drugs/{id} | One drug
+[**drugs_list**](DrugsApi.md#drugs_list) | **GET** /api/v1/drugs | List drugs
+[**drugs_pdufa_dates**](DrugsApi.md#drugs_pdufa_dates) | **GET** /api/v1/drugs/{id}/pdufa_dates | FDA decision dates (PDUFA) and catalysts
+[**drugs_programs**](DrugsApi.md#drugs_programs) | **GET** /api/v1/drugs/{id}/programs | Programs
+[**drugs_sec_pdufa_dates**](DrugsApi.md#drugs_sec_pdufa_dates) | **GET** /api/v1/drugs/{id}/sec_pdufa_dates | FDA dates disclosed in SEC filings
+[**drugs_trial_drugs**](DrugsApi.md#drugs_trial_drugs) | **GET** /api/v1/drugs/{id}/trial_drugs | Trial drugs
 
 
 
-## drugs_period_brand_companies
+## drugs_brand_companies
 
-> models::BrandCompaniesResponse drugs_period_brand_companies(id, cursor, limit, sort, group_by, measure)
+> models::BrandCompaniesResponse drugs_brand_companies(id, cursor, limit, sort, group_by, measure)
 Brand companies
 
 ### Parameters
@@ -68,9 +68,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_brand_revenue
+## drugs_brand_revenue
 
-> models::BrandRevenueResponse drugs_period_brand_revenue(id, cursor, limit, sort, group_by, measure)
+> models::BrandRevenueResponse drugs_brand_revenue(id, cursor, limit, sort, group_by, measure)
 Brand revenue
 
 ### Parameters
@@ -101,9 +101,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_catalysts
+## drugs_catalysts
 
-> models::CatalystsResponse drugs_period_catalysts(id, cursor, limit, sort, group_by, measure)
+> models::CatalystsResponse drugs_catalysts(id, cursor, limit, sort, group_by, measure)
 Catalysts: trial readouts, patent cliffs, FDA decision dates and press-release events
 
 ### Parameters
@@ -134,9 +134,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_drug_approvals
+## drugs_drug_approvals
 
-> models::DrugApprovalsResponse drugs_period_drug_approvals(id, cursor, limit, sort, group_by, measure)
+> models::DrugApprovalsResponse drugs_drug_approvals(id, cursor, limit, sort, group_by, measure)
 Drug approvals
 
 ### Parameters
@@ -167,9 +167,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_drug_asp_codes
+## drugs_drug_asp_codes
 
-> models::DrugAspCodesResponse drugs_period_drug_asp_codes(id, cursor, limit, sort, group_by, measure)
+> models::DrugAspCodesResponse drugs_drug_asp_codes(id, cursor, limit, sort, group_by, measure)
 Drug ASP payment limits
 
 ### Parameters
@@ -200,9 +200,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_drug_brands
+## drugs_drug_brands
 
-> models::DrugBrandsResponse drugs_period_drug_brands(id, cursor, limit, sort, group_by, measure)
+> models::DrugBrandsResponse drugs_drug_brands(id, cursor, limit, sort, group_by, measure)
 Drug brands
 
 ### Parameters
@@ -233,9 +233,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_drug_combinations
+## drugs_drug_combinations
 
-> models::DrugCombinationsResponse drugs_period_drug_combinations(id, cursor, limit, sort, group_by, measure)
+> models::DrugCombinationsResponse drugs_drug_combinations(id, cursor, limit, sort, group_by, measure)
 Drug combinations
 
 ### Parameters
@@ -266,9 +266,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_drug_declared_patents
+## drugs_drug_declared_patents
 
-> models::DrugDeclaredPatentsResponse drugs_period_drug_declared_patents(id, cursor, limit, sort, group_by, measure)
+> models::DrugDeclaredPatentsResponse drugs_drug_declared_patents(id, cursor, limit, sort, group_by, measure)
 Drug declared patents
 
 ### Parameters
@@ -299,9 +299,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_drug_investigators
+## drugs_drug_investigators
 
-> models::DrugInvestigatorsResponse drugs_period_drug_investigators(id, cursor, limit, sort, group_by, measure)
+> models::DrugInvestigatorsResponse drugs_drug_investigators(id, cursor, limit, sort, group_by, measure)
 Investigators on a drug's trials
 
 ### Parameters
@@ -332,9 +332,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_drug_label_safety
+## drugs_drug_label_safety
 
-> models::DrugLabelSafetyResponse drugs_period_drug_label_safety(id, cursor, limit, sort, group_by, measure)
+> models::DrugLabelSafetyResponse drugs_drug_label_safety(id, cursor, limit, sort, group_by, measure)
 Drug label safety
 
 ### Parameters
@@ -365,9 +365,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_drug_medicare_spend
+## drugs_drug_medicare_spend
 
-> models::DrugMedicareSpendResponse drugs_period_drug_medicare_spend(id, cursor, limit, sort, group_by, measure)
+> models::DrugMedicareSpendResponse drugs_drug_medicare_spend(id, cursor, limit, sort, group_by, measure)
 Drug Medicare spend
 
 ### Parameters
@@ -398,9 +398,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_drug_patent_cliff
+## drugs_drug_patent_cliff
 
-> models::DrugPatentCliffResponse drugs_period_drug_patent_cliff(id, cursor, limit, sort, group_by, measure)
+> models::DrugPatentCliffResponse drugs_drug_patent_cliff(id, cursor, limit, sort, group_by, measure)
 Patent-cliff exposure
 
 ### Parameters
@@ -431,9 +431,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_drug_patent_mentions
+## drugs_drug_patent_mentions
 
-> models::DrugPatentMentionsResponse drugs_period_drug_patent_mentions(id, cursor, limit, sort, group_by, measure)
+> models::DrugPatentMentionsResponse drugs_drug_patent_mentions(id, cursor, limit, sort, group_by, measure)
 Drug patent mentions
 
 ### Parameters
@@ -464,9 +464,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_drug_patent_owners
+## drugs_drug_patent_owners
 
-> models::DrugPatentOwnersResponse drugs_period_drug_patent_owners(id, cursor, limit, sort, group_by, measure)
+> models::DrugPatentOwnersResponse drugs_drug_patent_owners(id, cursor, limit, sort, group_by, measure)
 Drug patent owners
 
 ### Parameters
@@ -497,9 +497,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_drug_pricing
+## drugs_drug_pricing
 
-> models::DrugPricingResponse drugs_period_drug_pricing(id, cursor, limit, sort, group_by, measure)
+> models::DrugPricingResponse drugs_drug_pricing(id, cursor, limit, sort, group_by, measure)
 Drug pricing (NADAC)
 
 ### Parameters
@@ -530,9 +530,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_drug_recalls
+## drugs_drug_recalls
 
-> models::DrugRecallsResponse drugs_period_drug_recalls(id, cursor, limit, sort, group_by, measure)
+> models::DrugRecallsResponse drugs_drug_recalls(id, cursor, limit, sort, group_by, measure)
 Drug recalls
 
 ### Parameters
@@ -563,9 +563,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_drug_regulatory
+## drugs_drug_regulatory
 
-> models::DrugRegulatoryResponse drugs_period_drug_regulatory(id, cursor, limit, sort, group_by, measure)
+> models::DrugRegulatoryResponse drugs_drug_regulatory(id, cursor, limit, sort, group_by, measure)
 Drug regulatory status
 
 ### Parameters
@@ -596,9 +596,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_drug_sites
+## drugs_drug_sites
 
-> models::DrugSitesResponse drugs_period_drug_sites(id, cursor, limit, sort, group_by, measure)
+> models::DrugSitesResponse drugs_drug_sites(id, cursor, limit, sort, group_by, measure)
 Drug sites
 
 ### Parameters
@@ -629,9 +629,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_drug_targets
+## drugs_drug_targets
 
-> models::DrugTargetsResponse drugs_period_drug_targets(id, cursor, limit, sort, group_by, measure)
+> models::DrugTargetsResponse drugs_drug_targets(id, cursor, limit, sort, group_by, measure)
 Drug targets
 
 ### Parameters
@@ -662,9 +662,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_drug_trial_conditions
+## drugs_drug_trial_conditions
 
-> models::DrugTrialConditionsResponse drugs_period_drug_trial_conditions(id, cursor, limit, sort, group_by, measure)
+> models::DrugTrialConditionsResponse drugs_drug_trial_conditions(id, cursor, limit, sort, group_by, measure)
 Drug trial conditions
 
 ### Parameters
@@ -695,9 +695,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_drug_trials
+## drugs_drug_trials
 
-> models::DrugTrialsResponse drugs_period_drug_trials(id, cursor, limit, sort, group_by, measure)
+> models::DrugTrialsResponse drugs_drug_trials(id, cursor, limit, sort, group_by, measure)
 Drug trials
 
 ### Parameters
@@ -728,9 +728,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_drug_variants
+## drugs_drug_variants
 
-> models::DrugVariantsResponse drugs_period_drug_variants(id, cursor, limit, sort, group_by, measure)
+> models::DrugVariantsResponse drugs_drug_variants(id, cursor, limit, sort, group_by, measure)
 Drug variants
 
 ### Parameters
@@ -761,9 +761,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_get
+## drugs_get
 
-> models::DrugsRecord drugs_period_get(id)
+> models::DrugsRecord drugs_get(id)
 One drug
 
 ### Parameters
@@ -789,9 +789,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_list
+## drugs_list
 
-> models::DrugsResponse drugs_period_list(cursor, limit, sort, group_by, measure)
+> models::DrugsResponse drugs_list(cursor, limit, sort, group_by, measure)
 List drugs
 
 ### Parameters
@@ -821,9 +821,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_pdufa_dates
+## drugs_pdufa_dates
 
-> models::PdufaDatesResponse drugs_period_pdufa_dates(id, cursor, limit, sort, group_by, measure)
+> models::PdufaDatesResponse drugs_pdufa_dates(id, cursor, limit, sort, group_by, measure)
 FDA decision dates (PDUFA) and catalysts
 
 ### Parameters
@@ -854,9 +854,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_programs
+## drugs_programs
 
-> models::ProgramsResponse drugs_period_programs(id, cursor, limit, sort, group_by, measure)
+> models::ProgramsResponse drugs_programs(id, cursor, limit, sort, group_by, measure)
 Programs
 
 ### Parameters
@@ -887,9 +887,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_sec_pdufa_dates
+## drugs_sec_pdufa_dates
 
-> models::SecPdufaDatesResponse drugs_period_sec_pdufa_dates(id, cursor, limit, sort, group_by, measure)
+> models::SecPdufaDatesResponse drugs_sec_pdufa_dates(id, cursor, limit, sort, group_by, measure)
 FDA dates disclosed in SEC filings
 
 ### Parameters
@@ -920,9 +920,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## drugs_period_trial_drugs
+## drugs_trial_drugs
 
-> models::TrialDrugsResponse drugs_period_trial_drugs(id, cursor, limit, sort, group_by, measure)
+> models::TrialDrugsResponse drugs_trial_drugs(id, cursor, limit, sort, group_by, measure)
 Trial drugs
 
 ### Parameters

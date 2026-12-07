@@ -15,20 +15,20 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`managers_period_get`]
+/// struct for typed errors of method [`managers_get`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ManagersPeriodGetError {
+pub enum ManagersGetError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     Status404(models::QueryError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`managers_period_institutional_holdings`]
+/// struct for typed errors of method [`managers_institutional_holdings`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ManagersPeriodInstitutionalHoldingsError {
+pub enum ManagersInstitutionalHoldingsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -37,10 +37,10 @@ pub enum ManagersPeriodInstitutionalHoldingsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`managers_period_list`]
+/// struct for typed errors of method [`managers_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ManagersPeriodListError {
+pub enum ManagersListError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -50,7 +50,7 @@ pub enum ManagersPeriodListError {
 }
 
 
-pub async fn managers_period_get(configuration: &configuration::Configuration, id: &str) -> Result<models::ManagersRecord, Error<ManagersPeriodGetError>> {
+pub async fn managers_get(configuration: &configuration::Configuration, id: &str) -> Result<models::ManagersRecord, Error<ManagersGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
 
@@ -84,12 +84,12 @@ pub async fn managers_period_get(configuration: &configuration::Configuration, i
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ManagersPeriodGetError> = serde_json::from_str(&content).ok();
+        let entity: Option<ManagersGetError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn managers_period_institutional_holdings(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InstitutionalHoldingsResponse, Error<ManagersPeriodInstitutionalHoldingsError>> {
+pub async fn managers_institutional_holdings(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InstitutionalHoldingsResponse, Error<ManagersInstitutionalHoldingsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -143,12 +143,12 @@ pub async fn managers_period_institutional_holdings(configuration: &configuratio
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ManagersPeriodInstitutionalHoldingsError> = serde_json::from_str(&content).ok();
+        let entity: Option<ManagersInstitutionalHoldingsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn managers_period_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ManagersResponse, Error<ManagersPeriodListError>> {
+pub async fn managers_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ManagersResponse, Error<ManagersListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_cursor = cursor;
     let p_limit = limit;
@@ -201,7 +201,7 @@ pub async fn managers_period_list(configuration: &configuration::Configuration, 
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ManagersPeriodListError> = serde_json::from_str(&content).ok();
+        let entity: Option<ManagersListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

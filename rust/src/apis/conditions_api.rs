@@ -15,10 +15,10 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`conditions_period_company_programs`]
+/// struct for typed errors of method [`conditions_company_programs`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodCompanyProgramsError {
+pub enum ConditionsCompanyProgramsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -27,10 +27,10 @@ pub enum ConditionsPeriodCompanyProgramsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_condition_adverse_events`]
+/// struct for typed errors of method [`conditions_condition_adverse_events`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodConditionAdverseEventsError {
+pub enum ConditionsConditionAdverseEventsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -39,10 +39,10 @@ pub enum ConditionsPeriodConditionAdverseEventsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_condition_burden`]
+/// struct for typed errors of method [`conditions_condition_burden`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodConditionBurdenError {
+pub enum ConditionsConditionBurdenError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -51,10 +51,10 @@ pub enum ConditionsPeriodConditionBurdenError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_condition_delivery`]
+/// struct for typed errors of method [`conditions_condition_delivery`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodConditionDeliveryError {
+pub enum ConditionsConditionDeliveryError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -63,10 +63,10 @@ pub enum ConditionsPeriodConditionDeliveryError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_condition_drugs`]
+/// struct for typed errors of method [`conditions_condition_drugs`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodConditionDrugsError {
+pub enum ConditionsConditionDrugsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -75,10 +75,10 @@ pub enum ConditionsPeriodConditionDrugsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_condition_investigator_organizations`]
+/// struct for typed errors of method [`conditions_condition_investigator_organizations`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodConditionInvestigatorOrganizationsError {
+pub enum ConditionsConditionInvestigatorOrganizationsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -87,10 +87,10 @@ pub enum ConditionsPeriodConditionInvestigatorOrganizationsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_condition_literature`]
+/// struct for typed errors of method [`conditions_condition_literature`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodConditionLiteratureError {
+pub enum ConditionsConditionLiteratureError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -99,10 +99,10 @@ pub enum ConditionsPeriodConditionLiteratureError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_condition_literature_orgs`]
+/// struct for typed errors of method [`conditions_condition_literature_orgs`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodConditionLiteratureOrgsError {
+pub enum ConditionsConditionLiteratureOrgsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -111,10 +111,10 @@ pub enum ConditionsPeriodConditionLiteratureOrgsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_condition_literature_people`]
+/// struct for typed errors of method [`conditions_condition_literature_people`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodConditionLiteraturePeopleError {
+pub enum ConditionsConditionLiteraturePeopleError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -123,10 +123,10 @@ pub enum ConditionsPeriodConditionLiteraturePeopleError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_condition_prevalence`]
+/// struct for typed errors of method [`conditions_condition_prevalence`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodConditionPrevalenceError {
+pub enum ConditionsConditionPrevalenceError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -135,10 +135,10 @@ pub enum ConditionsPeriodConditionPrevalenceError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_condition_publications`]
+/// struct for typed errors of method [`conditions_condition_publications`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodConditionPublicationsError {
+pub enum ConditionsConditionPublicationsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -147,10 +147,10 @@ pub enum ConditionsPeriodConditionPublicationsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_condition_recruitment_by_phase`]
+/// struct for typed errors of method [`conditions_condition_recruitment_by_phase`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodConditionRecruitmentByPhaseError {
+pub enum ConditionsConditionRecruitmentByPhaseError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -159,10 +159,10 @@ pub enum ConditionsPeriodConditionRecruitmentByPhaseError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_condition_recruitment_duration`]
+/// struct for typed errors of method [`conditions_condition_recruitment_duration`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodConditionRecruitmentDurationError {
+pub enum ConditionsConditionRecruitmentDurationError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -171,10 +171,10 @@ pub enum ConditionsPeriodConditionRecruitmentDurationError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_condition_site_coverage`]
+/// struct for typed errors of method [`conditions_condition_site_coverage`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodConditionSiteCoverageError {
+pub enum ConditionsConditionSiteCoverageError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -183,10 +183,10 @@ pub enum ConditionsPeriodConditionSiteCoverageError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_condition_site_years`]
+/// struct for typed errors of method [`conditions_condition_site_years`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodConditionSiteYearsError {
+pub enum ConditionsConditionSiteYearsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -195,10 +195,10 @@ pub enum ConditionsPeriodConditionSiteYearsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_condition_sites`]
+/// struct for typed errors of method [`conditions_condition_sites`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodConditionSitesError {
+pub enum ConditionsConditionSitesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -207,10 +207,10 @@ pub enum ConditionsPeriodConditionSitesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_condition_trial_start_forecast`]
+/// struct for typed errors of method [`conditions_condition_trial_start_forecast`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodConditionTrialStartForecastError {
+pub enum ConditionsConditionTrialStartForecastError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -219,10 +219,10 @@ pub enum ConditionsPeriodConditionTrialStartForecastError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_condition_trials`]
+/// struct for typed errors of method [`conditions_condition_trials`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodConditionTrialsError {
+pub enum ConditionsConditionTrialsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -231,20 +231,20 @@ pub enum ConditionsPeriodConditionTrialsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_get`]
+/// struct for typed errors of method [`conditions_get`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodGetError {
+pub enum ConditionsGetError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     Status404(models::QueryError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_investigator_conditions`]
+/// struct for typed errors of method [`conditions_investigator_conditions`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodInvestigatorConditionsError {
+pub enum ConditionsInvestigatorConditionsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -253,10 +253,10 @@ pub enum ConditionsPeriodInvestigatorConditionsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_list`]
+/// struct for typed errors of method [`conditions_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodListError {
+pub enum ConditionsListError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -265,10 +265,10 @@ pub enum ConditionsPeriodListError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_patient_organisation`]
+/// struct for typed errors of method [`conditions_patient_organisation`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodPatientOrganisationError {
+pub enum ConditionsPatientOrganisationError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -277,10 +277,10 @@ pub enum ConditionsPeriodPatientOrganisationError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_pdufa_dates`]
+/// struct for typed errors of method [`conditions_pdufa_dates`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodPdufaDatesError {
+pub enum ConditionsPdufaDatesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -289,10 +289,10 @@ pub enum ConditionsPeriodPdufaDatesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_program_licensing_candidates`]
+/// struct for typed errors of method [`conditions_program_licensing_candidates`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodProgramLicensingCandidatesError {
+pub enum ConditionsProgramLicensingCandidatesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -301,10 +301,10 @@ pub enum ConditionsPeriodProgramLicensingCandidatesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_programs`]
+/// struct for typed errors of method [`conditions_programs`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodProgramsError {
+pub enum ConditionsProgramsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -313,10 +313,10 @@ pub enum ConditionsPeriodProgramsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_rwd_source_conditions`]
+/// struct for typed errors of method [`conditions_rwd_source_conditions`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodRwdSourceConditionsError {
+pub enum ConditionsRwdSourceConditionsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -325,10 +325,10 @@ pub enum ConditionsPeriodRwdSourceConditionsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`conditions_period_rwd_study_conditions`]
+/// struct for typed errors of method [`conditions_rwd_study_conditions`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum ConditionsPeriodRwdStudyConditionsError {
+pub enum ConditionsRwdStudyConditionsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -338,7 +338,7 @@ pub enum ConditionsPeriodRwdStudyConditionsError {
 }
 
 
-pub async fn conditions_period_company_programs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CompanyProgramsResponse, Error<ConditionsPeriodCompanyProgramsError>> {
+pub async fn conditions_company_programs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::CompanyProgramsResponse, Error<ConditionsCompanyProgramsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -392,12 +392,12 @@ pub async fn conditions_period_company_programs(configuration: &configuration::C
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodCompanyProgramsError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsCompanyProgramsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_condition_adverse_events(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionAdverseEventsResponse, Error<ConditionsPeriodConditionAdverseEventsError>> {
+pub async fn conditions_condition_adverse_events(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionAdverseEventsResponse, Error<ConditionsConditionAdverseEventsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -451,12 +451,12 @@ pub async fn conditions_period_condition_adverse_events(configuration: &configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodConditionAdverseEventsError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsConditionAdverseEventsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_condition_burden(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionBurdenResponse, Error<ConditionsPeriodConditionBurdenError>> {
+pub async fn conditions_condition_burden(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionBurdenResponse, Error<ConditionsConditionBurdenError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -510,12 +510,12 @@ pub async fn conditions_period_condition_burden(configuration: &configuration::C
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodConditionBurdenError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsConditionBurdenError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_condition_delivery(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionDeliveryResponse, Error<ConditionsPeriodConditionDeliveryError>> {
+pub async fn conditions_condition_delivery(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionDeliveryResponse, Error<ConditionsConditionDeliveryError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -569,12 +569,12 @@ pub async fn conditions_period_condition_delivery(configuration: &configuration:
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodConditionDeliveryError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsConditionDeliveryError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_condition_drugs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionDrugsResponse, Error<ConditionsPeriodConditionDrugsError>> {
+pub async fn conditions_condition_drugs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionDrugsResponse, Error<ConditionsConditionDrugsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -628,12 +628,12 @@ pub async fn conditions_period_condition_drugs(configuration: &configuration::Co
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodConditionDrugsError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsConditionDrugsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_condition_investigator_organizations(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionInvestigatorOrganizationsResponse, Error<ConditionsPeriodConditionInvestigatorOrganizationsError>> {
+pub async fn conditions_condition_investigator_organizations(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionInvestigatorOrganizationsResponse, Error<ConditionsConditionInvestigatorOrganizationsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -687,12 +687,12 @@ pub async fn conditions_period_condition_investigator_organizations(configuratio
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodConditionInvestigatorOrganizationsError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsConditionInvestigatorOrganizationsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_condition_literature(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionLiteratureResponse, Error<ConditionsPeriodConditionLiteratureError>> {
+pub async fn conditions_condition_literature(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionLiteratureResponse, Error<ConditionsConditionLiteratureError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -746,12 +746,12 @@ pub async fn conditions_period_condition_literature(configuration: &configuratio
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodConditionLiteratureError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsConditionLiteratureError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_condition_literature_orgs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionLiteratureOrgsResponse, Error<ConditionsPeriodConditionLiteratureOrgsError>> {
+pub async fn conditions_condition_literature_orgs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionLiteratureOrgsResponse, Error<ConditionsConditionLiteratureOrgsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -805,12 +805,12 @@ pub async fn conditions_period_condition_literature_orgs(configuration: &configu
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodConditionLiteratureOrgsError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsConditionLiteratureOrgsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_condition_literature_people(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionLiteraturePeopleResponse, Error<ConditionsPeriodConditionLiteraturePeopleError>> {
+pub async fn conditions_condition_literature_people(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionLiteraturePeopleResponse, Error<ConditionsConditionLiteraturePeopleError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -864,12 +864,12 @@ pub async fn conditions_period_condition_literature_people(configuration: &confi
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodConditionLiteraturePeopleError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsConditionLiteraturePeopleError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_condition_prevalence(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionPrevalenceResponse, Error<ConditionsPeriodConditionPrevalenceError>> {
+pub async fn conditions_condition_prevalence(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionPrevalenceResponse, Error<ConditionsConditionPrevalenceError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -923,12 +923,12 @@ pub async fn conditions_period_condition_prevalence(configuration: &configuratio
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodConditionPrevalenceError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsConditionPrevalenceError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_condition_publications(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionPublicationsResponse, Error<ConditionsPeriodConditionPublicationsError>> {
+pub async fn conditions_condition_publications(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionPublicationsResponse, Error<ConditionsConditionPublicationsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -982,12 +982,12 @@ pub async fn conditions_period_condition_publications(configuration: &configurat
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodConditionPublicationsError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsConditionPublicationsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_condition_recruitment_by_phase(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionRecruitmentByPhaseResponse, Error<ConditionsPeriodConditionRecruitmentByPhaseError>> {
+pub async fn conditions_condition_recruitment_by_phase(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionRecruitmentByPhaseResponse, Error<ConditionsConditionRecruitmentByPhaseError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1041,12 +1041,12 @@ pub async fn conditions_period_condition_recruitment_by_phase(configuration: &co
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodConditionRecruitmentByPhaseError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsConditionRecruitmentByPhaseError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_condition_recruitment_duration(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionRecruitmentDurationResponse, Error<ConditionsPeriodConditionRecruitmentDurationError>> {
+pub async fn conditions_condition_recruitment_duration(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionRecruitmentDurationResponse, Error<ConditionsConditionRecruitmentDurationError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1100,12 +1100,12 @@ pub async fn conditions_period_condition_recruitment_duration(configuration: &co
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodConditionRecruitmentDurationError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsConditionRecruitmentDurationError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_condition_site_coverage(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionSiteCoverageResponse, Error<ConditionsPeriodConditionSiteCoverageError>> {
+pub async fn conditions_condition_site_coverage(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionSiteCoverageResponse, Error<ConditionsConditionSiteCoverageError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1159,12 +1159,12 @@ pub async fn conditions_period_condition_site_coverage(configuration: &configura
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodConditionSiteCoverageError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsConditionSiteCoverageError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_condition_site_years(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionSiteYearsResponse, Error<ConditionsPeriodConditionSiteYearsError>> {
+pub async fn conditions_condition_site_years(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionSiteYearsResponse, Error<ConditionsConditionSiteYearsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1218,12 +1218,12 @@ pub async fn conditions_period_condition_site_years(configuration: &configuratio
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodConditionSiteYearsError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsConditionSiteYearsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_condition_sites(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionSitesResponse, Error<ConditionsPeriodConditionSitesError>> {
+pub async fn conditions_condition_sites(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionSitesResponse, Error<ConditionsConditionSitesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1277,12 +1277,12 @@ pub async fn conditions_period_condition_sites(configuration: &configuration::Co
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodConditionSitesError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsConditionSitesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_condition_trial_start_forecast(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionTrialStartForecastResponse, Error<ConditionsPeriodConditionTrialStartForecastError>> {
+pub async fn conditions_condition_trial_start_forecast(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionTrialStartForecastResponse, Error<ConditionsConditionTrialStartForecastError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1336,12 +1336,12 @@ pub async fn conditions_period_condition_trial_start_forecast(configuration: &co
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodConditionTrialStartForecastError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsConditionTrialStartForecastError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_condition_trials(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionTrialsResponse, Error<ConditionsPeriodConditionTrialsError>> {
+pub async fn conditions_condition_trials(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionTrialsResponse, Error<ConditionsConditionTrialsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1395,12 +1395,12 @@ pub async fn conditions_period_condition_trials(configuration: &configuration::C
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodConditionTrialsError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsConditionTrialsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_get(configuration: &configuration::Configuration, id: &str) -> Result<models::ConditionsRecord, Error<ConditionsPeriodGetError>> {
+pub async fn conditions_get(configuration: &configuration::Configuration, id: &str) -> Result<models::ConditionsRecord, Error<ConditionsGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
 
@@ -1434,12 +1434,12 @@ pub async fn conditions_period_get(configuration: &configuration::Configuration,
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodGetError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsGetError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_investigator_conditions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestigatorConditionsResponse, Error<ConditionsPeriodInvestigatorConditionsError>> {
+pub async fn conditions_investigator_conditions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::InvestigatorConditionsResponse, Error<ConditionsInvestigatorConditionsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1493,12 +1493,12 @@ pub async fn conditions_period_investigator_conditions(configuration: &configura
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodInvestigatorConditionsError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsInvestigatorConditionsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionsResponse, Error<ConditionsPeriodListError>> {
+pub async fn conditions_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ConditionsResponse, Error<ConditionsListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_cursor = cursor;
     let p_limit = limit;
@@ -1551,12 +1551,12 @@ pub async fn conditions_period_list(configuration: &configuration::Configuration
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodListError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_patient_organisation(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::PatientOrganisationResponse, Error<ConditionsPeriodPatientOrganisationError>> {
+pub async fn conditions_patient_organisation(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::PatientOrganisationResponse, Error<ConditionsPatientOrganisationError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1610,12 +1610,12 @@ pub async fn conditions_period_patient_organisation(configuration: &configuratio
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodPatientOrganisationError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsPatientOrganisationError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_pdufa_dates(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::PdufaDatesResponse, Error<ConditionsPeriodPdufaDatesError>> {
+pub async fn conditions_pdufa_dates(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::PdufaDatesResponse, Error<ConditionsPdufaDatesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1669,12 +1669,12 @@ pub async fn conditions_period_pdufa_dates(configuration: &configuration::Config
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodPdufaDatesError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsPdufaDatesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_program_licensing_candidates(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProgramLicensingCandidatesResponse, Error<ConditionsPeriodProgramLicensingCandidatesError>> {
+pub async fn conditions_program_licensing_candidates(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProgramLicensingCandidatesResponse, Error<ConditionsProgramLicensingCandidatesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1728,12 +1728,12 @@ pub async fn conditions_period_program_licensing_candidates(configuration: &conf
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodProgramLicensingCandidatesError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsProgramLicensingCandidatesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_programs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProgramsResponse, Error<ConditionsPeriodProgramsError>> {
+pub async fn conditions_programs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProgramsResponse, Error<ConditionsProgramsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1787,12 +1787,12 @@ pub async fn conditions_period_programs(configuration: &configuration::Configura
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodProgramsError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsProgramsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_rwd_source_conditions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdSourceConditionsResponse, Error<ConditionsPeriodRwdSourceConditionsError>> {
+pub async fn conditions_rwd_source_conditions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdSourceConditionsResponse, Error<ConditionsRwdSourceConditionsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1846,12 +1846,12 @@ pub async fn conditions_period_rwd_source_conditions(configuration: &configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodRwdSourceConditionsError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsRwdSourceConditionsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn conditions_period_rwd_study_conditions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdStudyConditionsResponse, Error<ConditionsPeriodRwdStudyConditionsError>> {
+pub async fn conditions_rwd_study_conditions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::RwdStudyConditionsResponse, Error<ConditionsRwdStudyConditionsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1905,7 +1905,7 @@ pub async fn conditions_period_rwd_study_conditions(configuration: &configuratio
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<ConditionsPeriodRwdStudyConditionsError> = serde_json::from_str(&content).ok();
+        let entity: Option<ConditionsRwdStudyConditionsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

@@ -43,6 +43,9 @@ module PharmaObservatory
     # Longitude of the site.
     attr_accessor :longitude
 
+    # How finely the coordinates place the site: rooftop, postal, city, region or country_centroid. Coarser than postal is an approximate position (a city, region or country centre), not the site's own address.
+    attr_accessor :geo_precision
+
     # The supplier's company type, repeated on each of its sites.
     attr_accessor :company_type
 
@@ -67,6 +70,7 @@ module PharmaObservatory
         :'country' => :'country',
         :'latitude' => :'latitude',
         :'longitude' => :'longitude',
+        :'geo_precision' => :'geo_precision',
         :'company_type' => :'company_type',
         :'service_areas' => :'service_areas',
         :'hq_country' => :'hq_country',
@@ -96,6 +100,7 @@ module PharmaObservatory
         :'country' => :'String',
         :'latitude' => :'Float',
         :'longitude' => :'Float',
+        :'geo_precision' => :'String',
         :'company_type' => :'String',
         :'service_areas' => :'Array<String>',
         :'hq_country' => :'String',
@@ -115,6 +120,7 @@ module PharmaObservatory
         :'country',
         :'latitude',
         :'longitude',
+        :'geo_precision',
         :'company_type',
         :'service_areas',
         :'hq_country',
@@ -174,6 +180,10 @@ module PharmaObservatory
         self.longitude = attributes[:'longitude']
       end
 
+      if attributes.key?(:'geo_precision')
+        self.geo_precision = attributes[:'geo_precision']
+      end
+
       if attributes.key?(:'company_type')
         self.company_type = attributes[:'company_type']
       end
@@ -222,6 +232,7 @@ module PharmaObservatory
           country == o.country &&
           latitude == o.latitude &&
           longitude == o.longitude &&
+          geo_precision == o.geo_precision &&
           company_type == o.company_type &&
           service_areas == o.service_areas &&
           hq_country == o.hq_country &&
@@ -237,7 +248,7 @@ module PharmaObservatory
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [site_id, provider_id, supplier_name, category, city, state, country, latitude, longitude, company_type, service_areas, hq_country, hq_region].hash
+      [site_id, provider_id, supplier_name, category, city, state, country, latitude, longitude, geo_precision, company_type, service_areas, hq_country, hq_region].hash
     end
 
     # Builds the object from hash

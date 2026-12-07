@@ -7,11 +7,6 @@ docs/AnimalWelfareAssurancesResponseFreshness.md
 docs/AnimalWelfareAssurancesResponseScope.md
 docs/AnimalWelfareAssurancesRow.md
 docs/ApiV1BaseApi.md
-docs/ApiV1WhoamiGet200Response.md
-docs/ApiV1WhoamiGet200ResponseLimits.md
-docs/ApiV1WhoamiGet200ResponseQuota.md
-docs/ApiV1WhoamiGet200ResponseQuotaBuckets.md
-docs/ApiV1WhoamiGet200ResponseQuotaBucketsRequestsPerMinute.md
 docs/AuthError.md
 docs/BiomarkerAlleleFrequenciesResponse.md
 docs/BiomarkerAlleleFrequenciesRow.md
@@ -565,6 +560,11 @@ docs/UntitledLettersResponse.md
 docs/UntitledLettersRow.md
 docs/WarningLettersResponse.md
 docs/WarningLettersRow.md
+docs/Whoami200Response.md
+docs/Whoami200ResponseLimits.md
+docs/Whoami200ResponseQuota.md
+docs/Whoami200ResponseQuotaBuckets.md
+docs/Whoami200ResponseQuotaBucketsRequestsPerMinute.md
 src/apis/api_v1_base_api.rs
 src/apis/biomarkers_api.rs
 src/apis/cell_lines_api.rs
@@ -594,11 +594,6 @@ src/apis/suppliers_api.rs
 src/apis/targets_api.rs
 src/apis/trials_api.rs
 src/lib.rs
-src/models/_api_v1_whoami_get_200_response.rs
-src/models/_api_v1_whoami_get_200_response_limits.rs
-src/models/_api_v1_whoami_get_200_response_quota.rs
-src/models/_api_v1_whoami_get_200_response_quota_buckets.rs
-src/models/_api_v1_whoami_get_200_response_quota_buckets_requests_per_minute.rs
 src/models/animal_welfare_assurances_response.rs
 src/models/animal_welfare_assurances_response_build.rs
 src/models/animal_welfare_assurances_response_freshness.rs
@@ -1133,3 +1128,8 @@ src/models/untitled_letters_response.rs
 src/models/untitled_letters_row.rs
 src/models/warning_letters_response.rs
 src/models/warning_letters_row.rs
+src/models/whoami_200_response.rs
+src/models/whoami_200_response_limits.rs
+src/models/whoami_200_response_quota.rs
+src/models/whoami_200_response_quota_buckets.rs
+src/models/whoami_200_response_quota_buckets_requests_per_minute.rs

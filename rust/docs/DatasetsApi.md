@@ -4,14 +4,14 @@ All URIs are relative to *https://pharmaobservatory.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**datasets_period_get**](DatasetsApi.md#datasets_period_get) | **GET** /api/v1/datasets/{name} | Describe a dataset
-[**datasets_period_list**](DatasetsApi.md#datasets_period_list) | **GET** /api/v1/datasets | List the datasets
+[**datasets_get**](DatasetsApi.md#datasets_get) | **GET** /api/v1/datasets/{name} | Describe a dataset
+[**datasets_list**](DatasetsApi.md#datasets_list) | **GET** /api/v1/datasets | List the datasets
 
 
 
-## datasets_period_get
+## datasets_get
 
-> std::collections::HashMap<String, serde_json::Value> datasets_period_get(name)
+> std::collections::HashMap<String, serde_json::Value> datasets_get(name)
 Describe a dataset
 
 ### Parameters
@@ -37,9 +37,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## datasets_period_list
+## datasets_list
 
-> models::DatasetSummaryList datasets_period_list()
+> models::DatasetSummaryList datasets_list()
 List the datasets
 
 ### Parameters

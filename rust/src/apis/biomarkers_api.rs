@@ -15,10 +15,10 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
-/// struct for typed errors of method [`biomarkers_period_biomarker_allele_frequencies`]
+/// struct for typed errors of method [`biomarkers_biomarker_allele_frequencies`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodBiomarkerAlleleFrequenciesError {
+pub enum BiomarkersBiomarkerAlleleFrequenciesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -27,10 +27,10 @@ pub enum BiomarkersPeriodBiomarkerAlleleFrequenciesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_biomarker_assay_evidence`]
+/// struct for typed errors of method [`biomarkers_biomarker_assay_evidence`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodBiomarkerAssayEvidenceError {
+pub enum BiomarkersBiomarkerAssayEvidenceError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -39,10 +39,10 @@ pub enum BiomarkersPeriodBiomarkerAssayEvidenceError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_biomarker_assay_providers`]
+/// struct for typed errors of method [`biomarkers_biomarker_assay_providers`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodBiomarkerAssayProvidersError {
+pub enum BiomarkersBiomarkerAssayProvidersError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -51,10 +51,10 @@ pub enum BiomarkersPeriodBiomarkerAssayProvidersError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_biomarker_assay_whitespace`]
+/// struct for typed errors of method [`biomarkers_biomarker_assay_whitespace`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodBiomarkerAssayWhitespaceError {
+pub enum BiomarkersBiomarkerAssayWhitespaceError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -63,10 +63,10 @@ pub enum BiomarkersPeriodBiomarkerAssayWhitespaceError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_biomarker_bqp_assertions`]
+/// struct for typed errors of method [`biomarkers_biomarker_bqp_assertions`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodBiomarkerBqpAssertionsError {
+pub enum BiomarkersBiomarkerBqpAssertionsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -75,10 +75,10 @@ pub enum BiomarkersPeriodBiomarkerBqpAssertionsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_biomarker_cdx_assertions`]
+/// struct for typed errors of method [`biomarkers_biomarker_cdx_assertions`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodBiomarkerCdxAssertionsError {
+pub enum BiomarkersBiomarkerCdxAssertionsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -87,10 +87,10 @@ pub enum BiomarkersPeriodBiomarkerCdxAssertionsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_biomarker_evidence`]
+/// struct for typed errors of method [`biomarkers_biomarker_evidence`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodBiomarkerEvidenceError {
+pub enum BiomarkersBiomarkerEvidenceError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -99,10 +99,10 @@ pub enum BiomarkersPeriodBiomarkerEvidenceError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_biomarker_evidence_by_year`]
+/// struct for typed errors of method [`biomarkers_biomarker_evidence_by_year`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodBiomarkerEvidenceByYearError {
+pub enum BiomarkersBiomarkerEvidenceByYearError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -111,10 +111,10 @@ pub enum BiomarkersPeriodBiomarkerEvidenceByYearError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_biomarker_literature`]
+/// struct for typed errors of method [`biomarkers_biomarker_literature`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodBiomarkerLiteratureError {
+pub enum BiomarkersBiomarkerLiteratureError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -123,10 +123,10 @@ pub enum BiomarkersPeriodBiomarkerLiteratureError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_biomarker_literature_all`]
+/// struct for typed errors of method [`biomarkers_biomarker_literature_all`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodBiomarkerLiteratureAllError {
+pub enum BiomarkersBiomarkerLiteratureAllError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -135,10 +135,10 @@ pub enum BiomarkersPeriodBiomarkerLiteratureAllError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_biomarker_literature_orgs`]
+/// struct for typed errors of method [`biomarkers_biomarker_literature_orgs`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodBiomarkerLiteratureOrgsError {
+pub enum BiomarkersBiomarkerLiteratureOrgsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -147,10 +147,10 @@ pub enum BiomarkersPeriodBiomarkerLiteratureOrgsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_biomarker_literature_people`]
+/// struct for typed errors of method [`biomarkers_biomarker_literature_people`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodBiomarkerLiteraturePeopleError {
+pub enum BiomarkersBiomarkerLiteraturePeopleError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -159,10 +159,10 @@ pub enum BiomarkersPeriodBiomarkerLiteraturePeopleError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_biomarker_publishing_companies`]
+/// struct for typed errors of method [`biomarkers_biomarker_publishing_companies`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodBiomarkerPublishingCompaniesError {
+pub enum BiomarkersBiomarkerPublishingCompaniesError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -171,10 +171,10 @@ pub enum BiomarkersPeriodBiomarkerPublishingCompaniesError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_biomarker_relations`]
+/// struct for typed errors of method [`biomarkers_biomarker_relations`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodBiomarkerRelationsError {
+pub enum BiomarkersBiomarkerRelationsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -183,10 +183,10 @@ pub enum BiomarkersPeriodBiomarkerRelationsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_biomarker_sample_coverage`]
+/// struct for typed errors of method [`biomarkers_biomarker_sample_coverage`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodBiomarkerSampleCoverageError {
+pub enum BiomarkersBiomarkerSampleCoverageError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -195,10 +195,10 @@ pub enum BiomarkersPeriodBiomarkerSampleCoverageError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_biomarker_sample_prevalence`]
+/// struct for typed errors of method [`biomarkers_biomarker_sample_prevalence`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodBiomarkerSamplePrevalenceError {
+pub enum BiomarkersBiomarkerSamplePrevalenceError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -207,10 +207,10 @@ pub enum BiomarkersPeriodBiomarkerSamplePrevalenceError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_biomarker_traversal_status`]
+/// struct for typed errors of method [`biomarkers_biomarker_traversal_status`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodBiomarkerTraversalStatusError {
+pub enum BiomarkersBiomarkerTraversalStatusError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -219,10 +219,10 @@ pub enum BiomarkersPeriodBiomarkerTraversalStatusError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_biomarker_validation`]
+/// struct for typed errors of method [`biomarkers_biomarker_validation`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodBiomarkerValidationError {
+pub enum BiomarkersBiomarkerValidationError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -231,10 +231,10 @@ pub enum BiomarkersPeriodBiomarkerValidationError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_biomarker_variant_mentions`]
+/// struct for typed errors of method [`biomarkers_biomarker_variant_mentions`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodBiomarkerVariantMentionsError {
+pub enum BiomarkersBiomarkerVariantMentionsError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -243,20 +243,20 @@ pub enum BiomarkersPeriodBiomarkerVariantMentionsError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_get`]
+/// struct for typed errors of method [`biomarkers_get`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodGetError {
+pub enum BiomarkersGetError {
     Status401(models::AuthError),
     Status403(models::AuthError),
     Status404(models::QueryError),
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_list`]
+/// struct for typed errors of method [`biomarkers_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodListError {
+pub enum BiomarkersListError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -265,10 +265,10 @@ pub enum BiomarkersPeriodListError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_provider_biomarker_capability`]
+/// struct for typed errors of method [`biomarkers_provider_biomarker_capability`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodProviderBiomarkerCapabilityError {
+pub enum BiomarkersProviderBiomarkerCapabilityError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -277,10 +277,10 @@ pub enum BiomarkersPeriodProviderBiomarkerCapabilityError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`biomarkers_period_provider_biomarker_capability_summary`]
+/// struct for typed errors of method [`biomarkers_provider_biomarker_capability_summary`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum BiomarkersPeriodProviderBiomarkerCapabilitySummaryError {
+pub enum BiomarkersProviderBiomarkerCapabilitySummaryError {
     Status400(models::QueryError),
     Status401(models::AuthError),
     Status403(models::AuthError),
@@ -290,7 +290,7 @@ pub enum BiomarkersPeriodProviderBiomarkerCapabilitySummaryError {
 }
 
 
-pub async fn biomarkers_period_biomarker_allele_frequencies(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerAlleleFrequenciesResponse, Error<BiomarkersPeriodBiomarkerAlleleFrequenciesError>> {
+pub async fn biomarkers_biomarker_allele_frequencies(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerAlleleFrequenciesResponse, Error<BiomarkersBiomarkerAlleleFrequenciesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -344,12 +344,12 @@ pub async fn biomarkers_period_biomarker_allele_frequencies(configuration: &conf
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodBiomarkerAlleleFrequenciesError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersBiomarkerAlleleFrequenciesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_biomarker_assay_evidence(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerAssayEvidenceResponse, Error<BiomarkersPeriodBiomarkerAssayEvidenceError>> {
+pub async fn biomarkers_biomarker_assay_evidence(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerAssayEvidenceResponse, Error<BiomarkersBiomarkerAssayEvidenceError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -403,12 +403,12 @@ pub async fn biomarkers_period_biomarker_assay_evidence(configuration: &configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodBiomarkerAssayEvidenceError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersBiomarkerAssayEvidenceError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_biomarker_assay_providers(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerAssayProvidersResponse, Error<BiomarkersPeriodBiomarkerAssayProvidersError>> {
+pub async fn biomarkers_biomarker_assay_providers(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerAssayProvidersResponse, Error<BiomarkersBiomarkerAssayProvidersError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -462,12 +462,12 @@ pub async fn biomarkers_period_biomarker_assay_providers(configuration: &configu
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodBiomarkerAssayProvidersError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersBiomarkerAssayProvidersError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_biomarker_assay_whitespace(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerAssayWhitespaceResponse, Error<BiomarkersPeriodBiomarkerAssayWhitespaceError>> {
+pub async fn biomarkers_biomarker_assay_whitespace(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerAssayWhitespaceResponse, Error<BiomarkersBiomarkerAssayWhitespaceError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -521,12 +521,12 @@ pub async fn biomarkers_period_biomarker_assay_whitespace(configuration: &config
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodBiomarkerAssayWhitespaceError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersBiomarkerAssayWhitespaceError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_biomarker_bqp_assertions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerBqpAssertionsResponse, Error<BiomarkersPeriodBiomarkerBqpAssertionsError>> {
+pub async fn biomarkers_biomarker_bqp_assertions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerBqpAssertionsResponse, Error<BiomarkersBiomarkerBqpAssertionsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -580,12 +580,12 @@ pub async fn biomarkers_period_biomarker_bqp_assertions(configuration: &configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodBiomarkerBqpAssertionsError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersBiomarkerBqpAssertionsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_biomarker_cdx_assertions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerCdxAssertionsResponse, Error<BiomarkersPeriodBiomarkerCdxAssertionsError>> {
+pub async fn biomarkers_biomarker_cdx_assertions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerCdxAssertionsResponse, Error<BiomarkersBiomarkerCdxAssertionsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -639,12 +639,12 @@ pub async fn biomarkers_period_biomarker_cdx_assertions(configuration: &configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodBiomarkerCdxAssertionsError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersBiomarkerCdxAssertionsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_biomarker_evidence(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerEvidenceResponse, Error<BiomarkersPeriodBiomarkerEvidenceError>> {
+pub async fn biomarkers_biomarker_evidence(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerEvidenceResponse, Error<BiomarkersBiomarkerEvidenceError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -698,12 +698,12 @@ pub async fn biomarkers_period_biomarker_evidence(configuration: &configuration:
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodBiomarkerEvidenceError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersBiomarkerEvidenceError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_biomarker_evidence_by_year(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerEvidenceByYearResponse, Error<BiomarkersPeriodBiomarkerEvidenceByYearError>> {
+pub async fn biomarkers_biomarker_evidence_by_year(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerEvidenceByYearResponse, Error<BiomarkersBiomarkerEvidenceByYearError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -757,12 +757,12 @@ pub async fn biomarkers_period_biomarker_evidence_by_year(configuration: &config
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodBiomarkerEvidenceByYearError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersBiomarkerEvidenceByYearError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_biomarker_literature(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerLiteratureResponse, Error<BiomarkersPeriodBiomarkerLiteratureError>> {
+pub async fn biomarkers_biomarker_literature(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerLiteratureResponse, Error<BiomarkersBiomarkerLiteratureError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -816,12 +816,12 @@ pub async fn biomarkers_period_biomarker_literature(configuration: &configuratio
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodBiomarkerLiteratureError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersBiomarkerLiteratureError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_biomarker_literature_all(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerLiteratureAllResponse, Error<BiomarkersPeriodBiomarkerLiteratureAllError>> {
+pub async fn biomarkers_biomarker_literature_all(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerLiteratureAllResponse, Error<BiomarkersBiomarkerLiteratureAllError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -875,12 +875,12 @@ pub async fn biomarkers_period_biomarker_literature_all(configuration: &configur
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodBiomarkerLiteratureAllError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersBiomarkerLiteratureAllError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_biomarker_literature_orgs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerLiteratureOrgsResponse, Error<BiomarkersPeriodBiomarkerLiteratureOrgsError>> {
+pub async fn biomarkers_biomarker_literature_orgs(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerLiteratureOrgsResponse, Error<BiomarkersBiomarkerLiteratureOrgsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -934,12 +934,12 @@ pub async fn biomarkers_period_biomarker_literature_orgs(configuration: &configu
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodBiomarkerLiteratureOrgsError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersBiomarkerLiteratureOrgsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_biomarker_literature_people(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerLiteraturePeopleResponse, Error<BiomarkersPeriodBiomarkerLiteraturePeopleError>> {
+pub async fn biomarkers_biomarker_literature_people(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerLiteraturePeopleResponse, Error<BiomarkersBiomarkerLiteraturePeopleError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -993,12 +993,12 @@ pub async fn biomarkers_period_biomarker_literature_people(configuration: &confi
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodBiomarkerLiteraturePeopleError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersBiomarkerLiteraturePeopleError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_biomarker_publishing_companies(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerPublishingCompaniesResponse, Error<BiomarkersPeriodBiomarkerPublishingCompaniesError>> {
+pub async fn biomarkers_biomarker_publishing_companies(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerPublishingCompaniesResponse, Error<BiomarkersBiomarkerPublishingCompaniesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1052,12 +1052,12 @@ pub async fn biomarkers_period_biomarker_publishing_companies(configuration: &co
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodBiomarkerPublishingCompaniesError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersBiomarkerPublishingCompaniesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_biomarker_relations(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerRelationsResponse, Error<BiomarkersPeriodBiomarkerRelationsError>> {
+pub async fn biomarkers_biomarker_relations(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerRelationsResponse, Error<BiomarkersBiomarkerRelationsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1111,12 +1111,12 @@ pub async fn biomarkers_period_biomarker_relations(configuration: &configuration
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodBiomarkerRelationsError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersBiomarkerRelationsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_biomarker_sample_coverage(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerSampleCoverageResponse, Error<BiomarkersPeriodBiomarkerSampleCoverageError>> {
+pub async fn biomarkers_biomarker_sample_coverage(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerSampleCoverageResponse, Error<BiomarkersBiomarkerSampleCoverageError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1170,12 +1170,12 @@ pub async fn biomarkers_period_biomarker_sample_coverage(configuration: &configu
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodBiomarkerSampleCoverageError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersBiomarkerSampleCoverageError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_biomarker_sample_prevalence(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerSamplePrevalenceResponse, Error<BiomarkersPeriodBiomarkerSamplePrevalenceError>> {
+pub async fn biomarkers_biomarker_sample_prevalence(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerSamplePrevalenceResponse, Error<BiomarkersBiomarkerSamplePrevalenceError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1229,12 +1229,12 @@ pub async fn biomarkers_period_biomarker_sample_prevalence(configuration: &confi
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodBiomarkerSamplePrevalenceError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersBiomarkerSamplePrevalenceError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_biomarker_traversal_status(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerTraversalStatusResponse, Error<BiomarkersPeriodBiomarkerTraversalStatusError>> {
+pub async fn biomarkers_biomarker_traversal_status(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerTraversalStatusResponse, Error<BiomarkersBiomarkerTraversalStatusError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1288,12 +1288,12 @@ pub async fn biomarkers_period_biomarker_traversal_status(configuration: &config
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodBiomarkerTraversalStatusError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersBiomarkerTraversalStatusError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_biomarker_validation(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerValidationResponse, Error<BiomarkersPeriodBiomarkerValidationError>> {
+pub async fn biomarkers_biomarker_validation(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerValidationResponse, Error<BiomarkersBiomarkerValidationError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1347,12 +1347,12 @@ pub async fn biomarkers_period_biomarker_validation(configuration: &configuratio
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodBiomarkerValidationError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersBiomarkerValidationError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_biomarker_variant_mentions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerVariantMentionsResponse, Error<BiomarkersPeriodBiomarkerVariantMentionsError>> {
+pub async fn biomarkers_biomarker_variant_mentions(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkerVariantMentionsResponse, Error<BiomarkersBiomarkerVariantMentionsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1406,12 +1406,12 @@ pub async fn biomarkers_period_biomarker_variant_mentions(configuration: &config
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodBiomarkerVariantMentionsError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersBiomarkerVariantMentionsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_get(configuration: &configuration::Configuration, id: &str) -> Result<models::BiomarkersRecord, Error<BiomarkersPeriodGetError>> {
+pub async fn biomarkers_get(configuration: &configuration::Configuration, id: &str) -> Result<models::BiomarkersRecord, Error<BiomarkersGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
 
@@ -1445,12 +1445,12 @@ pub async fn biomarkers_period_get(configuration: &configuration::Configuration,
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodGetError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersGetError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkersResponse, Error<BiomarkersPeriodListError>> {
+pub async fn biomarkers_list(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::BiomarkersResponse, Error<BiomarkersListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_cursor = cursor;
     let p_limit = limit;
@@ -1503,12 +1503,12 @@ pub async fn biomarkers_period_list(configuration: &configuration::Configuration
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodListError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_provider_biomarker_capability(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProviderBiomarkerCapabilityResponse, Error<BiomarkersPeriodProviderBiomarkerCapabilityError>> {
+pub async fn biomarkers_provider_biomarker_capability(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProviderBiomarkerCapabilityResponse, Error<BiomarkersProviderBiomarkerCapabilityError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1562,12 +1562,12 @@ pub async fn biomarkers_period_provider_biomarker_capability(configuration: &con
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodProviderBiomarkerCapabilityError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersProviderBiomarkerCapabilityError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-pub async fn biomarkers_period_provider_biomarker_capability_summary(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProviderBiomarkerCapabilitySummaryResponse, Error<BiomarkersPeriodProviderBiomarkerCapabilitySummaryError>> {
+pub async fn biomarkers_provider_biomarker_capability_summary(configuration: &configuration::Configuration, id: &str, cursor: Option<&str>, limit: Option<i32>, sort: Option<&str>, group_by: Option<&str>, measure: Option<&str>) -> Result<models::ProviderBiomarkerCapabilitySummaryResponse, Error<BiomarkersProviderBiomarkerCapabilitySummaryError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_id = id;
     let p_cursor = cursor;
@@ -1621,7 +1621,7 @@ pub async fn biomarkers_period_provider_biomarker_capability_summary(configurati
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<BiomarkersPeriodProviderBiomarkerCapabilitySummaryError> = serde_json::from_str(&content).ok();
+        let entity: Option<BiomarkersProviderBiomarkerCapabilitySummaryError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

@@ -4,85 +4,85 @@ All URIs are relative to *https://pharmaobservatory.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**companies_period_animal_welfare_assurances**](CompaniesApi.md#companies_period_animal_welfare_assurances) | **GET** /api/v1/companies/{id}/animal_welfare_assurances | Animal welfare assurances
-[**companies_period_biomarker_bqp_assertions**](CompaniesApi.md#companies_period_biomarker_bqp_assertions) | **GET** /api/v1/companies/{id}/biomarker_bqp_assertions | FDA biomarker qualification projects
-[**companies_period_biomarker_cdx_assertions**](CompaniesApi.md#companies_period_biomarker_cdx_assertions) | **GET** /api/v1/companies/{id}/biomarker_cdx_assertions | FDA companion diagnostic assertions
-[**companies_period_biomarker_publishing_companies**](CompaniesApi.md#companies_period_biomarker_publishing_companies) | **GET** /api/v1/companies/{id}/biomarker_publishing_companies | Companies publishing on a biomarker
-[**companies_period_biomarker_validation**](CompaniesApi.md#companies_period_biomarker_validation) | **GET** /api/v1/companies/{id}/biomarker_validation | Biomarker validation ladder
-[**companies_period_catalysts**](CompaniesApi.md#companies_period_catalysts) | **GET** /api/v1/companies/{id}/catalysts | Catalysts: trial readouts, patent cliffs, FDA decision dates and press-release events
-[**companies_period_clia_certificates**](CompaniesApi.md#companies_period_clia_certificates) | **GET** /api/v1/companies/{id}/clia_certificates | CLIA laboratory certificates
-[**companies_period_company_asset_collisions**](CompaniesApi.md#companies_period_company_asset_collisions) | **GET** /api/v1/companies/{id}/company_asset_collisions | Company asset collisions
-[**companies_period_company_assets**](CompaniesApi.md#companies_period_company_assets) | **GET** /api/v1/companies/{id}/company_assets | Company assets (approved and marketed drugs)
-[**companies_period_company_biomarker_capability**](CompaniesApi.md#companies_period_company_biomarker_capability) | **GET** /api/v1/companies/{id}/company_biomarker_capability | Company biomarker capability
-[**companies_period_company_collaborators**](CompaniesApi.md#companies_period_company_collaborators) | **GET** /api/v1/companies/{id}/company_collaborators | Company study collaborators by disease area
-[**companies_period_company_competitor_activity**](CompaniesApi.md#companies_period_company_competitor_activity) | **GET** /api/v1/companies/{id}/company_competitor_activity | Company competitor activity by disease area
-[**companies_period_company_competitors**](CompaniesApi.md#companies_period_company_competitors) | **GET** /api/v1/companies/{id}/company_competitors | Company competitors by asset collision
-[**companies_period_company_cosponsors**](CompaniesApi.md#companies_period_company_cosponsors) | **GET** /api/v1/companies/{id}/company_cosponsors | Company co-sponsors
-[**companies_period_company_financials**](CompaniesApi.md#companies_period_company_financials) | **GET** /api/v1/companies/{id}/company_financials | Company SEC financials
-[**companies_period_company_firmographics**](CompaniesApi.md#companies_period_company_firmographics) | **GET** /api/v1/companies/{id}/company_firmographics | Company firmographics
-[**companies_period_company_funding_events**](CompaniesApi.md#companies_period_company_funding_events) | **GET** /api/v1/companies/{id}/company_funding_events | Company funding events
-[**companies_period_company_funding_summary**](CompaniesApi.md#companies_period_company_funding_summary) | **GET** /api/v1/companies/{id}/company_funding_summary | Company funding summary
-[**companies_period_company_market_collisions**](CompaniesApi.md#companies_period_company_market_collisions) | **GET** /api/v1/companies/{id}/company_market_collisions | Company market collisions
-[**companies_period_company_members**](CompaniesApi.md#companies_period_company_members) | **GET** /api/v1/companies/{id}/company_members | Company members
-[**companies_period_company_peer_profile**](CompaniesApi.md#companies_period_company_peer_profile) | **GET** /api/v1/companies/{id}/company_peer_profile | Company peer profile
-[**companies_period_company_peers**](CompaniesApi.md#companies_period_company_peers) | **GET** /api/v1/companies/{id}/company_peers | Company peers
-[**companies_period_company_programs**](CompaniesApi.md#companies_period_company_programs) | **GET** /api/v1/companies/{id}/company_programs | Company programs
-[**companies_period_company_rare_disease_declarations**](CompaniesApi.md#companies_period_company_rare_disease_declarations) | **GET** /api/v1/companies/{id}/company_rare_disease_declarations | Organization-wide rare disease declarations
-[**companies_period_company_targets**](CompaniesApi.md#companies_period_company_targets) | **GET** /api/v1/companies/{id}/company_targets | Targets a company pursues
-[**companies_period_company_timeline**](CompaniesApi.md#companies_period_company_timeline) | **GET** /api/v1/companies/{id}/company_timeline | Company timeline
-[**companies_period_company_trial_geography**](CompaniesApi.md#companies_period_company_trial_geography) | **GET** /api/v1/companies/{id}/company_trial_geography | Company trial geography
-[**companies_period_company_trial_sites**](CompaniesApi.md#companies_period_company_trial_sites) | **GET** /api/v1/companies/{id}/company_trial_sites | Company trial sites
-[**companies_period_company_us_patents**](CompaniesApi.md#companies_period_company_us_patents) | **GET** /api/v1/companies/{id}/company_us_patents | Company US patents
-[**companies_period_cro_footprint**](CompaniesApi.md#companies_period_cro_footprint) | **GET** /api/v1/companies/{id}/cro_footprint | CRO footprint
-[**companies_period_cro_trials**](CompaniesApi.md#companies_period_cro_trials) | **GET** /api/v1/companies/{id}/cro_trials | CRO trials
-[**companies_period_debarments**](CompaniesApi.md#companies_period_debarments) | **GET** /api/v1/companies/{id}/debarments | FDA firm debarments
-[**companies_period_drug_patent_cliff**](CompaniesApi.md#companies_period_drug_patent_cliff) | **GET** /api/v1/companies/{id}/drug_patent_cliff | Patent-cliff exposure
-[**companies_period_enforcement_events**](CompaniesApi.md#companies_period_enforcement_events) | **GET** /api/v1/companies/{id}/enforcement_events | Regulatory enforcement events
-[**companies_period_get**](CompaniesApi.md#companies_period_get) | **GET** /api/v1/companies/{id} | One company
-[**companies_period_gxp_facilities**](CompaniesApi.md#companies_period_gxp_facilities) | **GET** /api/v1/companies/{id}/gxp_facilities | GxP facilities and quality signals
-[**companies_period_import_refusals**](CompaniesApi.md#companies_period_import_refusals) | **GET** /api/v1/companies/{id}/import_refusals | FDA import refusals
-[**companies_period_inspection_findings**](CompaniesApi.md#companies_period_inspection_findings) | **GET** /api/v1/companies/{id}/inspection_findings | FDA inspection findings
-[**companies_period_inspections**](CompaniesApi.md#companies_period_inspections) | **GET** /api/v1/companies/{id}/inspections | FDA inspections
-[**companies_period_institutional_holdings**](CompaniesApi.md#companies_period_institutional_holdings) | **GET** /api/v1/companies/{id}/institutional_holdings | Institutional holdings (SEC Form 13F)
-[**companies_period_institutional_quarter_totals**](CompaniesApi.md#companies_period_institutional_quarter_totals) | **GET** /api/v1/companies/{id}/institutional_quarter_totals | Institutional quarter totals (SEC Form 13F)
-[**companies_period_investment_graph_edges**](CompaniesApi.md#companies_period_investment_graph_edges) | **GET** /api/v1/companies/{id}/investment_graph_edges | Investment graph edges
-[**companies_period_investment_graph_node_edges**](CompaniesApi.md#companies_period_investment_graph_node_edges) | **GET** /api/v1/companies/{id}/investment_graph_node_edges | Investment graph edges by node (one row per endpoint)
-[**companies_period_investment_graph_nodes**](CompaniesApi.md#companies_period_investment_graph_nodes) | **GET** /api/v1/companies/{id}/investment_graph_nodes | Investment graph nodes
-[**companies_period_investor_portfolio**](CompaniesApi.md#companies_period_investor_portfolio) | **GET** /api/v1/companies/{id}/investor_portfolio | Investor portfolio (offering filings and investor websites)
-[**companies_period_legal_entities**](CompaniesApi.md#companies_period_legal_entities) | **GET** /api/v1/companies/{id}/legal_entities | Legal entities
-[**companies_period_legal_entity_sec_filings**](CompaniesApi.md#companies_period_legal_entity_sec_filings) | **GET** /api/v1/companies/{id}/legal_entity_sec_filings | SEC filer records
-[**companies_period_list**](CompaniesApi.md#companies_period_list) | **GET** /api/v1/companies | List companies
-[**companies_period_org_disclosure_trend**](CompaniesApi.md#companies_period_org_disclosure_trend) | **GET** /api/v1/companies/{id}/org_disclosure_trend | Organization disclosure trend
-[**companies_period_org_disclosures**](CompaniesApi.md#companies_period_org_disclosures) | **GET** /api/v1/companies/{id}/org_disclosures | Organization disclosures (climate and diversity)
-[**companies_period_org_relationships**](CompaniesApi.md#companies_period_org_relationships) | **GET** /api/v1/companies/{id}/org_relationships | Organization relationships
-[**companies_period_ownership_observations**](CompaniesApi.md#companies_period_ownership_observations) | **GET** /api/v1/companies/{id}/ownership_observations | Ownership and control observations (history)
-[**companies_period_ownership_percentages**](CompaniesApi.md#companies_period_ownership_percentages) | **GET** /api/v1/companies/{id}/ownership_percentages | Ownership percentages
-[**companies_period_ownership_positions**](CompaniesApi.md#companies_period_ownership_positions) | **GET** /api/v1/companies/{id}/ownership_positions | Ownership and control positions
-[**companies_period_ownership_source_coverage**](CompaniesApi.md#companies_period_ownership_source_coverage) | **GET** /api/v1/companies/{id}/ownership_source_coverage | Ownership source coverage
-[**companies_period_pdufa_dates**](CompaniesApi.md#companies_period_pdufa_dates) | **GET** /api/v1/companies/{id}/pdufa_dates | FDA decision dates (PDUFA) and catalysts
-[**companies_period_program_licensing_candidates**](CompaniesApi.md#companies_period_program_licensing_candidates) | **GET** /api/v1/companies/{id}/program_licensing_candidates | Program licensing candidates
-[**companies_period_recalls**](CompaniesApi.md#companies_period_recalls) | **GET** /api/v1/companies/{id}/recalls | FDA recalls
-[**companies_period_sbti_crosscheck**](CompaniesApi.md#companies_period_sbti_crosscheck) | **GET** /api/v1/companies/{id}/sbti_crosscheck | SBTi cross-check
-[**companies_period_sec_pdufa_dates**](CompaniesApi.md#companies_period_sec_pdufa_dates) | **GET** /api/v1/companies/{id}/sec_pdufa_dates | FDA dates disclosed in SEC filings
-[**companies_period_sponsor_delivery**](CompaniesApi.md#companies_period_sponsor_delivery) | **GET** /api/v1/companies/{id}/sponsor_delivery | Sponsor delivery reliability
-[**companies_period_sponsor_patent_mentions**](CompaniesApi.md#companies_period_sponsor_patent_mentions) | **GET** /api/v1/companies/{id}/sponsor_patent_mentions | Sponsor patent mentions
-[**companies_period_sponsor_publications**](CompaniesApi.md#companies_period_sponsor_publications) | **GET** /api/v1/companies/{id}/sponsor_publications | Publications of a company's trials
-[**companies_period_sponsor_recruitment_by_phase**](CompaniesApi.md#companies_period_sponsor_recruitment_by_phase) | **GET** /api/v1/companies/{id}/sponsor_recruitment_by_phase | Trial recruitment duration by sponsor and phase
-[**companies_period_sponsor_recruitment_duration**](CompaniesApi.md#companies_period_sponsor_recruitment_duration) | **GET** /api/v1/companies/{id}/sponsor_recruitment_duration | Trial recruitment duration by sponsor
-[**companies_period_sponsor_trial_conditions**](CompaniesApi.md#companies_period_sponsor_trial_conditions) | **GET** /api/v1/companies/{id}/sponsor_trial_conditions | Sponsor trial conditions
-[**companies_period_sponsor_trial_drugs**](CompaniesApi.md#companies_period_sponsor_trial_drugs) | **GET** /api/v1/companies/{id}/sponsor_trial_drugs | Sponsor trial drugs
-[**companies_period_sponsor_trial_start_forecast**](CompaniesApi.md#companies_period_sponsor_trial_start_forecast) | **GET** /api/v1/companies/{id}/sponsor_trial_start_forecast | Trial-start forecast by sponsor
-[**companies_period_sponsor_trials**](CompaniesApi.md#companies_period_sponsor_trials) | **GET** /api/v1/companies/{id}/sponsor_trials | Sponsor trials
-[**companies_period_supplier_capability_esg**](CompaniesApi.md#companies_period_supplier_capability_esg) | **GET** /api/v1/companies/{id}/supplier_capability_esg | Supplier capability and ESG disclosure
-[**companies_period_unmatched_product_revenue**](CompaniesApi.md#companies_period_unmatched_product_revenue) | **GET** /api/v1/companies/{id}/unmatched_product_revenue | Unmatched product revenue
-[**companies_period_untitled_letters**](CompaniesApi.md#companies_period_untitled_letters) | **GET** /api/v1/companies/{id}/untitled_letters | FDA untitled letters
-[**companies_period_warning_letters**](CompaniesApi.md#companies_period_warning_letters) | **GET** /api/v1/companies/{id}/warning_letters | FDA warning letters
+[**companies_animal_welfare_assurances**](CompaniesApi.md#companies_animal_welfare_assurances) | **GET** /api/v1/companies/{id}/animal_welfare_assurances | Animal welfare assurances
+[**companies_biomarker_bqp_assertions**](CompaniesApi.md#companies_biomarker_bqp_assertions) | **GET** /api/v1/companies/{id}/biomarker_bqp_assertions | FDA biomarker qualification projects
+[**companies_biomarker_cdx_assertions**](CompaniesApi.md#companies_biomarker_cdx_assertions) | **GET** /api/v1/companies/{id}/biomarker_cdx_assertions | FDA companion diagnostic assertions
+[**companies_biomarker_publishing_companies**](CompaniesApi.md#companies_biomarker_publishing_companies) | **GET** /api/v1/companies/{id}/biomarker_publishing_companies | Companies publishing on a biomarker
+[**companies_biomarker_validation**](CompaniesApi.md#companies_biomarker_validation) | **GET** /api/v1/companies/{id}/biomarker_validation | Biomarker validation ladder
+[**companies_catalysts**](CompaniesApi.md#companies_catalysts) | **GET** /api/v1/companies/{id}/catalysts | Catalysts: trial readouts, patent cliffs, FDA decision dates and press-release events
+[**companies_clia_certificates**](CompaniesApi.md#companies_clia_certificates) | **GET** /api/v1/companies/{id}/clia_certificates | CLIA laboratory certificates
+[**companies_company_asset_collisions**](CompaniesApi.md#companies_company_asset_collisions) | **GET** /api/v1/companies/{id}/company_asset_collisions | Company asset collisions
+[**companies_company_assets**](CompaniesApi.md#companies_company_assets) | **GET** /api/v1/companies/{id}/company_assets | Company assets (approved and marketed drugs)
+[**companies_company_biomarker_capability**](CompaniesApi.md#companies_company_biomarker_capability) | **GET** /api/v1/companies/{id}/company_biomarker_capability | Company biomarker capability
+[**companies_company_collaborators**](CompaniesApi.md#companies_company_collaborators) | **GET** /api/v1/companies/{id}/company_collaborators | Company study collaborators by disease area
+[**companies_company_competitor_activity**](CompaniesApi.md#companies_company_competitor_activity) | **GET** /api/v1/companies/{id}/company_competitor_activity | Company competitor activity by disease area
+[**companies_company_competitors**](CompaniesApi.md#companies_company_competitors) | **GET** /api/v1/companies/{id}/company_competitors | Company competitors by asset collision
+[**companies_company_cosponsors**](CompaniesApi.md#companies_company_cosponsors) | **GET** /api/v1/companies/{id}/company_cosponsors | Company co-sponsors
+[**companies_company_financials**](CompaniesApi.md#companies_company_financials) | **GET** /api/v1/companies/{id}/company_financials | Company SEC financials
+[**companies_company_firmographics**](CompaniesApi.md#companies_company_firmographics) | **GET** /api/v1/companies/{id}/company_firmographics | Company firmographics
+[**companies_company_funding_events**](CompaniesApi.md#companies_company_funding_events) | **GET** /api/v1/companies/{id}/company_funding_events | Company funding events
+[**companies_company_funding_summary**](CompaniesApi.md#companies_company_funding_summary) | **GET** /api/v1/companies/{id}/company_funding_summary | Company funding summary
+[**companies_company_market_collisions**](CompaniesApi.md#companies_company_market_collisions) | **GET** /api/v1/companies/{id}/company_market_collisions | Company market collisions
+[**companies_company_members**](CompaniesApi.md#companies_company_members) | **GET** /api/v1/companies/{id}/company_members | Company members
+[**companies_company_peer_profile**](CompaniesApi.md#companies_company_peer_profile) | **GET** /api/v1/companies/{id}/company_peer_profile | Company peer profile
+[**companies_company_peers**](CompaniesApi.md#companies_company_peers) | **GET** /api/v1/companies/{id}/company_peers | Company peers
+[**companies_company_programs**](CompaniesApi.md#companies_company_programs) | **GET** /api/v1/companies/{id}/company_programs | Company programs
+[**companies_company_rare_disease_declarations**](CompaniesApi.md#companies_company_rare_disease_declarations) | **GET** /api/v1/companies/{id}/company_rare_disease_declarations | Organization-wide rare disease declarations
+[**companies_company_targets**](CompaniesApi.md#companies_company_targets) | **GET** /api/v1/companies/{id}/company_targets | Targets a company pursues
+[**companies_company_timeline**](CompaniesApi.md#companies_company_timeline) | **GET** /api/v1/companies/{id}/company_timeline | Company timeline
+[**companies_company_trial_geography**](CompaniesApi.md#companies_company_trial_geography) | **GET** /api/v1/companies/{id}/company_trial_geography | Company trial geography
+[**companies_company_trial_sites**](CompaniesApi.md#companies_company_trial_sites) | **GET** /api/v1/companies/{id}/company_trial_sites | Company trial sites
+[**companies_company_us_patents**](CompaniesApi.md#companies_company_us_patents) | **GET** /api/v1/companies/{id}/company_us_patents | Company US patents
+[**companies_cro_footprint**](CompaniesApi.md#companies_cro_footprint) | **GET** /api/v1/companies/{id}/cro_footprint | CRO footprint
+[**companies_cro_trials**](CompaniesApi.md#companies_cro_trials) | **GET** /api/v1/companies/{id}/cro_trials | CRO trials
+[**companies_debarments**](CompaniesApi.md#companies_debarments) | **GET** /api/v1/companies/{id}/debarments | FDA firm debarments
+[**companies_drug_patent_cliff**](CompaniesApi.md#companies_drug_patent_cliff) | **GET** /api/v1/companies/{id}/drug_patent_cliff | Patent-cliff exposure
+[**companies_enforcement_events**](CompaniesApi.md#companies_enforcement_events) | **GET** /api/v1/companies/{id}/enforcement_events | Regulatory enforcement events
+[**companies_get**](CompaniesApi.md#companies_get) | **GET** /api/v1/companies/{id} | One company
+[**companies_gxp_facilities**](CompaniesApi.md#companies_gxp_facilities) | **GET** /api/v1/companies/{id}/gxp_facilities | GxP facilities and quality signals
+[**companies_import_refusals**](CompaniesApi.md#companies_import_refusals) | **GET** /api/v1/companies/{id}/import_refusals | FDA import refusals
+[**companies_inspection_findings**](CompaniesApi.md#companies_inspection_findings) | **GET** /api/v1/companies/{id}/inspection_findings | FDA inspection findings
+[**companies_inspections**](CompaniesApi.md#companies_inspections) | **GET** /api/v1/companies/{id}/inspections | FDA inspections
+[**companies_institutional_holdings**](CompaniesApi.md#companies_institutional_holdings) | **GET** /api/v1/companies/{id}/institutional_holdings | Institutional holdings (SEC Form 13F)
+[**companies_institutional_quarter_totals**](CompaniesApi.md#companies_institutional_quarter_totals) | **GET** /api/v1/companies/{id}/institutional_quarter_totals | Institutional quarter totals (SEC Form 13F)
+[**companies_investment_graph_edges**](CompaniesApi.md#companies_investment_graph_edges) | **GET** /api/v1/companies/{id}/investment_graph_edges | Investment graph edges
+[**companies_investment_graph_node_edges**](CompaniesApi.md#companies_investment_graph_node_edges) | **GET** /api/v1/companies/{id}/investment_graph_node_edges | Investment graph edges by node (one row per endpoint)
+[**companies_investment_graph_nodes**](CompaniesApi.md#companies_investment_graph_nodes) | **GET** /api/v1/companies/{id}/investment_graph_nodes | Investment graph nodes
+[**companies_investor_portfolio**](CompaniesApi.md#companies_investor_portfolio) | **GET** /api/v1/companies/{id}/investor_portfolio | Investor portfolio (offering filings and investor websites)
+[**companies_legal_entities**](CompaniesApi.md#companies_legal_entities) | **GET** /api/v1/companies/{id}/legal_entities | Legal entities
+[**companies_legal_entity_sec_filings**](CompaniesApi.md#companies_legal_entity_sec_filings) | **GET** /api/v1/companies/{id}/legal_entity_sec_filings | SEC filer records
+[**companies_list**](CompaniesApi.md#companies_list) | **GET** /api/v1/companies | List companies
+[**companies_org_disclosure_trend**](CompaniesApi.md#companies_org_disclosure_trend) | **GET** /api/v1/companies/{id}/org_disclosure_trend | Organization disclosure trend
+[**companies_org_disclosures**](CompaniesApi.md#companies_org_disclosures) | **GET** /api/v1/companies/{id}/org_disclosures | Organization disclosures (climate and diversity)
+[**companies_org_relationships**](CompaniesApi.md#companies_org_relationships) | **GET** /api/v1/companies/{id}/org_relationships | Organization relationships
+[**companies_ownership_observations**](CompaniesApi.md#companies_ownership_observations) | **GET** /api/v1/companies/{id}/ownership_observations | Ownership and control observations (history)
+[**companies_ownership_percentages**](CompaniesApi.md#companies_ownership_percentages) | **GET** /api/v1/companies/{id}/ownership_percentages | Ownership percentages
+[**companies_ownership_positions**](CompaniesApi.md#companies_ownership_positions) | **GET** /api/v1/companies/{id}/ownership_positions | Ownership and control positions
+[**companies_ownership_source_coverage**](CompaniesApi.md#companies_ownership_source_coverage) | **GET** /api/v1/companies/{id}/ownership_source_coverage | Ownership source coverage
+[**companies_pdufa_dates**](CompaniesApi.md#companies_pdufa_dates) | **GET** /api/v1/companies/{id}/pdufa_dates | FDA decision dates (PDUFA) and catalysts
+[**companies_program_licensing_candidates**](CompaniesApi.md#companies_program_licensing_candidates) | **GET** /api/v1/companies/{id}/program_licensing_candidates | Program licensing candidates
+[**companies_recalls**](CompaniesApi.md#companies_recalls) | **GET** /api/v1/companies/{id}/recalls | FDA recalls
+[**companies_sbti_crosscheck**](CompaniesApi.md#companies_sbti_crosscheck) | **GET** /api/v1/companies/{id}/sbti_crosscheck | SBTi cross-check
+[**companies_sec_pdufa_dates**](CompaniesApi.md#companies_sec_pdufa_dates) | **GET** /api/v1/companies/{id}/sec_pdufa_dates | FDA dates disclosed in SEC filings
+[**companies_sponsor_delivery**](CompaniesApi.md#companies_sponsor_delivery) | **GET** /api/v1/companies/{id}/sponsor_delivery | Sponsor delivery reliability
+[**companies_sponsor_patent_mentions**](CompaniesApi.md#companies_sponsor_patent_mentions) | **GET** /api/v1/companies/{id}/sponsor_patent_mentions | Sponsor patent mentions
+[**companies_sponsor_publications**](CompaniesApi.md#companies_sponsor_publications) | **GET** /api/v1/companies/{id}/sponsor_publications | Publications of a company's trials
+[**companies_sponsor_recruitment_by_phase**](CompaniesApi.md#companies_sponsor_recruitment_by_phase) | **GET** /api/v1/companies/{id}/sponsor_recruitment_by_phase | Trial recruitment duration by sponsor and phase
+[**companies_sponsor_recruitment_duration**](CompaniesApi.md#companies_sponsor_recruitment_duration) | **GET** /api/v1/companies/{id}/sponsor_recruitment_duration | Trial recruitment duration by sponsor
+[**companies_sponsor_trial_conditions**](CompaniesApi.md#companies_sponsor_trial_conditions) | **GET** /api/v1/companies/{id}/sponsor_trial_conditions | Sponsor trial conditions
+[**companies_sponsor_trial_drugs**](CompaniesApi.md#companies_sponsor_trial_drugs) | **GET** /api/v1/companies/{id}/sponsor_trial_drugs | Sponsor trial drugs
+[**companies_sponsor_trial_start_forecast**](CompaniesApi.md#companies_sponsor_trial_start_forecast) | **GET** /api/v1/companies/{id}/sponsor_trial_start_forecast | Trial-start forecast by sponsor
+[**companies_sponsor_trials**](CompaniesApi.md#companies_sponsor_trials) | **GET** /api/v1/companies/{id}/sponsor_trials | Sponsor trials
+[**companies_supplier_capability_esg**](CompaniesApi.md#companies_supplier_capability_esg) | **GET** /api/v1/companies/{id}/supplier_capability_esg | Supplier capability and ESG disclosure
+[**companies_unmatched_product_revenue**](CompaniesApi.md#companies_unmatched_product_revenue) | **GET** /api/v1/companies/{id}/unmatched_product_revenue | Unmatched product revenue
+[**companies_untitled_letters**](CompaniesApi.md#companies_untitled_letters) | **GET** /api/v1/companies/{id}/untitled_letters | FDA untitled letters
+[**companies_warning_letters**](CompaniesApi.md#companies_warning_letters) | **GET** /api/v1/companies/{id}/warning_letters | FDA warning letters
 
 
 
-## companies_period_animal_welfare_assurances
+## companies_animal_welfare_assurances
 
-> models::AnimalWelfareAssurancesResponse companies_period_animal_welfare_assurances(id, cursor, limit, sort, group_by, measure, scope)
+> models::AnimalWelfareAssurancesResponse companies_animal_welfare_assurances(id, cursor, limit, sort, group_by, measure, scope)
 Animal welfare assurances
 
 ### Parameters
@@ -114,9 +114,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_biomarker_bqp_assertions
+## companies_biomarker_bqp_assertions
 
-> models::BiomarkerBqpAssertionsResponse companies_period_biomarker_bqp_assertions(id, cursor, limit, sort, group_by, measure, scope)
+> models::BiomarkerBqpAssertionsResponse companies_biomarker_bqp_assertions(id, cursor, limit, sort, group_by, measure, scope)
 FDA biomarker qualification projects
 
 ### Parameters
@@ -148,9 +148,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_biomarker_cdx_assertions
+## companies_biomarker_cdx_assertions
 
-> models::BiomarkerCdxAssertionsResponse companies_period_biomarker_cdx_assertions(id, cursor, limit, sort, group_by, measure, scope)
+> models::BiomarkerCdxAssertionsResponse companies_biomarker_cdx_assertions(id, cursor, limit, sort, group_by, measure, scope)
 FDA companion diagnostic assertions
 
 ### Parameters
@@ -182,9 +182,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_biomarker_publishing_companies
+## companies_biomarker_publishing_companies
 
-> models::BiomarkerPublishingCompaniesResponse companies_period_biomarker_publishing_companies(id, cursor, limit, sort, group_by, measure, scope)
+> models::BiomarkerPublishingCompaniesResponse companies_biomarker_publishing_companies(id, cursor, limit, sort, group_by, measure, scope)
 Companies publishing on a biomarker
 
 ### Parameters
@@ -216,9 +216,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_biomarker_validation
+## companies_biomarker_validation
 
-> models::BiomarkerValidationResponse companies_period_biomarker_validation(id, cursor, limit, sort, group_by, measure, scope)
+> models::BiomarkerValidationResponse companies_biomarker_validation(id, cursor, limit, sort, group_by, measure, scope)
 Biomarker validation ladder
 
 ### Parameters
@@ -250,9 +250,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_catalysts
+## companies_catalysts
 
-> models::CatalystsResponse companies_period_catalysts(id, cursor, limit, sort, group_by, measure, scope)
+> models::CatalystsResponse companies_catalysts(id, cursor, limit, sort, group_by, measure, scope)
 Catalysts: trial readouts, patent cliffs, FDA decision dates and press-release events
 
 ### Parameters
@@ -284,9 +284,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_clia_certificates
+## companies_clia_certificates
 
-> models::CliaCertificatesResponse companies_period_clia_certificates(id, cursor, limit, sort, group_by, measure, scope)
+> models::CliaCertificatesResponse companies_clia_certificates(id, cursor, limit, sort, group_by, measure, scope)
 CLIA laboratory certificates
 
 ### Parameters
@@ -318,9 +318,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_asset_collisions
+## companies_company_asset_collisions
 
-> models::CompanyAssetCollisionsResponse companies_period_company_asset_collisions(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyAssetCollisionsResponse companies_company_asset_collisions(id, cursor, limit, sort, group_by, measure, scope)
 Company asset collisions
 
 ### Parameters
@@ -352,9 +352,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_assets
+## companies_company_assets
 
-> models::CompanyAssetsResponse companies_period_company_assets(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyAssetsResponse companies_company_assets(id, cursor, limit, sort, group_by, measure, scope)
 Company assets (approved and marketed drugs)
 
 ### Parameters
@@ -386,9 +386,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_biomarker_capability
+## companies_company_biomarker_capability
 
-> models::CompanyBiomarkerCapabilityResponse companies_period_company_biomarker_capability(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyBiomarkerCapabilityResponse companies_company_biomarker_capability(id, cursor, limit, sort, group_by, measure, scope)
 Company biomarker capability
 
 ### Parameters
@@ -420,9 +420,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_collaborators
+## companies_company_collaborators
 
-> models::CompanyCollaboratorsResponse companies_period_company_collaborators(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyCollaboratorsResponse companies_company_collaborators(id, cursor, limit, sort, group_by, measure, scope)
 Company study collaborators by disease area
 
 ### Parameters
@@ -454,9 +454,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_competitor_activity
+## companies_company_competitor_activity
 
-> models::CompanyCompetitorActivityResponse companies_period_company_competitor_activity(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyCompetitorActivityResponse companies_company_competitor_activity(id, cursor, limit, sort, group_by, measure, scope)
 Company competitor activity by disease area
 
 ### Parameters
@@ -488,9 +488,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_competitors
+## companies_company_competitors
 
-> models::CompanyCompetitorsResponse companies_period_company_competitors(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyCompetitorsResponse companies_company_competitors(id, cursor, limit, sort, group_by, measure, scope)
 Company competitors by asset collision
 
 ### Parameters
@@ -522,9 +522,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_cosponsors
+## companies_company_cosponsors
 
-> models::CompanyCosponsorsResponse companies_period_company_cosponsors(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyCosponsorsResponse companies_company_cosponsors(id, cursor, limit, sort, group_by, measure, scope)
 Company co-sponsors
 
 ### Parameters
@@ -556,9 +556,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_financials
+## companies_company_financials
 
-> models::CompanyFinancialsResponse companies_period_company_financials(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyFinancialsResponse companies_company_financials(id, cursor, limit, sort, group_by, measure, scope)
 Company SEC financials
 
 ### Parameters
@@ -590,9 +590,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_firmographics
+## companies_company_firmographics
 
-> models::CompanyFirmographicsResponse companies_period_company_firmographics(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyFirmographicsResponse companies_company_firmographics(id, cursor, limit, sort, group_by, measure, scope)
 Company firmographics
 
 ### Parameters
@@ -624,9 +624,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_funding_events
+## companies_company_funding_events
 
-> models::CompanyFundingEventsResponse companies_period_company_funding_events(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyFundingEventsResponse companies_company_funding_events(id, cursor, limit, sort, group_by, measure, scope)
 Company funding events
 
 ### Parameters
@@ -658,9 +658,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_funding_summary
+## companies_company_funding_summary
 
-> models::CompanyFundingSummaryResponse companies_period_company_funding_summary(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyFundingSummaryResponse companies_company_funding_summary(id, cursor, limit, sort, group_by, measure, scope)
 Company funding summary
 
 ### Parameters
@@ -692,9 +692,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_market_collisions
+## companies_company_market_collisions
 
-> models::CompanyMarketCollisionsResponse companies_period_company_market_collisions(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyMarketCollisionsResponse companies_company_market_collisions(id, cursor, limit, sort, group_by, measure, scope)
 Company market collisions
 
 ### Parameters
@@ -726,9 +726,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_members
+## companies_company_members
 
-> models::CompanyMembersResponse companies_period_company_members(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyMembersResponse companies_company_members(id, cursor, limit, sort, group_by, measure, scope)
 Company members
 
 ### Parameters
@@ -760,9 +760,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_peer_profile
+## companies_company_peer_profile
 
-> models::CompanyPeerProfileResponse companies_period_company_peer_profile(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyPeerProfileResponse companies_company_peer_profile(id, cursor, limit, sort, group_by, measure, scope)
 Company peer profile
 
 ### Parameters
@@ -794,9 +794,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_peers
+## companies_company_peers
 
-> models::CompanyPeersResponse companies_period_company_peers(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyPeersResponse companies_company_peers(id, cursor, limit, sort, group_by, measure, scope)
 Company peers
 
 ### Parameters
@@ -828,9 +828,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_programs
+## companies_company_programs
 
-> models::CompanyProgramsResponse companies_period_company_programs(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyProgramsResponse companies_company_programs(id, cursor, limit, sort, group_by, measure, scope)
 Company programs
 
 ### Parameters
@@ -862,9 +862,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_rare_disease_declarations
+## companies_company_rare_disease_declarations
 
-> models::CompanyRareDiseaseDeclarationsResponse companies_period_company_rare_disease_declarations(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyRareDiseaseDeclarationsResponse companies_company_rare_disease_declarations(id, cursor, limit, sort, group_by, measure, scope)
 Organization-wide rare disease declarations
 
 ### Parameters
@@ -896,9 +896,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_targets
+## companies_company_targets
 
-> models::CompanyTargetsResponse companies_period_company_targets(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyTargetsResponse companies_company_targets(id, cursor, limit, sort, group_by, measure, scope)
 Targets a company pursues
 
 ### Parameters
@@ -930,9 +930,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_timeline
+## companies_company_timeline
 
-> models::CompanyTimelineResponse companies_period_company_timeline(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyTimelineResponse companies_company_timeline(id, cursor, limit, sort, group_by, measure, scope)
 Company timeline
 
 ### Parameters
@@ -964,9 +964,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_trial_geography
+## companies_company_trial_geography
 
-> models::CompanyTrialGeographyResponse companies_period_company_trial_geography(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyTrialGeographyResponse companies_company_trial_geography(id, cursor, limit, sort, group_by, measure, scope)
 Company trial geography
 
 ### Parameters
@@ -998,9 +998,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_trial_sites
+## companies_company_trial_sites
 
-> models::CompanyTrialSitesResponse companies_period_company_trial_sites(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyTrialSitesResponse companies_company_trial_sites(id, cursor, limit, sort, group_by, measure, scope)
 Company trial sites
 
 ### Parameters
@@ -1032,9 +1032,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_company_us_patents
+## companies_company_us_patents
 
-> models::CompanyUsPatentsResponse companies_period_company_us_patents(id, cursor, limit, sort, group_by, measure, scope)
+> models::CompanyUsPatentsResponse companies_company_us_patents(id, cursor, limit, sort, group_by, measure, scope)
 Company US patents
 
 ### Parameters
@@ -1066,9 +1066,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_cro_footprint
+## companies_cro_footprint
 
-> models::CroFootprintResponse companies_period_cro_footprint(id, cursor, limit, sort, group_by, measure, scope)
+> models::CroFootprintResponse companies_cro_footprint(id, cursor, limit, sort, group_by, measure, scope)
 CRO footprint
 
 ### Parameters
@@ -1100,9 +1100,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_cro_trials
+## companies_cro_trials
 
-> models::CroTrialsResponse companies_period_cro_trials(id, cursor, limit, sort, group_by, measure, scope)
+> models::CroTrialsResponse companies_cro_trials(id, cursor, limit, sort, group_by, measure, scope)
 CRO trials
 
 ### Parameters
@@ -1134,9 +1134,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_debarments
+## companies_debarments
 
-> models::DebarmentsResponse companies_period_debarments(id, cursor, limit, sort, group_by, measure, scope)
+> models::DebarmentsResponse companies_debarments(id, cursor, limit, sort, group_by, measure, scope)
 FDA firm debarments
 
 ### Parameters
@@ -1168,9 +1168,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_drug_patent_cliff
+## companies_drug_patent_cliff
 
-> models::DrugPatentCliffResponse companies_period_drug_patent_cliff(id, cursor, limit, sort, group_by, measure, scope)
+> models::DrugPatentCliffResponse companies_drug_patent_cliff(id, cursor, limit, sort, group_by, measure, scope)
 Patent-cliff exposure
 
 ### Parameters
@@ -1202,9 +1202,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_enforcement_events
+## companies_enforcement_events
 
-> models::EnforcementEventsResponse companies_period_enforcement_events(id, cursor, limit, sort, group_by, measure, scope)
+> models::EnforcementEventsResponse companies_enforcement_events(id, cursor, limit, sort, group_by, measure, scope)
 Regulatory enforcement events
 
 ### Parameters
@@ -1236,9 +1236,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_get
+## companies_get
 
-> models::CompaniesRecord companies_period_get(id)
+> models::CompaniesRecord companies_get(id)
 One company
 
 ### Parameters
@@ -1264,9 +1264,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_gxp_facilities
+## companies_gxp_facilities
 
-> models::GxpFacilitiesResponse companies_period_gxp_facilities(id, cursor, limit, sort, group_by, measure, scope)
+> models::GxpFacilitiesResponse companies_gxp_facilities(id, cursor, limit, sort, group_by, measure, scope)
 GxP facilities and quality signals
 
 ### Parameters
@@ -1298,9 +1298,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_import_refusals
+## companies_import_refusals
 
-> models::ImportRefusalsResponse companies_period_import_refusals(id, cursor, limit, sort, group_by, measure, scope)
+> models::ImportRefusalsResponse companies_import_refusals(id, cursor, limit, sort, group_by, measure, scope)
 FDA import refusals
 
 ### Parameters
@@ -1332,9 +1332,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_inspection_findings
+## companies_inspection_findings
 
-> models::InspectionFindingsResponse companies_period_inspection_findings(id, cursor, limit, sort, group_by, measure, scope)
+> models::InspectionFindingsResponse companies_inspection_findings(id, cursor, limit, sort, group_by, measure, scope)
 FDA inspection findings
 
 ### Parameters
@@ -1366,9 +1366,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_inspections
+## companies_inspections
 
-> models::InspectionsResponse companies_period_inspections(id, cursor, limit, sort, group_by, measure, scope)
+> models::InspectionsResponse companies_inspections(id, cursor, limit, sort, group_by, measure, scope)
 FDA inspections
 
 ### Parameters
@@ -1400,9 +1400,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_institutional_holdings
+## companies_institutional_holdings
 
-> models::InstitutionalHoldingsResponse companies_period_institutional_holdings(id, cursor, limit, sort, group_by, measure, scope)
+> models::InstitutionalHoldingsResponse companies_institutional_holdings(id, cursor, limit, sort, group_by, measure, scope)
 Institutional holdings (SEC Form 13F)
 
 ### Parameters
@@ -1434,9 +1434,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_institutional_quarter_totals
+## companies_institutional_quarter_totals
 
-> models::InstitutionalQuarterTotalsResponse companies_period_institutional_quarter_totals(id, cursor, limit, sort, group_by, measure, scope)
+> models::InstitutionalQuarterTotalsResponse companies_institutional_quarter_totals(id, cursor, limit, sort, group_by, measure, scope)
 Institutional quarter totals (SEC Form 13F)
 
 ### Parameters
@@ -1468,9 +1468,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_investment_graph_edges
+## companies_investment_graph_edges
 
-> models::InvestmentGraphEdgesResponse companies_period_investment_graph_edges(id, cursor, limit, sort, group_by, measure, scope)
+> models::InvestmentGraphEdgesResponse companies_investment_graph_edges(id, cursor, limit, sort, group_by, measure, scope)
 Investment graph edges
 
 ### Parameters
@@ -1502,9 +1502,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_investment_graph_node_edges
+## companies_investment_graph_node_edges
 
-> models::InvestmentGraphNodeEdgesResponse companies_period_investment_graph_node_edges(id, cursor, limit, sort, group_by, measure, scope)
+> models::InvestmentGraphNodeEdgesResponse companies_investment_graph_node_edges(id, cursor, limit, sort, group_by, measure, scope)
 Investment graph edges by node (one row per endpoint)
 
 ### Parameters
@@ -1536,9 +1536,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_investment_graph_nodes
+## companies_investment_graph_nodes
 
-> models::InvestmentGraphNodesResponse companies_period_investment_graph_nodes(id, cursor, limit, sort, group_by, measure, scope)
+> models::InvestmentGraphNodesResponse companies_investment_graph_nodes(id, cursor, limit, sort, group_by, measure, scope)
 Investment graph nodes
 
 ### Parameters
@@ -1570,9 +1570,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_investor_portfolio
+## companies_investor_portfolio
 
-> models::InvestorPortfolioResponse companies_period_investor_portfolio(id, cursor, limit, sort, group_by, measure, scope)
+> models::InvestorPortfolioResponse companies_investor_portfolio(id, cursor, limit, sort, group_by, measure, scope)
 Investor portfolio (offering filings and investor websites)
 
 ### Parameters
@@ -1604,9 +1604,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_legal_entities
+## companies_legal_entities
 
-> models::LegalEntitiesResponse companies_period_legal_entities(id, cursor, limit, sort, group_by, measure, scope)
+> models::LegalEntitiesResponse companies_legal_entities(id, cursor, limit, sort, group_by, measure, scope)
 Legal entities
 
 ### Parameters
@@ -1638,9 +1638,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_legal_entity_sec_filings
+## companies_legal_entity_sec_filings
 
-> models::LegalEntitySecFilingsResponse companies_period_legal_entity_sec_filings(id, cursor, limit, sort, group_by, measure, scope)
+> models::LegalEntitySecFilingsResponse companies_legal_entity_sec_filings(id, cursor, limit, sort, group_by, measure, scope)
 SEC filer records
 
 ### Parameters
@@ -1672,9 +1672,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_list
+## companies_list
 
-> models::CompaniesResponse companies_period_list(cursor, limit, sort, group_by, measure)
+> models::CompaniesResponse companies_list(cursor, limit, sort, group_by, measure)
 List companies
 
 ### Parameters
@@ -1704,9 +1704,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_org_disclosure_trend
+## companies_org_disclosure_trend
 
-> models::OrgDisclosureTrendResponse companies_period_org_disclosure_trend(id, cursor, limit, sort, group_by, measure, scope)
+> models::OrgDisclosureTrendResponse companies_org_disclosure_trend(id, cursor, limit, sort, group_by, measure, scope)
 Organization disclosure trend
 
 ### Parameters
@@ -1738,9 +1738,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_org_disclosures
+## companies_org_disclosures
 
-> models::OrgDisclosuresResponse companies_period_org_disclosures(id, cursor, limit, sort, group_by, measure, scope)
+> models::OrgDisclosuresResponse companies_org_disclosures(id, cursor, limit, sort, group_by, measure, scope)
 Organization disclosures (climate and diversity)
 
 ### Parameters
@@ -1772,9 +1772,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_org_relationships
+## companies_org_relationships
 
-> models::OrgRelationshipsResponse companies_period_org_relationships(id, cursor, limit, sort, group_by, measure, scope)
+> models::OrgRelationshipsResponse companies_org_relationships(id, cursor, limit, sort, group_by, measure, scope)
 Organization relationships
 
 ### Parameters
@@ -1806,9 +1806,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_ownership_observations
+## companies_ownership_observations
 
-> models::OwnershipObservationsResponse companies_period_ownership_observations(id, cursor, limit, sort, group_by, measure, scope)
+> models::OwnershipObservationsResponse companies_ownership_observations(id, cursor, limit, sort, group_by, measure, scope)
 Ownership and control observations (history)
 
 ### Parameters
@@ -1840,9 +1840,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_ownership_percentages
+## companies_ownership_percentages
 
-> models::OwnershipPercentagesResponse companies_period_ownership_percentages(id, cursor, limit, sort, group_by, measure, scope)
+> models::OwnershipPercentagesResponse companies_ownership_percentages(id, cursor, limit, sort, group_by, measure, scope)
 Ownership percentages
 
 ### Parameters
@@ -1874,9 +1874,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_ownership_positions
+## companies_ownership_positions
 
-> models::OwnershipPositionsResponse companies_period_ownership_positions(id, cursor, limit, sort, group_by, measure, scope)
+> models::OwnershipPositionsResponse companies_ownership_positions(id, cursor, limit, sort, group_by, measure, scope)
 Ownership and control positions
 
 ### Parameters
@@ -1908,9 +1908,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_ownership_source_coverage
+## companies_ownership_source_coverage
 
-> models::OwnershipSourceCoverageResponse companies_period_ownership_source_coverage(id, cursor, limit, sort, group_by, measure, scope)
+> models::OwnershipSourceCoverageResponse companies_ownership_source_coverage(id, cursor, limit, sort, group_by, measure, scope)
 Ownership source coverage
 
 ### Parameters
@@ -1942,9 +1942,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_pdufa_dates
+## companies_pdufa_dates
 
-> models::PdufaDatesResponse companies_period_pdufa_dates(id, cursor, limit, sort, group_by, measure, scope)
+> models::PdufaDatesResponse companies_pdufa_dates(id, cursor, limit, sort, group_by, measure, scope)
 FDA decision dates (PDUFA) and catalysts
 
 ### Parameters
@@ -1976,9 +1976,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_program_licensing_candidates
+## companies_program_licensing_candidates
 
-> models::ProgramLicensingCandidatesResponse companies_period_program_licensing_candidates(id, cursor, limit, sort, group_by, measure, scope)
+> models::ProgramLicensingCandidatesResponse companies_program_licensing_candidates(id, cursor, limit, sort, group_by, measure, scope)
 Program licensing candidates
 
 ### Parameters
@@ -2010,9 +2010,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_recalls
+## companies_recalls
 
-> models::RecallsResponse companies_period_recalls(id, cursor, limit, sort, group_by, measure, scope)
+> models::RecallsResponse companies_recalls(id, cursor, limit, sort, group_by, measure, scope)
 FDA recalls
 
 ### Parameters
@@ -2044,9 +2044,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_sbti_crosscheck
+## companies_sbti_crosscheck
 
-> models::SbtiCrosscheckResponse companies_period_sbti_crosscheck(id, cursor, limit, sort, group_by, measure, scope)
+> models::SbtiCrosscheckResponse companies_sbti_crosscheck(id, cursor, limit, sort, group_by, measure, scope)
 SBTi cross-check
 
 ### Parameters
@@ -2078,9 +2078,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_sec_pdufa_dates
+## companies_sec_pdufa_dates
 
-> models::SecPdufaDatesResponse companies_period_sec_pdufa_dates(id, cursor, limit, sort, group_by, measure, scope)
+> models::SecPdufaDatesResponse companies_sec_pdufa_dates(id, cursor, limit, sort, group_by, measure, scope)
 FDA dates disclosed in SEC filings
 
 ### Parameters
@@ -2112,9 +2112,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_sponsor_delivery
+## companies_sponsor_delivery
 
-> models::SponsorDeliveryResponse companies_period_sponsor_delivery(id, cursor, limit, sort, group_by, measure, scope)
+> models::SponsorDeliveryResponse companies_sponsor_delivery(id, cursor, limit, sort, group_by, measure, scope)
 Sponsor delivery reliability
 
 ### Parameters
@@ -2146,9 +2146,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_sponsor_patent_mentions
+## companies_sponsor_patent_mentions
 
-> models::SponsorPatentMentionsResponse companies_period_sponsor_patent_mentions(id, cursor, limit, sort, group_by, measure, scope)
+> models::SponsorPatentMentionsResponse companies_sponsor_patent_mentions(id, cursor, limit, sort, group_by, measure, scope)
 Sponsor patent mentions
 
 ### Parameters
@@ -2180,9 +2180,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_sponsor_publications
+## companies_sponsor_publications
 
-> models::SponsorPublicationsResponse companies_period_sponsor_publications(id, cursor, limit, sort, group_by, measure, scope)
+> models::SponsorPublicationsResponse companies_sponsor_publications(id, cursor, limit, sort, group_by, measure, scope)
 Publications of a company's trials
 
 ### Parameters
@@ -2214,9 +2214,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_sponsor_recruitment_by_phase
+## companies_sponsor_recruitment_by_phase
 
-> models::SponsorRecruitmentByPhaseResponse companies_period_sponsor_recruitment_by_phase(id, cursor, limit, sort, group_by, measure, scope)
+> models::SponsorRecruitmentByPhaseResponse companies_sponsor_recruitment_by_phase(id, cursor, limit, sort, group_by, measure, scope)
 Trial recruitment duration by sponsor and phase
 
 ### Parameters
@@ -2248,9 +2248,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_sponsor_recruitment_duration
+## companies_sponsor_recruitment_duration
 
-> models::SponsorRecruitmentDurationResponse companies_period_sponsor_recruitment_duration(id, cursor, limit, sort, group_by, measure, scope)
+> models::SponsorRecruitmentDurationResponse companies_sponsor_recruitment_duration(id, cursor, limit, sort, group_by, measure, scope)
 Trial recruitment duration by sponsor
 
 ### Parameters
@@ -2282,9 +2282,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_sponsor_trial_conditions
+## companies_sponsor_trial_conditions
 
-> models::SponsorTrialConditionsResponse companies_period_sponsor_trial_conditions(id, cursor, limit, sort, group_by, measure, scope)
+> models::SponsorTrialConditionsResponse companies_sponsor_trial_conditions(id, cursor, limit, sort, group_by, measure, scope)
 Sponsor trial conditions
 
 ### Parameters
@@ -2316,9 +2316,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_sponsor_trial_drugs
+## companies_sponsor_trial_drugs
 
-> models::SponsorTrialDrugsResponse companies_period_sponsor_trial_drugs(id, cursor, limit, sort, group_by, measure, scope)
+> models::SponsorTrialDrugsResponse companies_sponsor_trial_drugs(id, cursor, limit, sort, group_by, measure, scope)
 Sponsor trial drugs
 
 ### Parameters
@@ -2350,9 +2350,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_sponsor_trial_start_forecast
+## companies_sponsor_trial_start_forecast
 
-> models::SponsorTrialStartForecastResponse companies_period_sponsor_trial_start_forecast(id, cursor, limit, sort, group_by, measure, scope)
+> models::SponsorTrialStartForecastResponse companies_sponsor_trial_start_forecast(id, cursor, limit, sort, group_by, measure, scope)
 Trial-start forecast by sponsor
 
 ### Parameters
@@ -2384,9 +2384,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_sponsor_trials
+## companies_sponsor_trials
 
-> models::SponsorTrialsResponse companies_period_sponsor_trials(id, cursor, limit, sort, group_by, measure, scope)
+> models::SponsorTrialsResponse companies_sponsor_trials(id, cursor, limit, sort, group_by, measure, scope)
 Sponsor trials
 
 ### Parameters
@@ -2418,9 +2418,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_supplier_capability_esg
+## companies_supplier_capability_esg
 
-> models::SupplierCapabilityEsgResponse companies_period_supplier_capability_esg(id, cursor, limit, sort, group_by, measure, scope)
+> models::SupplierCapabilityEsgResponse companies_supplier_capability_esg(id, cursor, limit, sort, group_by, measure, scope)
 Supplier capability and ESG disclosure
 
 ### Parameters
@@ -2452,9 +2452,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_unmatched_product_revenue
+## companies_unmatched_product_revenue
 
-> models::UnmatchedProductRevenueResponse companies_period_unmatched_product_revenue(id, cursor, limit, sort, group_by, measure, scope)
+> models::UnmatchedProductRevenueResponse companies_unmatched_product_revenue(id, cursor, limit, sort, group_by, measure, scope)
 Unmatched product revenue
 
 ### Parameters
@@ -2486,9 +2486,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_untitled_letters
+## companies_untitled_letters
 
-> models::UntitledLettersResponse companies_period_untitled_letters(id, cursor, limit, sort, group_by, measure, scope)
+> models::UntitledLettersResponse companies_untitled_letters(id, cursor, limit, sort, group_by, measure, scope)
 FDA untitled letters
 
 ### Parameters
@@ -2520,9 +2520,9 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## companies_period_warning_letters
+## companies_warning_letters
 
-> models::WarningLettersResponse companies_period_warning_letters(id, cursor, limit, sort, group_by, measure, scope)
+> models::WarningLettersResponse companies_warning_letters(id, cursor, limit, sort, group_by, measure, scope)
 FDA warning letters
 
 ### Parameters
