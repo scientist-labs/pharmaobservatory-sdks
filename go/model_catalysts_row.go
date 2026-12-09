@@ -23,7 +23,7 @@ type CatalystsRow struct {
 	EventId NullableString `json:"event_id,omitempty"`
 	// What the event is: readout (a trial's primary completion), patent_cliff (loss of exclusivity), pdufa (an FDA decision date or advisory committee) or press_release (a Benzinga press-release event).
 	EventType NullableString `json:"event_type,omitempty"`
-	// The kind of event within its type. readout: primary_completion. patent_cliff: the cliff basis (curated_loe, orange_book_patent, pte_expiry, bpcia_exclusivity). pdufa: the calendar's own category (pdufa, advisory_committee and others). press_release: the Benzinga event token, lowercased (clinical_trial_result, pdufa_assignment, data_presentation and others). Open vocabulary on the last two.
+	// The kind of event within its type. readout: primary_completion. patent_cliff: the cliff basis (curated_loe, orange_book_pte_patent, orange_book_substance_patent, orange_book_nce_exclusivity, orange_book_patent, pte_expiry, bpcia_exclusivity). pdufa: the calendar's own category (pdufa, advisory_committee and others). press_release: the Benzinga event token, lowercased (clinical_trial_result, pdufa_assignment, data_presentation and others). Open vocabulary on the last two.
 	EventCategory NullableString `json:"event_category,omitempty"`
 	// The lane the row came from: ctgov (ClinicalTrials.gov), drug_exclusivity (the exclusivity registers), benzinga, both or sec_extraction (the PDUFA calendar, the same values as pdufa_dates) or benzinga_press_release.
 	Source NullableString `json:"source,omitempty"`

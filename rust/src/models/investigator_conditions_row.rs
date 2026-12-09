@@ -32,6 +32,18 @@ pub struct InvestigatorConditionsRow {
     /// Distinct trials the person is named on in the condition.
     #[serde(rename = "n_trials", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub n_trials: Option<Option<i64>>,
+    /// Rated trials (computable trial-level accrual rate) the person is named on in the condition; null when the pair has fewer than three.
+    #[serde(rename = "n_trials_rated", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub n_trials_rated: Option<Option<i32>>,
+    /// Median trial-level patients per site per month over the person's rated trials in the condition; null when the pair has fewer than three.
+    #[serde(rename = "accrual_rate_median", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub accrual_rate_median: Option<Option<f64>>,
+    /// Median trial-level patients per site per month over all rated trials in the condition (all phases and countries, includes the person's own trials); null when the pair has no row or the benchmark cell is suppressed.
+    #[serde(rename = "benchmark_rate_median", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub benchmark_rate_median: Option<Option<f64>>,
+    /// Rated trials in the condition's benchmark cell, the N behind benchmark_rate_median.
+    #[serde(rename = "benchmark_n_trials", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub benchmark_n_trials: Option<Option<i32>>,
 }
 
 impl InvestigatorConditionsRow {
@@ -44,6 +56,10 @@ impl InvestigatorConditionsRow {
             condition_id: None,
             condition_name: None,
             n_trials: None,
+            n_trials_rated: None,
+            accrual_rate_median: None,
+            benchmark_rate_median: None,
+            benchmark_n_trials: None,
         }
     }
 }

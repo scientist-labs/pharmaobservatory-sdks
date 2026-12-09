@@ -7,16 +7,20 @@ Method | HTTP request | Description
 [**InvestigatorsBiomarkerLiteraturePeople**](InvestigatorsAPI.md#InvestigatorsBiomarkerLiteraturePeople) | **Get** /api/v1/investigators/{id}/biomarker_literature_people | Biomarker literature, most active authors
 [**InvestigatorsConditionLiteraturePeople**](InvestigatorsAPI.md#InvestigatorsConditionLiteraturePeople) | **Get** /api/v1/investigators/{id}/condition_literature_people | Condition literature, most active authors
 [**InvestigatorsDrugInvestigators**](InvestigatorsAPI.md#InvestigatorsDrugInvestigators) | **Get** /api/v1/investigators/{id}/drug_investigators | Investigators on a drug&#39;s trials
+[**InvestigatorsFdaDisqualificationProceedings**](InvestigatorsAPI.md#InvestigatorsFdaDisqualificationProceedings) | **Get** /api/v1/investigators/{id}/fda_disqualification_proceedings | FDA disqualification proceedings list
 [**InvestigatorsGet**](InvestigatorsAPI.md#InvestigatorsGet) | **Get** /api/v1/investigators/{id} | One investigator
 [**InvestigatorsInvestigatorConditions**](InvestigatorsAPI.md#InvestigatorsInvestigatorConditions) | **Get** /api/v1/investigators/{id}/investigator_conditions | Investigator conditions
 [**InvestigatorsInvestigatorDebarments**](InvestigatorsAPI.md#InvestigatorsInvestigatorDebarments) | **Get** /api/v1/investigators/{id}/investigator_debarments | Investigator FDA debarments
+[**InvestigatorsInvestigatorDisqualifications**](InvestigatorsAPI.md#InvestigatorsInvestigatorDisqualifications) | **Get** /api/v1/investigators/{id}/investigator_disqualifications | Investigator FDA disqualification proceedings
 [**InvestigatorsInvestigatorHospitals**](InvestigatorsAPI.md#InvestigatorsInvestigatorHospitals) | **Get** /api/v1/investigators/{id}/investigator_hospitals | Investigator hospital affiliations
 [**InvestigatorsInvestigatorInspections**](InvestigatorsAPI.md#InvestigatorsInvestigatorInspections) | **Get** /api/v1/investigators/{id}/investigator_inspections | Investigator FDA BIMO inspections
+[**InvestigatorsInvestigatorOrcidProfiles**](InvestigatorsAPI.md#InvestigatorsInvestigatorOrcidProfiles) | **Get** /api/v1/investigators/{id}/investigator_orcid_profiles | Investigator ORCID profiles
 [**InvestigatorsInvestigatorPublications**](InvestigatorsAPI.md#InvestigatorsInvestigatorPublications) | **Get** /api/v1/investigators/{id}/investigator_publications | Investigator publications
 [**InvestigatorsInvestigatorTopics**](InvestigatorsAPI.md#InvestigatorsInvestigatorTopics) | **Get** /api/v1/investigators/{id}/investigator_topics | Investigator expertise topics
 [**InvestigatorsInvestigatorTrials**](InvestigatorsAPI.md#InvestigatorsInvestigatorTrials) | **Get** /api/v1/investigators/{id}/investigator_trials | Investigator trials
 [**InvestigatorsList**](InvestigatorsAPI.md#InvestigatorsList) | **Get** /api/v1/investigators | List investigators
 [**InvestigatorsOrgLiteraturePeople**](InvestigatorsAPI.md#InvestigatorsOrgLiteraturePeople) | **Get** /api/v1/investigators/{id}/org_literature_people | Organization literature, authors on affiliated papers
+[**InvestigatorsPersonAuthorIds**](InvestigatorsAPI.md#InvestigatorsPersonAuthorIds) | **Get** /api/v1/investigators/{id}/person_author_ids | Investigator PKG author ids
 [**InvestigatorsRareDiseaseInvestigators**](InvestigatorsAPI.md#InvestigatorsRareDiseaseInvestigators) | **Get** /api/v1/investigators/{id}/rare_disease_investigators | Rare disease investigators
 [**InvestigatorsRwdUsNetworkProjects**](InvestigatorsAPI.md#InvestigatorsRwdUsNetworkProjects) | **Get** /api/v1/investigators/{id}/rwd_us_network_projects | US real-world data network projects (N3C)
 [**InvestigatorsSiteInvestigators**](InvestigatorsAPI.md#InvestigatorsSiteInvestigators) | **Get** /api/v1/investigators/{id}/site_investigators | Site investigators
@@ -260,6 +264,84 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## InvestigatorsFdaDisqualificationProceedings
+
+> FdaDisqualificationProceedingsResponse InvestigatorsFdaDisqualificationProceedings(ctx, id).Cursor(cursor).Limit(limit).Sort(sort).GroupBy(groupBy).Measure(measure).Execute()
+
+FDA disqualification proceedings list
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/scientist-labs/pharmaobservatory-sdks/go"
+)
+
+func main() {
+	id := "npi:9900000381" // string | 
+	cursor := "cursor_example" // string | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it. (optional)
+	limit := int32(56) // int32 | Rows per page, up to 500 (default 50). (optional)
+	sort := "sort_example" // string | Comma separated columns, a leading minus for descending: sort=a,-b. (optional)
+	groupBy := "groupBy_example" // string | A dimension to group by; a date takes :year, :quarter or :month. (optional)
+	measure := "measure_example" // string | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col). (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.InvestigatorsAPI.InvestigatorsFdaDisqualificationProceedings(context.Background(), id).Cursor(cursor).Limit(limit).Sort(sort).GroupBy(groupBy).Measure(measure).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InvestigatorsAPI.InvestigatorsFdaDisqualificationProceedings``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `InvestigatorsFdaDisqualificationProceedings`: FdaDisqualificationProceedingsResponse
+	fmt.Fprintf(os.Stdout, "Response from `InvestigatorsAPI.InvestigatorsFdaDisqualificationProceedings`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiInvestigatorsFdaDisqualificationProceedingsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **cursor** | **string** | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it. | 
+ **limit** | **int32** | Rows per page, up to 500 (default 50). | 
+ **sort** | **string** | Comma separated columns, a leading minus for descending: sort&#x3D;a,-b. | 
+ **groupBy** | **string** | A dimension to group by; a date takes :year, :quarter or :month. | 
+ **measure** | **string** | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col). | 
+
+### Return type
+
+[**FdaDisqualificationProceedingsResponse**](FdaDisqualificationProceedingsResponse.md)
+
+### Authorization
+
+[ApiBearerJwt](../README.md#ApiBearerJwt)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## InvestigatorsGet
 
 > InvestigatorsRecord InvestigatorsGet(ctx, id).Execute()
@@ -484,6 +566,84 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## InvestigatorsInvestigatorDisqualifications
+
+> InvestigatorDisqualificationsResponse InvestigatorsInvestigatorDisqualifications(ctx, id).Cursor(cursor).Limit(limit).Sort(sort).GroupBy(groupBy).Measure(measure).Execute()
+
+Investigator FDA disqualification proceedings
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/scientist-labs/pharmaobservatory-sdks/go"
+)
+
+func main() {
+	id := "npi:9900000381" // string | 
+	cursor := "cursor_example" // string | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it. (optional)
+	limit := int32(56) // int32 | Rows per page, up to 500 (default 50). (optional)
+	sort := "sort_example" // string | Comma separated columns, a leading minus for descending: sort=a,-b. (optional)
+	groupBy := "groupBy_example" // string | A dimension to group by; a date takes :year, :quarter or :month. (optional)
+	measure := "measure_example" // string | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col). (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.InvestigatorsAPI.InvestigatorsInvestigatorDisqualifications(context.Background(), id).Cursor(cursor).Limit(limit).Sort(sort).GroupBy(groupBy).Measure(measure).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InvestigatorsAPI.InvestigatorsInvestigatorDisqualifications``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `InvestigatorsInvestigatorDisqualifications`: InvestigatorDisqualificationsResponse
+	fmt.Fprintf(os.Stdout, "Response from `InvestigatorsAPI.InvestigatorsInvestigatorDisqualifications`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiInvestigatorsInvestigatorDisqualificationsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **cursor** | **string** | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it. | 
+ **limit** | **int32** | Rows per page, up to 500 (default 50). | 
+ **sort** | **string** | Comma separated columns, a leading minus for descending: sort&#x3D;a,-b. | 
+ **groupBy** | **string** | A dimension to group by; a date takes :year, :quarter or :month. | 
+ **measure** | **string** | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col). | 
+
+### Return type
+
+[**InvestigatorDisqualificationsResponse**](InvestigatorDisqualificationsResponse.md)
+
+### Authorization
+
+[ApiBearerJwt](../README.md#ApiBearerJwt)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## InvestigatorsInvestigatorHospitals
 
 > InvestigatorHospitalsResponse InvestigatorsInvestigatorHospitals(ctx, id).Cursor(cursor).Limit(limit).Sort(sort).GroupBy(groupBy).Measure(measure).Execute()
@@ -625,6 +785,84 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**InvestigatorInspectionsResponse**](InvestigatorInspectionsResponse.md)
+
+### Authorization
+
+[ApiBearerJwt](../README.md#ApiBearerJwt)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## InvestigatorsInvestigatorOrcidProfiles
+
+> InvestigatorOrcidProfilesResponse InvestigatorsInvestigatorOrcidProfiles(ctx, id).Cursor(cursor).Limit(limit).Sort(sort).GroupBy(groupBy).Measure(measure).Execute()
+
+Investigator ORCID profiles
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/scientist-labs/pharmaobservatory-sdks/go"
+)
+
+func main() {
+	id := "npi:9900000381" // string | 
+	cursor := "cursor_example" // string | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it. (optional)
+	limit := int32(56) // int32 | Rows per page, up to 500 (default 50). (optional)
+	sort := "sort_example" // string | Comma separated columns, a leading minus for descending: sort=a,-b. (optional)
+	groupBy := "groupBy_example" // string | A dimension to group by; a date takes :year, :quarter or :month. (optional)
+	measure := "measure_example" // string | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col). (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.InvestigatorsAPI.InvestigatorsInvestigatorOrcidProfiles(context.Background(), id).Cursor(cursor).Limit(limit).Sort(sort).GroupBy(groupBy).Measure(measure).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InvestigatorsAPI.InvestigatorsInvestigatorOrcidProfiles``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `InvestigatorsInvestigatorOrcidProfiles`: InvestigatorOrcidProfilesResponse
+	fmt.Fprintf(os.Stdout, "Response from `InvestigatorsAPI.InvestigatorsInvestigatorOrcidProfiles`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiInvestigatorsInvestigatorOrcidProfilesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **cursor** | **string** | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it. | 
+ **limit** | **int32** | Rows per page, up to 500 (default 50). | 
+ **sort** | **string** | Comma separated columns, a leading minus for descending: sort&#x3D;a,-b. | 
+ **groupBy** | **string** | A dimension to group by; a date takes :year, :quarter or :month. | 
+ **measure** | **string** | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col). | 
+
+### Return type
+
+[**InvestigatorOrcidProfilesResponse**](InvestigatorOrcidProfilesResponse.md)
 
 ### Authorization
 
@@ -1009,6 +1247,84 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**OrgLiteraturePeopleResponse**](OrgLiteraturePeopleResponse.md)
+
+### Authorization
+
+[ApiBearerJwt](../README.md#ApiBearerJwt)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## InvestigatorsPersonAuthorIds
+
+> PersonAuthorIdsResponse InvestigatorsPersonAuthorIds(ctx, id).Cursor(cursor).Limit(limit).Sort(sort).GroupBy(groupBy).Measure(measure).Execute()
+
+Investigator PKG author ids
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/scientist-labs/pharmaobservatory-sdks/go"
+)
+
+func main() {
+	id := "npi:9900000381" // string | 
+	cursor := "cursor_example" // string | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it. (optional)
+	limit := int32(56) // int32 | Rows per page, up to 500 (default 50). (optional)
+	sort := "sort_example" // string | Comma separated columns, a leading minus for descending: sort=a,-b. (optional)
+	groupBy := "groupBy_example" // string | A dimension to group by; a date takes :year, :quarter or :month. (optional)
+	measure := "measure_example" // string | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col). (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.InvestigatorsAPI.InvestigatorsPersonAuthorIds(context.Background(), id).Cursor(cursor).Limit(limit).Sort(sort).GroupBy(groupBy).Measure(measure).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InvestigatorsAPI.InvestigatorsPersonAuthorIds``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `InvestigatorsPersonAuthorIds`: PersonAuthorIdsResponse
+	fmt.Fprintf(os.Stdout, "Response from `InvestigatorsAPI.InvestigatorsPersonAuthorIds`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiInvestigatorsPersonAuthorIdsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **cursor** | **string** | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it. | 
+ **limit** | **int32** | Rows per page, up to 500 (default 50). | 
+ **sort** | **string** | Comma separated columns, a leading minus for descending: sort&#x3D;a,-b. | 
+ **groupBy** | **string** | A dimension to group by; a date takes :year, :quarter or :month. | 
+ **measure** | **string** | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col). | 
+
+### Return type
+
+[**PersonAuthorIdsResponse**](PersonAuthorIdsResponse.md)
 
 ### Authorization
 

@@ -45,9 +45,11 @@ type InvestigatorInspectionsRow struct {
 	SiteState NullableString `json:"site_state,omitempty"`
 	// The inspected site's country.
 	SiteCountry NullableString `json:"site_country,omitempty"`
-	// How the CLIIL investigator was matched to the person: low is a bare-name match that reaches exactly one person (the only tier published; an ambiguous or unresolved name has no person and no row).
+	// How the CLIIL investigator was matched to the person: curated (a reviewer recorded the decision that this investigator is this person), high (one person has this name and the site agrees), medium (several people share the name and exactly one agrees with the site, or the match used a middle-initial-tolerant name), low (a bare-name match that reaches exactly one person, nothing corroborates it). An ambiguous or unresolved name has no person and no row.
 	MatchTier NullableString `json:"match_tier,omitempty"`
-	// The match's confidence (0.45 for the low tier).
+	// Why the tier holds: decision for curated; the strongest site evidence that agreed (site_postal, site_city, npi_city; at medium prefixed strict_ or loose_ for the name rung), or for low name_only or name_only_state (the state agrees, the city does not). Investigators whose only candidate is located wholly outside the inspection state are not attached.
+	MatchBasis NullableString `json:"match_basis,omitempty"`
+	// The match's confidence (1.0 curated, 0.90 high, 0.75 medium, 0.45 low).
 	MatchConfidence NullableFloat32 `json:"match_confidence,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -659,6 +661,48 @@ func (o *InvestigatorInspectionsRow) UnsetMatchTier() {
 	o.MatchTier.Unset()
 }
 
+// GetMatchBasis returns the MatchBasis field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *InvestigatorInspectionsRow) GetMatchBasis() string {
+	if o == nil || IsNil(o.MatchBasis.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.MatchBasis.Get()
+}
+
+// GetMatchBasisOk returns a tuple with the MatchBasis field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *InvestigatorInspectionsRow) GetMatchBasisOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MatchBasis.Get(), o.MatchBasis.IsSet()
+}
+
+// HasMatchBasis returns a boolean if a field has been set.
+func (o *InvestigatorInspectionsRow) HasMatchBasis() bool {
+	if o != nil && o.MatchBasis.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMatchBasis gets a reference to the given NullableString and assigns it to the MatchBasis field.
+func (o *InvestigatorInspectionsRow) SetMatchBasis(v string) {
+	o.MatchBasis.Set(&v)
+}
+// SetMatchBasisNil sets the value for MatchBasis to be an explicit nil
+func (o *InvestigatorInspectionsRow) SetMatchBasisNil() {
+	o.MatchBasis.Set(nil)
+}
+
+// UnsetMatchBasis ensures that no value is present for MatchBasis, not even an explicit nil
+func (o *InvestigatorInspectionsRow) UnsetMatchBasis() {
+	o.MatchBasis.Unset()
+}
+
 // GetMatchConfidence returns the MatchConfidence field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *InvestigatorInspectionsRow) GetMatchConfidence() float32 {
 	if o == nil || IsNil(o.MatchConfidence.Get()) {
@@ -753,6 +797,9 @@ func (o InvestigatorInspectionsRow) ToMap() (map[string]interface{}, error) {
 	if o.MatchTier.IsSet() {
 		toSerialize["match_tier"] = o.MatchTier.Get()
 	}
+	if o.MatchBasis.IsSet() {
+		toSerialize["match_basis"] = o.MatchBasis.Get()
+	}
 	if o.MatchConfidence.IsSet() {
 		toSerialize["match_confidence"] = o.MatchConfidence.Get()
 	}
@@ -792,6 +839,7 @@ func (o *InvestigatorInspectionsRow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "site_state")
 		delete(additionalProperties, "site_country")
 		delete(additionalProperties, "match_tier")
+		delete(additionalProperties, "match_basis")
 		delete(additionalProperties, "match_confidence")
 		o.AdditionalProperties = additionalProperties
 	}

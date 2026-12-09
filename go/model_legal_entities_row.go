@@ -31,6 +31,16 @@ type LegalEntitiesRow struct {
 	Country NullableString `json:"country,omitempty"`
 	// Organization type: Academic, Government, Hospital, Industry, Nonprofit or Other (from the Research Organization Registry (ROR) record or the filing), or the lowercase tags investor and manufacturer that mark a minted adviser or manufacturer record.
 	OrgType NullableString `json:"org_type,omitempty"`
+	// What the organization does, one value: drug_developer, cro, cdmo, manufacturer, supplier, investor, academic, hospital, government, nonprofit, or unclassified. Chosen by a fixed order over the named roles in roles.
+	PrimaryRole NullableString `json:"primary_role,omitempty"`
+	// Every role a naming source supports (a regulator or registry listing, an observed trial or marketplace record), sorted. Empty when unclassified.
+	Roles []string `json:"roles,omitempty"`
+	// Roles that only an as-filed candidate signal points at (an SEC industry code, a Form D industry group, a marketplace service area), not assigned. Empty when none.
+	CandidateRoles []string `json:"candidate_roles,omitempty"`
+	// The source arm that decided primary_role, for example approval_holder or ror_type. Null when unclassified.
+	PrimaryEvidenceArm NullableString `json:"primary_evidence_arm,omitempty"`
+	// The as-filed label of the deciding evidence, for example \"FDA approval holder\". Null when unclassified.
+	PrimaryEvidenceLabel NullableString `json:"primary_evidence_label,omitempty"`
 	// Central index key (CIK) in EDGAR, the US Securities and Exchange Commission (SEC) filing system, when it files.
 	EdgarCik NullableString `json:"edgar_cik,omitempty"`
 	// Exchange ticker, when listed.
@@ -331,6 +341,198 @@ func (o *LegalEntitiesRow) SetOrgTypeNil() {
 // UnsetOrgType ensures that no value is present for OrgType, not even an explicit nil
 func (o *LegalEntitiesRow) UnsetOrgType() {
 	o.OrgType.Unset()
+}
+
+// GetPrimaryRole returns the PrimaryRole field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *LegalEntitiesRow) GetPrimaryRole() string {
+	if o == nil || IsNil(o.PrimaryRole.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PrimaryRole.Get()
+}
+
+// GetPrimaryRoleOk returns a tuple with the PrimaryRole field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *LegalEntitiesRow) GetPrimaryRoleOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PrimaryRole.Get(), o.PrimaryRole.IsSet()
+}
+
+// HasPrimaryRole returns a boolean if a field has been set.
+func (o *LegalEntitiesRow) HasPrimaryRole() bool {
+	if o != nil && o.PrimaryRole.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPrimaryRole gets a reference to the given NullableString and assigns it to the PrimaryRole field.
+func (o *LegalEntitiesRow) SetPrimaryRole(v string) {
+	o.PrimaryRole.Set(&v)
+}
+// SetPrimaryRoleNil sets the value for PrimaryRole to be an explicit nil
+func (o *LegalEntitiesRow) SetPrimaryRoleNil() {
+	o.PrimaryRole.Set(nil)
+}
+
+// UnsetPrimaryRole ensures that no value is present for PrimaryRole, not even an explicit nil
+func (o *LegalEntitiesRow) UnsetPrimaryRole() {
+	o.PrimaryRole.Unset()
+}
+
+// GetRoles returns the Roles field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *LegalEntitiesRow) GetRoles() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.Roles
+}
+
+// GetRolesOk returns a tuple with the Roles field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *LegalEntitiesRow) GetRolesOk() ([]string, bool) {
+	if o == nil || IsNil(o.Roles) {
+		return nil, false
+	}
+	return o.Roles, true
+}
+
+// HasRoles returns a boolean if a field has been set.
+func (o *LegalEntitiesRow) HasRoles() bool {
+	if o != nil && !IsNil(o.Roles) {
+		return true
+	}
+
+	return false
+}
+
+// SetRoles gets a reference to the given []string and assigns it to the Roles field.
+func (o *LegalEntitiesRow) SetRoles(v []string) {
+	o.Roles = v
+}
+
+// GetCandidateRoles returns the CandidateRoles field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *LegalEntitiesRow) GetCandidateRoles() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.CandidateRoles
+}
+
+// GetCandidateRolesOk returns a tuple with the CandidateRoles field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *LegalEntitiesRow) GetCandidateRolesOk() ([]string, bool) {
+	if o == nil || IsNil(o.CandidateRoles) {
+		return nil, false
+	}
+	return o.CandidateRoles, true
+}
+
+// HasCandidateRoles returns a boolean if a field has been set.
+func (o *LegalEntitiesRow) HasCandidateRoles() bool {
+	if o != nil && !IsNil(o.CandidateRoles) {
+		return true
+	}
+
+	return false
+}
+
+// SetCandidateRoles gets a reference to the given []string and assigns it to the CandidateRoles field.
+func (o *LegalEntitiesRow) SetCandidateRoles(v []string) {
+	o.CandidateRoles = v
+}
+
+// GetPrimaryEvidenceArm returns the PrimaryEvidenceArm field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *LegalEntitiesRow) GetPrimaryEvidenceArm() string {
+	if o == nil || IsNil(o.PrimaryEvidenceArm.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PrimaryEvidenceArm.Get()
+}
+
+// GetPrimaryEvidenceArmOk returns a tuple with the PrimaryEvidenceArm field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *LegalEntitiesRow) GetPrimaryEvidenceArmOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PrimaryEvidenceArm.Get(), o.PrimaryEvidenceArm.IsSet()
+}
+
+// HasPrimaryEvidenceArm returns a boolean if a field has been set.
+func (o *LegalEntitiesRow) HasPrimaryEvidenceArm() bool {
+	if o != nil && o.PrimaryEvidenceArm.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPrimaryEvidenceArm gets a reference to the given NullableString and assigns it to the PrimaryEvidenceArm field.
+func (o *LegalEntitiesRow) SetPrimaryEvidenceArm(v string) {
+	o.PrimaryEvidenceArm.Set(&v)
+}
+// SetPrimaryEvidenceArmNil sets the value for PrimaryEvidenceArm to be an explicit nil
+func (o *LegalEntitiesRow) SetPrimaryEvidenceArmNil() {
+	o.PrimaryEvidenceArm.Set(nil)
+}
+
+// UnsetPrimaryEvidenceArm ensures that no value is present for PrimaryEvidenceArm, not even an explicit nil
+func (o *LegalEntitiesRow) UnsetPrimaryEvidenceArm() {
+	o.PrimaryEvidenceArm.Unset()
+}
+
+// GetPrimaryEvidenceLabel returns the PrimaryEvidenceLabel field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *LegalEntitiesRow) GetPrimaryEvidenceLabel() string {
+	if o == nil || IsNil(o.PrimaryEvidenceLabel.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PrimaryEvidenceLabel.Get()
+}
+
+// GetPrimaryEvidenceLabelOk returns a tuple with the PrimaryEvidenceLabel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *LegalEntitiesRow) GetPrimaryEvidenceLabelOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PrimaryEvidenceLabel.Get(), o.PrimaryEvidenceLabel.IsSet()
+}
+
+// HasPrimaryEvidenceLabel returns a boolean if a field has been set.
+func (o *LegalEntitiesRow) HasPrimaryEvidenceLabel() bool {
+	if o != nil && o.PrimaryEvidenceLabel.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPrimaryEvidenceLabel gets a reference to the given NullableString and assigns it to the PrimaryEvidenceLabel field.
+func (o *LegalEntitiesRow) SetPrimaryEvidenceLabel(v string) {
+	o.PrimaryEvidenceLabel.Set(&v)
+}
+// SetPrimaryEvidenceLabelNil sets the value for PrimaryEvidenceLabel to be an explicit nil
+func (o *LegalEntitiesRow) SetPrimaryEvidenceLabelNil() {
+	o.PrimaryEvidenceLabel.Set(nil)
+}
+
+// UnsetPrimaryEvidenceLabel ensures that no value is present for PrimaryEvidenceLabel, not even an explicit nil
+func (o *LegalEntitiesRow) UnsetPrimaryEvidenceLabel() {
+	o.PrimaryEvidenceLabel.Unset()
 }
 
 // GetEdgarCik returns the EdgarCik field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -949,6 +1151,21 @@ func (o LegalEntitiesRow) ToMap() (map[string]interface{}, error) {
 	if o.OrgType.IsSet() {
 		toSerialize["org_type"] = o.OrgType.Get()
 	}
+	if o.PrimaryRole.IsSet() {
+		toSerialize["primary_role"] = o.PrimaryRole.Get()
+	}
+	if o.Roles != nil {
+		toSerialize["roles"] = o.Roles
+	}
+	if o.CandidateRoles != nil {
+		toSerialize["candidate_roles"] = o.CandidateRoles
+	}
+	if o.PrimaryEvidenceArm.IsSet() {
+		toSerialize["primary_evidence_arm"] = o.PrimaryEvidenceArm.Get()
+	}
+	if o.PrimaryEvidenceLabel.IsSet() {
+		toSerialize["primary_evidence_label"] = o.PrimaryEvidenceLabel.Get()
+	}
 	if o.EdgarCik.IsSet() {
 		toSerialize["edgar_cik"] = o.EdgarCik.Get()
 	}
@@ -1019,6 +1236,11 @@ func (o *LegalEntitiesRow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "org_origin")
 		delete(additionalProperties, "country")
 		delete(additionalProperties, "org_type")
+		delete(additionalProperties, "primary_role")
+		delete(additionalProperties, "roles")
+		delete(additionalProperties, "candidate_roles")
+		delete(additionalProperties, "primary_evidence_arm")
+		delete(additionalProperties, "primary_evidence_label")
 		delete(additionalProperties, "edgar_cik")
 		delete(additionalProperties, "edgar_ticker")
 		delete(additionalProperties, "ror_id")

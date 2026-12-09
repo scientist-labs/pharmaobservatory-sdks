@@ -73,6 +73,22 @@ type InvestigatorsRow struct {
 	PrimaryCcn NullableString `json:"primary_ccn,omitempty"`
 	// True when the person has authored papers with MeSH topics (investigator_topics has rows for them).
 	HasExpertiseTopics NullableBool `json:"has_expertise_topics,omitempty"`
+	// Completed interventional trials the person is named on that have a computable trial-level accrual rate; null when the person is named on no completed interventional trial.
+	NTrialsRated NullableInt32 `json:"n_trials_rated,omitempty"`
+	// Median trial-level patients per site per month over the person's rated trials, any role. Null below three rated trials, never zero. A property of the trials the person is named on, not of the person.
+	AccrualRateMedian NullableFloat32 `json:"accrual_rate_median,omitempty"`
+	// The lowest trial-level patients per site per month among the person's rated trials; null below three rated trials.
+	AccrualRateMin NullableFloat32 `json:"accrual_rate_min,omitempty"`
+	// The highest trial-level patients per site per month among the person's rated trials; null below three rated trials.
+	AccrualRateMax NullableFloat32 `json:"accrual_rate_max,omitempty"`
+	// Median active site count of the person's rated trials; null below three rated trials. The trial rate falls steeply as sites rise, so read the rate with this.
+	AccrualSitesMedian NullableFloat32 `json:"accrual_sites_median,omitempty"`
+	// Latest primary completion date among the person's rated trials, the as-of date of the accrual figures.
+	AccrualLastPrimaryCompletionDate NullableString `json:"accrual_last_primary_completion_date,omitempty"`
+	// The person's own page at their institution (http or https), concluded by a mechanical gate over ORCID researcher URLs and a search, or pinned by a reviewer; null when no page is concluded. One URL per person.
+	FacultyPageUrl NullableString `json:"faculty_page_url,omitempty"`
+	// How faculty_page_url was concluded: orcid_researcher_url (the researcher's own ORCID link), exa_search (a web search hit the gate accepted) or ledger (a reviewer pinned it). Null when faculty_page_url is null.
+	FacultyPageSource NullableString `json:"faculty_page_source,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -1220,6 +1236,342 @@ func (o *InvestigatorsRow) UnsetHasExpertiseTopics() {
 	o.HasExpertiseTopics.Unset()
 }
 
+// GetNTrialsRated returns the NTrialsRated field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *InvestigatorsRow) GetNTrialsRated() int32 {
+	if o == nil || IsNil(o.NTrialsRated.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.NTrialsRated.Get()
+}
+
+// GetNTrialsRatedOk returns a tuple with the NTrialsRated field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *InvestigatorsRow) GetNTrialsRatedOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.NTrialsRated.Get(), o.NTrialsRated.IsSet()
+}
+
+// HasNTrialsRated returns a boolean if a field has been set.
+func (o *InvestigatorsRow) HasNTrialsRated() bool {
+	if o != nil && o.NTrialsRated.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNTrialsRated gets a reference to the given NullableInt32 and assigns it to the NTrialsRated field.
+func (o *InvestigatorsRow) SetNTrialsRated(v int32) {
+	o.NTrialsRated.Set(&v)
+}
+// SetNTrialsRatedNil sets the value for NTrialsRated to be an explicit nil
+func (o *InvestigatorsRow) SetNTrialsRatedNil() {
+	o.NTrialsRated.Set(nil)
+}
+
+// UnsetNTrialsRated ensures that no value is present for NTrialsRated, not even an explicit nil
+func (o *InvestigatorsRow) UnsetNTrialsRated() {
+	o.NTrialsRated.Unset()
+}
+
+// GetAccrualRateMedian returns the AccrualRateMedian field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *InvestigatorsRow) GetAccrualRateMedian() float32 {
+	if o == nil || IsNil(o.AccrualRateMedian.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.AccrualRateMedian.Get()
+}
+
+// GetAccrualRateMedianOk returns a tuple with the AccrualRateMedian field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *InvestigatorsRow) GetAccrualRateMedianOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AccrualRateMedian.Get(), o.AccrualRateMedian.IsSet()
+}
+
+// HasAccrualRateMedian returns a boolean if a field has been set.
+func (o *InvestigatorsRow) HasAccrualRateMedian() bool {
+	if o != nil && o.AccrualRateMedian.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccrualRateMedian gets a reference to the given NullableFloat32 and assigns it to the AccrualRateMedian field.
+func (o *InvestigatorsRow) SetAccrualRateMedian(v float32) {
+	o.AccrualRateMedian.Set(&v)
+}
+// SetAccrualRateMedianNil sets the value for AccrualRateMedian to be an explicit nil
+func (o *InvestigatorsRow) SetAccrualRateMedianNil() {
+	o.AccrualRateMedian.Set(nil)
+}
+
+// UnsetAccrualRateMedian ensures that no value is present for AccrualRateMedian, not even an explicit nil
+func (o *InvestigatorsRow) UnsetAccrualRateMedian() {
+	o.AccrualRateMedian.Unset()
+}
+
+// GetAccrualRateMin returns the AccrualRateMin field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *InvestigatorsRow) GetAccrualRateMin() float32 {
+	if o == nil || IsNil(o.AccrualRateMin.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.AccrualRateMin.Get()
+}
+
+// GetAccrualRateMinOk returns a tuple with the AccrualRateMin field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *InvestigatorsRow) GetAccrualRateMinOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AccrualRateMin.Get(), o.AccrualRateMin.IsSet()
+}
+
+// HasAccrualRateMin returns a boolean if a field has been set.
+func (o *InvestigatorsRow) HasAccrualRateMin() bool {
+	if o != nil && o.AccrualRateMin.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccrualRateMin gets a reference to the given NullableFloat32 and assigns it to the AccrualRateMin field.
+func (o *InvestigatorsRow) SetAccrualRateMin(v float32) {
+	o.AccrualRateMin.Set(&v)
+}
+// SetAccrualRateMinNil sets the value for AccrualRateMin to be an explicit nil
+func (o *InvestigatorsRow) SetAccrualRateMinNil() {
+	o.AccrualRateMin.Set(nil)
+}
+
+// UnsetAccrualRateMin ensures that no value is present for AccrualRateMin, not even an explicit nil
+func (o *InvestigatorsRow) UnsetAccrualRateMin() {
+	o.AccrualRateMin.Unset()
+}
+
+// GetAccrualRateMax returns the AccrualRateMax field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *InvestigatorsRow) GetAccrualRateMax() float32 {
+	if o == nil || IsNil(o.AccrualRateMax.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.AccrualRateMax.Get()
+}
+
+// GetAccrualRateMaxOk returns a tuple with the AccrualRateMax field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *InvestigatorsRow) GetAccrualRateMaxOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AccrualRateMax.Get(), o.AccrualRateMax.IsSet()
+}
+
+// HasAccrualRateMax returns a boolean if a field has been set.
+func (o *InvestigatorsRow) HasAccrualRateMax() bool {
+	if o != nil && o.AccrualRateMax.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccrualRateMax gets a reference to the given NullableFloat32 and assigns it to the AccrualRateMax field.
+func (o *InvestigatorsRow) SetAccrualRateMax(v float32) {
+	o.AccrualRateMax.Set(&v)
+}
+// SetAccrualRateMaxNil sets the value for AccrualRateMax to be an explicit nil
+func (o *InvestigatorsRow) SetAccrualRateMaxNil() {
+	o.AccrualRateMax.Set(nil)
+}
+
+// UnsetAccrualRateMax ensures that no value is present for AccrualRateMax, not even an explicit nil
+func (o *InvestigatorsRow) UnsetAccrualRateMax() {
+	o.AccrualRateMax.Unset()
+}
+
+// GetAccrualSitesMedian returns the AccrualSitesMedian field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *InvestigatorsRow) GetAccrualSitesMedian() float32 {
+	if o == nil || IsNil(o.AccrualSitesMedian.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.AccrualSitesMedian.Get()
+}
+
+// GetAccrualSitesMedianOk returns a tuple with the AccrualSitesMedian field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *InvestigatorsRow) GetAccrualSitesMedianOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AccrualSitesMedian.Get(), o.AccrualSitesMedian.IsSet()
+}
+
+// HasAccrualSitesMedian returns a boolean if a field has been set.
+func (o *InvestigatorsRow) HasAccrualSitesMedian() bool {
+	if o != nil && o.AccrualSitesMedian.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccrualSitesMedian gets a reference to the given NullableFloat32 and assigns it to the AccrualSitesMedian field.
+func (o *InvestigatorsRow) SetAccrualSitesMedian(v float32) {
+	o.AccrualSitesMedian.Set(&v)
+}
+// SetAccrualSitesMedianNil sets the value for AccrualSitesMedian to be an explicit nil
+func (o *InvestigatorsRow) SetAccrualSitesMedianNil() {
+	o.AccrualSitesMedian.Set(nil)
+}
+
+// UnsetAccrualSitesMedian ensures that no value is present for AccrualSitesMedian, not even an explicit nil
+func (o *InvestigatorsRow) UnsetAccrualSitesMedian() {
+	o.AccrualSitesMedian.Unset()
+}
+
+// GetAccrualLastPrimaryCompletionDate returns the AccrualLastPrimaryCompletionDate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *InvestigatorsRow) GetAccrualLastPrimaryCompletionDate() string {
+	if o == nil || IsNil(o.AccrualLastPrimaryCompletionDate.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.AccrualLastPrimaryCompletionDate.Get()
+}
+
+// GetAccrualLastPrimaryCompletionDateOk returns a tuple with the AccrualLastPrimaryCompletionDate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *InvestigatorsRow) GetAccrualLastPrimaryCompletionDateOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AccrualLastPrimaryCompletionDate.Get(), o.AccrualLastPrimaryCompletionDate.IsSet()
+}
+
+// HasAccrualLastPrimaryCompletionDate returns a boolean if a field has been set.
+func (o *InvestigatorsRow) HasAccrualLastPrimaryCompletionDate() bool {
+	if o != nil && o.AccrualLastPrimaryCompletionDate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccrualLastPrimaryCompletionDate gets a reference to the given NullableString and assigns it to the AccrualLastPrimaryCompletionDate field.
+func (o *InvestigatorsRow) SetAccrualLastPrimaryCompletionDate(v string) {
+	o.AccrualLastPrimaryCompletionDate.Set(&v)
+}
+// SetAccrualLastPrimaryCompletionDateNil sets the value for AccrualLastPrimaryCompletionDate to be an explicit nil
+func (o *InvestigatorsRow) SetAccrualLastPrimaryCompletionDateNil() {
+	o.AccrualLastPrimaryCompletionDate.Set(nil)
+}
+
+// UnsetAccrualLastPrimaryCompletionDate ensures that no value is present for AccrualLastPrimaryCompletionDate, not even an explicit nil
+func (o *InvestigatorsRow) UnsetAccrualLastPrimaryCompletionDate() {
+	o.AccrualLastPrimaryCompletionDate.Unset()
+}
+
+// GetFacultyPageUrl returns the FacultyPageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *InvestigatorsRow) GetFacultyPageUrl() string {
+	if o == nil || IsNil(o.FacultyPageUrl.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.FacultyPageUrl.Get()
+}
+
+// GetFacultyPageUrlOk returns a tuple with the FacultyPageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *InvestigatorsRow) GetFacultyPageUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FacultyPageUrl.Get(), o.FacultyPageUrl.IsSet()
+}
+
+// HasFacultyPageUrl returns a boolean if a field has been set.
+func (o *InvestigatorsRow) HasFacultyPageUrl() bool {
+	if o != nil && o.FacultyPageUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFacultyPageUrl gets a reference to the given NullableString and assigns it to the FacultyPageUrl field.
+func (o *InvestigatorsRow) SetFacultyPageUrl(v string) {
+	o.FacultyPageUrl.Set(&v)
+}
+// SetFacultyPageUrlNil sets the value for FacultyPageUrl to be an explicit nil
+func (o *InvestigatorsRow) SetFacultyPageUrlNil() {
+	o.FacultyPageUrl.Set(nil)
+}
+
+// UnsetFacultyPageUrl ensures that no value is present for FacultyPageUrl, not even an explicit nil
+func (o *InvestigatorsRow) UnsetFacultyPageUrl() {
+	o.FacultyPageUrl.Unset()
+}
+
+// GetFacultyPageSource returns the FacultyPageSource field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *InvestigatorsRow) GetFacultyPageSource() string {
+	if o == nil || IsNil(o.FacultyPageSource.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.FacultyPageSource.Get()
+}
+
+// GetFacultyPageSourceOk returns a tuple with the FacultyPageSource field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *InvestigatorsRow) GetFacultyPageSourceOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FacultyPageSource.Get(), o.FacultyPageSource.IsSet()
+}
+
+// HasFacultyPageSource returns a boolean if a field has been set.
+func (o *InvestigatorsRow) HasFacultyPageSource() bool {
+	if o != nil && o.FacultyPageSource.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFacultyPageSource gets a reference to the given NullableString and assigns it to the FacultyPageSource field.
+func (o *InvestigatorsRow) SetFacultyPageSource(v string) {
+	o.FacultyPageSource.Set(&v)
+}
+// SetFacultyPageSourceNil sets the value for FacultyPageSource to be an explicit nil
+func (o *InvestigatorsRow) SetFacultyPageSourceNil() {
+	o.FacultyPageSource.Set(nil)
+}
+
+// UnsetFacultyPageSource ensures that no value is present for FacultyPageSource, not even an explicit nil
+func (o *InvestigatorsRow) UnsetFacultyPageSource() {
+	o.FacultyPageSource.Unset()
+}
+
 func (o InvestigatorsRow) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1311,6 +1663,30 @@ func (o InvestigatorsRow) ToMap() (map[string]interface{}, error) {
 	if o.HasExpertiseTopics.IsSet() {
 		toSerialize["has_expertise_topics"] = o.HasExpertiseTopics.Get()
 	}
+	if o.NTrialsRated.IsSet() {
+		toSerialize["n_trials_rated"] = o.NTrialsRated.Get()
+	}
+	if o.AccrualRateMedian.IsSet() {
+		toSerialize["accrual_rate_median"] = o.AccrualRateMedian.Get()
+	}
+	if o.AccrualRateMin.IsSet() {
+		toSerialize["accrual_rate_min"] = o.AccrualRateMin.Get()
+	}
+	if o.AccrualRateMax.IsSet() {
+		toSerialize["accrual_rate_max"] = o.AccrualRateMax.Get()
+	}
+	if o.AccrualSitesMedian.IsSet() {
+		toSerialize["accrual_sites_median"] = o.AccrualSitesMedian.Get()
+	}
+	if o.AccrualLastPrimaryCompletionDate.IsSet() {
+		toSerialize["accrual_last_primary_completion_date"] = o.AccrualLastPrimaryCompletionDate.Get()
+	}
+	if o.FacultyPageUrl.IsSet() {
+		toSerialize["faculty_page_url"] = o.FacultyPageUrl.Get()
+	}
+	if o.FacultyPageSource.IsSet() {
+		toSerialize["faculty_page_source"] = o.FacultyPageSource.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -1360,6 +1736,14 @@ func (o *InvestigatorsRow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "n_affiliated_hospitals")
 		delete(additionalProperties, "primary_ccn")
 		delete(additionalProperties, "has_expertise_topics")
+		delete(additionalProperties, "n_trials_rated")
+		delete(additionalProperties, "accrual_rate_median")
+		delete(additionalProperties, "accrual_rate_min")
+		delete(additionalProperties, "accrual_rate_max")
+		delete(additionalProperties, "accrual_sites_median")
+		delete(additionalProperties, "accrual_last_primary_completion_date")
+		delete(additionalProperties, "faculty_page_url")
+		delete(additionalProperties, "faculty_page_source")
 		o.AdditionalProperties = additionalProperties
 	}
 

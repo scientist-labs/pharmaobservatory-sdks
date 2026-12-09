@@ -9,6 +9,8 @@ Name | Type | Description | Notes
 **group_id** | Option<**String**> | Group level: the company's current ultimate parent; a root's group is itself. | [optional]
 **group_name** | Option<**String**> | Display name of the group. | [optional]
 **pmid** | Option<**String**> | The PubMed id. | [optional]
+**paper_url** | Option<**String**> | Site-relative path of this paper's page on the app (/app/papers/<pmid>): the citations, scores and entities of the paper. A signed-in page, not the public-domain PubMed record. | [optional]
+**pubmed_url** | Option<**String**> | The PubMed record of the paper (https://pubmed.ncbi.nlm.nih.gov/<pmid>/), the secondary link beside paper_url. | [optional]
 **citation** | Option<**String**> | The citation text of the paper as the trial registry cites it. | [optional]
 **title** | Option<**String**> | The article title. | [optional]
 **pub_year** | Option<**i32**> | The publication year. | [optional]

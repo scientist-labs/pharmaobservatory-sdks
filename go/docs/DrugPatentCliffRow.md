@@ -13,7 +13,10 @@ Name | Type | Description | Notes
 **CandidateBrands** | Pointer to **NullableString** | Other candidate brand names, comma separated. | [optional] 
 **CliffDate** | Pointer to **NullableString** | The date exclusivity is expected to end (loss of exclusivity); always in the future when the dataset is built. | [optional] 
 **CliffYear** | Pointer to **NullableInt32** | The year of cliff_date. | [optional] 
-**CliffBasis** | Pointer to **NullableString** | Which regime set the date: curated_loe, orange_book_patent, pte_expiry or bpcia_exclusivity. | [optional] 
+**CliffBasis** | Pointer to **NullableString** | Which regime set the date: curated_loe, orange_book_pte_patent, orange_book_substance_patent, orange_book_nce_exclusivity, orange_book_patent (the last listed patent), pte_expiry or bpcia_exclusivity. | [optional] 
+**LastListedPatentExpiry** | Pointer to **NullableString** | The latest expiry among the patents the Orange Book lists for the drug, on every row whatever set the date. Null for a drug with no Orange Book patent. | [optional] 
+**CliffPatentNumber** | Pointer to **NullableString** | The compound patent the date is read from, when cliff_basis is orange_book_pte_patent or orange_book_substance_patent (null on the other bases). | [optional] 
+**CliffIncludesPediatric** | Pointer to **NullableBool** | True when an Orange Book date includes a 6-month pediatric extension (null when cliff_basis is not an Orange Book basis). | [optional] 
 **CliffSource** | Pointer to **NullableString** | Source of a curated date (null on the other bases). | [optional] 
 **CliffConfidence** | Pointer to **NullableString** | Confidence of a curated date (null on the other bases). | [optional] 
 **HasGeneric** | Pointer to **NullableBool** | True when a generic is already marketed. | [optional] 
@@ -401,6 +404,111 @@ HasCliffBasis returns a boolean if a field has been set.
 `func (o *DrugPatentCliffRow) UnsetCliffBasis()`
 
 UnsetCliffBasis ensures that no value is present for CliffBasis, not even an explicit nil
+### GetLastListedPatentExpiry
+
+`func (o *DrugPatentCliffRow) GetLastListedPatentExpiry() string`
+
+GetLastListedPatentExpiry returns the LastListedPatentExpiry field if non-nil, zero value otherwise.
+
+### GetLastListedPatentExpiryOk
+
+`func (o *DrugPatentCliffRow) GetLastListedPatentExpiryOk() (*string, bool)`
+
+GetLastListedPatentExpiryOk returns a tuple with the LastListedPatentExpiry field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLastListedPatentExpiry
+
+`func (o *DrugPatentCliffRow) SetLastListedPatentExpiry(v string)`
+
+SetLastListedPatentExpiry sets LastListedPatentExpiry field to given value.
+
+### HasLastListedPatentExpiry
+
+`func (o *DrugPatentCliffRow) HasLastListedPatentExpiry() bool`
+
+HasLastListedPatentExpiry returns a boolean if a field has been set.
+
+### SetLastListedPatentExpiryNil
+
+`func (o *DrugPatentCliffRow) SetLastListedPatentExpiryNil(b bool)`
+
+ SetLastListedPatentExpiryNil sets the value for LastListedPatentExpiry to be an explicit nil
+
+### UnsetLastListedPatentExpiry
+`func (o *DrugPatentCliffRow) UnsetLastListedPatentExpiry()`
+
+UnsetLastListedPatentExpiry ensures that no value is present for LastListedPatentExpiry, not even an explicit nil
+### GetCliffPatentNumber
+
+`func (o *DrugPatentCliffRow) GetCliffPatentNumber() string`
+
+GetCliffPatentNumber returns the CliffPatentNumber field if non-nil, zero value otherwise.
+
+### GetCliffPatentNumberOk
+
+`func (o *DrugPatentCliffRow) GetCliffPatentNumberOk() (*string, bool)`
+
+GetCliffPatentNumberOk returns a tuple with the CliffPatentNumber field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCliffPatentNumber
+
+`func (o *DrugPatentCliffRow) SetCliffPatentNumber(v string)`
+
+SetCliffPatentNumber sets CliffPatentNumber field to given value.
+
+### HasCliffPatentNumber
+
+`func (o *DrugPatentCliffRow) HasCliffPatentNumber() bool`
+
+HasCliffPatentNumber returns a boolean if a field has been set.
+
+### SetCliffPatentNumberNil
+
+`func (o *DrugPatentCliffRow) SetCliffPatentNumberNil(b bool)`
+
+ SetCliffPatentNumberNil sets the value for CliffPatentNumber to be an explicit nil
+
+### UnsetCliffPatentNumber
+`func (o *DrugPatentCliffRow) UnsetCliffPatentNumber()`
+
+UnsetCliffPatentNumber ensures that no value is present for CliffPatentNumber, not even an explicit nil
+### GetCliffIncludesPediatric
+
+`func (o *DrugPatentCliffRow) GetCliffIncludesPediatric() bool`
+
+GetCliffIncludesPediatric returns the CliffIncludesPediatric field if non-nil, zero value otherwise.
+
+### GetCliffIncludesPediatricOk
+
+`func (o *DrugPatentCliffRow) GetCliffIncludesPediatricOk() (*bool, bool)`
+
+GetCliffIncludesPediatricOk returns a tuple with the CliffIncludesPediatric field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCliffIncludesPediatric
+
+`func (o *DrugPatentCliffRow) SetCliffIncludesPediatric(v bool)`
+
+SetCliffIncludesPediatric sets CliffIncludesPediatric field to given value.
+
+### HasCliffIncludesPediatric
+
+`func (o *DrugPatentCliffRow) HasCliffIncludesPediatric() bool`
+
+HasCliffIncludesPediatric returns a boolean if a field has been set.
+
+### SetCliffIncludesPediatricNil
+
+`func (o *DrugPatentCliffRow) SetCliffIncludesPediatricNil(b bool)`
+
+ SetCliffIncludesPediatricNil sets the value for CliffIncludesPediatric to be an explicit nil
+
+### UnsetCliffIncludesPediatric
+`func (o *DrugPatentCliffRow) UnsetCliffIncludesPediatric()`
+
+UnsetCliffIncludesPediatric ensures that no value is present for CliffIncludesPediatric, not even an explicit nil
 ### GetCliffSource
 
 `func (o *DrugPatentCliffRow) GetCliffSource() string`

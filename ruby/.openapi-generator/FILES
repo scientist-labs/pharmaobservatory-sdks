@@ -297,6 +297,12 @@ docs/OwnershipPositionsResponse.md
 docs/OwnershipPositionsRow.md
 docs/OwnershipSourceCoverageResponse.md
 docs/OwnershipSourceCoverageRow.md
+docs/PaperCitationsResponse.md
+docs/PaperCitationsRow.md
+docs/PapersApi.md
+docs/PapersRecord.md
+docs/PapersResponse.md
+docs/PapersRow.md
 docs/PatientOrganisationResponse.md
 docs/PatientOrganisationRow.md
 docs/PdufaDatesResponse.md
@@ -580,6 +586,7 @@ lib/pharmaobservatory/api/investigators_api.rb
 lib/pharmaobservatory/api/investors_api.rb
 lib/pharmaobservatory/api/legal_entities_api.rb
 lib/pharmaobservatory/api/managers_api.rb
+lib/pharmaobservatory/api/papers_api.rb
 lib/pharmaobservatory/api/query_api.rb
 lib/pharmaobservatory/api/rare_diseases_api.rb
 lib/pharmaobservatory/api/rwd_conductors_api.rb
@@ -879,6 +886,11 @@ lib/pharmaobservatory/models/ownership_positions_response.rb
 lib/pharmaobservatory/models/ownership_positions_row.rb
 lib/pharmaobservatory/models/ownership_source_coverage_response.rb
 lib/pharmaobservatory/models/ownership_source_coverage_row.rb
+lib/pharmaobservatory/models/paper_citations_response.rb
+lib/pharmaobservatory/models/paper_citations_row.rb
+lib/pharmaobservatory/models/papers_record.rb
+lib/pharmaobservatory/models/papers_response.rb
+lib/pharmaobservatory/models/papers_row.rb
 lib/pharmaobservatory/models/patient_organisation_response.rb
 lib/pharmaobservatory/models/patient_organisation_row.rb
 lib/pharmaobservatory/models/pdufa_dates_response.rb
@@ -1149,6 +1161,7 @@ spec/api/investigators_api_spec.rb
 spec/api/investors_api_spec.rb
 spec/api/legal_entities_api_spec.rb
 spec/api/managers_api_spec.rb
+spec/api/papers_api_spec.rb
 spec/api/query_api_spec.rb
 spec/api/rare_diseases_api_spec.rb
 spec/api/rwd_conductors_api_spec.rb
@@ -1445,6 +1458,11 @@ spec/models/ownership_positions_response_spec.rb
 spec/models/ownership_positions_row_spec.rb
 spec/models/ownership_source_coverage_response_spec.rb
 spec/models/ownership_source_coverage_row_spec.rb
+spec/models/paper_citations_response_spec.rb
+spec/models/paper_citations_row_spec.rb
+spec/models/papers_record_spec.rb
+spec/models/papers_response_spec.rb
+spec/models/papers_row_spec.rb
 spec/models/patient_organisation_response_spec.rb
 spec/models/patient_organisation_row_spec.rb
 spec/models/pdufa_dates_response_spec.rb

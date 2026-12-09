@@ -12,6 +12,7 @@ package pharmaobservatory
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // checks if the RareDiseasesRow type satisfies the MappedNullable interface at compile time
@@ -65,6 +66,20 @@ type RareDiseasesRow struct {
 	NTrialsExactBroader NullableInt64 `json:"n_trials_exact_broader,omitempty"`
 	// Trials linked through a MONDO cross-reference that states no relation. Count within this column only.
 	NTrialsUnspecified NullableInt64 `json:"n_trials_unspecified,omitempty"`
+	// Of the trials counted in n_trials_exact_direct, those open to enrolment (recruiting, not yet recruiting, enrolling by invitation). Count within this column only; 0 when the disease has no trial vocabulary mapping.
+	NTrialsOpenDirect NullableInt64 `json:"n_trials_open_direct,omitempty"`
+	// When the patient organisation discovery search last ran without error for this disease, in UTC. Null when it was never searched; a deprecated concept is never searched.
+	PatientOrganisationsSearchedAt NullableTime `json:"patient_organisations_searched_at,omitempty"`
+	// Patient organisations whose pages declare this disease. 0 when none is listed; read patient_organisations_searched_at to tell searched from never searched.
+	NPatientOrganisations NullableInt64 `json:"n_patient_organisations,omitempty"`
+	// Of n_patient_organisations, those whose declared edge is judged to serve the disease. The rest are unclear or not yet judged.
+	NPatientOrganisationsConfirmed NullableInt64 `json:"n_patient_organisations_confirmed,omitempty"`
+	// Organisations that do not declare this disease but declare a broader or narrower one. Never added to n_patient_organisations.
+	NPatientOrganisationsRelated NullableInt64 `json:"n_patient_organisations_related,omitempty"`
+	// Whether study sites were computed for the exact mapping: computed, no_mapping (no exact trial mapping; the broader and unspecified arms are counted separately), no_trials, or no_site_data.
+	SiteCoverageState NullableString `json:"site_coverage_state,omitempty"`
+	// Study sites of the trials under the exact mapping, emitted by the site coverage mart. Null unless site_coverage_state is computed: null means sites were not computed, never 0.
+	NSitesExact NullableInt64 `json:"n_sites_exact,omitempty"`
 	// MeSH conditions the disease maps to with an exact relation.
 	NExactMeshConditions NullableInt64 `json:"n_exact_mesh_conditions,omitempty"`
 	// The single MeSH condition the web merges this disease into, set only when exactly one exact MeSH match exists.
@@ -1040,6 +1055,300 @@ func (o *RareDiseasesRow) UnsetNTrialsUnspecified() {
 	o.NTrialsUnspecified.Unset()
 }
 
+// GetNTrialsOpenDirect returns the NTrialsOpenDirect field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RareDiseasesRow) GetNTrialsOpenDirect() int64 {
+	if o == nil || IsNil(o.NTrialsOpenDirect.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.NTrialsOpenDirect.Get()
+}
+
+// GetNTrialsOpenDirectOk returns a tuple with the NTrialsOpenDirect field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RareDiseasesRow) GetNTrialsOpenDirectOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.NTrialsOpenDirect.Get(), o.NTrialsOpenDirect.IsSet()
+}
+
+// HasNTrialsOpenDirect returns a boolean if a field has been set.
+func (o *RareDiseasesRow) HasNTrialsOpenDirect() bool {
+	if o != nil && o.NTrialsOpenDirect.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNTrialsOpenDirect gets a reference to the given NullableInt64 and assigns it to the NTrialsOpenDirect field.
+func (o *RareDiseasesRow) SetNTrialsOpenDirect(v int64) {
+	o.NTrialsOpenDirect.Set(&v)
+}
+// SetNTrialsOpenDirectNil sets the value for NTrialsOpenDirect to be an explicit nil
+func (o *RareDiseasesRow) SetNTrialsOpenDirectNil() {
+	o.NTrialsOpenDirect.Set(nil)
+}
+
+// UnsetNTrialsOpenDirect ensures that no value is present for NTrialsOpenDirect, not even an explicit nil
+func (o *RareDiseasesRow) UnsetNTrialsOpenDirect() {
+	o.NTrialsOpenDirect.Unset()
+}
+
+// GetPatientOrganisationsSearchedAt returns the PatientOrganisationsSearchedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RareDiseasesRow) GetPatientOrganisationsSearchedAt() time.Time {
+	if o == nil || IsNil(o.PatientOrganisationsSearchedAt.Get()) {
+		var ret time.Time
+		return ret
+	}
+	return *o.PatientOrganisationsSearchedAt.Get()
+}
+
+// GetPatientOrganisationsSearchedAtOk returns a tuple with the PatientOrganisationsSearchedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RareDiseasesRow) GetPatientOrganisationsSearchedAtOk() (*time.Time, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PatientOrganisationsSearchedAt.Get(), o.PatientOrganisationsSearchedAt.IsSet()
+}
+
+// HasPatientOrganisationsSearchedAt returns a boolean if a field has been set.
+func (o *RareDiseasesRow) HasPatientOrganisationsSearchedAt() bool {
+	if o != nil && o.PatientOrganisationsSearchedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPatientOrganisationsSearchedAt gets a reference to the given NullableTime and assigns it to the PatientOrganisationsSearchedAt field.
+func (o *RareDiseasesRow) SetPatientOrganisationsSearchedAt(v time.Time) {
+	o.PatientOrganisationsSearchedAt.Set(&v)
+}
+// SetPatientOrganisationsSearchedAtNil sets the value for PatientOrganisationsSearchedAt to be an explicit nil
+func (o *RareDiseasesRow) SetPatientOrganisationsSearchedAtNil() {
+	o.PatientOrganisationsSearchedAt.Set(nil)
+}
+
+// UnsetPatientOrganisationsSearchedAt ensures that no value is present for PatientOrganisationsSearchedAt, not even an explicit nil
+func (o *RareDiseasesRow) UnsetPatientOrganisationsSearchedAt() {
+	o.PatientOrganisationsSearchedAt.Unset()
+}
+
+// GetNPatientOrganisations returns the NPatientOrganisations field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RareDiseasesRow) GetNPatientOrganisations() int64 {
+	if o == nil || IsNil(o.NPatientOrganisations.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.NPatientOrganisations.Get()
+}
+
+// GetNPatientOrganisationsOk returns a tuple with the NPatientOrganisations field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RareDiseasesRow) GetNPatientOrganisationsOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.NPatientOrganisations.Get(), o.NPatientOrganisations.IsSet()
+}
+
+// HasNPatientOrganisations returns a boolean if a field has been set.
+func (o *RareDiseasesRow) HasNPatientOrganisations() bool {
+	if o != nil && o.NPatientOrganisations.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNPatientOrganisations gets a reference to the given NullableInt64 and assigns it to the NPatientOrganisations field.
+func (o *RareDiseasesRow) SetNPatientOrganisations(v int64) {
+	o.NPatientOrganisations.Set(&v)
+}
+// SetNPatientOrganisationsNil sets the value for NPatientOrganisations to be an explicit nil
+func (o *RareDiseasesRow) SetNPatientOrganisationsNil() {
+	o.NPatientOrganisations.Set(nil)
+}
+
+// UnsetNPatientOrganisations ensures that no value is present for NPatientOrganisations, not even an explicit nil
+func (o *RareDiseasesRow) UnsetNPatientOrganisations() {
+	o.NPatientOrganisations.Unset()
+}
+
+// GetNPatientOrganisationsConfirmed returns the NPatientOrganisationsConfirmed field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RareDiseasesRow) GetNPatientOrganisationsConfirmed() int64 {
+	if o == nil || IsNil(o.NPatientOrganisationsConfirmed.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.NPatientOrganisationsConfirmed.Get()
+}
+
+// GetNPatientOrganisationsConfirmedOk returns a tuple with the NPatientOrganisationsConfirmed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RareDiseasesRow) GetNPatientOrganisationsConfirmedOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.NPatientOrganisationsConfirmed.Get(), o.NPatientOrganisationsConfirmed.IsSet()
+}
+
+// HasNPatientOrganisationsConfirmed returns a boolean if a field has been set.
+func (o *RareDiseasesRow) HasNPatientOrganisationsConfirmed() bool {
+	if o != nil && o.NPatientOrganisationsConfirmed.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNPatientOrganisationsConfirmed gets a reference to the given NullableInt64 and assigns it to the NPatientOrganisationsConfirmed field.
+func (o *RareDiseasesRow) SetNPatientOrganisationsConfirmed(v int64) {
+	o.NPatientOrganisationsConfirmed.Set(&v)
+}
+// SetNPatientOrganisationsConfirmedNil sets the value for NPatientOrganisationsConfirmed to be an explicit nil
+func (o *RareDiseasesRow) SetNPatientOrganisationsConfirmedNil() {
+	o.NPatientOrganisationsConfirmed.Set(nil)
+}
+
+// UnsetNPatientOrganisationsConfirmed ensures that no value is present for NPatientOrganisationsConfirmed, not even an explicit nil
+func (o *RareDiseasesRow) UnsetNPatientOrganisationsConfirmed() {
+	o.NPatientOrganisationsConfirmed.Unset()
+}
+
+// GetNPatientOrganisationsRelated returns the NPatientOrganisationsRelated field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RareDiseasesRow) GetNPatientOrganisationsRelated() int64 {
+	if o == nil || IsNil(o.NPatientOrganisationsRelated.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.NPatientOrganisationsRelated.Get()
+}
+
+// GetNPatientOrganisationsRelatedOk returns a tuple with the NPatientOrganisationsRelated field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RareDiseasesRow) GetNPatientOrganisationsRelatedOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.NPatientOrganisationsRelated.Get(), o.NPatientOrganisationsRelated.IsSet()
+}
+
+// HasNPatientOrganisationsRelated returns a boolean if a field has been set.
+func (o *RareDiseasesRow) HasNPatientOrganisationsRelated() bool {
+	if o != nil && o.NPatientOrganisationsRelated.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNPatientOrganisationsRelated gets a reference to the given NullableInt64 and assigns it to the NPatientOrganisationsRelated field.
+func (o *RareDiseasesRow) SetNPatientOrganisationsRelated(v int64) {
+	o.NPatientOrganisationsRelated.Set(&v)
+}
+// SetNPatientOrganisationsRelatedNil sets the value for NPatientOrganisationsRelated to be an explicit nil
+func (o *RareDiseasesRow) SetNPatientOrganisationsRelatedNil() {
+	o.NPatientOrganisationsRelated.Set(nil)
+}
+
+// UnsetNPatientOrganisationsRelated ensures that no value is present for NPatientOrganisationsRelated, not even an explicit nil
+func (o *RareDiseasesRow) UnsetNPatientOrganisationsRelated() {
+	o.NPatientOrganisationsRelated.Unset()
+}
+
+// GetSiteCoverageState returns the SiteCoverageState field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RareDiseasesRow) GetSiteCoverageState() string {
+	if o == nil || IsNil(o.SiteCoverageState.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.SiteCoverageState.Get()
+}
+
+// GetSiteCoverageStateOk returns a tuple with the SiteCoverageState field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RareDiseasesRow) GetSiteCoverageStateOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SiteCoverageState.Get(), o.SiteCoverageState.IsSet()
+}
+
+// HasSiteCoverageState returns a boolean if a field has been set.
+func (o *RareDiseasesRow) HasSiteCoverageState() bool {
+	if o != nil && o.SiteCoverageState.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSiteCoverageState gets a reference to the given NullableString and assigns it to the SiteCoverageState field.
+func (o *RareDiseasesRow) SetSiteCoverageState(v string) {
+	o.SiteCoverageState.Set(&v)
+}
+// SetSiteCoverageStateNil sets the value for SiteCoverageState to be an explicit nil
+func (o *RareDiseasesRow) SetSiteCoverageStateNil() {
+	o.SiteCoverageState.Set(nil)
+}
+
+// UnsetSiteCoverageState ensures that no value is present for SiteCoverageState, not even an explicit nil
+func (o *RareDiseasesRow) UnsetSiteCoverageState() {
+	o.SiteCoverageState.Unset()
+}
+
+// GetNSitesExact returns the NSitesExact field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RareDiseasesRow) GetNSitesExact() int64 {
+	if o == nil || IsNil(o.NSitesExact.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.NSitesExact.Get()
+}
+
+// GetNSitesExactOk returns a tuple with the NSitesExact field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RareDiseasesRow) GetNSitesExactOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.NSitesExact.Get(), o.NSitesExact.IsSet()
+}
+
+// HasNSitesExact returns a boolean if a field has been set.
+func (o *RareDiseasesRow) HasNSitesExact() bool {
+	if o != nil && o.NSitesExact.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNSitesExact gets a reference to the given NullableInt64 and assigns it to the NSitesExact field.
+func (o *RareDiseasesRow) SetNSitesExact(v int64) {
+	o.NSitesExact.Set(&v)
+}
+// SetNSitesExactNil sets the value for NSitesExact to be an explicit nil
+func (o *RareDiseasesRow) SetNSitesExactNil() {
+	o.NSitesExact.Set(nil)
+}
+
+// UnsetNSitesExact ensures that no value is present for NSitesExact, not even an explicit nil
+func (o *RareDiseasesRow) UnsetNSitesExact() {
+	o.NSitesExact.Unset()
+}
+
 // GetNExactMeshConditions returns the NExactMeshConditions field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *RareDiseasesRow) GetNExactMeshConditions() int64 {
 	if o == nil || IsNil(o.NExactMeshConditions.Get()) {
@@ -1413,6 +1722,27 @@ func (o RareDiseasesRow) ToMap() (map[string]interface{}, error) {
 	if o.NTrialsUnspecified.IsSet() {
 		toSerialize["n_trials_unspecified"] = o.NTrialsUnspecified.Get()
 	}
+	if o.NTrialsOpenDirect.IsSet() {
+		toSerialize["n_trials_open_direct"] = o.NTrialsOpenDirect.Get()
+	}
+	if o.PatientOrganisationsSearchedAt.IsSet() {
+		toSerialize["patient_organisations_searched_at"] = o.PatientOrganisationsSearchedAt.Get()
+	}
+	if o.NPatientOrganisations.IsSet() {
+		toSerialize["n_patient_organisations"] = o.NPatientOrganisations.Get()
+	}
+	if o.NPatientOrganisationsConfirmed.IsSet() {
+		toSerialize["n_patient_organisations_confirmed"] = o.NPatientOrganisationsConfirmed.Get()
+	}
+	if o.NPatientOrganisationsRelated.IsSet() {
+		toSerialize["n_patient_organisations_related"] = o.NPatientOrganisationsRelated.Get()
+	}
+	if o.SiteCoverageState.IsSet() {
+		toSerialize["site_coverage_state"] = o.SiteCoverageState.Get()
+	}
+	if o.NSitesExact.IsSet() {
+		toSerialize["n_sites_exact"] = o.NSitesExact.Get()
+	}
 	if o.NExactMeshConditions.IsSet() {
 		toSerialize["n_exact_mesh_conditions"] = o.NExactMeshConditions.Get()
 	}
@@ -1479,6 +1809,13 @@ func (o *RareDiseasesRow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "n_trials_exact_direct")
 		delete(additionalProperties, "n_trials_exact_broader")
 		delete(additionalProperties, "n_trials_unspecified")
+		delete(additionalProperties, "n_trials_open_direct")
+		delete(additionalProperties, "patient_organisations_searched_at")
+		delete(additionalProperties, "n_patient_organisations")
+		delete(additionalProperties, "n_patient_organisations_confirmed")
+		delete(additionalProperties, "n_patient_organisations_related")
+		delete(additionalProperties, "site_coverage_state")
+		delete(additionalProperties, "n_sites_exact")
 		delete(additionalProperties, "n_exact_mesh_conditions")
 		delete(additionalProperties, "merges_into_condition_id")
 		delete(additionalProperties, "icd10_coding_state")

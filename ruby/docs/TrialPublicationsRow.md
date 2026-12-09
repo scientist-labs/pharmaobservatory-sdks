@@ -6,6 +6,8 @@
 | ---- | ---- | ----------- | ----- |
 | **trial_id** | **String** | The trial&#39;s ClinicalTrials.gov registry id (NCT, National Clinical Trial, number). | [optional] |
 | **pmid** | **String** | The PubMed id of the paper. | [optional] |
+| **paper_url** | **String** | Site-relative path of this paper&#39;s page on the app (/app/papers/&lt;pmid&gt;): the citations, scores and entities of the paper. A signed-in page, not the public-domain PubMed record. | [optional] |
+| **pubmed_url** | **String** | The PubMed record of the paper (https://pubmed.ncbi.nlm.nih.gov/&lt;pmid&gt;/), the secondary link beside paper_url. | [optional] |
 | **title** | **String** | The paper&#39;s title. | [optional] |
 | **journal_title** | **String** | The journal&#39;s title (null when the paper&#39;s journal is not in the journal table). | [optional] |
 | **pub_year** | **Integer** | The publication year (null when undated). | [optional] |
@@ -22,6 +24,8 @@ require 'pharmaobservatory'
 instance = PharmaObservatory::TrialPublicationsRow.new(
   trial_id: null,
   pmid: null,
+  paper_url: null,
+  pubmed_url: null,
   title: null,
   journal_title: null,
   pub_year: null,

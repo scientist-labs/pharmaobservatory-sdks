@@ -85,6 +85,12 @@ type DrugsRow struct {
 	FirstPatentMention NullableString `json:"first_patent_mention,omitempty"`
 	// Publication date of the latest mentioning patent.
 	LastPatentMention NullableString `json:"last_patent_mention,omitempty"`
+	// True when the drug holds an orphan designation on record with the FDA or the EMA, in any status except a refused EMA application. A designation is not an approval; the orphan_designations dataset has the filed condition and status.
+	HasOrphanDesignation NullableBool `json:"has_orphan_designation,omitempty"`
+	// The authorities (FDA, EMA) that hold an orphan designation on record for the drug; empty when none.
+	OrphanDesignationAuthorities []string `json:"orphan_designation_authorities,omitempty"`
+	// Orphan designations on record for the drug across both authorities, counted as rows of orphan_designations (more than one per authority is possible).
+	NOrphanDesignations NullableInt32 `json:"n_orphan_designations,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -1466,6 +1472,123 @@ func (o *DrugsRow) UnsetLastPatentMention() {
 	o.LastPatentMention.Unset()
 }
 
+// GetHasOrphanDesignation returns the HasOrphanDesignation field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DrugsRow) GetHasOrphanDesignation() bool {
+	if o == nil || IsNil(o.HasOrphanDesignation.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.HasOrphanDesignation.Get()
+}
+
+// GetHasOrphanDesignationOk returns a tuple with the HasOrphanDesignation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DrugsRow) GetHasOrphanDesignationOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.HasOrphanDesignation.Get(), o.HasOrphanDesignation.IsSet()
+}
+
+// HasHasOrphanDesignation returns a boolean if a field has been set.
+func (o *DrugsRow) HasHasOrphanDesignation() bool {
+	if o != nil && o.HasOrphanDesignation.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHasOrphanDesignation gets a reference to the given NullableBool and assigns it to the HasOrphanDesignation field.
+func (o *DrugsRow) SetHasOrphanDesignation(v bool) {
+	o.HasOrphanDesignation.Set(&v)
+}
+// SetHasOrphanDesignationNil sets the value for HasOrphanDesignation to be an explicit nil
+func (o *DrugsRow) SetHasOrphanDesignationNil() {
+	o.HasOrphanDesignation.Set(nil)
+}
+
+// UnsetHasOrphanDesignation ensures that no value is present for HasOrphanDesignation, not even an explicit nil
+func (o *DrugsRow) UnsetHasOrphanDesignation() {
+	o.HasOrphanDesignation.Unset()
+}
+
+// GetOrphanDesignationAuthorities returns the OrphanDesignationAuthorities field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DrugsRow) GetOrphanDesignationAuthorities() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.OrphanDesignationAuthorities
+}
+
+// GetOrphanDesignationAuthoritiesOk returns a tuple with the OrphanDesignationAuthorities field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DrugsRow) GetOrphanDesignationAuthoritiesOk() ([]string, bool) {
+	if o == nil || IsNil(o.OrphanDesignationAuthorities) {
+		return nil, false
+	}
+	return o.OrphanDesignationAuthorities, true
+}
+
+// HasOrphanDesignationAuthorities returns a boolean if a field has been set.
+func (o *DrugsRow) HasOrphanDesignationAuthorities() bool {
+	if o != nil && !IsNil(o.OrphanDesignationAuthorities) {
+		return true
+	}
+
+	return false
+}
+
+// SetOrphanDesignationAuthorities gets a reference to the given []string and assigns it to the OrphanDesignationAuthorities field.
+func (o *DrugsRow) SetOrphanDesignationAuthorities(v []string) {
+	o.OrphanDesignationAuthorities = v
+}
+
+// GetNOrphanDesignations returns the NOrphanDesignations field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DrugsRow) GetNOrphanDesignations() int32 {
+	if o == nil || IsNil(o.NOrphanDesignations.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.NOrphanDesignations.Get()
+}
+
+// GetNOrphanDesignationsOk returns a tuple with the NOrphanDesignations field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DrugsRow) GetNOrphanDesignationsOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.NOrphanDesignations.Get(), o.NOrphanDesignations.IsSet()
+}
+
+// HasNOrphanDesignations returns a boolean if a field has been set.
+func (o *DrugsRow) HasNOrphanDesignations() bool {
+	if o != nil && o.NOrphanDesignations.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNOrphanDesignations gets a reference to the given NullableInt32 and assigns it to the NOrphanDesignations field.
+func (o *DrugsRow) SetNOrphanDesignations(v int32) {
+	o.NOrphanDesignations.Set(&v)
+}
+// SetNOrphanDesignationsNil sets the value for NOrphanDesignations to be an explicit nil
+func (o *DrugsRow) SetNOrphanDesignationsNil() {
+	o.NOrphanDesignations.Set(nil)
+}
+
+// UnsetNOrphanDesignations ensures that no value is present for NOrphanDesignations, not even an explicit nil
+func (o *DrugsRow) UnsetNOrphanDesignations() {
+	o.NOrphanDesignations.Unset()
+}
+
 func (o DrugsRow) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1575,6 +1698,15 @@ func (o DrugsRow) ToMap() (map[string]interface{}, error) {
 	if o.LastPatentMention.IsSet() {
 		toSerialize["last_patent_mention"] = o.LastPatentMention.Get()
 	}
+	if o.HasOrphanDesignation.IsSet() {
+		toSerialize["has_orphan_designation"] = o.HasOrphanDesignation.Get()
+	}
+	if o.OrphanDesignationAuthorities != nil {
+		toSerialize["orphan_designation_authorities"] = o.OrphanDesignationAuthorities
+	}
+	if o.NOrphanDesignations.IsSet() {
+		toSerialize["n_orphan_designations"] = o.NOrphanDesignations.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -1630,6 +1762,9 @@ func (o *DrugsRow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "n_patent_families")
 		delete(additionalProperties, "first_patent_mention")
 		delete(additionalProperties, "last_patent_mention")
+		delete(additionalProperties, "has_orphan_designation")
+		delete(additionalProperties, "orphan_designation_authorities")
+		delete(additionalProperties, "n_orphan_designations")
 		o.AdditionalProperties = additionalProperties
 	}
 

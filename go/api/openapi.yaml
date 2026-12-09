@@ -17131,6 +17131,110 @@ paths:
       summary: Drug variants
       tags:
       - drugs
+  /api/v1/drugs/{id}/orphan_designations:
+    get:
+      operationId: drugs_orphan_designations
+      parameters:
+      - example: unii:53AXN4NNHX
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: The next_cursor of the previous page. Opaque; it is bound to
+          the filters and the warehouse build that issued it.
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Rows per page, up to 500 (default 50)."
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          maximum: 500
+          minimum: 1
+          type: integer
+        style: form
+      - description: "Comma separated columns, a leading minus for descending: sort=a,-b."
+        explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "A dimension to group by; a date takes :year, :quarter or :month."
+        explode: true
+        in: query
+        name: group_by
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "count, sum(col), avg(col), min(col), max(col), median(col) or\
+          \ count_distinct(col)."
+        explode: true
+        in: query
+        name: measure
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrphanDesignationsResponse'
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 400 when the request names something the catalog does
+            not declare (the body teaches the valid set)
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 401 when the bearer token is missing, invalid, expired,\
+            \ or scoped to the wrong audience (BearerJwtAuthentication#authenticate_bearer,\
+            \ shared by every /api/v1 endpoint)"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 403 when the caller's token is valid but the account\
+            \ has no product access yet (BearerJwtAuthentication#authorize_product_access,\
+            \ shared by every /api/v1 endpoint)"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 404 when the record or dataset does not exist
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 409 when the warehouse was rebuilt since the cursor
+            was issued (GENERATION_CHANGED)
+      security:
+      - ApiBearerJwt: []
+      summary: Orphan designations
+      tags:
+      - drugs
   /api/v1/drugs/{id}/pdufa_dates:
     get:
       operationId: drugs_pdufa_dates
@@ -18654,6 +18758,117 @@ paths:
       summary: Investigators on a drug's trials
       tags:
       - investigators
+  /api/v1/investigators/{id}/fda_disqualification_proceedings:
+    get:
+      operationId: investigators_fda_disqualification_proceedings
+      parameters:
+      - example: npi:9900000381
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: The next_cursor of the previous page. Opaque; it is bound to
+          the filters and the warehouse build that issued it.
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Rows per page, up to 500 (default 50)."
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          maximum: 500
+          minimum: 1
+          type: integer
+        style: form
+      - description: "Comma separated columns, a leading minus for descending: sort=a,-b."
+        explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "A dimension to group by; a date takes :year, :quarter or :month."
+        explode: true
+        in: query
+        name: group_by
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "count, sum(col), avg(col), min(col), max(col), median(col) or\
+          \ count_distinct(col)."
+        explode: true
+        in: query
+        name: measure
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FdaDisqualificationProceedingsResponse'
+          description: "FDA disqualification proceedings list: one row per listed\
+            \ investigator. Filters: {column}=v (repeat a key for IN), {column}.gt,\
+            \ .gte, .lt, .lte, .ne, .contains (text), .null=true|false. sort=a,-b.\
+            \ group_by=dimension (a date takes :year, :quarter or :month). measure=count,\
+            \ sum(col), avg(col), min(col), max(col), median(col), count_distinct(col).\
+            \ cursor=next_cursor of the previous page. limit up to 500, default 50.\
+            \ On company routes scope=company|group. The columns, dimensions and measures\
+            \ of a dataset are at GET /api/v1/datasets/{name}."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 400 when the request names something the catalog does
+            not declare (the body teaches the valid set)
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 401 when the bearer token is missing, invalid, expired,\
+            \ or scoped to the wrong audience (BearerJwtAuthentication#authenticate_bearer,\
+            \ shared by every /api/v1 endpoint)"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 403 when the caller's token is valid but the account\
+            \ has no product access yet (BearerJwtAuthentication#authorize_product_access,\
+            \ shared by every /api/v1 endpoint)"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 404 when the record or dataset does not exist
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 409 when the warehouse was rebuilt since the cursor
+            was issued (GENERATION_CHANGED)
+      security:
+      - ApiBearerJwt: []
+      summary: FDA disqualification proceedings list
+      tags:
+      - investigators
   /api/v1/investigators/{id}/investigator_conditions:
     get:
       operationId: investigators_investigator_conditions
@@ -18874,6 +19089,118 @@ paths:
       security:
       - ApiBearerJwt: []
       summary: Investigator FDA debarments
+      tags:
+      - investigators
+  /api/v1/investigators/{id}/investigator_disqualifications:
+    get:
+      operationId: investigators_investigator_disqualifications
+      parameters:
+      - example: npi:9900000381
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: The next_cursor of the previous page. Opaque; it is bound to
+          the filters and the warehouse build that issued it.
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Rows per page, up to 500 (default 50)."
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          maximum: 500
+          minimum: 1
+          type: integer
+        style: form
+      - description: "Comma separated columns, a leading minus for descending: sort=a,-b."
+        explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "A dimension to group by; a date takes :year, :quarter or :month."
+        explode: true
+        in: query
+        name: group_by
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "count, sum(col), avg(col), min(col), max(col), median(col) or\
+          \ count_distinct(col)."
+        explode: true
+        in: query
+        name: measure
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvestigatorDisqualificationsResponse'
+          description: "Investigator FDA disqualification proceedings: one row per\
+            \ resolved investigator and listed FDA disqualification proceeding. Filters:\
+            \ {column}=v (repeat a key for IN), {column}.gt, .gte, .lt, .lte, .ne,\
+            \ .contains (text), .null=true|false. sort=a,-b. group_by=dimension (a\
+            \ date takes :year, :quarter or :month). measure=count, sum(col), avg(col),\
+            \ min(col), max(col), median(col), count_distinct(col). cursor=next_cursor\
+            \ of the previous page. limit up to 500, default 50. On company routes\
+            \ scope=company|group. The columns, dimensions and measures of a dataset\
+            \ are at GET /api/v1/datasets/{name}."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 400 when the request names something the catalog does
+            not declare (the body teaches the valid set)
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 401 when the bearer token is missing, invalid, expired,\
+            \ or scoped to the wrong audience (BearerJwtAuthentication#authenticate_bearer,\
+            \ shared by every /api/v1 endpoint)"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 403 when the caller's token is valid but the account\
+            \ has no product access yet (BearerJwtAuthentication#authorize_product_access,\
+            \ shared by every /api/v1 endpoint)"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 404 when the record or dataset does not exist
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 409 when the warehouse was rebuilt since the cursor
+            was issued (GENERATION_CHANGED)
+      security:
+      - ApiBearerJwt: []
+      summary: Investigator FDA disqualification proceedings
       tags:
       - investigators
   /api/v1/investigators/{id}/investigator_hospitals:
@@ -19097,6 +19424,117 @@ paths:
       security:
       - ApiBearerJwt: []
       summary: Investigator FDA BIMO inspections
+      tags:
+      - investigators
+  /api/v1/investigators/{id}/investigator_orcid_profiles:
+    get:
+      operationId: investigators_investigator_orcid_profiles
+      parameters:
+      - example: npi:9900000381
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: The next_cursor of the previous page. Opaque; it is bound to
+          the filters and the warehouse build that issued it.
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Rows per page, up to 500 (default 50)."
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          maximum: 500
+          minimum: 1
+          type: integer
+        style: form
+      - description: "Comma separated columns, a leading minus for descending: sort=a,-b."
+        explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "A dimension to group by; a date takes :year, :quarter or :month."
+        explode: true
+        in: query
+        name: group_by
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "count, sum(col), avg(col), min(col), max(col), median(col) or\
+          \ count_distinct(col)."
+        explode: true
+        in: query
+        name: measure
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvestigatorOrcidProfilesResponse'
+          description: "Investigator ORCID profiles: one row per resolved investigator\
+            \ with an ORCID iD. Filters: {column}=v (repeat a key for IN), {column}.gt,\
+            \ .gte, .lt, .lte, .ne, .contains (text), .null=true|false. sort=a,-b.\
+            \ group_by=dimension (a date takes :year, :quarter or :month). measure=count,\
+            \ sum(col), avg(col), min(col), max(col), median(col), count_distinct(col).\
+            \ cursor=next_cursor of the previous page. limit up to 500, default 50.\
+            \ On company routes scope=company|group. The columns, dimensions and measures\
+            \ of a dataset are at GET /api/v1/datasets/{name}."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 400 when the request names something the catalog does
+            not declare (the body teaches the valid set)
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 401 when the bearer token is missing, invalid, expired,\
+            \ or scoped to the wrong audience (BearerJwtAuthentication#authenticate_bearer,\
+            \ shared by every /api/v1 endpoint)"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 403 when the caller's token is valid but the account\
+            \ has no product access yet (BearerJwtAuthentication#authorize_product_access,\
+            \ shared by every /api/v1 endpoint)"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 404 when the record or dataset does not exist
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 409 when the warehouse was rebuilt since the cursor
+            was issued (GENERATION_CHANGED)
+      security:
+      - ApiBearerJwt: []
+      summary: Investigator ORCID profiles
       tags:
       - investigators
   /api/v1/investigators/{id}/investigator_publications:
@@ -19541,6 +19979,117 @@ paths:
       security:
       - ApiBearerJwt: []
       summary: "Organization literature, authors on affiliated papers"
+      tags:
+      - investigators
+  /api/v1/investigators/{id}/person_author_ids:
+    get:
+      operationId: investigators_person_author_ids
+      parameters:
+      - example: npi:9900000381
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: The next_cursor of the previous page. Opaque; it is bound to
+          the filters and the warehouse build that issued it.
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Rows per page, up to 500 (default 50)."
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          maximum: 500
+          minimum: 1
+          type: integer
+        style: form
+      - description: "Comma separated columns, a leading minus for descending: sort=a,-b."
+        explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "A dimension to group by; a date takes :year, :quarter or :month."
+        explode: true
+        in: query
+        name: group_by
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "count, sum(col), avg(col), min(col), max(col), median(col) or\
+          \ count_distinct(col)."
+        explode: true
+        in: query
+        name: measure
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PersonAuthorIdsResponse'
+          description: "Investigator PKG author ids: one row per resolved investigator\
+            \ and PKG author id. Filters: {column}=v (repeat a key for IN), {column}.gt,\
+            \ .gte, .lt, .lte, .ne, .contains (text), .null=true|false. sort=a,-b.\
+            \ group_by=dimension (a date takes :year, :quarter or :month). measure=count,\
+            \ sum(col), avg(col), min(col), max(col), median(col), count_distinct(col).\
+            \ cursor=next_cursor of the previous page. limit up to 500, default 50.\
+            \ On company routes scope=company|group. The columns, dimensions and measures\
+            \ of a dataset are at GET /api/v1/datasets/{name}."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 400 when the request names something the catalog does
+            not declare (the body teaches the valid set)
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 401 when the bearer token is missing, invalid, expired,\
+            \ or scoped to the wrong audience (BearerJwtAuthentication#authenticate_bearer,\
+            \ shared by every /api/v1 endpoint)"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 403 when the caller's token is valid but the account\
+            \ has no product access yet (BearerJwtAuthentication#authorize_product_access,\
+            \ shared by every /api/v1 endpoint)"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 404 when the record or dataset does not exist
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 409 when the warehouse was rebuilt since the cursor
+            was issued (GENERATION_CHANGED)
+      security:
+      - ApiBearerJwt: []
+      summary: Investigator PKG author ids
       tags:
       - investigators
   /api/v1/investigators/{id}/rare_disease_investigators:
@@ -27112,6 +27661,489 @@ paths:
       summary: Institutional holdings (SEC Form 13F)
       tags:
       - managers
+  /api/v1/papers:
+    get:
+      operationId: papers_list
+      parameters:
+      - description: The next_cursor of the previous page. Opaque; it is bound to
+          the filters and the warehouse build that issued it.
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Rows per page, up to 500 (default 50)."
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          maximum: 500
+          minimum: 1
+          type: integer
+        style: form
+      - description: "Comma separated columns, a leading minus for descending: sort=a,-b."
+        explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "A dimension to group by; a date takes :year, :quarter or :month."
+        explode: true
+        in: query
+        name: group_by
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "count, sum(col), avg(col), min(col), max(col), median(col) or\
+          \ count_distinct(col)."
+        explode: true
+        in: query
+        name: measure
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PapersResponse'
+          description: "The papers dataset, filtered, sorted and paged. Filters: {column}=v\
+            \ (repeat a key for IN), {column}.gt, .gte, .lt, .lte, .ne, .contains\
+            \ (text), .null=true|false. sort=a,-b. group_by=dimension (a date takes\
+            \ :year, :quarter or :month). measure=count, sum(col), avg(col), min(col),\
+            \ max(col), median(col), count_distinct(col). cursor=next_cursor of the\
+            \ previous page. limit up to 500, default 50. On company routes scope=company|group.\
+            \ The columns, dimensions and measures of a dataset are at GET /api/v1/datasets/{name}."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 400 when the request names something the catalog does
+            not declare (the body teaches the valid set)
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 401 when the bearer token is missing, invalid, expired,\
+            \ or scoped to the wrong audience (BearerJwtAuthentication#authenticate_bearer,\
+            \ shared by every /api/v1 endpoint)"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 403 when the caller's token is valid but the account\
+            \ has no product access yet (BearerJwtAuthentication#authorize_product_access,\
+            \ shared by every /api/v1 endpoint)"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 404 when the record or dataset does not exist
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 409 when the warehouse was rebuilt since the cursor
+            was issued (GENERATION_CHANGED)
+      security:
+      - ApiBearerJwt: []
+      summary: List papers
+      tags:
+      - papers
+  /api/v1/papers/{id}:
+    get:
+      operationId: papers_get
+      parameters:
+      - example: 11704028
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PapersRecord'
+          description: The record with its attribute rows folded in and the datasets
+            reachable for it. counts=true also counts the rows each listed dataset
+            holds for the record.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 401 when the bearer token is missing, invalid, expired,\
+            \ or scoped to the wrong audience (BearerJwtAuthentication#authenticate_bearer,\
+            \ shared by every /api/v1 endpoint)"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 403 when the caller's token is valid but the account\
+            \ has no product access yet (BearerJwtAuthentication#authorize_product_access,\
+            \ shared by every /api/v1 endpoint)"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 404 when the record or dataset does not exist
+      security:
+      - ApiBearerJwt: []
+      summary: One paper
+      tags:
+      - papers
+  /api/v1/papers/{id}/paper_author_ids:
+    get:
+      operationId: papers_paper_author_ids
+      parameters:
+      - example: 11704028
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      - description: The next_cursor of the previous page. Opaque; it is bound to
+          the filters and the warehouse build that issued it.
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Rows per page, up to 500 (default 50)."
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          maximum: 500
+          minimum: 1
+          type: integer
+        style: form
+      - description: "Comma separated columns, a leading minus for descending: sort=a,-b."
+        explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "A dimension to group by; a date takes :year, :quarter or :month."
+        explode: true
+        in: query
+        name: group_by
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "count, sum(col), avg(col), min(col), max(col), median(col) or\
+          \ count_distinct(col)."
+        explode: true
+        in: query
+        name: measure
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaperAuthorIdsResponse'
+          description: "Paper author ids: one row per paper and byline position. Filters:\
+            \ {column}=v (repeat a key for IN), {column}.gt, .gte, .lt, .lte, .ne,\
+            \ .contains (text), .null=true|false. sort=a,-b. group_by=dimension (a\
+            \ date takes :year, :quarter or :month). measure=count, sum(col), avg(col),\
+            \ min(col), max(col), median(col), count_distinct(col). cursor=next_cursor\
+            \ of the previous page. limit up to 500, default 50. On company routes\
+            \ scope=company|group. The columns, dimensions and measures of a dataset\
+            \ are at GET /api/v1/datasets/{name}."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 400 when the request names something the catalog does
+            not declare (the body teaches the valid set)
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 401 when the bearer token is missing, invalid, expired,\
+            \ or scoped to the wrong audience (BearerJwtAuthentication#authenticate_bearer,\
+            \ shared by every /api/v1 endpoint)"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 403 when the caller's token is valid but the account\
+            \ has no product access yet (BearerJwtAuthentication#authorize_product_access,\
+            \ shared by every /api/v1 endpoint)"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 404 when the record or dataset does not exist
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 409 when the warehouse was rebuilt since the cursor
+            was issued (GENERATION_CHANGED)
+      security:
+      - ApiBearerJwt: []
+      summary: Paper author ids
+      tags:
+      - papers
+  /api/v1/papers/{id}/paper_citations:
+    get:
+      operationId: papers_paper_citations
+      parameters:
+      - example: 11704028
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      - description: The next_cursor of the previous page. Opaque; it is bound to
+          the filters and the warehouse build that issued it.
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Rows per page, up to 500 (default 50)."
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          maximum: 500
+          minimum: 1
+          type: integer
+        style: form
+      - description: "Comma separated columns, a leading minus for descending: sort=a,-b."
+        explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "A dimension to group by; a date takes :year, :quarter or :month."
+        explode: true
+        in: query
+        name: group_by
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "count, sum(col), avg(col), min(col), max(col), median(col) or\
+          \ count_distinct(col)."
+        explode: true
+        in: query
+        name: measure
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaperCitationsResponse'
+          description: "Paper citations: one row per paper, direction and other paper.\
+            \ Filters: {column}=v (repeat a key for IN), {column}.gt, .gte, .lt, .lte,\
+            \ .ne, .contains (text), .null=true|false. sort=a,-b. group_by=dimension\
+            \ (a date takes :year, :quarter or :month). measure=count, sum(col), avg(col),\
+            \ min(col), max(col), median(col), count_distinct(col). cursor=next_cursor\
+            \ of the previous page. limit up to 500, default 50. On company routes\
+            \ scope=company|group. The columns, dimensions and measures of a dataset\
+            \ are at GET /api/v1/datasets/{name}."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 400 when the request names something the catalog does
+            not declare (the body teaches the valid set)
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 401 when the bearer token is missing, invalid, expired,\
+            \ or scoped to the wrong audience (BearerJwtAuthentication#authenticate_bearer,\
+            \ shared by every /api/v1 endpoint)"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 403 when the caller's token is valid but the account\
+            \ has no product access yet (BearerJwtAuthentication#authorize_product_access,\
+            \ shared by every /api/v1 endpoint)"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 404 when the record or dataset does not exist
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 409 when the warehouse was rebuilt since the cursor
+            was issued (GENERATION_CHANGED)
+      security:
+      - ApiBearerJwt: []
+      summary: Paper citations
+      tags:
+      - papers
+  /api/v1/papers/{id}/paper_pkg_orcids:
+    get:
+      operationId: papers_paper_pkg_orcids
+      parameters:
+      - example: 11704028
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      - description: The next_cursor of the previous page. Opaque; it is bound to
+          the filters and the warehouse build that issued it.
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Rows per page, up to 500 (default 50)."
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          maximum: 500
+          minimum: 1
+          type: integer
+        style: form
+      - description: "Comma separated columns, a leading minus for descending: sort=a,-b."
+        explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "A dimension to group by; a date takes :year, :quarter or :month."
+        explode: true
+        in: query
+        name: group_by
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "count, sum(col), avg(col), min(col), max(col), median(col) or\
+          \ count_distinct(col)."
+        explode: true
+        in: query
+        name: measure
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaperPkgOrcidsResponse'
+          description: "Paper ORCIDs via PKG: one row per paper, author position and\
+            \ ORCID. Filters: {column}=v (repeat a key for IN), {column}.gt, .gte,\
+            \ .lt, .lte, .ne, .contains (text), .null=true|false. sort=a,-b. group_by=dimension\
+            \ (a date takes :year, :quarter or :month). measure=count, sum(col), avg(col),\
+            \ min(col), max(col), median(col), count_distinct(col). cursor=next_cursor\
+            \ of the previous page. limit up to 500, default 50. On company routes\
+            \ scope=company|group. The columns, dimensions and measures of a dataset\
+            \ are at GET /api/v1/datasets/{name}."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 400 when the request names something the catalog does
+            not declare (the body teaches the valid set)
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 401 when the bearer token is missing, invalid, expired,\
+            \ or scoped to the wrong audience (BearerJwtAuthentication#authenticate_bearer,\
+            \ shared by every /api/v1 endpoint)"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 403 when the caller's token is valid but the account\
+            \ has no product access yet (BearerJwtAuthentication#authorize_product_access,\
+            \ shared by every /api/v1 endpoint)"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 404 when the record or dataset does not exist
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 409 when the warehouse was rebuilt since the cursor
+            was issued (GENERATION_CHANGED)
+      security:
+      - ApiBearerJwt: []
+      summary: Paper ORCIDs via PKG
+      tags:
+      - papers
   /api/v1/query:
     post:
       operationId: query_run
@@ -46070,11 +47102,12 @@ components:
           type: string
         event_category:
           description: "The kind of event within its type. readout: primary_completion.\
-            \ patent_cliff: the cliff basis (curated_loe, orange_book_patent, pte_expiry,\
-            \ bpcia_exclusivity). pdufa: the calendar's own category (pdufa, advisory_committee\
-            \ and others). press_release: the Benzinga event token, lowercased (clinical_trial_result,\
-            \ pdufa_assignment, data_presentation and others). Open vocabulary on\
-            \ the last two."
+            \ patent_cliff: the cliff basis (curated_loe, orange_book_pte_patent,\
+            \ orange_book_substance_patent, orange_book_nce_exclusivity, orange_book_patent,\
+            \ pte_expiry, bpcia_exclusivity). pdufa: the calendar's own category (pdufa,\
+            \ advisory_committee and others). press_release: the Benzinga event token,\
+            \ lowercased (clinical_trial_result, pdufa_assignment, data_presentation\
+            \ and others). Open vocabulary on the last two."
           nullable: true
           type: string
         source:
@@ -47193,6 +48226,10 @@ components:
         - org_kinds
         part_of_since_precision: part_of_since_precision
         activity_score: 3.616076749251911
+        primary_role: primary_role
+        roles:
+        - roles
+        - roles
         registry_name: registry_name
         rollup_depth: 0
         edgar_cik: edgar_cik
@@ -47200,6 +48237,8 @@ components:
         n_member_companies: 1
         num_recent_lead_trials: 9
         num_collaborator_trials: 5
+        primary_evidence_label: primary_evidence_label
+        primary_evidence_arm: primary_evidence_arm
         parent_company_name: parent_company_name
         company_id: company_id
         group_name: group_name
@@ -47208,6 +48247,9 @@ components:
         num_lead_trials: 5
         total_lead_enrollment: 7
         name_basis: name_basis
+        candidate_roles:
+        - candidate_roles
+        - candidate_roles
         edgar_ticker: edgar_ticker
         group_id: group_id
         company_name: company_name
@@ -47261,6 +48303,39 @@ components:
             type: string
           nullable: true
           type: array
+        primary_role:
+          description: "What the organization does, one value: drug_developer, cro,\
+            \ cdmo, manufacturer, supplier, investor, academic, hospital, government,\
+            \ nonprofit, or unclassified. Chosen by a fixed order over the named roles\
+            \ in roles."
+          nullable: true
+          type: string
+        roles:
+          description: "Every role a naming source supports (a regulator or registry\
+            \ listing, an observed trial or marketplace record), sorted. Empty when\
+            \ unclassified."
+          items:
+            type: string
+          nullable: true
+          type: array
+        candidate_roles:
+          description: "Roles that only an as-filed candidate signal points at (an\
+            \ SEC industry code, a Form D industry group, a marketplace service area),\
+            \ not assigned. Empty when none."
+          items:
+            type: string
+          nullable: true
+          type: array
+        primary_evidence_arm:
+          description: "The source arm that decided primary_role, for example approval_holder\
+            \ or ror_type. Null when unclassified."
+          nullable: true
+          type: string
+        primary_evidence_label:
+          description: "The as-filed label of the deciding evidence, for example \"\
+            FDA approval holder\". Null when unclassified."
+          nullable: true
+          type: string
         edgar_cik:
           description: "Central index key (CIK) in EDGAR, the US Securities and Exchange\
             \ Commission (SEC) filing system, of the representative record, when it\
@@ -47395,6 +48470,10 @@ components:
           - org_kinds
           part_of_since_precision: part_of_since_precision
           activity_score: 3.616076749251911
+          primary_role: primary_role
+          roles:
+          - roles
+          - roles
           registry_name: registry_name
           rollup_depth: 0
           edgar_cik: edgar_cik
@@ -47402,6 +48481,8 @@ components:
           n_member_companies: 1
           num_recent_lead_trials: 9
           num_collaborator_trials: 5
+          primary_evidence_label: primary_evidence_label
+          primary_evidence_arm: primary_evidence_arm
           parent_company_name: parent_company_name
           company_id: company_id
           group_name: group_name
@@ -47410,6 +48491,9 @@ components:
           num_lead_trials: 5
           total_lead_enrollment: 7
           name_basis: name_basis
+          candidate_roles:
+          - candidate_roles
+          - candidate_roles
           edgar_ticker: edgar_ticker
           group_id: group_id
           company_name: company_name
@@ -47424,6 +48508,10 @@ components:
           - org_kinds
           part_of_since_precision: part_of_since_precision
           activity_score: 3.616076749251911
+          primary_role: primary_role
+          roles:
+          - roles
+          - roles
           registry_name: registry_name
           rollup_depth: 0
           edgar_cik: edgar_cik
@@ -47431,6 +48519,8 @@ components:
           n_member_companies: 1
           num_recent_lead_trials: 9
           num_collaborator_trials: 5
+          primary_evidence_label: primary_evidence_label
+          primary_evidence_arm: primary_evidence_arm
           parent_company_name: parent_company_name
           company_id: company_id
           group_name: group_name
@@ -47439,6 +48529,9 @@ components:
           num_lead_trials: 5
           total_lead_enrollment: 7
           name_basis: name_basis
+          candidate_roles:
+          - candidate_roles
+          - candidate_roles
           edgar_ticker: edgar_ticker
           group_id: group_id
           company_name: company_name
@@ -56209,6 +57302,8 @@ components:
       example:
         is_major_topic: true
         evidence_type: evidence_type
+        paper_url: paper_url
+        pubmed_url: pubmed_url
         pub_year: 0
         pmid: pmid
         title: title
@@ -56223,6 +57318,17 @@ components:
           type: string
         pmid:
           description: The PubMed id.
+          nullable: true
+          type: string
+        paper_url:
+          description: "Site-relative path of this paper's page on the app (/app/papers/<pmid>):\
+            \ the citations, scores and entities of the paper. A signed-in page, not\
+            \ the public-domain PubMed record."
+          nullable: true
+          type: string
+        pubmed_url:
+          description: "The PubMed record of the paper (https://pubmed.ncbi.nlm.nih.gov/<pmid>/),\
+            \ the secondary link beside paper_url."
           nullable: true
           type: string
         title:
@@ -56287,6 +57393,8 @@ components:
         rows:
         - is_major_topic: true
           evidence_type: evidence_type
+          paper_url: paper_url
+          pubmed_url: pubmed_url
           pub_year: 0
           pmid: pmid
           title: title
@@ -56295,6 +57403,8 @@ components:
           condition_id: condition_id
         - is_major_topic: true
           evidence_type: evidence_type
+          paper_url: paper_url
+          pubmed_url: pubmed_url
           pub_year: 0
           pmid: pmid
           title: title
@@ -60409,6 +61519,10 @@ components:
         - link_bases
         assignee_company_name: assignee_company_name
         has_ped_extension: true
+        use_codes:
+        - use_codes
+        - use_codes
+        delist_requested: true
         molecule_id: molecule_id
         patent_title: patent_title
         assignee_group_id: assignee_group_id
@@ -60421,6 +61535,7 @@ components:
         - appl_nos
         - appl_nos
         assignee_group_name: assignee_group_name
+        patent_type: patent_type
         org_in_spine: true
       properties:
         molecule_id:
@@ -60476,6 +61591,24 @@ components:
           type: array
         has_ped_extension:
           description: True when the Orange Book lists a pediatric exclusivity extension.
+          nullable: true
+          type: boolean
+        patent_type:
+          description: "What the Orange Book flags say the patent claims: substance\
+            \ (the compound), product, substance_and_product, method_of_use (a use\
+            \ code and neither flag) or unclassified."
+          nullable: true
+          type: string
+        use_codes:
+          description: "The Orange Book patent use codes listed for the patent, for\
+            \ example U-1501; empty when none."
+          items:
+            type: string
+          nullable: true
+          type: array
+        delist_requested:
+          description: True when every Orange Book listing of the patent carries a
+            delisting request.
           nullable: true
           type: boolean
         assignee_organization:
@@ -60564,6 +61697,10 @@ components:
           - link_bases
           assignee_company_name: assignee_company_name
           has_ped_extension: true
+          use_codes:
+          - use_codes
+          - use_codes
+          delist_requested: true
           molecule_id: molecule_id
           patent_title: patent_title
           assignee_group_id: assignee_group_id
@@ -60576,6 +61713,7 @@ components:
           - appl_nos
           - appl_nos
           assignee_group_name: assignee_group_name
+          patent_type: patent_type
           org_in_spine: true
         - assignee_organization: assignee_organization
           patent_id: patent_id
@@ -60589,6 +61727,10 @@ components:
           - link_bases
           assignee_company_name: assignee_company_name
           has_ped_extension: true
+          use_codes:
+          - use_codes
+          - use_codes
+          delist_requested: true
           molecule_id: molecule_id
           patent_title: patent_title
           assignee_group_id: assignee_group_id
@@ -60601,6 +61743,7 @@ components:
           - appl_nos
           - appl_nos
           assignee_group_name: assignee_group_name
+          patent_type: patent_type
           org_in_spine: true
         freshness:
           last_loaded: last_loaded
@@ -61377,6 +62520,7 @@ components:
         applicant_org_id: applicant_org_id
         applicant_match_scope: applicant_match_scope
         atc_class: atc_class
+        cliff_patent_number: cliff_patent_number
         size_usd: 2.3021358869347655
         molecule_id: molecule_id
         candidate_brands: candidate_brands
@@ -61389,7 +62533,9 @@ components:
         biosimilar_available: true
         size_basis: size_basis
         medicare_spend: 6.027456183070403
+        last_listed_patent_expiry: 2000-01-23
         medicare_spend_year: 1
+        cliff_includes_pediatric: true
         applicant_name: applicant_name
         cliff_confidence: cliff_confidence
         has_generic: true
@@ -61443,10 +62589,29 @@ components:
           nullable: true
           type: integer
         cliff_basis:
-          description: "Which regime set the date: curated_loe, orange_book_patent,\
-            \ pte_expiry or bpcia_exclusivity."
+          description: "Which regime set the date: curated_loe, orange_book_pte_patent,\
+            \ orange_book_substance_patent, orange_book_nce_exclusivity, orange_book_patent\
+            \ (the last listed patent), pte_expiry or bpcia_exclusivity."
           nullable: true
           type: string
+        last_listed_patent_expiry:
+          description: "The latest expiry among the patents the Orange Book lists\
+            \ for the drug, on every row whatever set the date. Null for a drug with\
+            \ no Orange Book patent."
+          format: date
+          nullable: true
+          type: string
+        cliff_patent_number:
+          description: "The compound patent the date is read from, when cliff_basis\
+            \ is orange_book_pte_patent or orange_book_substance_patent (null on the\
+            \ other bases)."
+          nullable: true
+          type: string
+        cliff_includes_pediatric:
+          description: True when an Orange Book date includes a 6-month pediatric
+            extension (null when cliff_basis is not an Orange Book basis).
+          nullable: true
+          type: boolean
         cliff_source:
           description: Source of a curated date (null on the other bases).
           nullable: true
@@ -61561,6 +62726,7 @@ components:
           applicant_org_id: applicant_org_id
           applicant_match_scope: applicant_match_scope
           atc_class: atc_class
+          cliff_patent_number: cliff_patent_number
           size_usd: 2.3021358869347655
           molecule_id: molecule_id
           candidate_brands: candidate_brands
@@ -61573,7 +62739,9 @@ components:
           biosimilar_available: true
           size_basis: size_basis
           medicare_spend: 6.027456183070403
+          last_listed_patent_expiry: 2000-01-23
           medicare_spend_year: 1
+          cliff_includes_pediatric: true
           applicant_name: applicant_name
           cliff_confidence: cliff_confidence
           has_generic: true
@@ -61588,6 +62756,7 @@ components:
           applicant_org_id: applicant_org_id
           applicant_match_scope: applicant_match_scope
           atc_class: atc_class
+          cliff_patent_number: cliff_patent_number
           size_usd: 2.3021358869347655
           molecule_id: molecule_id
           candidate_brands: candidate_brands
@@ -61600,7 +62769,9 @@ components:
           biosimilar_available: true
           size_basis: size_basis
           medicare_spend: 6.027456183070403
+          last_listed_patent_expiry: 2000-01-23
           medicare_spend_year: 1
+          cliff_includes_pediatric: true
           applicant_name: applicant_name
           cliff_confidence: cliff_confidence
           has_generic: true
@@ -64098,6 +65269,7 @@ components:
         is_molecule: true
         first_patent_mention: 2000-01-23
         first_approval_year: 0
+        has_orphan_designation: true
         chembl_id: chembl_id
         substance_type: substance_type
         brands:
@@ -64111,11 +65283,15 @@ components:
         is_combination: true
         has_boxed_warning: true
         substance_name: substance_name
+        n_orphan_designations: 3
         last_patent_mention: 2000-01-23
         brand_count: 2
         is_marketed: true
         max_phase: 6
         pharm_class: pharm_class
+        orphan_designation_authorities:
+        - orphan_designation_authorities
+        - orphan_designation_authorities
       properties:
         molecule_id:
           description: "The molecule key: the resolved drug a brand, a salt form or\
@@ -64279,6 +65455,27 @@ components:
           format: date
           nullable: true
           type: string
+        has_orphan_designation:
+          description: "True when the drug holds an orphan designation on record with\
+            \ the FDA or the EMA, in any status except a refused EMA application.\
+            \ A designation is not an approval; the orphan_designations dataset has\
+            \ the filed condition and status."
+          nullable: true
+          type: boolean
+        orphan_designation_authorities:
+          description: "The authorities (FDA, EMA) that hold an orphan designation\
+            \ on record for the drug; empty when none."
+          items:
+            type: string
+          nullable: true
+          type: array
+        n_orphan_designations:
+          description: "Orphan designations on record for the drug across both authorities,\
+            \ counted as rows of orphan_designations (more than one per authority\
+            \ is possible)."
+          format: int32
+          nullable: true
+          type: integer
       type: object
     DrugsResponse:
       example:
@@ -64332,6 +65529,7 @@ components:
           is_molecule: true
           first_patent_mention: 2000-01-23
           first_approval_year: 0
+          has_orphan_designation: true
           chembl_id: chembl_id
           substance_type: substance_type
           brands:
@@ -64345,11 +65543,15 @@ components:
           is_combination: true
           has_boxed_warning: true
           substance_name: substance_name
+          n_orphan_designations: 3
           last_patent_mention: 2000-01-23
           brand_count: 2
           is_marketed: true
           max_phase: 6
           pharm_class: pharm_class
+          orphan_designation_authorities:
+          - orphan_designation_authorities
+          - orphan_designation_authorities
         - approved_in:
           - approved_in
           - approved_in
@@ -64371,6 +65573,7 @@ components:
           is_molecule: true
           first_patent_mention: 2000-01-23
           first_approval_year: 0
+          has_orphan_designation: true
           chembl_id: chembl_id
           substance_type: substance_type
           brands:
@@ -64384,15 +65587,19 @@ components:
           is_combination: true
           has_boxed_warning: true
           substance_name: substance_name
+          n_orphan_designations: 3
           last_patent_mention: 2000-01-23
           brand_count: 2
           is_marketed: true
           max_phase: 6
           pharm_class: pharm_class
+          orphan_designation_authorities:
+          - orphan_designation_authorities
+          - orphan_designation_authorities
         freshness:
           last_loaded: last_loaded
           source: source
-        total: 3
+        total: 2
         measures:
         - measures
         - measures
@@ -68152,12 +69359,16 @@ components:
         \ investigator and MeSH condition. A grouped request returns the group columns\
         \ and the measures instead, as additional properties."
       example:
+        benchmark_n_trials: 5
         n_trials: 0
         investigator_affiliation: investigator_affiliation
+        benchmark_rate_median: 5.962133916683182
         investigator_person_name: investigator_person_name
         investigator_person_id: investigator_person_id
         condition_name: condition_name
         condition_id: condition_id
+        n_trials_rated: 6
+        accrual_rate_median: 1.4658129805029452
       properties:
         investigator_person_id:
           description: "The investigator's resolved person key, the id in the web\
@@ -68187,6 +69398,30 @@ components:
         n_trials:
           description: Distinct trials the person is named on in the condition.
           format: int64
+          nullable: true
+          type: integer
+        n_trials_rated:
+          description: Rated trials (computable trial-level accrual rate) the person
+            is named on in the condition; null when the pair has fewer than three.
+          format: int32
+          nullable: true
+          type: integer
+        accrual_rate_median:
+          description: Median trial-level patients per site per month over the person's
+            rated trials in the condition; null when the pair has fewer than three.
+          nullable: true
+          type: number
+        benchmark_rate_median:
+          description: "Median trial-level patients per site per month over all rated\
+            \ trials in the condition (all phases and countries, includes the person's\
+            \ own trials); null when the pair has no row or the benchmark cell is\
+            \ suppressed."
+          nullable: true
+          type: number
+        benchmark_n_trials:
+          description: "Rated trials in the condition's benchmark cell, the N behind\
+            \ benchmark_rate_median."
+          format: int32
           nullable: true
           type: integer
       type: object
@@ -68221,22 +69456,30 @@ components:
         - key: ""
         - key: ""
         rows:
-        - n_trials: 0
+        - benchmark_n_trials: 5
+          n_trials: 0
           investigator_affiliation: investigator_affiliation
+          benchmark_rate_median: 5.962133916683182
           investigator_person_name: investigator_person_name
           investigator_person_id: investigator_person_id
           condition_name: condition_name
           condition_id: condition_id
-        - n_trials: 0
+          n_trials_rated: 6
+          accrual_rate_median: 1.4658129805029452
+        - benchmark_n_trials: 5
+          n_trials: 0
           investigator_affiliation: investigator_affiliation
+          benchmark_rate_median: 5.962133916683182
           investigator_person_name: investigator_person_name
           investigator_person_id: investigator_person_id
           condition_name: condition_name
           condition_id: condition_id
+          n_trials_rated: 6
+          accrual_rate_median: 1.4658129805029452
         freshness:
           last_loaded: last_loaded
           source: source
-        total: 6
+        total: 2
         measures:
         - measures
         - measures
@@ -68776,6 +70019,7 @@ components:
       example:
         inspected_investigator_name: inspected_investigator_name
         match_confidence: 0.8008281904610115
+        match_basis: match_basis
         deficiency_code: deficiency_code
         has_deficiency: true
         inspection_date: 2000-01-23
@@ -68850,13 +70094,26 @@ components:
           nullable: true
           type: string
         match_tier:
-          description: "How the CLIIL investigator was matched to the person: low\
-            \ is a bare-name match that reaches exactly one person (the only tier\
-            \ published; an ambiguous or unresolved name has no person and no row)."
+          description: "How the CLIIL investigator was matched to the person: curated\
+            \ (a reviewer recorded the decision that this investigator is this person),\
+            \ high (one person has this name and the site agrees), medium (several\
+            \ people share the name and exactly one agrees with the site, or the match\
+            \ used a middle-initial-tolerant name), low (a bare-name match that reaches\
+            \ exactly one person, nothing corroborates it). An ambiguous or unresolved\
+            \ name has no person and no row."
+          nullable: true
+          type: string
+        match_basis:
+          description: "Why the tier holds: decision for curated; the strongest site\
+            \ evidence that agreed (site_postal, site_city, npi_city; at medium prefixed\
+            \ strict_ or loose_ for the name rung), or for low name_only or name_only_state\
+            \ (the state agrees, the city does not). Investigators whose only candidate\
+            \ is located wholly outside the inspection state are not attached."
           nullable: true
           type: string
         match_confidence:
-          description: The match's confidence (0.45 for the low tier).
+          description: "The match's confidence (1.0 curated, 0.90 high, 0.75 medium,\
+            \ 0.45 low)."
           nullable: true
           type: number
       type: object
@@ -68893,6 +70150,7 @@ components:
         rows:
         - inspected_investigator_name: inspected_investigator_name
           match_confidence: 0.8008281904610115
+          match_basis: match_basis
           deficiency_code: deficiency_code
           has_deficiency: true
           inspection_date: 2000-01-23
@@ -68908,6 +70166,7 @@ components:
           inspection_type: inspection_type
         - inspected_investigator_name: inspected_investigator_name
           match_confidence: 0.8008281904610115
+          match_basis: match_basis
           deficiency_code: deficiency_code
           has_deficiency: true
           inspection_date: 2000-01-23
@@ -69043,8 +70302,11 @@ components:
       example:
         link_basis: link_basis
         n_trials_citing: 6
+        paper_url: paper_url
+        pubmed_url: pubmed_url
         citation: citation
         pub_year: 0
+        pkg_author_id: 1
         author_match_method: author_match_method
         investigator_person_id: investigator_person_id
         pmid: pmid
@@ -69059,6 +70321,17 @@ components:
           type: string
         pmid:
           description: The PubMed id of the publication.
+          nullable: true
+          type: string
+        paper_url:
+          description: "Site-relative path of this paper's page on the app (/app/papers/<pmid>):\
+            \ the citations, scores and entities of the paper. A signed-in page, not\
+            \ the public-domain PubMed record."
+          nullable: true
+          type: string
+        pubmed_url:
+          description: "The PubMed record of the paper (https://pubmed.ncbi.nlm.nih.gov/<pmid>/),\
+            \ the secondary link beside paper_url."
           nullable: true
           type: string
         link_basis:
@@ -69097,6 +70370,14 @@ components:
           format: int32
           nullable: true
           type: integer
+        pkg_author_id:
+          description: "The PKG author id on the person's byline for an authored row,\
+            \ when the paper's PKG byline count matches ours and PKG resolved the\
+            \ byline; null otherwise and for a trial_reference row. A probabilistic\
+            \ PKG identity, not an ORCID."
+          format: int32
+          nullable: true
+          type: integer
       type: object
     InvestigatorPublicationsResponse:
       example:
@@ -69131,8 +70412,11 @@ components:
         rows:
         - link_basis: link_basis
           n_trials_citing: 6
+          paper_url: paper_url
+          pubmed_url: pubmed_url
           citation: citation
           pub_year: 0
+          pkg_author_id: 1
           author_match_method: author_match_method
           investigator_person_id: investigator_person_id
           pmid: pmid
@@ -69140,8 +70424,11 @@ components:
           author_position: author_position
         - link_basis: link_basis
           n_trials_citing: 6
+          paper_url: paper_url
+          pubmed_url: pubmed_url
           citation: citation
           pub_year: 0
+          pkg_author_id: 1
           author_match_method: author_match_method
           investigator_person_id: investigator_person_id
           pmid: pmid
@@ -69150,7 +70437,7 @@ components:
         freshness:
           last_loaded: last_loaded
           source: source
-        total: 1
+        total: 5
         measures:
         - measures
         - measures
@@ -69835,6 +71122,7 @@ components:
         \ (the people page's row set). A grouped request returns the group columns\
         \ and the measures instead, as additional properties."
       example:
+        faculty_page_source: faculty_page_source
         nih_award_dollars: 5.637376656633329
         nih_project_count_incl_uncorroborated: 9
         roles:
@@ -69847,18 +71135,25 @@ components:
         n_trials: 0
         investigator_affiliation: investigator_affiliation
         n_authored_publications: 1
+        accrual_sites_median: 7.457744773683766
         is_principal_investigator: true
         investigator_person_name: investigator_person_name
         nih_project_count: 2
         identity_anchor: identity_anchor
         primary_ccn: primary_ccn
+        n_trials_rated: 1
         nih_award_count: 3
+        accrual_last_primary_completion_date: 2000-01-23
         n_trial_publications: 6
+        accrual_rate_min: 1.4894159098541704
         npi_anchored: true
+        faculty_page_url: faculty_page_url
         orcid_anchored: true
         has_hospital_affiliation: true
+        accrual_rate_median: 1.0246457001441578
         n_affiliated_hospitals: 7
         has_nih_funding: true
+        accrual_rate_max: 6.84685269835264
         nih_corroborated: true
         has_expertise_topics: true
         nih_first_fiscal_year: 2
@@ -70005,6 +71300,55 @@ components:
             has rows for them).
           nullable: true
           type: boolean
+        n_trials_rated:
+          description: Completed interventional trials the person is named on that
+            have a computable trial-level accrual rate; null when the person is named
+            on no completed interventional trial.
+          format: int32
+          nullable: true
+          type: integer
+        accrual_rate_median:
+          description: "Median trial-level patients per site per month over the person's\
+            \ rated trials, any role. Null below three rated trials, never zero. A\
+            \ property of the trials the person is named on, not of the person."
+          nullable: true
+          type: number
+        accrual_rate_min:
+          description: The lowest trial-level patients per site per month among the
+            person's rated trials; null below three rated trials.
+          nullable: true
+          type: number
+        accrual_rate_max:
+          description: The highest trial-level patients per site per month among the
+            person's rated trials; null below three rated trials.
+          nullable: true
+          type: number
+        accrual_sites_median:
+          description: "Median active site count of the person's rated trials; null\
+            \ below three rated trials. The trial rate falls steeply as sites rise,\
+            \ so read the rate with this."
+          nullable: true
+          type: number
+        accrual_last_primary_completion_date:
+          description: "Latest primary completion date among the person's rated trials,\
+            \ the as-of date of the accrual figures."
+          format: date
+          nullable: true
+          type: string
+        faculty_page_url:
+          description: "The person's own page at their institution (http or https),\
+            \ concluded by a mechanical gate over ORCID researcher URLs and a search,\
+            \ or pinned by a reviewer; null when no page is concluded. One URL per\
+            \ person."
+          nullable: true
+          type: string
+        faculty_page_source:
+          description: "How faculty_page_url was concluded: orcid_researcher_url (the\
+            \ researcher's own ORCID link), exa_search (a web search hit the gate\
+            \ accepted) or ledger (a reviewer pinned it). Null when faculty_page_url\
+            \ is null."
+          nullable: true
+          type: string
       type: object
     InvestigatorsResponse:
       example:
@@ -70037,7 +71381,8 @@ components:
         - key: ""
         - key: ""
         rows:
-        - nih_award_dollars: 5.637376656633329
+        - faculty_page_source: faculty_page_source
+          nih_award_dollars: 5.637376656633329
           nih_project_count_incl_uncorroborated: 9
           roles:
           - roles
@@ -70049,24 +71394,32 @@ components:
           n_trials: 0
           investigator_affiliation: investigator_affiliation
           n_authored_publications: 1
+          accrual_sites_median: 7.457744773683766
           is_principal_investigator: true
           investigator_person_name: investigator_person_name
           nih_project_count: 2
           identity_anchor: identity_anchor
           primary_ccn: primary_ccn
+          n_trials_rated: 1
           nih_award_count: 3
+          accrual_last_primary_completion_date: 2000-01-23
           n_trial_publications: 6
+          accrual_rate_min: 1.4894159098541704
           npi_anchored: true
+          faculty_page_url: faculty_page_url
           orcid_anchored: true
           has_hospital_affiliation: true
+          accrual_rate_median: 1.0246457001441578
           n_affiliated_hospitals: 7
           has_nih_funding: true
+          accrual_rate_max: 6.84685269835264
           nih_corroborated: true
           has_expertise_topics: true
           nih_first_fiscal_year: 2
           nih_last_fiscal_year: 4
           nih_top_ic: nih_top_ic
-        - nih_award_dollars: 5.637376656633329
+        - faculty_page_source: faculty_page_source
+          nih_award_dollars: 5.637376656633329
           nih_project_count_incl_uncorroborated: 9
           roles:
           - roles
@@ -70078,18 +71431,25 @@ components:
           n_trials: 0
           investigator_affiliation: investigator_affiliation
           n_authored_publications: 1
+          accrual_sites_median: 7.457744773683766
           is_principal_investigator: true
           investigator_person_name: investigator_person_name
           nih_project_count: 2
           identity_anchor: identity_anchor
           primary_ccn: primary_ccn
+          n_trials_rated: 1
           nih_award_count: 3
+          accrual_last_primary_completion_date: 2000-01-23
           n_trial_publications: 6
+          accrual_rate_min: 1.4894159098541704
           npi_anchored: true
+          faculty_page_url: faculty_page_url
           orcid_anchored: true
           has_hospital_affiliation: true
+          accrual_rate_median: 1.0246457001441578
           n_affiliated_hospitals: 7
           has_nih_funding: true
+          accrual_rate_max: 6.84685269835264
           nih_corroborated: true
           has_expertise_topics: true
           nih_first_fiscal_year: 2
@@ -72379,8 +73739,8 @@ components:
           nullable: true
           type: string
         country:
-          description: "The adviser's main-office country, or United States for an\
-            \ NIH funding agency."
+          description: "The adviser's main-office country as an ISO 3166-1 alpha-2\
+            \ code (DE), or US for an NIH funding agency."
           nullable: true
           type: string
         raum_usd:
@@ -72683,24 +74043,33 @@ components:
       example:
         country: country
         activity_score: 5.637376656633329
+        primary_role: primary_role
+        roles:
+        - roles
+        - roles
+        edgar_cik: edgar_cik
+        lei: lei
+        num_recent_lead_trials: 5
+        lifecycle_status: lifecycle_status
+        org_name: org_name
+        ror_id: ror_id
+        org_origin: org_origin
+        primary_evidence_label: primary_evidence_label
+        primary_evidence_arm: primary_evidence_arm
+        is_name_resolved_sponsor: true
         company_id: company_id
         group_name: group_name
         org_type: org_type
         num_lead_trials: 0
         total_lead_enrollment: 1.4658129805029452
-        edgar_cik: edgar_cik
-        lei: lei
+        candidate_roles:
+        - candidate_roles
+        - candidate_roles
         edgar_ticker: edgar_ticker
-        num_recent_lead_trials: 5
         group_id: group_id
         org_id: org_id
         company_name: company_name
         num_trials: 6
-        lifecycle_status: lifecycle_status
-        org_name: org_name
-        ror_id: ror_id
-        org_origin: org_origin
-        is_name_resolved_sponsor: true
       properties:
         org_id:
           description: "The organization record id: a registered legal entity (edgar:,\
@@ -72729,6 +74098,39 @@ components:
             \ Nonprofit or Other (from the Research Organization Registry (ROR) record\
             \ or the filing), or the lowercase tags investor and manufacturer that\
             \ mark a minted adviser or manufacturer record."
+          nullable: true
+          type: string
+        primary_role:
+          description: "What the organization does, one value: drug_developer, cro,\
+            \ cdmo, manufacturer, supplier, investor, academic, hospital, government,\
+            \ nonprofit, or unclassified. Chosen by a fixed order over the named roles\
+            \ in roles."
+          nullable: true
+          type: string
+        roles:
+          description: "Every role a naming source supports (a regulator or registry\
+            \ listing, an observed trial or marketplace record), sorted. Empty when\
+            \ unclassified."
+          items:
+            type: string
+          nullable: true
+          type: array
+        candidate_roles:
+          description: "Roles that only an as-filed candidate signal points at (an\
+            \ SEC industry code, a Form D industry group, a marketplace service area),\
+            \ not assigned. Empty when none."
+          items:
+            type: string
+          nullable: true
+          type: array
+        primary_evidence_arm:
+          description: "The source arm that decided primary_role, for example approval_holder\
+            \ or ror_type. Null when unclassified."
+          nullable: true
+          type: string
+        primary_evidence_label:
+          description: "The as-filed label of the deciding evidence, for example \"\
+            FDA approval holder\". Null when unclassified."
           nullable: true
           type: string
         edgar_cik:
@@ -72827,44 +74229,62 @@ components:
         rows:
         - country: country
           activity_score: 5.637376656633329
+          primary_role: primary_role
+          roles:
+          - roles
+          - roles
+          edgar_cik: edgar_cik
+          lei: lei
+          num_recent_lead_trials: 5
+          lifecycle_status: lifecycle_status
+          org_name: org_name
+          ror_id: ror_id
+          org_origin: org_origin
+          primary_evidence_label: primary_evidence_label
+          primary_evidence_arm: primary_evidence_arm
+          is_name_resolved_sponsor: true
           company_id: company_id
           group_name: group_name
           org_type: org_type
           num_lead_trials: 0
           total_lead_enrollment: 1.4658129805029452
-          edgar_cik: edgar_cik
-          lei: lei
+          candidate_roles:
+          - candidate_roles
+          - candidate_roles
           edgar_ticker: edgar_ticker
-          num_recent_lead_trials: 5
           group_id: group_id
           org_id: org_id
           company_name: company_name
           num_trials: 6
-          lifecycle_status: lifecycle_status
-          org_name: org_name
-          ror_id: ror_id
-          org_origin: org_origin
-          is_name_resolved_sponsor: true
         - country: country
           activity_score: 5.637376656633329
+          primary_role: primary_role
+          roles:
+          - roles
+          - roles
+          edgar_cik: edgar_cik
+          lei: lei
+          num_recent_lead_trials: 5
+          lifecycle_status: lifecycle_status
+          org_name: org_name
+          ror_id: ror_id
+          org_origin: org_origin
+          primary_evidence_label: primary_evidence_label
+          primary_evidence_arm: primary_evidence_arm
+          is_name_resolved_sponsor: true
           company_id: company_id
           group_name: group_name
           org_type: org_type
           num_lead_trials: 0
           total_lead_enrollment: 1.4658129805029452
-          edgar_cik: edgar_cik
-          lei: lei
+          candidate_roles:
+          - candidate_roles
+          - candidate_roles
           edgar_ticker: edgar_ticker
-          num_recent_lead_trials: 5
           group_id: group_id
           org_id: org_id
           company_name: company_name
           num_trials: 6
-          lifecycle_status: lifecycle_status
-          org_name: org_name
-          ror_id: ror_id
-          org_origin: org_origin
-          is_name_resolved_sponsor: true
         freshness:
           last_loaded: last_loaded
           source: source
@@ -84536,12 +85956,15 @@ components:
         \ (deprecated concepts keep their row). A grouped request returns the group\
         \ columns and the measures instead, as additional properties."
       example:
+        patient_organisations_searched_at: 2000-01-23T04:56:07.000+00:00
         merges_into_condition_id: merges_into_condition_id
         aliases:
         - aliases
         - aliases
         rarity_status_eu: rarity_status_eu
         trial_coverage_state: trial_coverage_state
+        n_sites_exact: 2
+        site_coverage_state: site_coverage_state
         n_genes: 0
         onset_labels:
         - onset_labels
@@ -84556,21 +85979,25 @@ components:
         definition: definition
         n_trials_exact_direct: 1
         n_trials_unspecified: 5
+        n_patient_organisations_related: 3
         disease_key: disease_key
         concept_type: concept_type
+        n_patient_organisations_confirmed: 9
         orpha_code: orpha_code
         orphanet_disorder_group: orphanet_disorder_group
         n_known_causal_genes: 6
         n_trials_exact_broader: 5
         prevalence_band_geography: prevalence_band_geography
-        n_exact_mesh_conditions: 2
+        n_exact_mesh_conditions: 4
         attribution: attribution
         rarity_status_gb: rarity_status_gb
+        n_trials_open_direct: 2
         ordo_entity_type: ordo_entity_type
         preferred_name: preferred_name
         inheritance_labels:
         - inheritance_labels
         - inheritance_labels
+        n_patient_organisations: 7
         status: status
       properties:
         orpha_code:
@@ -84703,6 +86130,53 @@ components:
           format: int64
           nullable: true
           type: integer
+        n_trials_open_direct:
+          description: "Of the trials counted in n_trials_exact_direct, those open\
+            \ to enrolment (recruiting, not yet recruiting, enrolling by invitation).\
+            \ Count within this column only; 0 when the disease has no trial vocabulary\
+            \ mapping."
+          format: int64
+          nullable: true
+          type: integer
+        patient_organisations_searched_at:
+          description: "When the patient organisation discovery search last ran without\
+            \ error for this disease, in UTC. Null when it was never searched; a deprecated\
+            \ concept is never searched."
+          format: date-time
+          nullable: true
+          type: string
+        n_patient_organisations:
+          description: Patient organisations whose pages declare this disease. 0 when
+            none is listed; read patient_organisations_searched_at to tell searched
+            from never searched.
+          format: int64
+          nullable: true
+          type: integer
+        n_patient_organisations_confirmed:
+          description: "Of n_patient_organisations, those whose declared edge is judged\
+            \ to serve the disease. The rest are unclear or not yet judged."
+          format: int64
+          nullable: true
+          type: integer
+        n_patient_organisations_related:
+          description: Organisations that do not declare this disease but declare
+            a broader or narrower one. Never added to n_patient_organisations.
+          format: int64
+          nullable: true
+          type: integer
+        site_coverage_state:
+          description: "Whether study sites were computed for the exact mapping: computed,\
+            \ no_mapping (no exact trial mapping; the broader and unspecified arms\
+            \ are counted separately), no_trials, or no_site_data."
+          nullable: true
+          type: string
+        n_sites_exact:
+          description: "Study sites of the trials under the exact mapping, emitted\
+            \ by the site coverage mart. Null unless site_coverage_state is computed:\
+            \ null means sites were not computed, never 0."
+          format: int64
+          nullable: true
+          type: integer
         n_exact_mesh_conditions:
           description: MeSH conditions the disease maps to with an exact relation.
           format: int64
@@ -84768,12 +86242,15 @@ components:
         - key: ""
         - key: ""
         rows:
-        - merges_into_condition_id: merges_into_condition_id
+        - patient_organisations_searched_at: 2000-01-23T04:56:07.000+00:00
+          merges_into_condition_id: merges_into_condition_id
           aliases:
           - aliases
           - aliases
           rarity_status_eu: rarity_status_eu
           trial_coverage_state: trial_coverage_state
+          n_sites_exact: 2
+          site_coverage_state: site_coverage_state
           n_genes: 0
           onset_labels:
           - onset_labels
@@ -84788,28 +86265,35 @@ components:
           definition: definition
           n_trials_exact_direct: 1
           n_trials_unspecified: 5
+          n_patient_organisations_related: 3
           disease_key: disease_key
           concept_type: concept_type
+          n_patient_organisations_confirmed: 9
           orpha_code: orpha_code
           orphanet_disorder_group: orphanet_disorder_group
           n_known_causal_genes: 6
           n_trials_exact_broader: 5
           prevalence_band_geography: prevalence_band_geography
-          n_exact_mesh_conditions: 2
+          n_exact_mesh_conditions: 4
           attribution: attribution
           rarity_status_gb: rarity_status_gb
+          n_trials_open_direct: 2
           ordo_entity_type: ordo_entity_type
           preferred_name: preferred_name
           inheritance_labels:
           - inheritance_labels
           - inheritance_labels
+          n_patient_organisations: 7
           status: status
-        - merges_into_condition_id: merges_into_condition_id
+        - patient_organisations_searched_at: 2000-01-23T04:56:07.000+00:00
+          merges_into_condition_id: merges_into_condition_id
           aliases:
           - aliases
           - aliases
           rarity_status_eu: rarity_status_eu
           trial_coverage_state: trial_coverage_state
+          n_sites_exact: 2
+          site_coverage_state: site_coverage_state
           n_genes: 0
           onset_labels:
           - onset_labels
@@ -84824,21 +86308,25 @@ components:
           definition: definition
           n_trials_exact_direct: 1
           n_trials_unspecified: 5
+          n_patient_organisations_related: 3
           disease_key: disease_key
           concept_type: concept_type
+          n_patient_organisations_confirmed: 9
           orpha_code: orpha_code
           orphanet_disorder_group: orphanet_disorder_group
           n_known_causal_genes: 6
           n_trials_exact_broader: 5
           prevalence_band_geography: prevalence_band_geography
-          n_exact_mesh_conditions: 2
+          n_exact_mesh_conditions: 4
           attribution: attribution
           rarity_status_gb: rarity_status_gb
+          n_trials_open_direct: 2
           ordo_entity_type: ordo_entity_type
           preferred_name: preferred_name
           inheritance_labels:
           - inheritance_labels
           - inheritance_labels
+          n_patient_organisations: 7
           status: status
         freshness:
           last_loaded: last_loaded
@@ -98269,6 +99757,8 @@ components:
         pmid: pmid
         title: title
         group_id: group_id
+        paper_url: paper_url
+        pubmed_url: pubmed_url
         pub_year: 0
         n_trials: 1
         company_name: company_name
@@ -98294,6 +99784,17 @@ components:
           type: string
         pmid:
           description: The PubMed id.
+          nullable: true
+          type: string
+        paper_url:
+          description: "Site-relative path of this paper's page on the app (/app/papers/<pmid>):\
+            \ the citations, scores and entities of the paper. A signed-in page, not\
+            \ the public-domain PubMed record."
+          nullable: true
+          type: string
+        pubmed_url:
+          description: "The PubMed record of the paper (https://pubmed.ncbi.nlm.nih.gov/<pmid>/),\
+            \ the secondary link beside paper_url."
           nullable: true
           type: string
         citation:
@@ -98376,6 +99877,8 @@ components:
           pmid: pmid
           title: title
           group_id: group_id
+          paper_url: paper_url
+          pubmed_url: pubmed_url
           pub_year: 0
           n_trials: 1
           company_name: company_name
@@ -98389,6 +99892,8 @@ components:
           pmid: pmid
           title: title
           group_id: group_id
+          paper_url: paper_url
+          pubmed_url: pubmed_url
           pub_year: 0
           n_trials: 1
           company_name: company_name
@@ -103852,6 +105357,8 @@ components:
       example:
         n_target_trials: 1
         target_symbol: target_symbol
+        paper_url: paper_url
+        pubmed_url: pubmed_url
         citation: citation
         pub_year: 0
         target_id: target_id
@@ -103872,6 +105379,17 @@ components:
           type: string
         pmid:
           description: The PubMed id.
+          nullable: true
+          type: string
+        paper_url:
+          description: "Site-relative path of this paper's page on the app (/app/papers/<pmid>):\
+            \ the citations, scores and entities of the paper. A signed-in page, not\
+            \ the public-domain PubMed record."
+          nullable: true
+          type: string
+        pubmed_url:
+          description: "The PubMed record of the paper (https://pubmed.ncbi.nlm.nih.gov/<pmid>/),\
+            \ the secondary link beside paper_url."
           nullable: true
           type: string
         citation:
@@ -103932,6 +105450,8 @@ components:
         rows:
         - n_target_trials: 1
           target_symbol: target_symbol
+          paper_url: paper_url
+          pubmed_url: pubmed_url
           citation: citation
           pub_year: 0
           target_id: target_id
@@ -103940,6 +105460,8 @@ components:
           n_linked_trials: 6
         - n_target_trials: 1
           target_symbol: target_symbol
+          paper_url: paper_url
+          pubmed_url: pubmed_url
           citation: citation
           pub_year: 0
           target_id: target_id
@@ -107614,6 +109136,8 @@ components:
       example:
         trial_id: trial_id
         evidence_type: evidence_type
+        paper_url: paper_url
+        pubmed_url: pubmed_url
         pub_year: 0
         citation: citation
         pmid: pmid
@@ -107631,6 +109155,17 @@ components:
           type: string
         pmid:
           description: The PubMed id of the paper.
+          nullable: true
+          type: string
+        paper_url:
+          description: "Site-relative path of this paper's page on the app (/app/papers/<pmid>):\
+            \ the citations, scores and entities of the paper. A signed-in page, not\
+            \ the public-domain PubMed record."
+          nullable: true
+          type: string
+        pubmed_url:
+          description: "The PubMed record of the paper (https://pubmed.ncbi.nlm.nih.gov/<pmid>/),\
+            \ the secondary link beside paper_url."
           nullable: true
           type: string
         title:
@@ -107703,6 +109238,8 @@ components:
         rows:
         - trial_id: trial_id
           evidence_type: evidence_type
+          paper_url: paper_url
+          pubmed_url: pubmed_url
           pub_year: 0
           citation: citation
           pmid: pmid
@@ -107714,6 +109251,8 @@ components:
           - reference_types
         - trial_id: trial_id
           evidence_type: evidence_type
+          paper_url: paper_url
+          pubmed_url: pubmed_url
           pub_year: 0
           citation: citation
           pmid: pmid
@@ -110299,6 +111838,10 @@ components:
           - org_kinds
           part_of_since_precision: part_of_since_precision
           activity_score: 3.616076749251911
+          primary_role: primary_role
+          roles:
+          - roles
+          - roles
           registry_name: registry_name
           rollup_depth: 0
           edgar_cik: edgar_cik
@@ -110306,6 +111849,8 @@ components:
           n_member_companies: 1
           num_recent_lead_trials: 9
           num_collaborator_trials: 5
+          primary_evidence_label: primary_evidence_label
+          primary_evidence_arm: primary_evidence_arm
           parent_company_name: parent_company_name
           company_id: company_id
           group_name: group_name
@@ -110314,6 +111859,9 @@ components:
           num_lead_trials: 5
           total_lead_enrollment: 7
           name_basis: name_basis
+          candidate_roles:
+          - candidate_roles
+          - candidate_roles
           edgar_ticker: edgar_ticker
           group_id: group_id
           company_name: company_name
@@ -110500,24 +112048,33 @@ components:
         record:
           country: country
           activity_score: 5.637376656633329
+          primary_role: primary_role
+          roles:
+          - roles
+          - roles
+          edgar_cik: edgar_cik
+          lei: lei
+          num_recent_lead_trials: 5
+          lifecycle_status: lifecycle_status
+          org_name: org_name
+          ror_id: ror_id
+          org_origin: org_origin
+          primary_evidence_label: primary_evidence_label
+          primary_evidence_arm: primary_evidence_arm
+          is_name_resolved_sponsor: true
           company_id: company_id
           group_name: group_name
           org_type: org_type
           num_lead_trials: 0
           total_lead_enrollment: 1.4658129805029452
-          edgar_cik: edgar_cik
-          lei: lei
+          candidate_roles:
+          - candidate_roles
+          - candidate_roles
           edgar_ticker: edgar_ticker
-          num_recent_lead_trials: 5
           group_id: group_id
           org_id: org_id
           company_name: company_name
           num_trials: 6
-          lifecycle_status: lifecycle_status
-          org_name: org_name
-          ror_id: ror_id
-          org_origin: org_origin
-          is_name_resolved_sponsor: true
         attribution:
         - license: license
           license_href: license_href
@@ -111899,6 +113456,7 @@ components:
           is_molecule: true
           first_patent_mention: 2000-01-23
           first_approval_year: 0
+          has_orphan_designation: true
           chembl_id: chembl_id
           substance_type: substance_type
           brands:
@@ -111912,11 +113470,15 @@ components:
           is_combination: true
           has_boxed_warning: true
           substance_name: substance_name
+          n_orphan_designations: 3
           last_patent_mention: 2000-01-23
           brand_count: 2
           is_marketed: true
           max_phase: 6
           pharm_class: pharm_class
+          orphan_designation_authorities:
+          - orphan_designation_authorities
+          - orphan_designation_authorities
         attribution:
         - license: license
           license_href: license_href
@@ -112020,12 +113582,15 @@ components:
           generation: generation
           fingerprint: fingerprint
         record:
+          patient_organisations_searched_at: 2000-01-23T04:56:07.000+00:00
           merges_into_condition_id: merges_into_condition_id
           aliases:
           - aliases
           - aliases
           rarity_status_eu: rarity_status_eu
           trial_coverage_state: trial_coverage_state
+          n_sites_exact: 2
+          site_coverage_state: site_coverage_state
           n_genes: 0
           onset_labels:
           - onset_labels
@@ -112040,21 +113605,25 @@ components:
           definition: definition
           n_trials_exact_direct: 1
           n_trials_unspecified: 5
+          n_patient_organisations_related: 3
           disease_key: disease_key
           concept_type: concept_type
+          n_patient_organisations_confirmed: 9
           orpha_code: orpha_code
           orphanet_disorder_group: orphanet_disorder_group
           n_known_causal_genes: 6
           n_trials_exact_broader: 5
           prevalence_band_geography: prevalence_band_geography
-          n_exact_mesh_conditions: 2
+          n_exact_mesh_conditions: 4
           attribution: attribution
           rarity_status_gb: rarity_status_gb
+          n_trials_open_direct: 2
           ordo_entity_type: ordo_entity_type
           preferred_name: preferred_name
           inheritance_labels:
           - inheritance_labels
           - inheritance_labels
+          n_patient_organisations: 7
           status: status
         attribution:
         - license: license
@@ -113252,6 +114821,7 @@ components:
           generation: generation
           fingerprint: fingerprint
         record:
+          faculty_page_source: faculty_page_source
           nih_award_dollars: 5.637376656633329
           nih_project_count_incl_uncorroborated: 9
           roles:
@@ -113264,18 +114834,25 @@ components:
           n_trials: 0
           investigator_affiliation: investigator_affiliation
           n_authored_publications: 1
+          accrual_sites_median: 7.457744773683766
           is_principal_investigator: true
           investigator_person_name: investigator_person_name
           nih_project_count: 2
           identity_anchor: identity_anchor
           primary_ccn: primary_ccn
+          n_trials_rated: 1
           nih_award_count: 3
+          accrual_last_primary_completion_date: 2000-01-23
           n_trial_publications: 6
+          accrual_rate_min: 1.4894159098541704
           npi_anchored: true
+          faculty_page_url: faculty_page_url
           orcid_anchored: true
           has_hospital_affiliation: true
+          accrual_rate_median: 1.0246457001441578
           n_affiliated_hospitals: 7
           has_nih_funding: true
+          accrual_rate_max: 6.84685269835264
           nih_corroborated: true
           has_expertise_topics: true
           nih_first_fiscal_year: 2
@@ -113294,7 +114871,19 @@ components:
           href: href
         restriction:
           key: ""
-        attributes: "{}"
+        attributes:
+          investigator_orcid_profiles:
+            keywords:
+            - keywords
+            - keywords
+            n_keywords: 0
+            n_researcher_urls: 6
+            orcid: orcid
+            investigator_person_id: investigator_person_id
+            orcid_url: orcid_url
+            researcher_urls:
+            - researcher_urls
+            - researcher_urls
         id: id
         datasets:
         - entitled: true
@@ -113324,8 +114913,7 @@ components:
         record:
           $ref: '#/components/schemas/InvestigatorsRow'
         attributes:
-          properties: {}
-          type: object
+          $ref: '#/components/schemas/InvestigatorsRecord_attributes'
         datasets:
           items:
             $ref: '#/components/schemas/DatasetListing'
@@ -117436,6 +119024,2452 @@ components:
       - dataset
       - rows
       type: object
+    OrphanDesignationsRow:
+      additionalProperties: true
+      description: "One row of the orphan_designations dataset: one row per orphan\
+        \ designation as filed by one authority. A grouped request returns the group\
+        \ columns and the measures instead, as additional properties."
+      example:
+        sponsor_name_as_filed: sponsor_name_as_filed
+        jurisdiction: jurisdiction
+        marketing_approval_date: 2000-01-23
+        designation_intent: designation_intent
+        molecule_id: molecule_id
+        status_as_filed: status_as_filed
+        source_url: source_url
+        approved_for_designated_use: true
+        trade_name_as_filed: trade_name_as_filed
+        approved_indication_as_filed: approved_indication_as_filed
+        orphan_designation_id: orphan_designation_id
+        disease_name: disease_name
+        product_name_as_filed: product_name_as_filed
+        condition_name: condition_name
+        disease_match_variant: disease_match_variant
+        source_designation_id: source_designation_id
+        disease_target_kind: disease_target_kind
+        disease_key: disease_key
+        exclusivity_end_date: 2000-01-23
+        molecule_name: molecule_name
+        condition_id: condition_id
+        status_class: status_class
+        designating_authority: designating_authority
+        disease_match_tier: disease_match_tier
+        attribution: attribution
+        drug_match_tier: drug_match_tier
+        designation_date: 2000-01-23
+        designated_condition_as_filed: designated_condition_as_filed
+      properties:
+        orphan_designation_id:
+          description: "The designation key: fda: or ema: followed by the source's\
+            \ own identifier. One row per designation as filed by one authority."
+          nullable: true
+          type: string
+        designating_authority:
+          description: "The regulator that filed the designation: FDA or EMA."
+          nullable: true
+          type: string
+        jurisdiction:
+          description: "The jurisdiction of the authority: United States or European\
+            \ Union."
+          nullable: true
+          type: string
+        source_designation_id:
+          description: "The authority's own designation id: the EU designation number\
+            \ for EMA, a hash of the filed fields for FDA (the FDA export carries\
+            \ no stable row id)."
+          nullable: true
+          type: string
+        molecule_id:
+          description: The molecule key of the drug the filed product resolved to;
+            null when the product did not resolve to a drug on the spine (the row
+            keeps its filed text). The entry key for the drugs object type.
+          nullable: true
+          type: string
+        molecule_name:
+          description: The resolved drug's display name; null when the product did
+            not resolve.
+          nullable: true
+          type: string
+        drug_match_tier:
+          description: "How the product resolved to a drug: xref_name (the trial intervention\
+            \ crosswalk), unii_registry (the FDA substance registry), ambiguous (reached\
+            \ more than one drug, never a pick) or unresolved."
+          nullable: true
+          type: string
+        product_name_as_filed:
+          description: "The product as the regulator filed it: the generic or substance\
+            \ name."
+          nullable: true
+          type: string
+        trade_name_as_filed:
+          description: "The trade name as filed, where the regulator files one (FDA,\
+            \ and EMA for a medicine that was later authorised)."
+          nullable: true
+          type: string
+        designated_condition_as_filed:
+          description: "The condition the designation covers, in the regulator's own\
+            \ words, never rewritten."
+          nullable: true
+          type: string
+        designation_intent:
+          description: "treatment, prevention or diagnosis, read from a leading Treatment\
+            \ of, Prevention of or Diagnosis of in the filed text; null otherwise."
+          nullable: true
+          type: string
+        disease_key:
+          description: "The rare disease the condition resolved to (orpha: plus the\
+            \ ORPHA code); null when it did not resolve to a rare disease."
+          nullable: true
+          type: string
+        disease_name:
+          description: The preferred name of the resolved rare disease; null when
+            unresolved.
+          nullable: true
+          type: string
+        condition_id:
+          description: The MeSH descriptor id the condition resolved to when it reached
+            a condition and no rare disease; null otherwise.
+          nullable: true
+          type: string
+        condition_name:
+          description: The MeSH descriptor name of condition_id.
+          nullable: true
+          type: string
+        disease_target_kind:
+          description: "What the condition resolved to: rare_disease, condition (a\
+            \ MeSH condition, no rare-disease page) or none."
+          nullable: true
+          type: string
+        disease_match_tier:
+          description: "The label the condition matched: orpha_preferred_name, orpha_synonym,\
+            \ condition_name, condition_synonym, ambiguous or unresolved."
+          nullable: true
+          type: string
+        disease_match_variant:
+          description: "The text rewrite that produced the match: exact, intent_prefix_removed,\
+            \ parenthetical_removed, singular, spelling, or none."
+          nullable: true
+          type: string
+        status_as_filed:
+          description: The designation status as the regulator filed it.
+          nullable: true
+          type: string
+        status_class:
+          description: "A closed map of the filed status: designated, designated_approved,\
+            \ withdrawn, expired, refused (an EMA negative opinion: the designation\
+            \ was not granted) or other."
+          nullable: true
+          type: string
+        designation_date:
+          description: "The designation date, or for an EMA refusal the date of the\
+            \ refusal; null where the regulator files none."
+          format: date
+          nullable: true
+          type: string
+        approved_for_designated_use:
+          description: "True or false where the source files whether the product holds\
+            \ a marketing approval for the designated use (FDA); null for EMA, whose\
+            \ report does not file it. A designation is not itself an approval."
+          nullable: true
+          type: boolean
+        marketing_approval_date:
+          description: The earliest FDA marketing approval date filed against the
+            designation; null otherwise.
+          format: date
+          nullable: true
+          type: string
+        approved_indication_as_filed:
+          description: "The labeled indication of the earliest FDA marketing approval\
+            \ filed against the designation, as filed; null otherwise."
+          nullable: true
+          type: string
+        exclusivity_end_date:
+          description: The latest FDA orphan exclusivity end date filed against the
+            designation; null otherwise.
+          format: date
+          nullable: true
+          type: string
+        sponsor_name_as_filed:
+          description: The sponsor as FDA filed it; null for EMA. Not resolved to
+            an organisation.
+          nullable: true
+          type: string
+        source_url:
+          description: The regulator's page for the designation (EMA) or the FDA orphan
+            designation search page (FDA).
+          nullable: true
+          type: string
+        attribution:
+          description: The source credit line the row carries wherever it is shown.
+          nullable: true
+          type: string
+      type: object
+    OrphanDesignationsResponse:
+      example:
+        next_cursor: next_cursor
+        source_credit: source_credit
+        build_state:
+          generation: generation
+          last_loaded: last_loaded
+          built: true
+        object_type: object_type
+        columns:
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        sort:
+        - sort
+        - sort
+        filters:
+        - key: ""
+        - key: ""
+        rows:
+        - sponsor_name_as_filed: sponsor_name_as_filed
+          jurisdiction: jurisdiction
+          marketing_approval_date: 2000-01-23
+          designation_intent: designation_intent
+          molecule_id: molecule_id
+          status_as_filed: status_as_filed
+          source_url: source_url
+          approved_for_designated_use: true
+          trade_name_as_filed: trade_name_as_filed
+          approved_indication_as_filed: approved_indication_as_filed
+          orphan_designation_id: orphan_designation_id
+          disease_name: disease_name
+          product_name_as_filed: product_name_as_filed
+          condition_name: condition_name
+          disease_match_variant: disease_match_variant
+          source_designation_id: source_designation_id
+          disease_target_kind: disease_target_kind
+          disease_key: disease_key
+          exclusivity_end_date: 2000-01-23
+          molecule_name: molecule_name
+          condition_id: condition_id
+          status_class: status_class
+          designating_authority: designating_authority
+          disease_match_tier: disease_match_tier
+          attribution: attribution
+          drug_match_tier: drug_match_tier
+          designation_date: 2000-01-23
+          designated_condition_as_filed: designated_condition_as_filed
+        - sponsor_name_as_filed: sponsor_name_as_filed
+          jurisdiction: jurisdiction
+          marketing_approval_date: 2000-01-23
+          designation_intent: designation_intent
+          molecule_id: molecule_id
+          status_as_filed: status_as_filed
+          source_url: source_url
+          approved_for_designated_use: true
+          trade_name_as_filed: trade_name_as_filed
+          approved_indication_as_filed: approved_indication_as_filed
+          orphan_designation_id: orphan_designation_id
+          disease_name: disease_name
+          product_name_as_filed: product_name_as_filed
+          condition_name: condition_name
+          disease_match_variant: disease_match_variant
+          source_designation_id: source_designation_id
+          disease_target_kind: disease_target_kind
+          disease_key: disease_key
+          exclusivity_end_date: 2000-01-23
+          molecule_name: molecule_name
+          condition_id: condition_id
+          status_class: status_class
+          designating_authority: designating_authority
+          disease_match_tier: disease_match_tier
+          attribution: attribution
+          drug_match_tier: drug_match_tier
+          designation_date: 2000-01-23
+          designated_condition_as_filed: designated_condition_as_filed
+        freshness:
+          last_loaded: last_loaded
+          source: source
+        total: 0
+        measures:
+        - measures
+        - measures
+        build:
+          generation: generation
+          fingerprint: fingerprint
+        scope:
+          group_id: group_id
+          group_name: group_name
+          kind: company
+        withheld_columns:
+        - withheld_columns
+        - withheld_columns
+        attribution:
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        restriction:
+          key: ""
+        group_by:
+        - group_by
+        - group_by
+        grain: grain
+        id: id
+        dataset: dataset
+        withheld_tiers:
+        - withheld_tiers
+        - withheld_tiers
+      properties:
+        dataset:
+          type: string
+        grain:
+          type: string
+        object_type:
+          nullable: true
+          type: string
+        id:
+          nullable: true
+          type: string
+        scope:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_scope'
+        columns:
+          items:
+            $ref: '#/components/schemas/DatasetColumn'
+          type: array
+        rows:
+          items:
+            $ref: '#/components/schemas/OrphanDesignationsRow'
+          type: array
+        total:
+          description: "The exact count of the filtered rows on an ungrouped read,\
+            \ carried by the cursor; null when grouped."
+          nullable: true
+          type: integer
+        next_cursor:
+          nullable: true
+          type: string
+        sort:
+          items:
+            type: string
+          type: array
+        filters:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+        group_by:
+          items:
+            type: string
+          type: array
+        measures:
+          items:
+            type: string
+          type: array
+        attribution:
+          items:
+            $ref: '#/components/schemas/DatasetAttribution'
+          type: array
+        source_credit:
+          type: string
+        withheld_tiers:
+          items:
+            type: string
+          type: array
+        withheld_columns:
+          items:
+            type: string
+          type: array
+        freshness:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_freshness'
+        build:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_build'
+        build_state:
+          $ref: '#/components/schemas/DatasetBuildState'
+        restriction:
+          additionalProperties: true
+          nullable: true
+          type: object
+      required:
+      - columns
+      - dataset
+      - rows
+      type: object
+    PaperCitationsRow:
+      additionalProperties: true
+      description: "One row of the paper_citations dataset: one row per paper, direction\
+        \ and other paper. A grouped request returns the group columns and the measures\
+        \ instead, as additional properties."
+      example:
+        other_evidence_type: other_evidence_type
+        release_id: release_id
+        other_title: other_title
+        other_pmid: other_pmid
+        other_journal: other_journal
+        other_held: true
+        pmid: pmid
+        other_pub_year: 0
+        direction: direction
+      properties:
+        pmid:
+          description: "The held paper's PubMed id: the entry key for the papers object\
+            \ type."
+          nullable: true
+          type: string
+        direction:
+          description: cites when other_pmid is a paper pmid cites; cited_by when
+            other_pmid cites pmid.
+          nullable: true
+          type: string
+        other_pmid:
+          description: The PubMed id of the paper at the other end of the citation.
+          nullable: true
+          type: string
+        other_held:
+          description: "True when the literature core holds the other paper, so its\
+            \ title, journal, year and study design are filled."
+          nullable: true
+          type: boolean
+        other_title:
+          description: The other paper's title when held; null otherwise.
+          nullable: true
+          type: string
+        other_journal:
+          description: The other paper's journal title when held; null otherwise.
+          nullable: true
+          type: string
+        other_pub_year:
+          description: The other paper's publication year when held; null otherwise.
+          format: int32
+          nullable: true
+          type: integer
+        other_evidence_type:
+          description: The other paper's study-design label when held; null otherwise.
+          nullable: true
+          type: string
+        release_id:
+          description: The PubMed Knowledge Graph release the edge came from.
+          nullable: true
+          type: string
+      type: object
+    PaperCitationsResponse:
+      example:
+        next_cursor: next_cursor
+        source_credit: source_credit
+        build_state:
+          generation: generation
+          last_loaded: last_loaded
+          built: true
+        object_type: object_type
+        columns:
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        sort:
+        - sort
+        - sort
+        filters:
+        - key: ""
+        - key: ""
+        rows:
+        - other_evidence_type: other_evidence_type
+          release_id: release_id
+          other_title: other_title
+          other_pmid: other_pmid
+          other_journal: other_journal
+          other_held: true
+          pmid: pmid
+          other_pub_year: 0
+          direction: direction
+        - other_evidence_type: other_evidence_type
+          release_id: release_id
+          other_title: other_title
+          other_pmid: other_pmid
+          other_journal: other_journal
+          other_held: true
+          pmid: pmid
+          other_pub_year: 0
+          direction: direction
+        freshness:
+          last_loaded: last_loaded
+          source: source
+        total: 6
+        measures:
+        - measures
+        - measures
+        build:
+          generation: generation
+          fingerprint: fingerprint
+        scope:
+          group_id: group_id
+          group_name: group_name
+          kind: company
+        withheld_columns:
+        - withheld_columns
+        - withheld_columns
+        attribution:
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        restriction:
+          key: ""
+        group_by:
+        - group_by
+        - group_by
+        grain: grain
+        id: id
+        dataset: dataset
+        withheld_tiers:
+        - withheld_tiers
+        - withheld_tiers
+      properties:
+        dataset:
+          type: string
+        grain:
+          type: string
+        object_type:
+          nullable: true
+          type: string
+        id:
+          nullable: true
+          type: string
+        scope:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_scope'
+        columns:
+          items:
+            $ref: '#/components/schemas/DatasetColumn'
+          type: array
+        rows:
+          items:
+            $ref: '#/components/schemas/PaperCitationsRow'
+          type: array
+        total:
+          description: "The exact count of the filtered rows on an ungrouped read,\
+            \ carried by the cursor; null when grouped."
+          nullable: true
+          type: integer
+        next_cursor:
+          nullable: true
+          type: string
+        sort:
+          items:
+            type: string
+          type: array
+        filters:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+        group_by:
+          items:
+            type: string
+          type: array
+        measures:
+          items:
+            type: string
+          type: array
+        attribution:
+          items:
+            $ref: '#/components/schemas/DatasetAttribution'
+          type: array
+        source_credit:
+          type: string
+        withheld_tiers:
+          items:
+            type: string
+          type: array
+        withheld_columns:
+          items:
+            type: string
+          type: array
+        freshness:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_freshness'
+        build:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_build'
+        build_state:
+          $ref: '#/components/schemas/DatasetBuildState'
+        restriction:
+          additionalProperties: true
+          nullable: true
+          type: object
+      required:
+      - columns
+      - dataset
+      - rows
+      type: object
+    PapersRow:
+      additionalProperties: true
+      description: "One row of the papers dataset: one row per PubMed id. A grouped\
+        \ request returns the group columns and the measures instead, as additional\
+        \ properties."
+      example:
+        evidence_type: evidence_type
+        pub_year: 0
+        n_cites: 6
+        n_cited_by_held: 5
+        n_cites_held: 1
+        pmid: pmid
+        title: title
+        journal_title: journal_title
+        n_cited_by: 5
+      properties:
+        pmid:
+          description: "The PubMed id: the entry key for the papers object type."
+          nullable: true
+          type: string
+        title:
+          description: The paper's title.
+          nullable: true
+          type: string
+        journal_title:
+          description: The journal's title.
+          nullable: true
+          type: string
+        pub_year:
+          description: The publication year.
+          format: int32
+          nullable: true
+          type: integer
+        evidence_type:
+          description: "The paper's study-design label, one normalized publication\
+            \ type by study-design priority."
+          nullable: true
+          type: string
+        n_cites:
+          description: "How many papers this paper cites, as PubMed Knowledge Graph\
+            \ holds the edges; null when it holds no edge for the paper."
+          format: int32
+          nullable: true
+          type: integer
+        n_cites_held:
+          description: "Of n_cites, how many cited papers the literature core holds;\
+            \ null when PubMed Knowledge Graph holds no edge for the paper."
+          format: int32
+          nullable: true
+          type: integer
+        n_cited_by:
+          description: "How many papers cite this paper, as PubMed Knowledge Graph\
+            \ holds the edges; null when it holds no edge for the paper."
+          format: int32
+          nullable: true
+          type: integer
+        n_cited_by_held:
+          description: "Of n_cited_by, how many citing papers the literature core\
+            \ holds; null when PubMed Knowledge Graph holds no edge for the paper."
+          format: int32
+          nullable: true
+          type: integer
+      type: object
+    PapersResponse:
+      example:
+        next_cursor: next_cursor
+        source_credit: source_credit
+        build_state:
+          generation: generation
+          last_loaded: last_loaded
+          built: true
+        object_type: object_type
+        columns:
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        sort:
+        - sort
+        - sort
+        filters:
+        - key: ""
+        - key: ""
+        rows:
+        - evidence_type: evidence_type
+          pub_year: 0
+          n_cites: 6
+          n_cited_by_held: 5
+          n_cites_held: 1
+          pmid: pmid
+          title: title
+          journal_title: journal_title
+          n_cited_by: 5
+        - evidence_type: evidence_type
+          pub_year: 0
+          n_cites: 6
+          n_cited_by_held: 5
+          n_cites_held: 1
+          pmid: pmid
+          title: title
+          journal_title: journal_title
+          n_cited_by: 5
+        freshness:
+          last_loaded: last_loaded
+          source: source
+        total: 2
+        measures:
+        - measures
+        - measures
+        build:
+          generation: generation
+          fingerprint: fingerprint
+        scope:
+          group_id: group_id
+          group_name: group_name
+          kind: company
+        withheld_columns:
+        - withheld_columns
+        - withheld_columns
+        attribution:
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        restriction:
+          key: ""
+        group_by:
+        - group_by
+        - group_by
+        grain: grain
+        id: id
+        dataset: dataset
+        withheld_tiers:
+        - withheld_tiers
+        - withheld_tiers
+      properties:
+        dataset:
+          type: string
+        grain:
+          type: string
+        object_type:
+          nullable: true
+          type: string
+        id:
+          nullable: true
+          type: string
+        scope:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_scope'
+        columns:
+          items:
+            $ref: '#/components/schemas/DatasetColumn'
+          type: array
+        rows:
+          items:
+            $ref: '#/components/schemas/PapersRow'
+          type: array
+        total:
+          description: "The exact count of the filtered rows on an ungrouped read,\
+            \ carried by the cursor; null when grouped."
+          nullable: true
+          type: integer
+        next_cursor:
+          nullable: true
+          type: string
+        sort:
+          items:
+            type: string
+          type: array
+        filters:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+        group_by:
+          items:
+            type: string
+          type: array
+        measures:
+          items:
+            type: string
+          type: array
+        attribution:
+          items:
+            $ref: '#/components/schemas/DatasetAttribution'
+          type: array
+        source_credit:
+          type: string
+        withheld_tiers:
+          items:
+            type: string
+          type: array
+        withheld_columns:
+          items:
+            type: string
+          type: array
+        freshness:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_freshness'
+        build:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_build'
+        build_state:
+          $ref: '#/components/schemas/DatasetBuildState'
+        restriction:
+          additionalProperties: true
+          nullable: true
+          type: object
+      required:
+      - columns
+      - dataset
+      - rows
+      type: object
+    PapersRecord:
+      example:
+        source_credit: source_credit
+        build_state:
+          generation: generation
+          last_loaded: last_loaded
+          built: true
+        object_type: object_type
+        build:
+          generation: generation
+          fingerprint: fingerprint
+        record:
+          evidence_type: evidence_type
+          pub_year: 0
+          n_cites: 6
+          n_cited_by_held: 5
+          n_cites_held: 1
+          pmid: pmid
+          title: title
+          journal_title: journal_title
+          n_cited_by: 5
+        attribution:
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        restriction:
+          key: ""
+        attributes: "{}"
+        id: id
+        datasets:
+        - entitled: true
+          tier: tier
+          name: name
+          description: description
+          grain: grain
+          href: href
+          title: title
+          row_count: 0
+        - entitled: true
+          tier: tier
+          name: name
+          description: description
+          grain: grain
+          href: href
+          title: title
+          row_count: 0
+        freshness:
+          last_loaded: last_loaded
+          source: source
+      properties:
+        object_type:
+          type: string
+        id:
+          type: string
+        record:
+          $ref: '#/components/schemas/PapersRow'
+        attributes:
+          properties: {}
+          type: object
+        datasets:
+          items:
+            $ref: '#/components/schemas/DatasetListing'
+          type: array
+        attribution:
+          items:
+            $ref: '#/components/schemas/DatasetAttribution'
+          type: array
+        source_credit:
+          type: string
+        freshness:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_freshness'
+        build:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_build'
+        build_state:
+          $ref: '#/components/schemas/DatasetBuildState'
+        restriction:
+          additionalProperties: true
+          nullable: true
+          type: object
+      required:
+      - datasets
+      - id
+      - object_type
+      - record
+      type: object
+    PaperAuthorIdsRow:
+      additionalProperties: true
+      description: "One row of the paper_author_ids dataset: one row per paper and\
+        \ byline position. A grouped request returns the group columns and the measures\
+        \ instead, as additional properties."
+      example:
+        author_name: author_name
+        recent_year: 2
+        release_id: release_id
+        author_seq: 0
+        h_index: 1
+        paper_num: 5
+        pmid: pmid
+        aid: 6
+        begin_year: 5
+      properties:
+        pmid:
+          description: "The held paper's PubMed id: the entry key for the papers object\
+            \ type."
+          nullable: true
+          type: string
+        author_seq:
+          description: "The byline position of the author on the paper, 1 for the\
+            \ first author."
+          format: int32
+          nullable: true
+          type: integer
+        author_name:
+          description: The author's name as PubMed prints it on this byline. PKG supplies
+            no name; this is not a name for the author id.
+          nullable: true
+          type: string
+        aid:
+          description: "The PKG author id on this byline, never 0. A probabilistic\
+            \ identity, not an ORCID."
+          format: int32
+          nullable: true
+          type: integer
+        h_index:
+          description: "PKG's h-index for the author id over all of PubMed, by the\
+            \ PKG release."
+          format: int32
+          nullable: true
+          type: integer
+        paper_num:
+          description: PKG's count of papers under the author id over all of PubMed.
+            Differs from the number of papers the literature core holds under it.
+          format: int32
+          nullable: true
+          type: integer
+        begin_year:
+          description: The first publication year PKG records for the author id.
+          format: int32
+          nullable: true
+          type: integer
+        recent_year:
+          description: The most recent publication year PKG records for the author
+            id.
+          format: int32
+          nullable: true
+          type: integer
+        release_id:
+          description: The PubMed Knowledge Graph release the id came from.
+          nullable: true
+          type: string
+      type: object
+    PaperAuthorIdsResponse:
+      example:
+        next_cursor: next_cursor
+        source_credit: source_credit
+        build_state:
+          generation: generation
+          last_loaded: last_loaded
+          built: true
+        object_type: object_type
+        columns:
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        sort:
+        - sort
+        - sort
+        filters:
+        - key: ""
+        - key: ""
+        rows:
+        - author_name: author_name
+          recent_year: 2
+          release_id: release_id
+          author_seq: 0
+          h_index: 1
+          paper_num: 5
+          pmid: pmid
+          aid: 6
+          begin_year: 5
+        - author_name: author_name
+          recent_year: 2
+          release_id: release_id
+          author_seq: 0
+          h_index: 1
+          paper_num: 5
+          pmid: pmid
+          aid: 6
+          begin_year: 5
+        freshness:
+          last_loaded: last_loaded
+          source: source
+        total: 7
+        measures:
+        - measures
+        - measures
+        build:
+          generation: generation
+          fingerprint: fingerprint
+        scope:
+          group_id: group_id
+          group_name: group_name
+          kind: company
+        withheld_columns:
+        - withheld_columns
+        - withheld_columns
+        attribution:
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        restriction:
+          key: ""
+        group_by:
+        - group_by
+        - group_by
+        grain: grain
+        id: id
+        dataset: dataset
+        withheld_tiers:
+        - withheld_tiers
+        - withheld_tiers
+      properties:
+        dataset:
+          type: string
+        grain:
+          type: string
+        object_type:
+          nullable: true
+          type: string
+        id:
+          nullable: true
+          type: string
+        scope:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_scope'
+        columns:
+          items:
+            $ref: '#/components/schemas/DatasetColumn'
+          type: array
+        rows:
+          items:
+            $ref: '#/components/schemas/PaperAuthorIdsRow'
+          type: array
+        total:
+          description: "The exact count of the filtered rows on an ungrouped read,\
+            \ carried by the cursor; null when grouped."
+          nullable: true
+          type: integer
+        next_cursor:
+          nullable: true
+          type: string
+        sort:
+          items:
+            type: string
+          type: array
+        filters:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+        group_by:
+          items:
+            type: string
+          type: array
+        measures:
+          items:
+            type: string
+          type: array
+        attribution:
+          items:
+            $ref: '#/components/schemas/DatasetAttribution'
+          type: array
+        source_credit:
+          type: string
+        withheld_tiers:
+          items:
+            type: string
+          type: array
+        withheld_columns:
+          items:
+            type: string
+          type: array
+        freshness:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_freshness'
+        build:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_build'
+        build_state:
+          $ref: '#/components/schemas/DatasetBuildState'
+        restriction:
+          additionalProperties: true
+          nullable: true
+          type: object
+      required:
+      - columns
+      - dataset
+      - rows
+      type: object
+    PersonAuthorIdsRow:
+      additionalProperties: true
+      description: "One row of the person_author_ids dataset: one row per resolved\
+        \ investigator and PKG author id. A grouped request returns the group columns\
+        \ and the measures instead, as additional properties."
+      example:
+        recent_year: 2
+        n_held_papers_same_aid: 7
+        release_id: release_id
+        h_index: 1
+        link_bases: link_bases
+        n_linked_bylines: 6
+        paper_num: 5
+        investigator_person_id: investigator_person_id
+        aid: 0
+        n_held_papers_not_linked: 9
+        begin_year: 5
+      properties:
+        investigator_person_id:
+          description: "The investigator's resolved person key, the id in the web\
+            \ page address (/people/<id>). The entry key of the investigators object\
+            \ type."
+          nullable: true
+          type: string
+        aid:
+          description: "The PKG author id, never 0."
+          format: int32
+          nullable: true
+          type: integer
+        n_linked_bylines:
+          description: How many of the person's already-linked bylines carry this
+            author id.
+          format: int32
+          nullable: true
+          type: integer
+        link_bases:
+          description: "How the person was linked to those bylines, comma-joined:\
+            \ ledger, orcid, trial_corroborated."
+          nullable: true
+          type: string
+        h_index:
+          description: PKG's h-index for the author id over all of PubMed.
+          format: int32
+          nullable: true
+          type: integer
+        paper_num:
+          description: PKG's count of papers under the author id over all of PubMed.
+          format: int32
+          nullable: true
+          type: integer
+        begin_year:
+          description: The first publication year PKG records for the author id.
+          format: int32
+          nullable: true
+          type: integer
+        recent_year:
+          description: The most recent publication year PKG records for the author
+            id.
+          format: int32
+          nullable: true
+          type: integer
+        n_held_papers_same_aid:
+          description: Held papers PKG puts under this author id.
+          format: int32
+          nullable: true
+          type: integer
+        n_held_papers_not_linked:
+          description: "Of n_held_papers_same_aid, the papers that are not among this\
+            \ person's linked papers."
+          format: int32
+          nullable: true
+          type: integer
+        release_id:
+          description: The PubMed Knowledge Graph release the id came from.
+          nullable: true
+          type: string
+      type: object
+    PersonAuthorIdsResponse:
+      example:
+        next_cursor: next_cursor
+        source_credit: source_credit
+        build_state:
+          generation: generation
+          last_loaded: last_loaded
+          built: true
+        object_type: object_type
+        columns:
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        sort:
+        - sort
+        - sort
+        filters:
+        - key: ""
+        - key: ""
+        rows:
+        - recent_year: 2
+          n_held_papers_same_aid: 7
+          release_id: release_id
+          h_index: 1
+          link_bases: link_bases
+          n_linked_bylines: 6
+          paper_num: 5
+          investigator_person_id: investigator_person_id
+          aid: 0
+          n_held_papers_not_linked: 9
+          begin_year: 5
+        - recent_year: 2
+          n_held_papers_same_aid: 7
+          release_id: release_id
+          h_index: 1
+          link_bases: link_bases
+          n_linked_bylines: 6
+          paper_num: 5
+          investigator_person_id: investigator_person_id
+          aid: 0
+          n_held_papers_not_linked: 9
+          begin_year: 5
+        freshness:
+          last_loaded: last_loaded
+          source: source
+        total: 3
+        measures:
+        - measures
+        - measures
+        build:
+          generation: generation
+          fingerprint: fingerprint
+        scope:
+          group_id: group_id
+          group_name: group_name
+          kind: company
+        withheld_columns:
+        - withheld_columns
+        - withheld_columns
+        attribution:
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        restriction:
+          key: ""
+        group_by:
+        - group_by
+        - group_by
+        grain: grain
+        id: id
+        dataset: dataset
+        withheld_tiers:
+        - withheld_tiers
+        - withheld_tiers
+      properties:
+        dataset:
+          type: string
+        grain:
+          type: string
+        object_type:
+          nullable: true
+          type: string
+        id:
+          nullable: true
+          type: string
+        scope:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_scope'
+        columns:
+          items:
+            $ref: '#/components/schemas/DatasetColumn'
+          type: array
+        rows:
+          items:
+            $ref: '#/components/schemas/PersonAuthorIdsRow'
+          type: array
+        total:
+          description: "The exact count of the filtered rows on an ungrouped read,\
+            \ carried by the cursor; null when grouped."
+          nullable: true
+          type: integer
+        next_cursor:
+          nullable: true
+          type: string
+        sort:
+          items:
+            type: string
+          type: array
+        filters:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+        group_by:
+          items:
+            type: string
+          type: array
+        measures:
+          items:
+            type: string
+          type: array
+        attribution:
+          items:
+            $ref: '#/components/schemas/DatasetAttribution'
+          type: array
+        source_credit:
+          type: string
+        withheld_tiers:
+          items:
+            type: string
+          type: array
+        withheld_columns:
+          items:
+            type: string
+          type: array
+        freshness:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_freshness'
+        build:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_build'
+        build_state:
+          $ref: '#/components/schemas/DatasetBuildState'
+        restriction:
+          additionalProperties: true
+          nullable: true
+          type: object
+      required:
+      - columns
+      - dataset
+      - rows
+      type: object
+    InvestigatorOrcidProfilesRow:
+      additionalProperties: true
+      description: "One row of the investigator_orcid_profiles dataset: one row per\
+        \ resolved investigator with an ORCID iD. A grouped request returns the group\
+        \ columns and the measures instead, as additional properties."
+      example:
+        keywords:
+        - keywords
+        - keywords
+        n_keywords: 0
+        n_researcher_urls: 6
+        orcid: orcid
+        investigator_person_id: investigator_person_id
+        orcid_url: orcid_url
+        researcher_urls:
+        - researcher_urls
+        - researcher_urls
+      properties:
+        investigator_person_id:
+          description: "The investigator's resolved person key, the id in the web\
+            \ page address (/people/<id>). The entry key of the investigators object\
+            \ type."
+          nullable: true
+          type: string
+        orcid:
+          description: The bare ORCID iD (0000-0000-0000-000X).
+          nullable: true
+          type: string
+        orcid_url:
+          description: "The public ORCID record, https://orcid.org/<iD>."
+          nullable: true
+          type: string
+        keywords:
+          description: "The keywords the researcher made public on ORCID, sorted;\
+            \ empty when there are none."
+          items:
+            type: string
+          nullable: true
+          type: array
+        researcher_urls:
+          description: "The researcher URLs made public on ORCID, http and https only,\
+            \ sorted; empty when there are none."
+          items:
+            type: string
+          nullable: true
+          type: array
+        n_keywords:
+          description: The number of keywords.
+          format: int32
+          nullable: true
+          type: integer
+        n_researcher_urls:
+          description: The number of researcher URLs.
+          format: int32
+          nullable: true
+          type: integer
+      type: object
+    InvestigatorOrcidProfilesResponse:
+      example:
+        next_cursor: next_cursor
+        source_credit: source_credit
+        build_state:
+          generation: generation
+          last_loaded: last_loaded
+          built: true
+        object_type: object_type
+        columns:
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        sort:
+        - sort
+        - sort
+        filters:
+        - key: ""
+        - key: ""
+        rows:
+        - keywords:
+          - keywords
+          - keywords
+          n_keywords: 0
+          n_researcher_urls: 6
+          orcid: orcid
+          investigator_person_id: investigator_person_id
+          orcid_url: orcid_url
+          researcher_urls:
+          - researcher_urls
+          - researcher_urls
+        - keywords:
+          - keywords
+          - keywords
+          n_keywords: 0
+          n_researcher_urls: 6
+          orcid: orcid
+          investigator_person_id: investigator_person_id
+          orcid_url: orcid_url
+          researcher_urls:
+          - researcher_urls
+          - researcher_urls
+        freshness:
+          last_loaded: last_loaded
+          source: source
+        total: 0
+        measures:
+        - measures
+        - measures
+        build:
+          generation: generation
+          fingerprint: fingerprint
+        scope:
+          group_id: group_id
+          group_name: group_name
+          kind: company
+        withheld_columns:
+        - withheld_columns
+        - withheld_columns
+        attribution:
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        restriction:
+          key: ""
+        group_by:
+        - group_by
+        - group_by
+        grain: grain
+        id: id
+        dataset: dataset
+        withheld_tiers:
+        - withheld_tiers
+        - withheld_tiers
+      properties:
+        dataset:
+          type: string
+        grain:
+          type: string
+        object_type:
+          nullable: true
+          type: string
+        id:
+          nullable: true
+          type: string
+        scope:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_scope'
+        columns:
+          items:
+            $ref: '#/components/schemas/DatasetColumn'
+          type: array
+        rows:
+          items:
+            $ref: '#/components/schemas/InvestigatorOrcidProfilesRow'
+          type: array
+        total:
+          description: "The exact count of the filtered rows on an ungrouped read,\
+            \ carried by the cursor; null when grouped."
+          nullable: true
+          type: integer
+        next_cursor:
+          nullable: true
+          type: string
+        sort:
+          items:
+            type: string
+          type: array
+        filters:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+        group_by:
+          items:
+            type: string
+          type: array
+        measures:
+          items:
+            type: string
+          type: array
+        attribution:
+          items:
+            $ref: '#/components/schemas/DatasetAttribution'
+          type: array
+        source_credit:
+          type: string
+        withheld_tiers:
+          items:
+            type: string
+          type: array
+        withheld_columns:
+          items:
+            type: string
+          type: array
+        freshness:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_freshness'
+        build:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_build'
+        build_state:
+          $ref: '#/components/schemas/DatasetBuildState'
+        restriction:
+          additionalProperties: true
+          nullable: true
+          type: object
+      required:
+      - columns
+      - dataset
+      - rows
+      type: object
+    PaperPkgOrcidsRow:
+      additionalProperties: true
+      description: "One row of the paper_pkg_orcids dataset: one row per paper, author\
+        \ position and ORCID. A grouped request returns the group columns and the\
+        \ measures instead, as additional properties."
+      example:
+        nlm_orcid: nlm_orcid
+        release_id: release_id
+        nlm_relation: nlm_relation
+        author_seq: 0
+        pkg_orcid: pkg_orcid
+        pmid: pmid
+        byline_name: byline_name
+      properties:
+        pmid:
+          description: "The held paper's PubMed id: the entry key for the papers object\
+            \ type."
+          nullable: true
+          type: string
+        author_seq:
+          description: The 1-based author position on the byline.
+          format: int32
+          nullable: true
+          type: integer
+        byline_name:
+          description: The author's name as the byline gives it.
+          nullable: true
+          type: string
+        pkg_orcid:
+          description: "The ORCID iD PubMed Knowledge Graph names at this position:\
+            \ ORCID via PKG, a lower tier than nlm_orcid."
+          nullable: true
+          type: string
+        nlm_orcid:
+          description: "The ORCID the NLM XML carries on this byline, null when it\
+            \ carries none. Never merged with pkg_orcid."
+          nullable: true
+          type: string
+        nlm_relation:
+          description: "nlm_absent when the byline has no NLM ORCID, nlm_same when\
+            \ it equals pkg_orcid, nlm_differs when it differs."
+          nullable: true
+          type: string
+        release_id:
+          description: The PubMed Knowledge Graph release the row came from.
+          nullable: true
+          type: string
+      type: object
+    PaperPkgOrcidsResponse:
+      example:
+        next_cursor: next_cursor
+        source_credit: source_credit
+        build_state:
+          generation: generation
+          last_loaded: last_loaded
+          built: true
+        object_type: object_type
+        columns:
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        sort:
+        - sort
+        - sort
+        filters:
+        - key: ""
+        - key: ""
+        rows:
+        - nlm_orcid: nlm_orcid
+          release_id: release_id
+          nlm_relation: nlm_relation
+          author_seq: 0
+          pkg_orcid: pkg_orcid
+          pmid: pmid
+          byline_name: byline_name
+        - nlm_orcid: nlm_orcid
+          release_id: release_id
+          nlm_relation: nlm_relation
+          author_seq: 0
+          pkg_orcid: pkg_orcid
+          pmid: pmid
+          byline_name: byline_name
+        freshness:
+          last_loaded: last_loaded
+          source: source
+        total: 6
+        measures:
+        - measures
+        - measures
+        build:
+          generation: generation
+          fingerprint: fingerprint
+        scope:
+          group_id: group_id
+          group_name: group_name
+          kind: company
+        withheld_columns:
+        - withheld_columns
+        - withheld_columns
+        attribution:
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        restriction:
+          key: ""
+        group_by:
+        - group_by
+        - group_by
+        grain: grain
+        id: id
+        dataset: dataset
+        withheld_tiers:
+        - withheld_tiers
+        - withheld_tiers
+      properties:
+        dataset:
+          type: string
+        grain:
+          type: string
+        object_type:
+          nullable: true
+          type: string
+        id:
+          nullable: true
+          type: string
+        scope:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_scope'
+        columns:
+          items:
+            $ref: '#/components/schemas/DatasetColumn'
+          type: array
+        rows:
+          items:
+            $ref: '#/components/schemas/PaperPkgOrcidsRow'
+          type: array
+        total:
+          description: "The exact count of the filtered rows on an ungrouped read,\
+            \ carried by the cursor; null when grouped."
+          nullable: true
+          type: integer
+        next_cursor:
+          nullable: true
+          type: string
+        sort:
+          items:
+            type: string
+          type: array
+        filters:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+        group_by:
+          items:
+            type: string
+          type: array
+        measures:
+          items:
+            type: string
+          type: array
+        attribution:
+          items:
+            $ref: '#/components/schemas/DatasetAttribution'
+          type: array
+        source_credit:
+          type: string
+        withheld_tiers:
+          items:
+            type: string
+          type: array
+        withheld_columns:
+          items:
+            type: string
+          type: array
+        freshness:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_freshness'
+        build:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_build'
+        build_state:
+          $ref: '#/components/schemas/DatasetBuildState'
+        restriction:
+          additionalProperties: true
+          nullable: true
+          type: object
+      required:
+      - columns
+      - dataset
+      - rows
+      type: object
+    FdaDisqualificationProceedingsRow:
+      additionalProperties: true
+      description: "One row of the fda_disqualification_proceedings dataset: one row\
+        \ per listed investigator. A grouped request returns the group columns and\
+        \ the measures instead, as additional properties."
+      example:
+        commissioner_decision_url: commissioner_decision_url
+        status_date: 2000-01-23
+        listed_name: listed_name
+        city: city
+        status_group: status_group
+        match_basis: match_basis
+        center: center
+        nidpoe_date: 2000-01-23
+        nooh_date: 2000-01-23
+        investigator_person_id: investigator_person_id
+        source_url: source_url
+        nooh_url: nooh_url
+        status_label: status_label
+        match_tier: match_tier
+        commissioner_decision_date: 2000-01-23
+        po_report_date: 2000-01-23
+        disqualification_id: disqualification_id
+        nidpoe_url: nidpoe_url
+        state: state
+        status: status
+        po_report_url: po_report_url
+      properties:
+        disqualification_id:
+          description: The listed proceeding's id (a hash of the listed name and the
+            FDA center).
+          nullable: true
+          type: string
+        listed_name:
+          description: "The investigator's name as the FDA list files it ('last, first,\
+            \ degree')."
+          nullable: true
+          type: string
+        city:
+          description: The city FDA lists for the investigator (null when the list
+            gives none).
+          nullable: true
+          type: string
+        state:
+          description: "The state FDA lists for the investigator, as filed (a few\
+            \ rows carry a Canadian province or a malformed value)."
+          nullable: true
+          type: string
+        center:
+          description: "The FDA center that ran the proceeding, as filed."
+          nullable: true
+          type: string
+        status:
+          description: "The status exactly as filed, including a trailing footnote\
+            \ marker where the list carries one."
+          nullable: true
+          type: string
+        status_label:
+          description: The status without the footnote marker.
+          nullable: true
+          type: string
+        status_group:
+          description: "A grouping of status_label for filtering: disqualified (Disqualified,\
+            \ Totally Restricted), restricted, restrictions_removed, reinstated, not_disqualified,\
+            \ adequate_assurances or other."
+          nullable: true
+          type: string
+        status_date:
+          description: The date of the status (null when the list gives none).
+          format: date
+          nullable: true
+          type: string
+        nidpoe_date:
+          description: The date the notice of initiation of disqualification proceedings
+            and opportunity to explain (NIDPOE) was issued.
+          format: date
+          nullable: true
+          type: string
+        nidpoe_url:
+          description: A link to the NIDPOE letter on the FDA website.
+          nullable: true
+          type: string
+        nooh_date:
+          description: The date the notice of opportunity for hearing (NOOH) was issued.
+          format: date
+          nullable: true
+          type: string
+        nooh_url:
+          description: A link to the NOOH letter on the FDA website.
+          nullable: true
+          type: string
+        po_report_date:
+          description: The date of the Presiding Officer's report.
+          format: date
+          nullable: true
+          type: string
+        po_report_url:
+          description: A link to the Presiding Officer's report on the FDA website.
+          nullable: true
+          type: string
+        commissioner_decision_date:
+          description: The date of the Commissioner's decision.
+          format: date
+          nullable: true
+          type: string
+        commissioner_decision_url:
+          description: A link to the Commissioner's decision on the FDA website.
+          nullable: true
+          type: string
+        investigator_person_id:
+          description: "The matched investigator's resolved person key, the id in\
+            \ the web page address (/people/<id>); null when the name did not reach\
+            \ a person. The entry key of the investigators object type."
+          nullable: true
+          type: string
+        match_tier:
+          description: "How the listed investigator was matched to a person: curated,\
+            \ high, medium, low (a bare-name match, nothing corroborates it), ambiguous\
+            \ (several candidates, none chosen) or unresolved (no person record found,\
+            \ or a loose name candidate nothing corroborates)."
+          nullable: true
+          type: string
+        match_basis:
+          description: "Why the tier holds, for example site_city or npi_city for\
+            \ high, name_only for low, multi_uncorroborated or name_only_geo_conflict\
+            \ for ambiguous, no_candidate for unresolved."
+          nullable: true
+          type: string
+        source_url:
+          description: A link to the FDA proceedings page.
+          nullable: true
+          type: string
+      type: object
+    FdaDisqualificationProceedingsResponse:
+      example:
+        next_cursor: next_cursor
+        source_credit: source_credit
+        build_state:
+          generation: generation
+          last_loaded: last_loaded
+          built: true
+        object_type: object_type
+        columns:
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        sort:
+        - sort
+        - sort
+        filters:
+        - key: ""
+        - key: ""
+        rows:
+        - commissioner_decision_url: commissioner_decision_url
+          status_date: 2000-01-23
+          listed_name: listed_name
+          city: city
+          status_group: status_group
+          match_basis: match_basis
+          center: center
+          nidpoe_date: 2000-01-23
+          nooh_date: 2000-01-23
+          investigator_person_id: investigator_person_id
+          source_url: source_url
+          nooh_url: nooh_url
+          status_label: status_label
+          match_tier: match_tier
+          commissioner_decision_date: 2000-01-23
+          po_report_date: 2000-01-23
+          disqualification_id: disqualification_id
+          nidpoe_url: nidpoe_url
+          state: state
+          status: status
+          po_report_url: po_report_url
+        - commissioner_decision_url: commissioner_decision_url
+          status_date: 2000-01-23
+          listed_name: listed_name
+          city: city
+          status_group: status_group
+          match_basis: match_basis
+          center: center
+          nidpoe_date: 2000-01-23
+          nooh_date: 2000-01-23
+          investigator_person_id: investigator_person_id
+          source_url: source_url
+          nooh_url: nooh_url
+          status_label: status_label
+          match_tier: match_tier
+          commissioner_decision_date: 2000-01-23
+          po_report_date: 2000-01-23
+          disqualification_id: disqualification_id
+          nidpoe_url: nidpoe_url
+          state: state
+          status: status
+          po_report_url: po_report_url
+        freshness:
+          last_loaded: last_loaded
+          source: source
+        total: 0
+        measures:
+        - measures
+        - measures
+        build:
+          generation: generation
+          fingerprint: fingerprint
+        scope:
+          group_id: group_id
+          group_name: group_name
+          kind: company
+        withheld_columns:
+        - withheld_columns
+        - withheld_columns
+        attribution:
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        restriction:
+          key: ""
+        group_by:
+        - group_by
+        - group_by
+        grain: grain
+        id: id
+        dataset: dataset
+        withheld_tiers:
+        - withheld_tiers
+        - withheld_tiers
+      properties:
+        dataset:
+          type: string
+        grain:
+          type: string
+        object_type:
+          nullable: true
+          type: string
+        id:
+          nullable: true
+          type: string
+        scope:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_scope'
+        columns:
+          items:
+            $ref: '#/components/schemas/DatasetColumn'
+          type: array
+        rows:
+          items:
+            $ref: '#/components/schemas/FdaDisqualificationProceedingsRow'
+          type: array
+        total:
+          description: "The exact count of the filtered rows on an ungrouped read,\
+            \ carried by the cursor; null when grouped."
+          nullable: true
+          type: integer
+        next_cursor:
+          nullable: true
+          type: string
+        sort:
+          items:
+            type: string
+          type: array
+        filters:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+        group_by:
+          items:
+            type: string
+          type: array
+        measures:
+          items:
+            type: string
+          type: array
+        attribution:
+          items:
+            $ref: '#/components/schemas/DatasetAttribution'
+          type: array
+        source_credit:
+          type: string
+        withheld_tiers:
+          items:
+            type: string
+          type: array
+        withheld_columns:
+          items:
+            type: string
+          type: array
+        freshness:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_freshness'
+        build:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_build'
+        build_state:
+          $ref: '#/components/schemas/DatasetBuildState'
+        restriction:
+          additionalProperties: true
+          nullable: true
+          type: object
+      required:
+      - columns
+      - dataset
+      - rows
+      type: object
+    InvestigatorDisqualificationsRow:
+      additionalProperties: true
+      description: "One row of the investigator_disqualifications dataset: one row\
+        \ per resolved investigator and listed FDA disqualification proceeding. A\
+        \ grouped request returns the group columns and the measures instead, as additional\
+        \ properties."
+      example:
+        commissioner_decision_url: commissioner_decision_url
+        status_date: 2000-01-23
+        listed_name: listed_name
+        city: city
+        status_group: status_group
+        match_basis: match_basis
+        center: center
+        nidpoe_date: 2000-01-23
+        investigator_person_id: investigator_person_id
+        nooh_date: 2000-01-23
+        source_url: source_url
+        nooh_url: nooh_url
+        status_label: status_label
+        match_tier: match_tier
+        commissioner_decision_date: 2000-01-23
+        disqualification_id: disqualification_id
+        nidpoe_url: nidpoe_url
+        state: state
+      properties:
+        investigator_person_id:
+          description: "The investigator's resolved person key, the id in the web\
+            \ page address (/people/<id>). The entry key of the investigators object\
+            \ type."
+          nullable: true
+          type: string
+        disqualification_id:
+          description: The listed proceeding's id (a hash of the listed name and the
+            FDA center).
+          nullable: true
+          type: string
+        listed_name:
+          description: "The investigator's name as the FDA list files it ('last, first,\
+            \ degree')."
+          nullable: true
+          type: string
+        city:
+          description: The city FDA lists for the investigator (null when the list
+            gives none).
+          nullable: true
+          type: string
+        state:
+          description: "The state FDA lists for the investigator, as filed."
+          nullable: true
+          type: string
+        center:
+          description: "The FDA center that ran the proceeding, as filed (CDER, CBER,\
+            \ CDRH or CVM)."
+          nullable: true
+          type: string
+        status_label:
+          description: "The proceeding's status exactly as the FDA lists it, without\
+            \ the footnote marker."
+          nullable: true
+          type: string
+        status_group:
+          description: "A grouping of status_label for filtering: disqualified (Disqualified,\
+            \ Totally Restricted), restricted, restrictions_removed, reinstated, not_disqualified,\
+            \ adequate_assurances or other."
+          nullable: true
+          type: string
+        status_date:
+          description: The date of the status (null when the list gives none).
+          format: date
+          nullable: true
+          type: string
+        nidpoe_date:
+          description: The date the notice of initiation of disqualification proceedings
+            and opportunity to explain (NIDPOE) was issued.
+          format: date
+          nullable: true
+          type: string
+        nidpoe_url:
+          description: A link to the NIDPOE letter on the FDA website.
+          nullable: true
+          type: string
+        nooh_date:
+          description: The date the notice of opportunity for hearing (NOOH) was issued.
+          format: date
+          nullable: true
+          type: string
+        nooh_url:
+          description: A link to the NOOH letter on the FDA website.
+          nullable: true
+          type: string
+        commissioner_decision_date:
+          description: The date of the Commissioner's decision.
+          format: date
+          nullable: true
+          type: string
+        commissioner_decision_url:
+          description: A link to the Commissioner's decision on the FDA website.
+          nullable: true
+          type: string
+        match_tier:
+          description: "How the listed investigator was matched to the person: curated\
+            \ (a reviewer recorded the decision), high (one person has this name and\
+            \ the listed city agrees), medium (several people share the name and exactly\
+            \ one agrees with the listed city, or the match used a middle-initial-tolerant\
+            \ name), low (a bare-name match that reaches exactly one person, nothing\
+            \ corroborates it). An ambiguous or unresolved name has no person and\
+            \ no row here."
+          nullable: true
+          type: string
+        match_basis:
+          description: "Why the tier holds: decision for curated; the strongest city\
+            \ evidence that agreed (site_city, npi_city; at medium prefixed strict_\
+            \ or loose_ for the name rung), or for low name_only or name_only_state\
+            \ (the state agrees, the city does not)."
+          nullable: true
+          type: string
+        source_url:
+          description: A link to the FDA proceedings page.
+          nullable: true
+          type: string
+      type: object
+    InvestigatorDisqualificationsResponse:
+      example:
+        next_cursor: next_cursor
+        source_credit: source_credit
+        build_state:
+          generation: generation
+          last_loaded: last_loaded
+          built: true
+        object_type: object_type
+        columns:
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        sort:
+        - sort
+        - sort
+        filters:
+        - key: ""
+        - key: ""
+        rows:
+        - commissioner_decision_url: commissioner_decision_url
+          status_date: 2000-01-23
+          listed_name: listed_name
+          city: city
+          status_group: status_group
+          match_basis: match_basis
+          center: center
+          nidpoe_date: 2000-01-23
+          investigator_person_id: investigator_person_id
+          nooh_date: 2000-01-23
+          source_url: source_url
+          nooh_url: nooh_url
+          status_label: status_label
+          match_tier: match_tier
+          commissioner_decision_date: 2000-01-23
+          disqualification_id: disqualification_id
+          nidpoe_url: nidpoe_url
+          state: state
+        - commissioner_decision_url: commissioner_decision_url
+          status_date: 2000-01-23
+          listed_name: listed_name
+          city: city
+          status_group: status_group
+          match_basis: match_basis
+          center: center
+          nidpoe_date: 2000-01-23
+          investigator_person_id: investigator_person_id
+          nooh_date: 2000-01-23
+          source_url: source_url
+          nooh_url: nooh_url
+          status_label: status_label
+          match_tier: match_tier
+          commissioner_decision_date: 2000-01-23
+          disqualification_id: disqualification_id
+          nidpoe_url: nidpoe_url
+          state: state
+        freshness:
+          last_loaded: last_loaded
+          source: source
+        total: 0
+        measures:
+        - measures
+        - measures
+        build:
+          generation: generation
+          fingerprint: fingerprint
+        scope:
+          group_id: group_id
+          group_name: group_name
+          kind: company
+        withheld_columns:
+        - withheld_columns
+        - withheld_columns
+        attribution:
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        restriction:
+          key: ""
+        group_by:
+        - group_by
+        - group_by
+        grain: grain
+        id: id
+        dataset: dataset
+        withheld_tiers:
+        - withheld_tiers
+        - withheld_tiers
+      properties:
+        dataset:
+          type: string
+        grain:
+          type: string
+        object_type:
+          nullable: true
+          type: string
+        id:
+          nullable: true
+          type: string
+        scope:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_scope'
+        columns:
+          items:
+            $ref: '#/components/schemas/DatasetColumn'
+          type: array
+        rows:
+          items:
+            $ref: '#/components/schemas/InvestigatorDisqualificationsRow'
+          type: array
+        total:
+          description: "The exact count of the filtered rows on an ungrouped read,\
+            \ carried by the cursor; null when grouped."
+          nullable: true
+          type: integer
+        next_cursor:
+          nullable: true
+          type: string
+        sort:
+          items:
+            type: string
+          type: array
+        filters:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+        group_by:
+          items:
+            type: string
+          type: array
+        measures:
+          items:
+            type: string
+          type: array
+        attribution:
+          items:
+            $ref: '#/components/schemas/DatasetAttribution'
+          type: array
+        source_credit:
+          type: string
+        withheld_tiers:
+          items:
+            type: string
+          type: array
+        withheld_columns:
+          items:
+            type: string
+          type: array
+        freshness:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_freshness'
+        build:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_build'
+        build_state:
+          $ref: '#/components/schemas/DatasetBuildState'
+        restriction:
+          additionalProperties: true
+          nullable: true
+          type: object
+      required:
+      - columns
+      - dataset
+      - rows
+      type: object
     changes_list_200_response_items_inner_entry_keys:
       example:
         trials: trials
@@ -118722,6 +122756,24 @@ components:
           $ref: '#/components/schemas/RareDiseaseSiteCoverageRow'
         rare_disease_trial_coverage:
           $ref: '#/components/schemas/RareDiseaseTrialCoverageRow'
+      type: object
+    InvestigatorsRecord_attributes:
+      example:
+        investigator_orcid_profiles:
+          keywords:
+          - keywords
+          - keywords
+          n_keywords: 0
+          n_researcher_urls: 6
+          orcid: orcid
+          investigator_person_id: investigator_person_id
+          orcid_url: orcid_url
+          researcher_urls:
+          - researcher_urls
+          - researcher_urls
+      properties:
+        investigator_orcid_profiles:
+          $ref: '#/components/schemas/InvestigatorOrcidProfilesRow'
       type: object
   securitySchemes:
     ApiBearerJwt:

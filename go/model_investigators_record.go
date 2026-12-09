@@ -23,7 +23,7 @@ type InvestigatorsRecord struct {
 	ObjectType string `json:"object_type"`
 	Id string `json:"id"`
 	Record InvestigatorsRow `json:"record"`
-	Attributes map[string]interface{} `json:"attributes,omitempty"`
+	Attributes *InvestigatorsRecordAttributes `json:"attributes,omitempty"`
 	Datasets []DatasetListing `json:"datasets"`
 	Attribution []DatasetAttribution `json:"attribution,omitempty"`
 	SourceCredit *string `json:"source_credit,omitempty"`
@@ -130,19 +130,19 @@ func (o *InvestigatorsRecord) SetRecord(v InvestigatorsRow) {
 }
 
 // GetAttributes returns the Attributes field value if set, zero value otherwise.
-func (o *InvestigatorsRecord) GetAttributes() map[string]interface{} {
+func (o *InvestigatorsRecord) GetAttributes() InvestigatorsRecordAttributes {
 	if o == nil || IsNil(o.Attributes) {
-		var ret map[string]interface{}
+		var ret InvestigatorsRecordAttributes
 		return ret
 	}
-	return o.Attributes
+	return *o.Attributes
 }
 
 // GetAttributesOk returns a tuple with the Attributes field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *InvestigatorsRecord) GetAttributesOk() (map[string]interface{}, bool) {
+func (o *InvestigatorsRecord) GetAttributesOk() (*InvestigatorsRecordAttributes, bool) {
 	if o == nil || IsNil(o.Attributes) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.Attributes, true
 }
@@ -156,9 +156,9 @@ func (o *InvestigatorsRecord) HasAttributes() bool {
 	return false
 }
 
-// SetAttributes gets a reference to the given map[string]interface{} and assigns it to the Attributes field.
-func (o *InvestigatorsRecord) SetAttributes(v map[string]interface{}) {
-	o.Attributes = v
+// SetAttributes gets a reference to the given InvestigatorsRecordAttributes and assigns it to the Attributes field.
+func (o *InvestigatorsRecord) SetAttributes(v InvestigatorsRecordAttributes) {
+	o.Attributes = &v
 }
 
 // GetDatasets returns the Datasets field value

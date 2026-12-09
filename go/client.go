@@ -73,6 +73,8 @@ type APIClient struct {
 
 	ManagersAPI *ManagersAPIService
 
+	PapersAPI *PapersAPIService
+
 	QueryAPI *QueryAPIService
 
 	RareDiseasesAPI *RareDiseasesAPIService
@@ -130,6 +132,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.InvestorsAPI = (*InvestorsAPIService)(&c.common)
 	c.LegalEntitiesAPI = (*LegalEntitiesAPIService)(&c.common)
 	c.ManagersAPI = (*ManagersAPIService)(&c.common)
+	c.PapersAPI = (*PapersAPIService)(&c.common)
 	c.QueryAPI = (*QueryAPIService)(&c.common)
 	c.RareDiseasesAPI = (*RareDiseasesAPIService)(&c.common)
 	c.RwdConductorsAPI = (*RwdConductorsAPIService)(&c.common)

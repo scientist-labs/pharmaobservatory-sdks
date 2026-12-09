@@ -17,8 +17,9 @@ Name | Type | Description | Notes
 **SiteCity** | Pointer to **NullableString** | The inspected site&#39;s city. | [optional] 
 **SiteState** | Pointer to **NullableString** | The inspected site&#39;s state. | [optional] 
 **SiteCountry** | Pointer to **NullableString** | The inspected site&#39;s country. | [optional] 
-**MatchTier** | Pointer to **NullableString** | How the CLIIL investigator was matched to the person: low is a bare-name match that reaches exactly one person (the only tier published; an ambiguous or unresolved name has no person and no row). | [optional] 
-**MatchConfidence** | Pointer to **NullableFloat32** | The match&#39;s confidence (0.45 for the low tier). | [optional] 
+**MatchTier** | Pointer to **NullableString** | How the CLIIL investigator was matched to the person: curated (a reviewer recorded the decision that this investigator is this person), high (one person has this name and the site agrees), medium (several people share the name and exactly one agrees with the site, or the match used a middle-initial-tolerant name), low (a bare-name match that reaches exactly one person, nothing corroborates it). An ambiguous or unresolved name has no person and no row. | [optional] 
+**MatchBasis** | Pointer to **NullableString** | Why the tier holds: decision for curated; the strongest site evidence that agreed (site_postal, site_city, npi_city; at medium prefixed strict_ or loose_ for the name rung), or for low name_only or name_only_state (the state agrees, the city does not). Investigators whose only candidate is located wholly outside the inspection state are not attached. | [optional] 
+**MatchConfidence** | Pointer to **NullableFloat32** | The match&#39;s confidence (1.0 curated, 0.90 high, 0.75 medium, 0.45 low). | [optional] 
 
 ## Methods
 
@@ -529,6 +530,41 @@ HasMatchTier returns a boolean if a field has been set.
 `func (o *InvestigatorInspectionsRow) UnsetMatchTier()`
 
 UnsetMatchTier ensures that no value is present for MatchTier, not even an explicit nil
+### GetMatchBasis
+
+`func (o *InvestigatorInspectionsRow) GetMatchBasis() string`
+
+GetMatchBasis returns the MatchBasis field if non-nil, zero value otherwise.
+
+### GetMatchBasisOk
+
+`func (o *InvestigatorInspectionsRow) GetMatchBasisOk() (*string, bool)`
+
+GetMatchBasisOk returns a tuple with the MatchBasis field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMatchBasis
+
+`func (o *InvestigatorInspectionsRow) SetMatchBasis(v string)`
+
+SetMatchBasis sets MatchBasis field to given value.
+
+### HasMatchBasis
+
+`func (o *InvestigatorInspectionsRow) HasMatchBasis() bool`
+
+HasMatchBasis returns a boolean if a field has been set.
+
+### SetMatchBasisNil
+
+`func (o *InvestigatorInspectionsRow) SetMatchBasisNil(b bool)`
+
+ SetMatchBasisNil sets the value for MatchBasis to be an explicit nil
+
+### UnsetMatchBasis
+`func (o *InvestigatorInspectionsRow) UnsetMatchBasis()`
+
+UnsetMatchBasis ensures that no value is present for MatchBasis, not even an explicit nil
 ### GetMatchConfidence
 
 `func (o *InvestigatorInspectionsRow) GetMatchConfidence() float32`

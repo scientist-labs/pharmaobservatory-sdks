@@ -11,6 +11,11 @@ Name | Type | Description | Notes
 **Country** | Pointer to **NullableString** | Country of the company&#39;s own legal entity, as the source states it. | [optional] 
 **OrgType** | Pointer to **NullableString** | The organization type of the company&#39;s representative record: Academic, Government, Hospital, Industry, Nonprofit or Other (from the Research Organization Registry (ROR) record or the filing), or the lowercase tags investor and manufacturer that mark a minted adviser or manufacturer record. | [optional] 
 **OrgKinds** | Pointer to **[]string** | The roles the company&#39;s organizations play (Manufacturer, Sponsor and so on). | [optional] 
+**PrimaryRole** | Pointer to **NullableString** | What the organization does, one value: drug_developer, cro, cdmo, manufacturer, supplier, investor, academic, hospital, government, nonprofit, or unclassified. Chosen by a fixed order over the named roles in roles. | [optional] 
+**Roles** | Pointer to **[]string** | Every role a naming source supports (a regulator or registry listing, an observed trial or marketplace record), sorted. Empty when unclassified. | [optional] 
+**CandidateRoles** | Pointer to **[]string** | Roles that only an as-filed candidate signal points at (an SEC industry code, a Form D industry group, a marketplace service area), not assigned. Empty when none. | [optional] 
+**PrimaryEvidenceArm** | Pointer to **NullableString** | The source arm that decided primary_role, for example approval_holder or ror_type. Null when unclassified. | [optional] 
+**PrimaryEvidenceLabel** | Pointer to **NullableString** | The as-filed label of the deciding evidence, for example \&quot;FDA approval holder\&quot;. Null when unclassified. | [optional] 
 **EdgarCik** | Pointer to **NullableString** | Central index key (CIK) in EDGAR, the US Securities and Exchange Commission (SEC) filing system, of the representative record, when it files. | [optional] 
 **EdgarTicker** | Pointer to **NullableString** | Exchange ticker of the representative record, when listed. | [optional] 
 **RepresentativeOrgId** | Pointer to **NullableString** | Legal-entity level: the organization record the company&#39;s page shows. | [optional] 
@@ -296,6 +301,181 @@ HasOrgKinds returns a boolean if a field has been set.
 `func (o *CompaniesRow) UnsetOrgKinds()`
 
 UnsetOrgKinds ensures that no value is present for OrgKinds, not even an explicit nil
+### GetPrimaryRole
+
+`func (o *CompaniesRow) GetPrimaryRole() string`
+
+GetPrimaryRole returns the PrimaryRole field if non-nil, zero value otherwise.
+
+### GetPrimaryRoleOk
+
+`func (o *CompaniesRow) GetPrimaryRoleOk() (*string, bool)`
+
+GetPrimaryRoleOk returns a tuple with the PrimaryRole field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrimaryRole
+
+`func (o *CompaniesRow) SetPrimaryRole(v string)`
+
+SetPrimaryRole sets PrimaryRole field to given value.
+
+### HasPrimaryRole
+
+`func (o *CompaniesRow) HasPrimaryRole() bool`
+
+HasPrimaryRole returns a boolean if a field has been set.
+
+### SetPrimaryRoleNil
+
+`func (o *CompaniesRow) SetPrimaryRoleNil(b bool)`
+
+ SetPrimaryRoleNil sets the value for PrimaryRole to be an explicit nil
+
+### UnsetPrimaryRole
+`func (o *CompaniesRow) UnsetPrimaryRole()`
+
+UnsetPrimaryRole ensures that no value is present for PrimaryRole, not even an explicit nil
+### GetRoles
+
+`func (o *CompaniesRow) GetRoles() []string`
+
+GetRoles returns the Roles field if non-nil, zero value otherwise.
+
+### GetRolesOk
+
+`func (o *CompaniesRow) GetRolesOk() (*[]string, bool)`
+
+GetRolesOk returns a tuple with the Roles field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRoles
+
+`func (o *CompaniesRow) SetRoles(v []string)`
+
+SetRoles sets Roles field to given value.
+
+### HasRoles
+
+`func (o *CompaniesRow) HasRoles() bool`
+
+HasRoles returns a boolean if a field has been set.
+
+### SetRolesNil
+
+`func (o *CompaniesRow) SetRolesNil(b bool)`
+
+ SetRolesNil sets the value for Roles to be an explicit nil
+
+### UnsetRoles
+`func (o *CompaniesRow) UnsetRoles()`
+
+UnsetRoles ensures that no value is present for Roles, not even an explicit nil
+### GetCandidateRoles
+
+`func (o *CompaniesRow) GetCandidateRoles() []string`
+
+GetCandidateRoles returns the CandidateRoles field if non-nil, zero value otherwise.
+
+### GetCandidateRolesOk
+
+`func (o *CompaniesRow) GetCandidateRolesOk() (*[]string, bool)`
+
+GetCandidateRolesOk returns a tuple with the CandidateRoles field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCandidateRoles
+
+`func (o *CompaniesRow) SetCandidateRoles(v []string)`
+
+SetCandidateRoles sets CandidateRoles field to given value.
+
+### HasCandidateRoles
+
+`func (o *CompaniesRow) HasCandidateRoles() bool`
+
+HasCandidateRoles returns a boolean if a field has been set.
+
+### SetCandidateRolesNil
+
+`func (o *CompaniesRow) SetCandidateRolesNil(b bool)`
+
+ SetCandidateRolesNil sets the value for CandidateRoles to be an explicit nil
+
+### UnsetCandidateRoles
+`func (o *CompaniesRow) UnsetCandidateRoles()`
+
+UnsetCandidateRoles ensures that no value is present for CandidateRoles, not even an explicit nil
+### GetPrimaryEvidenceArm
+
+`func (o *CompaniesRow) GetPrimaryEvidenceArm() string`
+
+GetPrimaryEvidenceArm returns the PrimaryEvidenceArm field if non-nil, zero value otherwise.
+
+### GetPrimaryEvidenceArmOk
+
+`func (o *CompaniesRow) GetPrimaryEvidenceArmOk() (*string, bool)`
+
+GetPrimaryEvidenceArmOk returns a tuple with the PrimaryEvidenceArm field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrimaryEvidenceArm
+
+`func (o *CompaniesRow) SetPrimaryEvidenceArm(v string)`
+
+SetPrimaryEvidenceArm sets PrimaryEvidenceArm field to given value.
+
+### HasPrimaryEvidenceArm
+
+`func (o *CompaniesRow) HasPrimaryEvidenceArm() bool`
+
+HasPrimaryEvidenceArm returns a boolean if a field has been set.
+
+### SetPrimaryEvidenceArmNil
+
+`func (o *CompaniesRow) SetPrimaryEvidenceArmNil(b bool)`
+
+ SetPrimaryEvidenceArmNil sets the value for PrimaryEvidenceArm to be an explicit nil
+
+### UnsetPrimaryEvidenceArm
+`func (o *CompaniesRow) UnsetPrimaryEvidenceArm()`
+
+UnsetPrimaryEvidenceArm ensures that no value is present for PrimaryEvidenceArm, not even an explicit nil
+### GetPrimaryEvidenceLabel
+
+`func (o *CompaniesRow) GetPrimaryEvidenceLabel() string`
+
+GetPrimaryEvidenceLabel returns the PrimaryEvidenceLabel field if non-nil, zero value otherwise.
+
+### GetPrimaryEvidenceLabelOk
+
+`func (o *CompaniesRow) GetPrimaryEvidenceLabelOk() (*string, bool)`
+
+GetPrimaryEvidenceLabelOk returns a tuple with the PrimaryEvidenceLabel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrimaryEvidenceLabel
+
+`func (o *CompaniesRow) SetPrimaryEvidenceLabel(v string)`
+
+SetPrimaryEvidenceLabel sets PrimaryEvidenceLabel field to given value.
+
+### HasPrimaryEvidenceLabel
+
+`func (o *CompaniesRow) HasPrimaryEvidenceLabel() bool`
+
+HasPrimaryEvidenceLabel returns a boolean if a field has been set.
+
+### SetPrimaryEvidenceLabelNil
+
+`func (o *CompaniesRow) SetPrimaryEvidenceLabelNil(b bool)`
+
+ SetPrimaryEvidenceLabelNil sets the value for PrimaryEvidenceLabel to be an explicit nil
+
+### UnsetPrimaryEvidenceLabel
+`func (o *CompaniesRow) UnsetPrimaryEvidenceLabel()`
+
+UnsetPrimaryEvidenceLabel ensures that no value is present for PrimaryEvidenceLabel, not even an explicit nil
 ### GetEdgarCik
 
 `func (o *CompaniesRow) GetEdgarCik() string`

@@ -47,6 +47,15 @@ pub struct DrugDeclaredPatentsRow {
     /// True when the Orange Book lists a pediatric exclusivity extension.
     #[serde(rename = "has_ped_extension", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub has_ped_extension: Option<Option<bool>>,
+    /// What the Orange Book flags say the patent claims: substance (the compound), product, substance_and_product, method_of_use (a use code and neither flag) or unclassified.
+    #[serde(rename = "patent_type", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub patent_type: Option<Option<String>>,
+    /// The Orange Book patent use codes listed for the patent, for example U-1501; empty when none.
+    #[serde(rename = "use_codes", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub use_codes: Option<Option<Vec<String>>>,
+    /// True when every Orange Book listing of the patent carries a delisting request.
+    #[serde(rename = "delist_requested", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub delist_requested: Option<Option<bool>>,
     /// The assignee as filed.
     #[serde(rename = "assignee_organization", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub assignee_organization: Option<Option<String>>,
@@ -94,6 +103,9 @@ impl DrugDeclaredPatentsRow {
             link_basis: None,
             link_bases: None,
             has_ped_extension: None,
+            patent_type: None,
+            use_codes: None,
+            delist_requested: None,
             assignee_organization: None,
             assignee_org_id: None,
             assignee_company_id: None,

@@ -37,6 +37,9 @@ Name | Type | Description | Notes
 **n_patent_families** | Option<**i32**> | Distinct patent families among those mentions. | [optional]
 **first_patent_mention** | Option<[**String**](string.md)> | Publication date of the earliest mentioning patent. | [optional]
 **last_patent_mention** | Option<[**String**](string.md)> | Publication date of the latest mentioning patent. | [optional]
+**has_orphan_designation** | Option<**bool**> | True when the drug holds an orphan designation on record with the FDA or the EMA, in any status except a refused EMA application. A designation is not an approval; the orphan_designations dataset has the filed condition and status. | [optional]
+**orphan_designation_authorities** | Option<**Vec<String>**> | The authorities (FDA, EMA) that hold an orphan designation on record for the drug; empty when none. | [optional]
+**n_orphan_designations** | Option<**i32**> | Orphan designations on record for the drug across both authorities, counted as rows of orphan_designations (more than one per authority is possible). | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

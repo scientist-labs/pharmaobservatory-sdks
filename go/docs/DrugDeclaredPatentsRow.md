@@ -15,6 +15,9 @@ Name | Type | Description | Notes
 **LinkBasis** | Pointer to **NullableString** | The record that ties the patent to the drug (orange_book or uspto_pte). | [optional] 
 **LinkBases** | Pointer to **[]string** | Every record that ties the patent to the drug. | [optional] 
 **HasPedExtension** | Pointer to **NullableBool** | True when the Orange Book lists a pediatric exclusivity extension. | [optional] 
+**PatentType** | Pointer to **NullableString** | What the Orange Book flags say the patent claims: substance (the compound), product, substance_and_product, method_of_use (a use code and neither flag) or unclassified. | [optional] 
+**UseCodes** | Pointer to **[]string** | The Orange Book patent use codes listed for the patent, for example U-1501; empty when none. | [optional] 
+**DelistRequested** | Pointer to **NullableBool** | True when every Orange Book listing of the patent carries a delisting request. | [optional] 
 **AssigneeOrganization** | Pointer to **NullableString** | The assignee as filed. | [optional] 
 **AssigneeOrgId** | Pointer to **NullableString** | Legal-entity level: the assignee&#39;s organization record (null when unresolved). | [optional] 
 **AssigneeCompanyId** | Pointer to **NullableString** | Company level: the assignee&#39;s company (null when unresolved). | [optional] 
@@ -430,6 +433,111 @@ HasHasPedExtension returns a boolean if a field has been set.
 `func (o *DrugDeclaredPatentsRow) UnsetHasPedExtension()`
 
 UnsetHasPedExtension ensures that no value is present for HasPedExtension, not even an explicit nil
+### GetPatentType
+
+`func (o *DrugDeclaredPatentsRow) GetPatentType() string`
+
+GetPatentType returns the PatentType field if non-nil, zero value otherwise.
+
+### GetPatentTypeOk
+
+`func (o *DrugDeclaredPatentsRow) GetPatentTypeOk() (*string, bool)`
+
+GetPatentTypeOk returns a tuple with the PatentType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPatentType
+
+`func (o *DrugDeclaredPatentsRow) SetPatentType(v string)`
+
+SetPatentType sets PatentType field to given value.
+
+### HasPatentType
+
+`func (o *DrugDeclaredPatentsRow) HasPatentType() bool`
+
+HasPatentType returns a boolean if a field has been set.
+
+### SetPatentTypeNil
+
+`func (o *DrugDeclaredPatentsRow) SetPatentTypeNil(b bool)`
+
+ SetPatentTypeNil sets the value for PatentType to be an explicit nil
+
+### UnsetPatentType
+`func (o *DrugDeclaredPatentsRow) UnsetPatentType()`
+
+UnsetPatentType ensures that no value is present for PatentType, not even an explicit nil
+### GetUseCodes
+
+`func (o *DrugDeclaredPatentsRow) GetUseCodes() []string`
+
+GetUseCodes returns the UseCodes field if non-nil, zero value otherwise.
+
+### GetUseCodesOk
+
+`func (o *DrugDeclaredPatentsRow) GetUseCodesOk() (*[]string, bool)`
+
+GetUseCodesOk returns a tuple with the UseCodes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUseCodes
+
+`func (o *DrugDeclaredPatentsRow) SetUseCodes(v []string)`
+
+SetUseCodes sets UseCodes field to given value.
+
+### HasUseCodes
+
+`func (o *DrugDeclaredPatentsRow) HasUseCodes() bool`
+
+HasUseCodes returns a boolean if a field has been set.
+
+### SetUseCodesNil
+
+`func (o *DrugDeclaredPatentsRow) SetUseCodesNil(b bool)`
+
+ SetUseCodesNil sets the value for UseCodes to be an explicit nil
+
+### UnsetUseCodes
+`func (o *DrugDeclaredPatentsRow) UnsetUseCodes()`
+
+UnsetUseCodes ensures that no value is present for UseCodes, not even an explicit nil
+### GetDelistRequested
+
+`func (o *DrugDeclaredPatentsRow) GetDelistRequested() bool`
+
+GetDelistRequested returns the DelistRequested field if non-nil, zero value otherwise.
+
+### GetDelistRequestedOk
+
+`func (o *DrugDeclaredPatentsRow) GetDelistRequestedOk() (*bool, bool)`
+
+GetDelistRequestedOk returns a tuple with the DelistRequested field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDelistRequested
+
+`func (o *DrugDeclaredPatentsRow) SetDelistRequested(v bool)`
+
+SetDelistRequested sets DelistRequested field to given value.
+
+### HasDelistRequested
+
+`func (o *DrugDeclaredPatentsRow) HasDelistRequested() bool`
+
+HasDelistRequested returns a boolean if a field has been set.
+
+### SetDelistRequestedNil
+
+`func (o *DrugDeclaredPatentsRow) SetDelistRequestedNil(b bool)`
+
+ SetDelistRequestedNil sets the value for DelistRequested to be an explicit nil
+
+### UnsetDelistRequested
+`func (o *DrugDeclaredPatentsRow) UnsetDelistRequested()`
+
+UnsetDelistRequested ensures that no value is present for DelistRequested, not even an explicit nil
 ### GetAssigneeOrganization
 
 `func (o *DrugDeclaredPatentsRow) GetAssigneeOrganization() string`

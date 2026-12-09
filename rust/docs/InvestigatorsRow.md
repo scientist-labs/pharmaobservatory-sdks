@@ -31,6 +31,14 @@ Name | Type | Description | Notes
 **n_affiliated_hospitals** | Option<**i64**> | CMS hospitals the person is affiliated with. | [optional]
 **primary_ccn** | Option<**String**> | The lowest affiliated CMS Certification Number, the key into the hospitals dataset. | [optional]
 **has_expertise_topics** | Option<**bool**> | True when the person has authored papers with MeSH topics (investigator_topics has rows for them). | [optional]
+**n_trials_rated** | Option<**i32**> | Completed interventional trials the person is named on that have a computable trial-level accrual rate; null when the person is named on no completed interventional trial. | [optional]
+**accrual_rate_median** | Option<**f64**> | Median trial-level patients per site per month over the person's rated trials, any role. Null below three rated trials, never zero. A property of the trials the person is named on, not of the person. | [optional]
+**accrual_rate_min** | Option<**f64**> | The lowest trial-level patients per site per month among the person's rated trials; null below three rated trials. | [optional]
+**accrual_rate_max** | Option<**f64**> | The highest trial-level patients per site per month among the person's rated trials; null below three rated trials. | [optional]
+**accrual_sites_median** | Option<**f64**> | Median active site count of the person's rated trials; null below three rated trials. The trial rate falls steeply as sites rise, so read the rate with this. | [optional]
+**accrual_last_primary_completion_date** | Option<[**String**](string.md)> | Latest primary completion date among the person's rated trials, the as-of date of the accrual figures. | [optional]
+**faculty_page_url** | Option<**String**> | The person's own page at their institution (http or https), concluded by a mechanical gate over ORCID researcher URLs and a search, or pinned by a reviewer; null when no page is concluded. One URL per person. | [optional]
+**faculty_page_source** | Option<**String**> | How faculty_page_url was concluded: orcid_researcher_url (the researcher's own ORCID link), exa_search (a web search hit the gate accepted) or ledger (a reviewer pinned it). Null when faculty_page_url is null. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

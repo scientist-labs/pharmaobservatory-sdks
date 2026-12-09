@@ -123,6 +123,7 @@ pub mod investigators_api;
 pub mod investors_api;
 pub mod legal_entities_api;
 pub mod managers_api;
+pub mod papers_api;
 pub mod query_api;
 pub mod rare_diseases_api;
 pub mod rwd_conductors_api;

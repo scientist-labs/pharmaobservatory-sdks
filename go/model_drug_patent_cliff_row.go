@@ -37,8 +37,14 @@ type DrugPatentCliffRow struct {
 	CliffDate NullableString `json:"cliff_date,omitempty"`
 	// The year of cliff_date.
 	CliffYear NullableInt32 `json:"cliff_year,omitempty"`
-	// Which regime set the date: curated_loe, orange_book_patent, pte_expiry or bpcia_exclusivity.
+	// Which regime set the date: curated_loe, orange_book_pte_patent, orange_book_substance_patent, orange_book_nce_exclusivity, orange_book_patent (the last listed patent), pte_expiry or bpcia_exclusivity.
 	CliffBasis NullableString `json:"cliff_basis,omitempty"`
+	// The latest expiry among the patents the Orange Book lists for the drug, on every row whatever set the date. Null for a drug with no Orange Book patent.
+	LastListedPatentExpiry NullableString `json:"last_listed_patent_expiry,omitempty"`
+	// The compound patent the date is read from, when cliff_basis is orange_book_pte_patent or orange_book_substance_patent (null on the other bases).
+	CliffPatentNumber NullableString `json:"cliff_patent_number,omitempty"`
+	// True when an Orange Book date includes a 6-month pediatric extension (null when cliff_basis is not an Orange Book basis).
+	CliffIncludesPediatric NullableBool `json:"cliff_includes_pediatric,omitempty"`
 	// Source of a curated date (null on the other bases).
 	CliffSource NullableString `json:"cliff_source,omitempty"`
 	// Confidence of a curated date (null on the other bases).
@@ -513,6 +519,132 @@ func (o *DrugPatentCliffRow) SetCliffBasisNil() {
 // UnsetCliffBasis ensures that no value is present for CliffBasis, not even an explicit nil
 func (o *DrugPatentCliffRow) UnsetCliffBasis() {
 	o.CliffBasis.Unset()
+}
+
+// GetLastListedPatentExpiry returns the LastListedPatentExpiry field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DrugPatentCliffRow) GetLastListedPatentExpiry() string {
+	if o == nil || IsNil(o.LastListedPatentExpiry.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.LastListedPatentExpiry.Get()
+}
+
+// GetLastListedPatentExpiryOk returns a tuple with the LastListedPatentExpiry field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DrugPatentCliffRow) GetLastListedPatentExpiryOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LastListedPatentExpiry.Get(), o.LastListedPatentExpiry.IsSet()
+}
+
+// HasLastListedPatentExpiry returns a boolean if a field has been set.
+func (o *DrugPatentCliffRow) HasLastListedPatentExpiry() bool {
+	if o != nil && o.LastListedPatentExpiry.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastListedPatentExpiry gets a reference to the given NullableString and assigns it to the LastListedPatentExpiry field.
+func (o *DrugPatentCliffRow) SetLastListedPatentExpiry(v string) {
+	o.LastListedPatentExpiry.Set(&v)
+}
+// SetLastListedPatentExpiryNil sets the value for LastListedPatentExpiry to be an explicit nil
+func (o *DrugPatentCliffRow) SetLastListedPatentExpiryNil() {
+	o.LastListedPatentExpiry.Set(nil)
+}
+
+// UnsetLastListedPatentExpiry ensures that no value is present for LastListedPatentExpiry, not even an explicit nil
+func (o *DrugPatentCliffRow) UnsetLastListedPatentExpiry() {
+	o.LastListedPatentExpiry.Unset()
+}
+
+// GetCliffPatentNumber returns the CliffPatentNumber field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DrugPatentCliffRow) GetCliffPatentNumber() string {
+	if o == nil || IsNil(o.CliffPatentNumber.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.CliffPatentNumber.Get()
+}
+
+// GetCliffPatentNumberOk returns a tuple with the CliffPatentNumber field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DrugPatentCliffRow) GetCliffPatentNumberOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CliffPatentNumber.Get(), o.CliffPatentNumber.IsSet()
+}
+
+// HasCliffPatentNumber returns a boolean if a field has been set.
+func (o *DrugPatentCliffRow) HasCliffPatentNumber() bool {
+	if o != nil && o.CliffPatentNumber.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCliffPatentNumber gets a reference to the given NullableString and assigns it to the CliffPatentNumber field.
+func (o *DrugPatentCliffRow) SetCliffPatentNumber(v string) {
+	o.CliffPatentNumber.Set(&v)
+}
+// SetCliffPatentNumberNil sets the value for CliffPatentNumber to be an explicit nil
+func (o *DrugPatentCliffRow) SetCliffPatentNumberNil() {
+	o.CliffPatentNumber.Set(nil)
+}
+
+// UnsetCliffPatentNumber ensures that no value is present for CliffPatentNumber, not even an explicit nil
+func (o *DrugPatentCliffRow) UnsetCliffPatentNumber() {
+	o.CliffPatentNumber.Unset()
+}
+
+// GetCliffIncludesPediatric returns the CliffIncludesPediatric field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DrugPatentCliffRow) GetCliffIncludesPediatric() bool {
+	if o == nil || IsNil(o.CliffIncludesPediatric.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.CliffIncludesPediatric.Get()
+}
+
+// GetCliffIncludesPediatricOk returns a tuple with the CliffIncludesPediatric field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DrugPatentCliffRow) GetCliffIncludesPediatricOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CliffIncludesPediatric.Get(), o.CliffIncludesPediatric.IsSet()
+}
+
+// HasCliffIncludesPediatric returns a boolean if a field has been set.
+func (o *DrugPatentCliffRow) HasCliffIncludesPediatric() bool {
+	if o != nil && o.CliffIncludesPediatric.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCliffIncludesPediatric gets a reference to the given NullableBool and assigns it to the CliffIncludesPediatric field.
+func (o *DrugPatentCliffRow) SetCliffIncludesPediatric(v bool) {
+	o.CliffIncludesPediatric.Set(&v)
+}
+// SetCliffIncludesPediatricNil sets the value for CliffIncludesPediatric to be an explicit nil
+func (o *DrugPatentCliffRow) SetCliffIncludesPediatricNil() {
+	o.CliffIncludesPediatric.Set(nil)
+}
+
+// UnsetCliffIncludesPediatric ensures that no value is present for CliffIncludesPediatric, not even an explicit nil
+func (o *DrugPatentCliffRow) UnsetCliffIncludesPediatric() {
+	o.CliffIncludesPediatric.Unset()
 }
 
 // GetCliffSource returns the CliffSource field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1269,6 +1401,15 @@ func (o DrugPatentCliffRow) ToMap() (map[string]interface{}, error) {
 	if o.CliffBasis.IsSet() {
 		toSerialize["cliff_basis"] = o.CliffBasis.Get()
 	}
+	if o.LastListedPatentExpiry.IsSet() {
+		toSerialize["last_listed_patent_expiry"] = o.LastListedPatentExpiry.Get()
+	}
+	if o.CliffPatentNumber.IsSet() {
+		toSerialize["cliff_patent_number"] = o.CliffPatentNumber.Get()
+	}
+	if o.CliffIncludesPediatric.IsSet() {
+		toSerialize["cliff_includes_pediatric"] = o.CliffIncludesPediatric.Get()
+	}
 	if o.CliffSource.IsSet() {
 		toSerialize["cliff_source"] = o.CliffSource.Get()
 	}
@@ -1352,6 +1493,9 @@ func (o *DrugPatentCliffRow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "cliff_date")
 		delete(additionalProperties, "cliff_year")
 		delete(additionalProperties, "cliff_basis")
+		delete(additionalProperties, "last_listed_patent_expiry")
+		delete(additionalProperties, "cliff_patent_number")
+		delete(additionalProperties, "cliff_includes_pediatric")
 		delete(additionalProperties, "cliff_source")
 		delete(additionalProperties, "cliff_confidence")
 		delete(additionalProperties, "has_generic")

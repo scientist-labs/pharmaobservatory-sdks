@@ -95,6 +95,30 @@ pub struct InvestigatorsRow {
     /// True when the person has authored papers with MeSH topics (investigator_topics has rows for them).
     #[serde(rename = "has_expertise_topics", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub has_expertise_topics: Option<Option<bool>>,
+    /// Completed interventional trials the person is named on that have a computable trial-level accrual rate; null when the person is named on no completed interventional trial.
+    #[serde(rename = "n_trials_rated", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub n_trials_rated: Option<Option<i32>>,
+    /// Median trial-level patients per site per month over the person's rated trials, any role. Null below three rated trials, never zero. A property of the trials the person is named on, not of the person.
+    #[serde(rename = "accrual_rate_median", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub accrual_rate_median: Option<Option<f64>>,
+    /// The lowest trial-level patients per site per month among the person's rated trials; null below three rated trials.
+    #[serde(rename = "accrual_rate_min", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub accrual_rate_min: Option<Option<f64>>,
+    /// The highest trial-level patients per site per month among the person's rated trials; null below three rated trials.
+    #[serde(rename = "accrual_rate_max", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub accrual_rate_max: Option<Option<f64>>,
+    /// Median active site count of the person's rated trials; null below three rated trials. The trial rate falls steeply as sites rise, so read the rate with this.
+    #[serde(rename = "accrual_sites_median", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub accrual_sites_median: Option<Option<f64>>,
+    /// Latest primary completion date among the person's rated trials, the as-of date of the accrual figures.
+    #[serde(rename = "accrual_last_primary_completion_date", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub accrual_last_primary_completion_date: Option<Option<String>>,
+    /// The person's own page at their institution (http or https), concluded by a mechanical gate over ORCID researcher URLs and a search, or pinned by a reviewer; null when no page is concluded. One URL per person.
+    #[serde(rename = "faculty_page_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub faculty_page_url: Option<Option<String>>,
+    /// How faculty_page_url was concluded: orcid_researcher_url (the researcher's own ORCID link), exa_search (a web search hit the gate accepted) or ledger (a reviewer pinned it). Null when faculty_page_url is null.
+    #[serde(rename = "faculty_page_source", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub faculty_page_source: Option<Option<String>>,
 }
 
 impl InvestigatorsRow {
@@ -128,6 +152,14 @@ impl InvestigatorsRow {
             n_affiliated_hospitals: None,
             primary_ccn: None,
             has_expertise_topics: None,
+            n_trials_rated: None,
+            accrual_rate_median: None,
+            accrual_rate_min: None,
+            accrual_rate_max: None,
+            accrual_sites_median: None,
+            accrual_last_primary_completion_date: None,
+            faculty_page_url: None,
+            faculty_page_source: None,
         }
     }
 }
