@@ -27,6 +27,13 @@
 | **n_trials_exact_direct** | **Integer** | Trials linked through an exact mapping whose own condition list names the disease. Count within this column only. | [optional] |
 | **n_trials_exact_broader** | **Integer** | Trials linked through an exact mapping to a broader condition than the trial studies. Count within this column only. | [optional] |
 | **n_trials_unspecified** | **Integer** | Trials linked through a MONDO cross-reference that states no relation. Count within this column only. | [optional] |
+| **n_trials_open_direct** | **Integer** | Of the trials counted in n_trials_exact_direct, those open to enrolment (recruiting, not yet recruiting, enrolling by invitation). Count within this column only; 0 when the disease has no trial vocabulary mapping. | [optional] |
+| **patient_organisations_searched_at** | **Time** | When the patient organisation discovery search last ran without error for this disease, in UTC. Null when it was never searched; a deprecated concept is never searched. | [optional] |
+| **n_patient_organisations** | **Integer** | Patient organisations whose pages declare this disease. 0 when none is listed; read patient_organisations_searched_at to tell searched from never searched. | [optional] |
+| **n_patient_organisations_confirmed** | **Integer** | Of n_patient_organisations, those whose declared edge is judged to serve the disease. The rest are unclear or not yet judged. | [optional] |
+| **n_patient_organisations_related** | **Integer** | Organisations that do not declare this disease but declare a broader or narrower one. Never added to n_patient_organisations. | [optional] |
+| **site_coverage_state** | **String** | Whether study sites were computed for the exact mapping: computed, no_mapping (no exact trial mapping; the broader and unspecified arms are counted separately), no_trials, or no_site_data. | [optional] |
+| **n_sites_exact** | **Integer** | Study sites of the trials under the exact mapping, emitted by the site coverage mart. Null unless site_coverage_state is computed: null means sites were not computed, never 0. | [optional] |
 | **n_exact_mesh_conditions** | **Integer** | MeSH conditions the disease maps to with an exact relation. | [optional] |
 | **merges_into_condition_id** | **String** | The single MeSH condition the web merges this disease into, set only when exactly one exact MeSH match exists. | [optional] |
 | **icd10_coding_state** | **String** | How Orphanet aligns the disease to ICD-10: exact, directional, unstated or unaligned. | [optional] |
@@ -64,6 +71,13 @@ instance = PharmaObservatory::RareDiseasesRow.new(
   n_trials_exact_direct: null,
   n_trials_exact_broader: null,
   n_trials_unspecified: null,
+  n_trials_open_direct: null,
+  patient_organisations_searched_at: null,
+  n_patient_organisations: null,
+  n_patient_organisations_confirmed: null,
+  n_patient_organisations_related: null,
+  site_coverage_state: null,
+  n_sites_exact: null,
   n_exact_mesh_conditions: null,
   merges_into_condition_id: null,
   icd10_coding_state: null,

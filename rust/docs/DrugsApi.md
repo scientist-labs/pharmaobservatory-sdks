@@ -28,6 +28,7 @@ Method | HTTP request | Description
 [**drugs_drug_variants**](DrugsApi.md#drugs_drug_variants) | **GET** /api/v1/drugs/{id}/drug_variants | Drug variants
 [**drugs_get**](DrugsApi.md#drugs_get) | **GET** /api/v1/drugs/{id} | One drug
 [**drugs_list**](DrugsApi.md#drugs_list) | **GET** /api/v1/drugs | List drugs
+[**drugs_orphan_designations**](DrugsApi.md#drugs_orphan_designations) | **GET** /api/v1/drugs/{id}/orphan_designations | Orphan designations
 [**drugs_pdufa_dates**](DrugsApi.md#drugs_pdufa_dates) | **GET** /api/v1/drugs/{id}/pdufa_dates | FDA decision dates (PDUFA) and catalysts
 [**drugs_programs**](DrugsApi.md#drugs_programs) | **GET** /api/v1/drugs/{id}/programs | Programs
 [**drugs_sec_pdufa_dates**](DrugsApi.md#drugs_sec_pdufa_dates) | **GET** /api/v1/drugs/{id}/sec_pdufa_dates | FDA dates disclosed in SEC filings
@@ -808,6 +809,39 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::DrugsResponse**](DrugsResponse.md)
+
+### Authorization
+
+[ApiBearerJwt](../README.md#ApiBearerJwt)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## drugs_orphan_designations
+
+> models::OrphanDesignationsResponse drugs_orphan_designations(id, cursor, limit, sort, group_by, measure)
+Orphan designations
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**cursor** | Option<**String**> | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it. |  |
+**limit** | Option<**i32**> | Rows per page, up to 500 (default 50). |  |
+**sort** | Option<**String**> | Comma separated columns, a leading minus for descending: sort=a,-b. |  |
+**group_by** | Option<**String**> | A dimension to group by; a date takes :year, :quarter or :month. |  |
+**measure** | Option<**String**> | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col). |  |
+
+### Return type
+
+[**models::OrphanDesignationsResponse**](OrphanDesignationsResponse.md)
 
 ### Authorization
 

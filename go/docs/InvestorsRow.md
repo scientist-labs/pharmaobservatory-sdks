@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **LegalName** | Pointer to **NullableString** | The investor&#39;s legal or display name. | [optional] 
 **InvestorType** | Pointer to **NullableString** | venture_capital, private_equity, hedge_fund (from the plurality of the adviser&#39;s Form ADV Item 7.B fund types), government_agency or other. | [optional] 
 **Source** | Pointer to **NullableString** | The source lane: sec_adv (Form ADV advisers) or reporter (NIH RePORTER funding agencies). | [optional] 
-**Country** | Pointer to **NullableString** | The adviser&#39;s main-office country, or United States for an NIH funding agency. | [optional] 
+**Country** | Pointer to **NullableString** | The adviser&#39;s main-office country as an ISO 3166-1 alpha-2 code (DE), or US for an NIH funding agency. | [optional] 
 **RaumUsd** | Pointer to **NullableFloat32** | Regulatory assets under management (RAUM) in whole US dollars, as the adviser reports it on Form ADV. Null for an agency or an adviser that reports none. | [optional] 
 **RaumBand** | Pointer to **NullableString** | The RAUM band the amount falls in. | [optional] 
 **IsEra** | Pointer to **NullableBool** | True for an exempt reporting adviser (ERA), false for a registered adviser, null for an agency. | [optional] 

@@ -23,6 +23,10 @@ type ConditionPublicationsRow struct {
 	ConditionId NullableString `json:"condition_id,omitempty"`
 	// The PubMed id.
 	Pmid NullableString `json:"pmid,omitempty"`
+	// Site-relative path of this paper's page on the app (/app/papers/<pmid>): the citations, scores and entities of the paper. A signed-in page, not the public-domain PubMed record.
+	PaperUrl NullableString `json:"paper_url,omitempty"`
+	// The PubMed record of the paper (https://pubmed.ncbi.nlm.nih.gov/<pmid>/), the secondary link beside paper_url.
+	PubmedUrl NullableString `json:"pubmed_url,omitempty"`
 	// The article title.
 	Title NullableString `json:"title,omitempty"`
 	// Publication year.
@@ -139,6 +143,90 @@ func (o *ConditionPublicationsRow) SetPmidNil() {
 // UnsetPmid ensures that no value is present for Pmid, not even an explicit nil
 func (o *ConditionPublicationsRow) UnsetPmid() {
 	o.Pmid.Unset()
+}
+
+// GetPaperUrl returns the PaperUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ConditionPublicationsRow) GetPaperUrl() string {
+	if o == nil || IsNil(o.PaperUrl.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PaperUrl.Get()
+}
+
+// GetPaperUrlOk returns a tuple with the PaperUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ConditionPublicationsRow) GetPaperUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PaperUrl.Get(), o.PaperUrl.IsSet()
+}
+
+// HasPaperUrl returns a boolean if a field has been set.
+func (o *ConditionPublicationsRow) HasPaperUrl() bool {
+	if o != nil && o.PaperUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPaperUrl gets a reference to the given NullableString and assigns it to the PaperUrl field.
+func (o *ConditionPublicationsRow) SetPaperUrl(v string) {
+	o.PaperUrl.Set(&v)
+}
+// SetPaperUrlNil sets the value for PaperUrl to be an explicit nil
+func (o *ConditionPublicationsRow) SetPaperUrlNil() {
+	o.PaperUrl.Set(nil)
+}
+
+// UnsetPaperUrl ensures that no value is present for PaperUrl, not even an explicit nil
+func (o *ConditionPublicationsRow) UnsetPaperUrl() {
+	o.PaperUrl.Unset()
+}
+
+// GetPubmedUrl returns the PubmedUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ConditionPublicationsRow) GetPubmedUrl() string {
+	if o == nil || IsNil(o.PubmedUrl.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PubmedUrl.Get()
+}
+
+// GetPubmedUrlOk returns a tuple with the PubmedUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ConditionPublicationsRow) GetPubmedUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PubmedUrl.Get(), o.PubmedUrl.IsSet()
+}
+
+// HasPubmedUrl returns a boolean if a field has been set.
+func (o *ConditionPublicationsRow) HasPubmedUrl() bool {
+	if o != nil && o.PubmedUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPubmedUrl gets a reference to the given NullableString and assigns it to the PubmedUrl field.
+func (o *ConditionPublicationsRow) SetPubmedUrl(v string) {
+	o.PubmedUrl.Set(&v)
+}
+// SetPubmedUrlNil sets the value for PubmedUrl to be an explicit nil
+func (o *ConditionPublicationsRow) SetPubmedUrlNil() {
+	o.PubmedUrl.Set(nil)
+}
+
+// UnsetPubmedUrl ensures that no value is present for PubmedUrl, not even an explicit nil
+func (o *ConditionPublicationsRow) UnsetPubmedUrl() {
+	o.PubmedUrl.Unset()
 }
 
 // GetTitle returns the Title field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -409,6 +497,12 @@ func (o ConditionPublicationsRow) ToMap() (map[string]interface{}, error) {
 	if o.Pmid.IsSet() {
 		toSerialize["pmid"] = o.Pmid.Get()
 	}
+	if o.PaperUrl.IsSet() {
+		toSerialize["paper_url"] = o.PaperUrl.Get()
+	}
+	if o.PubmedUrl.IsSet() {
+		toSerialize["pubmed_url"] = o.PubmedUrl.Get()
+	}
 	if o.Title.IsSet() {
 		toSerialize["title"] = o.Title.Get()
 	}
@@ -451,6 +545,8 @@ func (o *ConditionPublicationsRow) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "condition_id")
 		delete(additionalProperties, "pmid")
+		delete(additionalProperties, "paper_url")
+		delete(additionalProperties, "pubmed_url")
 		delete(additionalProperties, "title")
 		delete(additionalProperties, "pub_year")
 		delete(additionalProperties, "journal_title")

@@ -29,6 +29,10 @@ type SponsorPublicationsRow struct {
 	GroupName NullableString `json:"group_name,omitempty"`
 	// The PubMed id.
 	Pmid NullableString `json:"pmid,omitempty"`
+	// Site-relative path of this paper's page on the app (/app/papers/<pmid>): the citations, scores and entities of the paper. A signed-in page, not the public-domain PubMed record.
+	PaperUrl NullableString `json:"paper_url,omitempty"`
+	// The PubMed record of the paper (https://pubmed.ncbi.nlm.nih.gov/<pmid>/), the secondary link beside paper_url.
+	PubmedUrl NullableString `json:"pubmed_url,omitempty"`
 	// The citation text of the paper as the trial registry cites it.
 	Citation NullableString `json:"citation,omitempty"`
 	// The article title.
@@ -275,6 +279,90 @@ func (o *SponsorPublicationsRow) SetPmidNil() {
 // UnsetPmid ensures that no value is present for Pmid, not even an explicit nil
 func (o *SponsorPublicationsRow) UnsetPmid() {
 	o.Pmid.Unset()
+}
+
+// GetPaperUrl returns the PaperUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SponsorPublicationsRow) GetPaperUrl() string {
+	if o == nil || IsNil(o.PaperUrl.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PaperUrl.Get()
+}
+
+// GetPaperUrlOk returns a tuple with the PaperUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SponsorPublicationsRow) GetPaperUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PaperUrl.Get(), o.PaperUrl.IsSet()
+}
+
+// HasPaperUrl returns a boolean if a field has been set.
+func (o *SponsorPublicationsRow) HasPaperUrl() bool {
+	if o != nil && o.PaperUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPaperUrl gets a reference to the given NullableString and assigns it to the PaperUrl field.
+func (o *SponsorPublicationsRow) SetPaperUrl(v string) {
+	o.PaperUrl.Set(&v)
+}
+// SetPaperUrlNil sets the value for PaperUrl to be an explicit nil
+func (o *SponsorPublicationsRow) SetPaperUrlNil() {
+	o.PaperUrl.Set(nil)
+}
+
+// UnsetPaperUrl ensures that no value is present for PaperUrl, not even an explicit nil
+func (o *SponsorPublicationsRow) UnsetPaperUrl() {
+	o.PaperUrl.Unset()
+}
+
+// GetPubmedUrl returns the PubmedUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SponsorPublicationsRow) GetPubmedUrl() string {
+	if o == nil || IsNil(o.PubmedUrl.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PubmedUrl.Get()
+}
+
+// GetPubmedUrlOk returns a tuple with the PubmedUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SponsorPublicationsRow) GetPubmedUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PubmedUrl.Get(), o.PubmedUrl.IsSet()
+}
+
+// HasPubmedUrl returns a boolean if a field has been set.
+func (o *SponsorPublicationsRow) HasPubmedUrl() bool {
+	if o != nil && o.PubmedUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPubmedUrl gets a reference to the given NullableString and assigns it to the PubmedUrl field.
+func (o *SponsorPublicationsRow) SetPubmedUrl(v string) {
+	o.PubmedUrl.Set(&v)
+}
+// SetPubmedUrlNil sets the value for PubmedUrl to be an explicit nil
+func (o *SponsorPublicationsRow) SetPubmedUrlNil() {
+	o.PubmedUrl.Set(nil)
+}
+
+// UnsetPubmedUrl ensures that no value is present for PubmedUrl, not even an explicit nil
+func (o *SponsorPublicationsRow) UnsetPubmedUrl() {
+	o.PubmedUrl.Unset()
 }
 
 // GetCitation returns the Citation field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -638,6 +726,12 @@ func (o SponsorPublicationsRow) ToMap() (map[string]interface{}, error) {
 	if o.Pmid.IsSet() {
 		toSerialize["pmid"] = o.Pmid.Get()
 	}
+	if o.PaperUrl.IsSet() {
+		toSerialize["paper_url"] = o.PaperUrl.Get()
+	}
+	if o.PubmedUrl.IsSet() {
+		toSerialize["pubmed_url"] = o.PubmedUrl.Get()
+	}
 	if o.Citation.IsSet() {
 		toSerialize["citation"] = o.Citation.Get()
 	}
@@ -689,6 +783,8 @@ func (o *SponsorPublicationsRow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "group_id")
 		delete(additionalProperties, "group_name")
 		delete(additionalProperties, "pmid")
+		delete(additionalProperties, "paper_url")
+		delete(additionalProperties, "pubmed_url")
 		delete(additionalProperties, "citation")
 		delete(additionalProperties, "title")
 		delete(additionalProperties, "pub_year")

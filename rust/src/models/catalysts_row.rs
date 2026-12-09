@@ -20,7 +20,7 @@ pub struct CatalystsRow {
     /// What the event is: readout (a trial's primary completion), patent_cliff (loss of exclusivity), pdufa (an FDA decision date or advisory committee) or press_release (a Benzinga press-release event).
     #[serde(rename = "event_type", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub event_type: Option<Option<String>>,
-    /// The kind of event within its type. readout: primary_completion. patent_cliff: the cliff basis (curated_loe, orange_book_patent, pte_expiry, bpcia_exclusivity). pdufa: the calendar's own category (pdufa, advisory_committee and others). press_release: the Benzinga event token, lowercased (clinical_trial_result, pdufa_assignment, data_presentation and others). Open vocabulary on the last two.
+    /// The kind of event within its type. readout: primary_completion. patent_cliff: the cliff basis (curated_loe, orange_book_pte_patent, orange_book_substance_patent, orange_book_nce_exclusivity, orange_book_patent, pte_expiry, bpcia_exclusivity). pdufa: the calendar's own category (pdufa, advisory_committee and others). press_release: the Benzinga event token, lowercased (clinical_trial_result, pdufa_assignment, data_presentation and others). Open vocabulary on the last two.
     #[serde(rename = "event_category", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub event_category: Option<Option<String>>,
     /// The lane the row came from: ctgov (ClinicalTrials.gov), drug_exclusivity (the exclusivity registers), benzinga, both or sec_extraction (the PDUFA calendar, the same values as pdufa_dates) or benzinga_press_release.

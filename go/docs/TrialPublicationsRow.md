@@ -6,6 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **TrialId** | Pointer to **NullableString** | The trial&#39;s ClinicalTrials.gov registry id (NCT, National Clinical Trial, number). | [optional] 
 **Pmid** | Pointer to **NullableString** | The PubMed id of the paper. | [optional] 
+**PaperUrl** | Pointer to **NullableString** | Site-relative path of this paper&#39;s page on the app (/app/papers/&lt;pmid&gt;): the citations, scores and entities of the paper. A signed-in page, not the public-domain PubMed record. | [optional] 
+**PubmedUrl** | Pointer to **NullableString** | The PubMed record of the paper (https://pubmed.ncbi.nlm.nih.gov/&lt;pmid&gt;/), the secondary link beside paper_url. | [optional] 
 **Title** | Pointer to **NullableString** | The paper&#39;s title. | [optional] 
 **JournalTitle** | Pointer to **NullableString** | The journal&#39;s title (null when the paper&#39;s journal is not in the journal table). | [optional] 
 **PubYear** | Pointer to **NullableInt32** | The publication year (null when undated). | [optional] 
@@ -103,6 +105,76 @@ HasPmid returns a boolean if a field has been set.
 `func (o *TrialPublicationsRow) UnsetPmid()`
 
 UnsetPmid ensures that no value is present for Pmid, not even an explicit nil
+### GetPaperUrl
+
+`func (o *TrialPublicationsRow) GetPaperUrl() string`
+
+GetPaperUrl returns the PaperUrl field if non-nil, zero value otherwise.
+
+### GetPaperUrlOk
+
+`func (o *TrialPublicationsRow) GetPaperUrlOk() (*string, bool)`
+
+GetPaperUrlOk returns a tuple with the PaperUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPaperUrl
+
+`func (o *TrialPublicationsRow) SetPaperUrl(v string)`
+
+SetPaperUrl sets PaperUrl field to given value.
+
+### HasPaperUrl
+
+`func (o *TrialPublicationsRow) HasPaperUrl() bool`
+
+HasPaperUrl returns a boolean if a field has been set.
+
+### SetPaperUrlNil
+
+`func (o *TrialPublicationsRow) SetPaperUrlNil(b bool)`
+
+ SetPaperUrlNil sets the value for PaperUrl to be an explicit nil
+
+### UnsetPaperUrl
+`func (o *TrialPublicationsRow) UnsetPaperUrl()`
+
+UnsetPaperUrl ensures that no value is present for PaperUrl, not even an explicit nil
+### GetPubmedUrl
+
+`func (o *TrialPublicationsRow) GetPubmedUrl() string`
+
+GetPubmedUrl returns the PubmedUrl field if non-nil, zero value otherwise.
+
+### GetPubmedUrlOk
+
+`func (o *TrialPublicationsRow) GetPubmedUrlOk() (*string, bool)`
+
+GetPubmedUrlOk returns a tuple with the PubmedUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPubmedUrl
+
+`func (o *TrialPublicationsRow) SetPubmedUrl(v string)`
+
+SetPubmedUrl sets PubmedUrl field to given value.
+
+### HasPubmedUrl
+
+`func (o *TrialPublicationsRow) HasPubmedUrl() bool`
+
+HasPubmedUrl returns a boolean if a field has been set.
+
+### SetPubmedUrlNil
+
+`func (o *TrialPublicationsRow) SetPubmedUrlNil(b bool)`
+
+ SetPubmedUrlNil sets the value for PubmedUrl to be an explicit nil
+
+### UnsetPubmedUrl
+`func (o *TrialPublicationsRow) UnsetPubmedUrl()`
+
+UnsetPubmedUrl ensures that no value is present for PubmedUrl, not even an explicit nil
 ### GetTitle
 
 `func (o *TrialPublicationsRow) GetTitle() string`

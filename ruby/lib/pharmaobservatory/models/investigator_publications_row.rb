@@ -22,6 +22,12 @@ module PharmaObservatory
     # The PubMed id of the publication.
     attr_accessor :pmid
 
+    # Site-relative path of this paper's page on the app (/app/papers/<pmid>): the citations, scores and entities of the paper. A signed-in page, not the public-domain PubMed record.
+    attr_accessor :paper_url
+
+    # The PubMed record of the paper (https://pubmed.ncbi.nlm.nih.gov/<pmid>/), the secondary link beside paper_url.
+    attr_accessor :pubmed_url
+
     # authored when the person is linked to the paper as an author; trial_reference when a trial the person is on registers the paper (not authorship).
     attr_accessor :link_basis
 
@@ -48,6 +54,8 @@ module PharmaObservatory
       {
         :'investigator_person_id' => :'investigator_person_id',
         :'pmid' => :'pmid',
+        :'paper_url' => :'paper_url',
+        :'pubmed_url' => :'pubmed_url',
         :'link_basis' => :'link_basis',
         :'author_position' => :'author_position',
         :'author_match_method' => :'author_match_method',
@@ -73,6 +81,8 @@ module PharmaObservatory
       {
         :'investigator_person_id' => :'String',
         :'pmid' => :'String',
+        :'paper_url' => :'String',
+        :'pubmed_url' => :'String',
         :'link_basis' => :'String',
         :'author_position' => :'String',
         :'author_match_method' => :'String',
@@ -88,6 +98,8 @@ module PharmaObservatory
       Set.new([
         :'investigator_person_id',
         :'pmid',
+        :'paper_url',
+        :'pubmed_url',
         :'link_basis',
         :'author_position',
         :'author_match_method',
@@ -120,6 +132,14 @@ module PharmaObservatory
 
       if attributes.key?(:'pmid')
         self.pmid = attributes[:'pmid']
+      end
+
+      if attributes.key?(:'paper_url')
+        self.paper_url = attributes[:'paper_url']
+      end
+
+      if attributes.key?(:'pubmed_url')
+        self.pubmed_url = attributes[:'pubmed_url']
       end
 
       if attributes.key?(:'link_basis')
@@ -173,6 +193,8 @@ module PharmaObservatory
       self.class == o.class &&
           investigator_person_id == o.investigator_person_id &&
           pmid == o.pmid &&
+          paper_url == o.paper_url &&
+          pubmed_url == o.pubmed_url &&
           link_basis == o.link_basis &&
           author_position == o.author_position &&
           author_match_method == o.author_match_method &&
@@ -191,7 +213,7 @@ module PharmaObservatory
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [investigator_person_id, pmid, link_basis, author_position, author_match_method, citation, title, pub_year, n_trials_citing].hash
+      [investigator_person_id, pmid, paper_url, pubmed_url, link_basis, author_position, author_match_method, citation, title, pub_year, n_trials_citing].hash
     end
 
     # Builds the object from hash

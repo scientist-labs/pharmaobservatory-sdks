@@ -9,6 +9,8 @@
 | **group_id** | **String** | Group level: the company&#39;s current ultimate parent; a root&#39;s group is itself. | [optional] |
 | **group_name** | **String** | Display name of the group. | [optional] |
 | **pmid** | **String** | The PubMed id. | [optional] |
+| **paper_url** | **String** | Site-relative path of this paper&#39;s page on the app (/app/papers/&lt;pmid&gt;): the citations, scores and entities of the paper. A signed-in page, not the public-domain PubMed record. | [optional] |
+| **pubmed_url** | **String** | The PubMed record of the paper (https://pubmed.ncbi.nlm.nih.gov/&lt;pmid&gt;/), the secondary link beside paper_url. | [optional] |
 | **citation** | **String** | The citation text of the paper as the trial registry cites it. | [optional] |
 | **title** | **String** | The article title. | [optional] |
 | **pub_year** | **Integer** | The publication year. | [optional] |
@@ -29,6 +31,8 @@ instance = PharmaObservatory::SponsorPublicationsRow.new(
   group_id: null,
   group_name: null,
   pmid: null,
+  paper_url: null,
+  pubmed_url: null,
   citation: null,
   title: null,
   pub_year: null,

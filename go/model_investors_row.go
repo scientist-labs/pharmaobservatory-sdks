@@ -27,7 +27,7 @@ type InvestorsRow struct {
 	InvestorType NullableString `json:"investor_type,omitempty"`
 	// The source lane: sec_adv (Form ADV advisers) or reporter (NIH RePORTER funding agencies).
 	Source NullableString `json:"source,omitempty"`
-	// The adviser's main-office country, or United States for an NIH funding agency.
+	// The adviser's main-office country as an ISO 3166-1 alpha-2 code (DE), or US for an NIH funding agency.
 	Country NullableString `json:"country,omitempty"`
 	// Regulatory assets under management (RAUM) in whole US dollars, as the adviser reports it on Form ADV. Null for an agency or an adviser that reports none.
 	RaumUsd NullableFloat32 `json:"raum_usd,omitempty"`

@@ -31,6 +31,14 @@ type InvestigatorConditionsRow struct {
 	ConditionName NullableString `json:"condition_name,omitempty"`
 	// Distinct trials the person is named on in the condition.
 	NTrials NullableInt64 `json:"n_trials,omitempty"`
+	// Rated trials (computable trial-level accrual rate) the person is named on in the condition; null when the pair has fewer than three.
+	NTrialsRated NullableInt32 `json:"n_trials_rated,omitempty"`
+	// Median trial-level patients per site per month over the person's rated trials in the condition; null when the pair has fewer than three.
+	AccrualRateMedian NullableFloat32 `json:"accrual_rate_median,omitempty"`
+	// Median trial-level patients per site per month over all rated trials in the condition (all phases and countries, includes the person's own trials); null when the pair has no row or the benchmark cell is suppressed.
+	BenchmarkRateMedian NullableFloat32 `json:"benchmark_rate_median,omitempty"`
+	// Rated trials in the condition's benchmark cell, the N behind benchmark_rate_median.
+	BenchmarkNTrials NullableInt32 `json:"benchmark_n_trials,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -305,6 +313,174 @@ func (o *InvestigatorConditionsRow) UnsetNTrials() {
 	o.NTrials.Unset()
 }
 
+// GetNTrialsRated returns the NTrialsRated field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *InvestigatorConditionsRow) GetNTrialsRated() int32 {
+	if o == nil || IsNil(o.NTrialsRated.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.NTrialsRated.Get()
+}
+
+// GetNTrialsRatedOk returns a tuple with the NTrialsRated field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *InvestigatorConditionsRow) GetNTrialsRatedOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.NTrialsRated.Get(), o.NTrialsRated.IsSet()
+}
+
+// HasNTrialsRated returns a boolean if a field has been set.
+func (o *InvestigatorConditionsRow) HasNTrialsRated() bool {
+	if o != nil && o.NTrialsRated.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNTrialsRated gets a reference to the given NullableInt32 and assigns it to the NTrialsRated field.
+func (o *InvestigatorConditionsRow) SetNTrialsRated(v int32) {
+	o.NTrialsRated.Set(&v)
+}
+// SetNTrialsRatedNil sets the value for NTrialsRated to be an explicit nil
+func (o *InvestigatorConditionsRow) SetNTrialsRatedNil() {
+	o.NTrialsRated.Set(nil)
+}
+
+// UnsetNTrialsRated ensures that no value is present for NTrialsRated, not even an explicit nil
+func (o *InvestigatorConditionsRow) UnsetNTrialsRated() {
+	o.NTrialsRated.Unset()
+}
+
+// GetAccrualRateMedian returns the AccrualRateMedian field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *InvestigatorConditionsRow) GetAccrualRateMedian() float32 {
+	if o == nil || IsNil(o.AccrualRateMedian.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.AccrualRateMedian.Get()
+}
+
+// GetAccrualRateMedianOk returns a tuple with the AccrualRateMedian field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *InvestigatorConditionsRow) GetAccrualRateMedianOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AccrualRateMedian.Get(), o.AccrualRateMedian.IsSet()
+}
+
+// HasAccrualRateMedian returns a boolean if a field has been set.
+func (o *InvestigatorConditionsRow) HasAccrualRateMedian() bool {
+	if o != nil && o.AccrualRateMedian.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccrualRateMedian gets a reference to the given NullableFloat32 and assigns it to the AccrualRateMedian field.
+func (o *InvestigatorConditionsRow) SetAccrualRateMedian(v float32) {
+	o.AccrualRateMedian.Set(&v)
+}
+// SetAccrualRateMedianNil sets the value for AccrualRateMedian to be an explicit nil
+func (o *InvestigatorConditionsRow) SetAccrualRateMedianNil() {
+	o.AccrualRateMedian.Set(nil)
+}
+
+// UnsetAccrualRateMedian ensures that no value is present for AccrualRateMedian, not even an explicit nil
+func (o *InvestigatorConditionsRow) UnsetAccrualRateMedian() {
+	o.AccrualRateMedian.Unset()
+}
+
+// GetBenchmarkRateMedian returns the BenchmarkRateMedian field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *InvestigatorConditionsRow) GetBenchmarkRateMedian() float32 {
+	if o == nil || IsNil(o.BenchmarkRateMedian.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.BenchmarkRateMedian.Get()
+}
+
+// GetBenchmarkRateMedianOk returns a tuple with the BenchmarkRateMedian field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *InvestigatorConditionsRow) GetBenchmarkRateMedianOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BenchmarkRateMedian.Get(), o.BenchmarkRateMedian.IsSet()
+}
+
+// HasBenchmarkRateMedian returns a boolean if a field has been set.
+func (o *InvestigatorConditionsRow) HasBenchmarkRateMedian() bool {
+	if o != nil && o.BenchmarkRateMedian.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBenchmarkRateMedian gets a reference to the given NullableFloat32 and assigns it to the BenchmarkRateMedian field.
+func (o *InvestigatorConditionsRow) SetBenchmarkRateMedian(v float32) {
+	o.BenchmarkRateMedian.Set(&v)
+}
+// SetBenchmarkRateMedianNil sets the value for BenchmarkRateMedian to be an explicit nil
+func (o *InvestigatorConditionsRow) SetBenchmarkRateMedianNil() {
+	o.BenchmarkRateMedian.Set(nil)
+}
+
+// UnsetBenchmarkRateMedian ensures that no value is present for BenchmarkRateMedian, not even an explicit nil
+func (o *InvestigatorConditionsRow) UnsetBenchmarkRateMedian() {
+	o.BenchmarkRateMedian.Unset()
+}
+
+// GetBenchmarkNTrials returns the BenchmarkNTrials field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *InvestigatorConditionsRow) GetBenchmarkNTrials() int32 {
+	if o == nil || IsNil(o.BenchmarkNTrials.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.BenchmarkNTrials.Get()
+}
+
+// GetBenchmarkNTrialsOk returns a tuple with the BenchmarkNTrials field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *InvestigatorConditionsRow) GetBenchmarkNTrialsOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BenchmarkNTrials.Get(), o.BenchmarkNTrials.IsSet()
+}
+
+// HasBenchmarkNTrials returns a boolean if a field has been set.
+func (o *InvestigatorConditionsRow) HasBenchmarkNTrials() bool {
+	if o != nil && o.BenchmarkNTrials.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBenchmarkNTrials gets a reference to the given NullableInt32 and assigns it to the BenchmarkNTrials field.
+func (o *InvestigatorConditionsRow) SetBenchmarkNTrials(v int32) {
+	o.BenchmarkNTrials.Set(&v)
+}
+// SetBenchmarkNTrialsNil sets the value for BenchmarkNTrials to be an explicit nil
+func (o *InvestigatorConditionsRow) SetBenchmarkNTrialsNil() {
+	o.BenchmarkNTrials.Set(nil)
+}
+
+// UnsetBenchmarkNTrials ensures that no value is present for BenchmarkNTrials, not even an explicit nil
+func (o *InvestigatorConditionsRow) UnsetBenchmarkNTrials() {
+	o.BenchmarkNTrials.Unset()
+}
+
 func (o InvestigatorConditionsRow) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -332,6 +508,18 @@ func (o InvestigatorConditionsRow) ToMap() (map[string]interface{}, error) {
 	}
 	if o.NTrials.IsSet() {
 		toSerialize["n_trials"] = o.NTrials.Get()
+	}
+	if o.NTrialsRated.IsSet() {
+		toSerialize["n_trials_rated"] = o.NTrialsRated.Get()
+	}
+	if o.AccrualRateMedian.IsSet() {
+		toSerialize["accrual_rate_median"] = o.AccrualRateMedian.Get()
+	}
+	if o.BenchmarkRateMedian.IsSet() {
+		toSerialize["benchmark_rate_median"] = o.BenchmarkRateMedian.Get()
+	}
+	if o.BenchmarkNTrials.IsSet() {
+		toSerialize["benchmark_n_trials"] = o.BenchmarkNTrials.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -361,6 +549,10 @@ func (o *InvestigatorConditionsRow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "condition_id")
 		delete(additionalProperties, "condition_name")
 		delete(additionalProperties, "n_trials")
+		delete(additionalProperties, "n_trials_rated")
+		delete(additionalProperties, "accrual_rate_median")
+		delete(additionalProperties, "benchmark_rate_median")
+		delete(additionalProperties, "benchmark_n_trials")
 		o.AdditionalProperties = additionalProperties
 	}
 

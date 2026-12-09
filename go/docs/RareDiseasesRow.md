@@ -27,6 +27,13 @@ Name | Type | Description | Notes
 **NTrialsExactDirect** | Pointer to **NullableInt64** | Trials linked through an exact mapping whose own condition list names the disease. Count within this column only. | [optional] 
 **NTrialsExactBroader** | Pointer to **NullableInt64** | Trials linked through an exact mapping to a broader condition than the trial studies. Count within this column only. | [optional] 
 **NTrialsUnspecified** | Pointer to **NullableInt64** | Trials linked through a MONDO cross-reference that states no relation. Count within this column only. | [optional] 
+**NTrialsOpenDirect** | Pointer to **NullableInt64** | Of the trials counted in n_trials_exact_direct, those open to enrolment (recruiting, not yet recruiting, enrolling by invitation). Count within this column only; 0 when the disease has no trial vocabulary mapping. | [optional] 
+**PatientOrganisationsSearchedAt** | Pointer to **NullableTime** | When the patient organisation discovery search last ran without error for this disease, in UTC. Null when it was never searched; a deprecated concept is never searched. | [optional] 
+**NPatientOrganisations** | Pointer to **NullableInt64** | Patient organisations whose pages declare this disease. 0 when none is listed; read patient_organisations_searched_at to tell searched from never searched. | [optional] 
+**NPatientOrganisationsConfirmed** | Pointer to **NullableInt64** | Of n_patient_organisations, those whose declared edge is judged to serve the disease. The rest are unclear or not yet judged. | [optional] 
+**NPatientOrganisationsRelated** | Pointer to **NullableInt64** | Organisations that do not declare this disease but declare a broader or narrower one. Never added to n_patient_organisations. | [optional] 
+**SiteCoverageState** | Pointer to **NullableString** | Whether study sites were computed for the exact mapping: computed, no_mapping (no exact trial mapping; the broader and unspecified arms are counted separately), no_trials, or no_site_data. | [optional] 
+**NSitesExact** | Pointer to **NullableInt64** | Study sites of the trials under the exact mapping, emitted by the site coverage mart. Null unless site_coverage_state is computed: null means sites were not computed, never 0. | [optional] 
 **NExactMeshConditions** | Pointer to **NullableInt64** | MeSH conditions the disease maps to with an exact relation. | [optional] 
 **MergesIntoConditionId** | Pointer to **NullableString** | The single MeSH condition the web merges this disease into, set only when exactly one exact MeSH match exists. | [optional] 
 **Icd10CodingState** | Pointer to **NullableString** | How Orphanet aligns the disease to ICD-10: exact, directional, unstated or unaligned. | [optional] 
@@ -859,6 +866,251 @@ HasNTrialsUnspecified returns a boolean if a field has been set.
 `func (o *RareDiseasesRow) UnsetNTrialsUnspecified()`
 
 UnsetNTrialsUnspecified ensures that no value is present for NTrialsUnspecified, not even an explicit nil
+### GetNTrialsOpenDirect
+
+`func (o *RareDiseasesRow) GetNTrialsOpenDirect() int64`
+
+GetNTrialsOpenDirect returns the NTrialsOpenDirect field if non-nil, zero value otherwise.
+
+### GetNTrialsOpenDirectOk
+
+`func (o *RareDiseasesRow) GetNTrialsOpenDirectOk() (*int64, bool)`
+
+GetNTrialsOpenDirectOk returns a tuple with the NTrialsOpenDirect field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNTrialsOpenDirect
+
+`func (o *RareDiseasesRow) SetNTrialsOpenDirect(v int64)`
+
+SetNTrialsOpenDirect sets NTrialsOpenDirect field to given value.
+
+### HasNTrialsOpenDirect
+
+`func (o *RareDiseasesRow) HasNTrialsOpenDirect() bool`
+
+HasNTrialsOpenDirect returns a boolean if a field has been set.
+
+### SetNTrialsOpenDirectNil
+
+`func (o *RareDiseasesRow) SetNTrialsOpenDirectNil(b bool)`
+
+ SetNTrialsOpenDirectNil sets the value for NTrialsOpenDirect to be an explicit nil
+
+### UnsetNTrialsOpenDirect
+`func (o *RareDiseasesRow) UnsetNTrialsOpenDirect()`
+
+UnsetNTrialsOpenDirect ensures that no value is present for NTrialsOpenDirect, not even an explicit nil
+### GetPatientOrganisationsSearchedAt
+
+`func (o *RareDiseasesRow) GetPatientOrganisationsSearchedAt() time.Time`
+
+GetPatientOrganisationsSearchedAt returns the PatientOrganisationsSearchedAt field if non-nil, zero value otherwise.
+
+### GetPatientOrganisationsSearchedAtOk
+
+`func (o *RareDiseasesRow) GetPatientOrganisationsSearchedAtOk() (*time.Time, bool)`
+
+GetPatientOrganisationsSearchedAtOk returns a tuple with the PatientOrganisationsSearchedAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPatientOrganisationsSearchedAt
+
+`func (o *RareDiseasesRow) SetPatientOrganisationsSearchedAt(v time.Time)`
+
+SetPatientOrganisationsSearchedAt sets PatientOrganisationsSearchedAt field to given value.
+
+### HasPatientOrganisationsSearchedAt
+
+`func (o *RareDiseasesRow) HasPatientOrganisationsSearchedAt() bool`
+
+HasPatientOrganisationsSearchedAt returns a boolean if a field has been set.
+
+### SetPatientOrganisationsSearchedAtNil
+
+`func (o *RareDiseasesRow) SetPatientOrganisationsSearchedAtNil(b bool)`
+
+ SetPatientOrganisationsSearchedAtNil sets the value for PatientOrganisationsSearchedAt to be an explicit nil
+
+### UnsetPatientOrganisationsSearchedAt
+`func (o *RareDiseasesRow) UnsetPatientOrganisationsSearchedAt()`
+
+UnsetPatientOrganisationsSearchedAt ensures that no value is present for PatientOrganisationsSearchedAt, not even an explicit nil
+### GetNPatientOrganisations
+
+`func (o *RareDiseasesRow) GetNPatientOrganisations() int64`
+
+GetNPatientOrganisations returns the NPatientOrganisations field if non-nil, zero value otherwise.
+
+### GetNPatientOrganisationsOk
+
+`func (o *RareDiseasesRow) GetNPatientOrganisationsOk() (*int64, bool)`
+
+GetNPatientOrganisationsOk returns a tuple with the NPatientOrganisations field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNPatientOrganisations
+
+`func (o *RareDiseasesRow) SetNPatientOrganisations(v int64)`
+
+SetNPatientOrganisations sets NPatientOrganisations field to given value.
+
+### HasNPatientOrganisations
+
+`func (o *RareDiseasesRow) HasNPatientOrganisations() bool`
+
+HasNPatientOrganisations returns a boolean if a field has been set.
+
+### SetNPatientOrganisationsNil
+
+`func (o *RareDiseasesRow) SetNPatientOrganisationsNil(b bool)`
+
+ SetNPatientOrganisationsNil sets the value for NPatientOrganisations to be an explicit nil
+
+### UnsetNPatientOrganisations
+`func (o *RareDiseasesRow) UnsetNPatientOrganisations()`
+
+UnsetNPatientOrganisations ensures that no value is present for NPatientOrganisations, not even an explicit nil
+### GetNPatientOrganisationsConfirmed
+
+`func (o *RareDiseasesRow) GetNPatientOrganisationsConfirmed() int64`
+
+GetNPatientOrganisationsConfirmed returns the NPatientOrganisationsConfirmed field if non-nil, zero value otherwise.
+
+### GetNPatientOrganisationsConfirmedOk
+
+`func (o *RareDiseasesRow) GetNPatientOrganisationsConfirmedOk() (*int64, bool)`
+
+GetNPatientOrganisationsConfirmedOk returns a tuple with the NPatientOrganisationsConfirmed field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNPatientOrganisationsConfirmed
+
+`func (o *RareDiseasesRow) SetNPatientOrganisationsConfirmed(v int64)`
+
+SetNPatientOrganisationsConfirmed sets NPatientOrganisationsConfirmed field to given value.
+
+### HasNPatientOrganisationsConfirmed
+
+`func (o *RareDiseasesRow) HasNPatientOrganisationsConfirmed() bool`
+
+HasNPatientOrganisationsConfirmed returns a boolean if a field has been set.
+
+### SetNPatientOrganisationsConfirmedNil
+
+`func (o *RareDiseasesRow) SetNPatientOrganisationsConfirmedNil(b bool)`
+
+ SetNPatientOrganisationsConfirmedNil sets the value for NPatientOrganisationsConfirmed to be an explicit nil
+
+### UnsetNPatientOrganisationsConfirmed
+`func (o *RareDiseasesRow) UnsetNPatientOrganisationsConfirmed()`
+
+UnsetNPatientOrganisationsConfirmed ensures that no value is present for NPatientOrganisationsConfirmed, not even an explicit nil
+### GetNPatientOrganisationsRelated
+
+`func (o *RareDiseasesRow) GetNPatientOrganisationsRelated() int64`
+
+GetNPatientOrganisationsRelated returns the NPatientOrganisationsRelated field if non-nil, zero value otherwise.
+
+### GetNPatientOrganisationsRelatedOk
+
+`func (o *RareDiseasesRow) GetNPatientOrganisationsRelatedOk() (*int64, bool)`
+
+GetNPatientOrganisationsRelatedOk returns a tuple with the NPatientOrganisationsRelated field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNPatientOrganisationsRelated
+
+`func (o *RareDiseasesRow) SetNPatientOrganisationsRelated(v int64)`
+
+SetNPatientOrganisationsRelated sets NPatientOrganisationsRelated field to given value.
+
+### HasNPatientOrganisationsRelated
+
+`func (o *RareDiseasesRow) HasNPatientOrganisationsRelated() bool`
+
+HasNPatientOrganisationsRelated returns a boolean if a field has been set.
+
+### SetNPatientOrganisationsRelatedNil
+
+`func (o *RareDiseasesRow) SetNPatientOrganisationsRelatedNil(b bool)`
+
+ SetNPatientOrganisationsRelatedNil sets the value for NPatientOrganisationsRelated to be an explicit nil
+
+### UnsetNPatientOrganisationsRelated
+`func (o *RareDiseasesRow) UnsetNPatientOrganisationsRelated()`
+
+UnsetNPatientOrganisationsRelated ensures that no value is present for NPatientOrganisationsRelated, not even an explicit nil
+### GetSiteCoverageState
+
+`func (o *RareDiseasesRow) GetSiteCoverageState() string`
+
+GetSiteCoverageState returns the SiteCoverageState field if non-nil, zero value otherwise.
+
+### GetSiteCoverageStateOk
+
+`func (o *RareDiseasesRow) GetSiteCoverageStateOk() (*string, bool)`
+
+GetSiteCoverageStateOk returns a tuple with the SiteCoverageState field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSiteCoverageState
+
+`func (o *RareDiseasesRow) SetSiteCoverageState(v string)`
+
+SetSiteCoverageState sets SiteCoverageState field to given value.
+
+### HasSiteCoverageState
+
+`func (o *RareDiseasesRow) HasSiteCoverageState() bool`
+
+HasSiteCoverageState returns a boolean if a field has been set.
+
+### SetSiteCoverageStateNil
+
+`func (o *RareDiseasesRow) SetSiteCoverageStateNil(b bool)`
+
+ SetSiteCoverageStateNil sets the value for SiteCoverageState to be an explicit nil
+
+### UnsetSiteCoverageState
+`func (o *RareDiseasesRow) UnsetSiteCoverageState()`
+
+UnsetSiteCoverageState ensures that no value is present for SiteCoverageState, not even an explicit nil
+### GetNSitesExact
+
+`func (o *RareDiseasesRow) GetNSitesExact() int64`
+
+GetNSitesExact returns the NSitesExact field if non-nil, zero value otherwise.
+
+### GetNSitesExactOk
+
+`func (o *RareDiseasesRow) GetNSitesExactOk() (*int64, bool)`
+
+GetNSitesExactOk returns a tuple with the NSitesExact field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNSitesExact
+
+`func (o *RareDiseasesRow) SetNSitesExact(v int64)`
+
+SetNSitesExact sets NSitesExact field to given value.
+
+### HasNSitesExact
+
+`func (o *RareDiseasesRow) HasNSitesExact() bool`
+
+HasNSitesExact returns a boolean if a field has been set.
+
+### SetNSitesExactNil
+
+`func (o *RareDiseasesRow) SetNSitesExactNil(b bool)`
+
+ SetNSitesExactNil sets the value for NSitesExact to be an explicit nil
+
+### UnsetNSitesExact
+`func (o *RareDiseasesRow) UnsetNSitesExact()`
+
+UnsetNSitesExact ensures that no value is present for NSitesExact, not even an explicit nil
 ### GetNExactMeshConditions
 
 `func (o *RareDiseasesRow) GetNExactMeshConditions() int64`

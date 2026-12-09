@@ -17,8 +17,9 @@ Name | Type | Description | Notes
 **site_city** | Option<**String**> | The inspected site's city. | [optional]
 **site_state** | Option<**String**> | The inspected site's state. | [optional]
 **site_country** | Option<**String**> | The inspected site's country. | [optional]
-**match_tier** | Option<**String**> | How the CLIIL investigator was matched to the person: low is a bare-name match that reaches exactly one person (the only tier published; an ambiguous or unresolved name has no person and no row). | [optional]
-**match_confidence** | Option<**f64**> | The match's confidence (0.45 for the low tier). | [optional]
+**match_tier** | Option<**String**> | How the CLIIL investigator was matched to the person: curated (a reviewer recorded the decision that this investigator is this person), high (one person has this name and the site agrees), medium (several people share the name and exactly one agrees with the site, or the match used a middle-initial-tolerant name), low (a bare-name match that reaches exactly one person, nothing corroborates it). An ambiguous or unresolved name has no person and no row. | [optional]
+**match_basis** | Option<**String**> | Why the tier holds: decision for curated; the strongest site evidence that agreed (site_postal, site_city, npi_city; at medium prefixed strict_ or loose_ for the name rung), or for low name_only or name_only_state (the state agrees, the city does not). Investigators whose only candidate is located wholly outside the inspection state are not attached. | [optional]
+**match_confidence** | Option<**f64**> | The match's confidence (1.0 curated, 0.90 high, 0.75 medium, 0.45 low). | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

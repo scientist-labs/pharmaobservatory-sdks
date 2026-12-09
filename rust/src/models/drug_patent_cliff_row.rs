@@ -41,9 +41,18 @@ pub struct DrugPatentCliffRow {
     /// The year of cliff_date.
     #[serde(rename = "cliff_year", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub cliff_year: Option<Option<i32>>,
-    /// Which regime set the date: curated_loe, orange_book_patent, pte_expiry or bpcia_exclusivity.
+    /// Which regime set the date: curated_loe, orange_book_pte_patent, orange_book_substance_patent, orange_book_nce_exclusivity, orange_book_patent (the last listed patent), pte_expiry or bpcia_exclusivity.
     #[serde(rename = "cliff_basis", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub cliff_basis: Option<Option<String>>,
+    /// The latest expiry among the patents the Orange Book lists for the drug, on every row whatever set the date. Null for a drug with no Orange Book patent.
+    #[serde(rename = "last_listed_patent_expiry", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub last_listed_patent_expiry: Option<Option<String>>,
+    /// The compound patent the date is read from, when cliff_basis is orange_book_pte_patent or orange_book_substance_patent (null on the other bases).
+    #[serde(rename = "cliff_patent_number", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub cliff_patent_number: Option<Option<String>>,
+    /// True when an Orange Book date includes a 6-month pediatric extension (null when cliff_basis is not an Orange Book basis).
+    #[serde(rename = "cliff_includes_pediatric", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub cliff_includes_pediatric: Option<Option<bool>>,
     /// Source of a curated date (null on the other bases).
     #[serde(rename = "cliff_source", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub cliff_source: Option<Option<String>>,
@@ -111,6 +120,9 @@ impl DrugPatentCliffRow {
             cliff_date: None,
             cliff_year: None,
             cliff_basis: None,
+            last_listed_patent_expiry: None,
+            cliff_patent_number: None,
+            cliff_includes_pediatric: None,
             cliff_source: None,
             cliff_confidence: None,
             has_generic: None,

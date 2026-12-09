@@ -20,6 +20,12 @@ pub struct InvestigatorPublicationsRow {
     /// The PubMed id of the publication.
     #[serde(rename = "pmid", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub pmid: Option<Option<String>>,
+    /// Site-relative path of this paper's page on the app (/app/papers/<pmid>): the citations, scores and entities of the paper. A signed-in page, not the public-domain PubMed record.
+    #[serde(rename = "paper_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub paper_url: Option<Option<String>>,
+    /// The PubMed record of the paper (https://pubmed.ncbi.nlm.nih.gov/<pmid>/), the secondary link beside paper_url.
+    #[serde(rename = "pubmed_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub pubmed_url: Option<Option<String>>,
     /// authored when the person is linked to the paper as an author; trial_reference when a trial the person is on registers the paper (not authorship).
     #[serde(rename = "link_basis", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub link_basis: Option<Option<String>>,
@@ -41,6 +47,9 @@ pub struct InvestigatorPublicationsRow {
     /// Registered trials that cite the paper (null when none does).
     #[serde(rename = "n_trials_citing", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub n_trials_citing: Option<Option<i32>>,
+    /// The PKG author id on the person's byline for an authored row, when the paper's PKG byline count matches ours and PKG resolved the byline; null otherwise and for a trial_reference row. A probabilistic PKG identity, not an ORCID.
+    #[serde(rename = "pkg_author_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub pkg_author_id: Option<Option<i32>>,
 }
 
 impl InvestigatorPublicationsRow {
@@ -49,6 +58,8 @@ impl InvestigatorPublicationsRow {
         InvestigatorPublicationsRow {
             investigator_person_id: None,
             pmid: None,
+            paper_url: None,
+            pubmed_url: None,
             link_basis: None,
             author_position: None,
             author_match_method: None,
@@ -56,6 +67,7 @@ impl InvestigatorPublicationsRow {
             title: None,
             pub_year: None,
             n_trials_citing: None,
+            pkg_author_id: None,
         }
     }
 }

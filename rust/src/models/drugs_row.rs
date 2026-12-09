@@ -113,6 +113,15 @@ pub struct DrugsRow {
     /// Publication date of the latest mentioning patent.
     #[serde(rename = "last_patent_mention", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub last_patent_mention: Option<Option<String>>,
+    /// True when the drug holds an orphan designation on record with the FDA or the EMA, in any status except a refused EMA application. A designation is not an approval; the orphan_designations dataset has the filed condition and status.
+    #[serde(rename = "has_orphan_designation", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub has_orphan_designation: Option<Option<bool>>,
+    /// The authorities (FDA, EMA) that hold an orphan designation on record for the drug; empty when none.
+    #[serde(rename = "orphan_designation_authorities", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub orphan_designation_authorities: Option<Option<Vec<String>>>,
+    /// Orphan designations on record for the drug across both authorities, counted as rows of orphan_designations (more than one per authority is possible).
+    #[serde(rename = "n_orphan_designations", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub n_orphan_designations: Option<Option<i32>>,
 }
 
 impl DrugsRow {
@@ -152,6 +161,9 @@ impl DrugsRow {
             n_patent_families: None,
             first_patent_mention: None,
             last_patent_mention: None,
+            has_orphan_designation: None,
+            orphan_designation_authorities: None,
+            n_orphan_designations: None,
         }
     }
 }

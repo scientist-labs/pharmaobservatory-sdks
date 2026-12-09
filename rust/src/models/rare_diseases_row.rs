@@ -83,6 +83,27 @@ pub struct RareDiseasesRow {
     /// Trials linked through a MONDO cross-reference that states no relation. Count within this column only.
     #[serde(rename = "n_trials_unspecified", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub n_trials_unspecified: Option<Option<i64>>,
+    /// Of the trials counted in n_trials_exact_direct, those open to enrolment (recruiting, not yet recruiting, enrolling by invitation). Count within this column only; 0 when the disease has no trial vocabulary mapping.
+    #[serde(rename = "n_trials_open_direct", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub n_trials_open_direct: Option<Option<i64>>,
+    /// When the patient organisation discovery search last ran without error for this disease, in UTC. Null when it was never searched; a deprecated concept is never searched.
+    #[serde(rename = "patient_organisations_searched_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub patient_organisations_searched_at: Option<Option<String>>,
+    /// Patient organisations whose pages declare this disease. 0 when none is listed; read patient_organisations_searched_at to tell searched from never searched.
+    #[serde(rename = "n_patient_organisations", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub n_patient_organisations: Option<Option<i64>>,
+    /// Of n_patient_organisations, those whose declared edge is judged to serve the disease. The rest are unclear or not yet judged.
+    #[serde(rename = "n_patient_organisations_confirmed", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub n_patient_organisations_confirmed: Option<Option<i64>>,
+    /// Organisations that do not declare this disease but declare a broader or narrower one. Never added to n_patient_organisations.
+    #[serde(rename = "n_patient_organisations_related", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub n_patient_organisations_related: Option<Option<i64>>,
+    /// Whether study sites were computed for the exact mapping: computed, no_mapping (no exact trial mapping; the broader and unspecified arms are counted separately), no_trials, or no_site_data.
+    #[serde(rename = "site_coverage_state", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub site_coverage_state: Option<Option<String>>,
+    /// Study sites of the trials under the exact mapping, emitted by the site coverage mart. Null unless site_coverage_state is computed: null means sites were not computed, never 0.
+    #[serde(rename = "n_sites_exact", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub n_sites_exact: Option<Option<i64>>,
     /// MeSH conditions the disease maps to with an exact relation.
     #[serde(rename = "n_exact_mesh_conditions", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub n_exact_mesh_conditions: Option<Option<i64>>,
@@ -133,6 +154,13 @@ impl RareDiseasesRow {
             n_trials_exact_direct: None,
             n_trials_exact_broader: None,
             n_trials_unspecified: None,
+            n_trials_open_direct: None,
+            patient_organisations_searched_at: None,
+            n_patient_organisations: None,
+            n_patient_organisations_confirmed: None,
+            n_patient_organisations_related: None,
+            site_coverage_state: None,
+            n_sites_exact: None,
             n_exact_mesh_conditions: None,
             merges_into_condition_id: None,
             icd10_coding_state: None,

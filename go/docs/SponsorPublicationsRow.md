@@ -9,6 +9,8 @@ Name | Type | Description | Notes
 **GroupId** | Pointer to **NullableString** | Group level: the company&#39;s current ultimate parent; a root&#39;s group is itself. | [optional] 
 **GroupName** | Pointer to **NullableString** | Display name of the group. | [optional] 
 **Pmid** | Pointer to **NullableString** | The PubMed id. | [optional] 
+**PaperUrl** | Pointer to **NullableString** | Site-relative path of this paper&#39;s page on the app (/app/papers/&lt;pmid&gt;): the citations, scores and entities of the paper. A signed-in page, not the public-domain PubMed record. | [optional] 
+**PubmedUrl** | Pointer to **NullableString** | The PubMed record of the paper (https://pubmed.ncbi.nlm.nih.gov/&lt;pmid&gt;/), the secondary link beside paper_url. | [optional] 
 **Citation** | Pointer to **NullableString** | The citation text of the paper as the trial registry cites it. | [optional] 
 **Title** | Pointer to **NullableString** | The article title. | [optional] 
 **PubYear** | Pointer to **NullableInt32** | The publication year. | [optional] 
@@ -212,6 +214,76 @@ HasPmid returns a boolean if a field has been set.
 `func (o *SponsorPublicationsRow) UnsetPmid()`
 
 UnsetPmid ensures that no value is present for Pmid, not even an explicit nil
+### GetPaperUrl
+
+`func (o *SponsorPublicationsRow) GetPaperUrl() string`
+
+GetPaperUrl returns the PaperUrl field if non-nil, zero value otherwise.
+
+### GetPaperUrlOk
+
+`func (o *SponsorPublicationsRow) GetPaperUrlOk() (*string, bool)`
+
+GetPaperUrlOk returns a tuple with the PaperUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPaperUrl
+
+`func (o *SponsorPublicationsRow) SetPaperUrl(v string)`
+
+SetPaperUrl sets PaperUrl field to given value.
+
+### HasPaperUrl
+
+`func (o *SponsorPublicationsRow) HasPaperUrl() bool`
+
+HasPaperUrl returns a boolean if a field has been set.
+
+### SetPaperUrlNil
+
+`func (o *SponsorPublicationsRow) SetPaperUrlNil(b bool)`
+
+ SetPaperUrlNil sets the value for PaperUrl to be an explicit nil
+
+### UnsetPaperUrl
+`func (o *SponsorPublicationsRow) UnsetPaperUrl()`
+
+UnsetPaperUrl ensures that no value is present for PaperUrl, not even an explicit nil
+### GetPubmedUrl
+
+`func (o *SponsorPublicationsRow) GetPubmedUrl() string`
+
+GetPubmedUrl returns the PubmedUrl field if non-nil, zero value otherwise.
+
+### GetPubmedUrlOk
+
+`func (o *SponsorPublicationsRow) GetPubmedUrlOk() (*string, bool)`
+
+GetPubmedUrlOk returns a tuple with the PubmedUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPubmedUrl
+
+`func (o *SponsorPublicationsRow) SetPubmedUrl(v string)`
+
+SetPubmedUrl sets PubmedUrl field to given value.
+
+### HasPubmedUrl
+
+`func (o *SponsorPublicationsRow) HasPubmedUrl() bool`
+
+HasPubmedUrl returns a boolean if a field has been set.
+
+### SetPubmedUrlNil
+
+`func (o *SponsorPublicationsRow) SetPubmedUrlNil(b bool)`
+
+ SetPubmedUrlNil sets the value for PubmedUrl to be an explicit nil
+
+### UnsetPubmedUrl
+`func (o *SponsorPublicationsRow) UnsetPubmedUrl()`
+
+UnsetPubmedUrl ensures that no value is present for PubmedUrl, not even an explicit nil
 ### GetCitation
 
 `func (o *SponsorPublicationsRow) GetCitation() string`

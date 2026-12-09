@@ -23,6 +23,10 @@ type InvestigatorPublicationsRow struct {
 	InvestigatorPersonId NullableString `json:"investigator_person_id,omitempty"`
 	// The PubMed id of the publication.
 	Pmid NullableString `json:"pmid,omitempty"`
+	// Site-relative path of this paper's page on the app (/app/papers/<pmid>): the citations, scores and entities of the paper. A signed-in page, not the public-domain PubMed record.
+	PaperUrl NullableString `json:"paper_url,omitempty"`
+	// The PubMed record of the paper (https://pubmed.ncbi.nlm.nih.gov/<pmid>/), the secondary link beside paper_url.
+	PubmedUrl NullableString `json:"pubmed_url,omitempty"`
 	// authored when the person is linked to the paper as an author; trial_reference when a trial the person is on registers the paper (not authorship).
 	LinkBasis NullableString `json:"link_basis,omitempty"`
 	// first, middle or last for an authored row; null for a trial_reference row.
@@ -37,6 +41,8 @@ type InvestigatorPublicationsRow struct {
 	PubYear NullableInt32 `json:"pub_year,omitempty"`
 	// Registered trials that cite the paper (null when none does).
 	NTrialsCiting NullableInt32 `json:"n_trials_citing,omitempty"`
+	// The PKG author id on the person's byline for an authored row, when the paper's PKG byline count matches ours and PKG resolved the byline; null otherwise and for a trial_reference row. A probabilistic PKG identity, not an ORCID.
+	PkgAuthorId NullableInt32 `json:"pkg_author_id,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -141,6 +147,90 @@ func (o *InvestigatorPublicationsRow) SetPmidNil() {
 // UnsetPmid ensures that no value is present for Pmid, not even an explicit nil
 func (o *InvestigatorPublicationsRow) UnsetPmid() {
 	o.Pmid.Unset()
+}
+
+// GetPaperUrl returns the PaperUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *InvestigatorPublicationsRow) GetPaperUrl() string {
+	if o == nil || IsNil(o.PaperUrl.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PaperUrl.Get()
+}
+
+// GetPaperUrlOk returns a tuple with the PaperUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *InvestigatorPublicationsRow) GetPaperUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PaperUrl.Get(), o.PaperUrl.IsSet()
+}
+
+// HasPaperUrl returns a boolean if a field has been set.
+func (o *InvestigatorPublicationsRow) HasPaperUrl() bool {
+	if o != nil && o.PaperUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPaperUrl gets a reference to the given NullableString and assigns it to the PaperUrl field.
+func (o *InvestigatorPublicationsRow) SetPaperUrl(v string) {
+	o.PaperUrl.Set(&v)
+}
+// SetPaperUrlNil sets the value for PaperUrl to be an explicit nil
+func (o *InvestigatorPublicationsRow) SetPaperUrlNil() {
+	o.PaperUrl.Set(nil)
+}
+
+// UnsetPaperUrl ensures that no value is present for PaperUrl, not even an explicit nil
+func (o *InvestigatorPublicationsRow) UnsetPaperUrl() {
+	o.PaperUrl.Unset()
+}
+
+// GetPubmedUrl returns the PubmedUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *InvestigatorPublicationsRow) GetPubmedUrl() string {
+	if o == nil || IsNil(o.PubmedUrl.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PubmedUrl.Get()
+}
+
+// GetPubmedUrlOk returns a tuple with the PubmedUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *InvestigatorPublicationsRow) GetPubmedUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PubmedUrl.Get(), o.PubmedUrl.IsSet()
+}
+
+// HasPubmedUrl returns a boolean if a field has been set.
+func (o *InvestigatorPublicationsRow) HasPubmedUrl() bool {
+	if o != nil && o.PubmedUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPubmedUrl gets a reference to the given NullableString and assigns it to the PubmedUrl field.
+func (o *InvestigatorPublicationsRow) SetPubmedUrl(v string) {
+	o.PubmedUrl.Set(&v)
+}
+// SetPubmedUrlNil sets the value for PubmedUrl to be an explicit nil
+func (o *InvestigatorPublicationsRow) SetPubmedUrlNil() {
+	o.PubmedUrl.Set(nil)
+}
+
+// UnsetPubmedUrl ensures that no value is present for PubmedUrl, not even an explicit nil
+func (o *InvestigatorPublicationsRow) UnsetPubmedUrl() {
+	o.PubmedUrl.Unset()
 }
 
 // GetLinkBasis returns the LinkBasis field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -437,6 +527,48 @@ func (o *InvestigatorPublicationsRow) UnsetNTrialsCiting() {
 	o.NTrialsCiting.Unset()
 }
 
+// GetPkgAuthorId returns the PkgAuthorId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *InvestigatorPublicationsRow) GetPkgAuthorId() int32 {
+	if o == nil || IsNil(o.PkgAuthorId.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.PkgAuthorId.Get()
+}
+
+// GetPkgAuthorIdOk returns a tuple with the PkgAuthorId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *InvestigatorPublicationsRow) GetPkgAuthorIdOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PkgAuthorId.Get(), o.PkgAuthorId.IsSet()
+}
+
+// HasPkgAuthorId returns a boolean if a field has been set.
+func (o *InvestigatorPublicationsRow) HasPkgAuthorId() bool {
+	if o != nil && o.PkgAuthorId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPkgAuthorId gets a reference to the given NullableInt32 and assigns it to the PkgAuthorId field.
+func (o *InvestigatorPublicationsRow) SetPkgAuthorId(v int32) {
+	o.PkgAuthorId.Set(&v)
+}
+// SetPkgAuthorIdNil sets the value for PkgAuthorId to be an explicit nil
+func (o *InvestigatorPublicationsRow) SetPkgAuthorIdNil() {
+	o.PkgAuthorId.Set(nil)
+}
+
+// UnsetPkgAuthorId ensures that no value is present for PkgAuthorId, not even an explicit nil
+func (o *InvestigatorPublicationsRow) UnsetPkgAuthorId() {
+	o.PkgAuthorId.Unset()
+}
+
 func (o InvestigatorPublicationsRow) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -452,6 +584,12 @@ func (o InvestigatorPublicationsRow) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Pmid.IsSet() {
 		toSerialize["pmid"] = o.Pmid.Get()
+	}
+	if o.PaperUrl.IsSet() {
+		toSerialize["paper_url"] = o.PaperUrl.Get()
+	}
+	if o.PubmedUrl.IsSet() {
+		toSerialize["pubmed_url"] = o.PubmedUrl.Get()
 	}
 	if o.LinkBasis.IsSet() {
 		toSerialize["link_basis"] = o.LinkBasis.Get()
@@ -473,6 +611,9 @@ func (o InvestigatorPublicationsRow) ToMap() (map[string]interface{}, error) {
 	}
 	if o.NTrialsCiting.IsSet() {
 		toSerialize["n_trials_citing"] = o.NTrialsCiting.Get()
+	}
+	if o.PkgAuthorId.IsSet() {
+		toSerialize["pkg_author_id"] = o.PkgAuthorId.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -498,6 +639,8 @@ func (o *InvestigatorPublicationsRow) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "investigator_person_id")
 		delete(additionalProperties, "pmid")
+		delete(additionalProperties, "paper_url")
+		delete(additionalProperties, "pubmed_url")
 		delete(additionalProperties, "link_basis")
 		delete(additionalProperties, "author_position")
 		delete(additionalProperties, "author_match_method")
@@ -505,6 +648,7 @@ func (o *InvestigatorPublicationsRow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "title")
 		delete(additionalProperties, "pub_year")
 		delete(additionalProperties, "n_trials_citing")
+		delete(additionalProperties, "pkg_author_id")
 		o.AdditionalProperties = additionalProperties
 	}
 

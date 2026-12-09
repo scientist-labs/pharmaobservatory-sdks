@@ -6,6 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **trial_id** | Option<**String**> | The trial's ClinicalTrials.gov registry id (NCT, National Clinical Trial, number). | [optional]
 **pmid** | Option<**String**> | The PubMed id of the paper. | [optional]
+**paper_url** | Option<**String**> | Site-relative path of this paper's page on the app (/app/papers/<pmid>): the citations, scores and entities of the paper. A signed-in page, not the public-domain PubMed record. | [optional]
+**pubmed_url** | Option<**String**> | The PubMed record of the paper (https://pubmed.ncbi.nlm.nih.gov/<pmid>/), the secondary link beside paper_url. | [optional]
 **title** | Option<**String**> | The paper's title. | [optional]
 **journal_title** | Option<**String**> | The journal's title (null when the paper's journal is not in the journal table). | [optional]
 **pub_year** | Option<**i32**> | The publication year (null when undated). | [optional]

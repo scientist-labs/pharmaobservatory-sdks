@@ -85,6 +85,27 @@ module PharmaObservatory
     # Trials linked through a MONDO cross-reference that states no relation. Count within this column only.
     attr_accessor :n_trials_unspecified
 
+    # Of the trials counted in n_trials_exact_direct, those open to enrolment (recruiting, not yet recruiting, enrolling by invitation). Count within this column only; 0 when the disease has no trial vocabulary mapping.
+    attr_accessor :n_trials_open_direct
+
+    # When the patient organisation discovery search last ran without error for this disease, in UTC. Null when it was never searched; a deprecated concept is never searched.
+    attr_accessor :patient_organisations_searched_at
+
+    # Patient organisations whose pages declare this disease. 0 when none is listed; read patient_organisations_searched_at to tell searched from never searched.
+    attr_accessor :n_patient_organisations
+
+    # Of n_patient_organisations, those whose declared edge is judged to serve the disease. The rest are unclear or not yet judged.
+    attr_accessor :n_patient_organisations_confirmed
+
+    # Organisations that do not declare this disease but declare a broader or narrower one. Never added to n_patient_organisations.
+    attr_accessor :n_patient_organisations_related
+
+    # Whether study sites were computed for the exact mapping: computed, no_mapping (no exact trial mapping; the broader and unspecified arms are counted separately), no_trials, or no_site_data.
+    attr_accessor :site_coverage_state
+
+    # Study sites of the trials under the exact mapping, emitted by the site coverage mart. Null unless site_coverage_state is computed: null means sites were not computed, never 0.
+    attr_accessor :n_sites_exact
+
     # MeSH conditions the disease maps to with an exact relation.
     attr_accessor :n_exact_mesh_conditions
 
@@ -132,6 +153,13 @@ module PharmaObservatory
         :'n_trials_exact_direct' => :'n_trials_exact_direct',
         :'n_trials_exact_broader' => :'n_trials_exact_broader',
         :'n_trials_unspecified' => :'n_trials_unspecified',
+        :'n_trials_open_direct' => :'n_trials_open_direct',
+        :'patient_organisations_searched_at' => :'patient_organisations_searched_at',
+        :'n_patient_organisations' => :'n_patient_organisations',
+        :'n_patient_organisations_confirmed' => :'n_patient_organisations_confirmed',
+        :'n_patient_organisations_related' => :'n_patient_organisations_related',
+        :'site_coverage_state' => :'site_coverage_state',
+        :'n_sites_exact' => :'n_sites_exact',
         :'n_exact_mesh_conditions' => :'n_exact_mesh_conditions',
         :'merges_into_condition_id' => :'merges_into_condition_id',
         :'icd10_coding_state' => :'icd10_coding_state',
@@ -178,6 +206,13 @@ module PharmaObservatory
         :'n_trials_exact_direct' => :'Integer',
         :'n_trials_exact_broader' => :'Integer',
         :'n_trials_unspecified' => :'Integer',
+        :'n_trials_open_direct' => :'Integer',
+        :'patient_organisations_searched_at' => :'Time',
+        :'n_patient_organisations' => :'Integer',
+        :'n_patient_organisations_confirmed' => :'Integer',
+        :'n_patient_organisations_related' => :'Integer',
+        :'site_coverage_state' => :'String',
+        :'n_sites_exact' => :'Integer',
         :'n_exact_mesh_conditions' => :'Integer',
         :'merges_into_condition_id' => :'String',
         :'icd10_coding_state' => :'String',
@@ -214,6 +249,13 @@ module PharmaObservatory
         :'n_trials_exact_direct',
         :'n_trials_exact_broader',
         :'n_trials_unspecified',
+        :'n_trials_open_direct',
+        :'patient_organisations_searched_at',
+        :'n_patient_organisations',
+        :'n_patient_organisations_confirmed',
+        :'n_patient_organisations_related',
+        :'site_coverage_state',
+        :'n_sites_exact',
         :'n_exact_mesh_conditions',
         :'merges_into_condition_id',
         :'icd10_coding_state',
@@ -338,6 +380,34 @@ module PharmaObservatory
         self.n_trials_unspecified = attributes[:'n_trials_unspecified']
       end
 
+      if attributes.key?(:'n_trials_open_direct')
+        self.n_trials_open_direct = attributes[:'n_trials_open_direct']
+      end
+
+      if attributes.key?(:'patient_organisations_searched_at')
+        self.patient_organisations_searched_at = attributes[:'patient_organisations_searched_at']
+      end
+
+      if attributes.key?(:'n_patient_organisations')
+        self.n_patient_organisations = attributes[:'n_patient_organisations']
+      end
+
+      if attributes.key?(:'n_patient_organisations_confirmed')
+        self.n_patient_organisations_confirmed = attributes[:'n_patient_organisations_confirmed']
+      end
+
+      if attributes.key?(:'n_patient_organisations_related')
+        self.n_patient_organisations_related = attributes[:'n_patient_organisations_related']
+      end
+
+      if attributes.key?(:'site_coverage_state')
+        self.site_coverage_state = attributes[:'site_coverage_state']
+      end
+
+      if attributes.key?(:'n_sites_exact')
+        self.n_sites_exact = attributes[:'n_sites_exact']
+      end
+
       if attributes.key?(:'n_exact_mesh_conditions')
         self.n_exact_mesh_conditions = attributes[:'n_exact_mesh_conditions']
       end
@@ -410,6 +480,13 @@ module PharmaObservatory
           n_trials_exact_direct == o.n_trials_exact_direct &&
           n_trials_exact_broader == o.n_trials_exact_broader &&
           n_trials_unspecified == o.n_trials_unspecified &&
+          n_trials_open_direct == o.n_trials_open_direct &&
+          patient_organisations_searched_at == o.patient_organisations_searched_at &&
+          n_patient_organisations == o.n_patient_organisations &&
+          n_patient_organisations_confirmed == o.n_patient_organisations_confirmed &&
+          n_patient_organisations_related == o.n_patient_organisations_related &&
+          site_coverage_state == o.site_coverage_state &&
+          n_sites_exact == o.n_sites_exact &&
           n_exact_mesh_conditions == o.n_exact_mesh_conditions &&
           merges_into_condition_id == o.merges_into_condition_id &&
           icd10_coding_state == o.icd10_coding_state &&
@@ -428,7 +505,7 @@ module PharmaObservatory
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [orpha_code, disease_key, preferred_name, aliases, definition, onset_labels, inheritance_labels, concept_type, status, ordo_entity_type, orphanet_disorder_type, orphanet_disorder_group, gene_evidence_state, n_genes, n_known_causal_genes, prevalence_band, prevalence_band_geography, rarity_status_gb, rarity_status_eu, trial_coverage_state, n_trials_exact_direct, n_trials_exact_broader, n_trials_unspecified, n_exact_mesh_conditions, merges_into_condition_id, icd10_coding_state, icd11_coding_state, source_release, license_name, attribution].hash
+      [orpha_code, disease_key, preferred_name, aliases, definition, onset_labels, inheritance_labels, concept_type, status, ordo_entity_type, orphanet_disorder_type, orphanet_disorder_group, gene_evidence_state, n_genes, n_known_causal_genes, prevalence_band, prevalence_band_geography, rarity_status_gb, rarity_status_eu, trial_coverage_state, n_trials_exact_direct, n_trials_exact_broader, n_trials_unspecified, n_trials_open_direct, patient_organisations_searched_at, n_patient_organisations, n_patient_organisations_confirmed, n_patient_organisations_related, site_coverage_state, n_sites_exact, n_exact_mesh_conditions, merges_into_condition_id, icd10_coding_state, icd11_coding_state, source_release, license_name, attribution].hash
     end
 
     # Builds the object from hash

@@ -41,6 +41,12 @@ type DrugDeclaredPatentsRow struct {
 	LinkBases []string `json:"link_bases,omitempty"`
 	// True when the Orange Book lists a pediatric exclusivity extension.
 	HasPedExtension NullableBool `json:"has_ped_extension,omitempty"`
+	// What the Orange Book flags say the patent claims: substance (the compound), product, substance_and_product, method_of_use (a use code and neither flag) or unclassified.
+	PatentType NullableString `json:"patent_type,omitempty"`
+	// The Orange Book patent use codes listed for the patent, for example U-1501; empty when none.
+	UseCodes []string `json:"use_codes,omitempty"`
+	// True when every Orange Book listing of the patent carries a delisting request.
+	DelistRequested NullableBool `json:"delist_requested,omitempty"`
 	// The assignee as filed.
 	AssigneeOrganization NullableString `json:"assignee_organization,omitempty"`
 	// Legal-entity level: the assignee's organization record (null when unresolved).
@@ -527,6 +533,123 @@ func (o *DrugDeclaredPatentsRow) UnsetHasPedExtension() {
 	o.HasPedExtension.Unset()
 }
 
+// GetPatentType returns the PatentType field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DrugDeclaredPatentsRow) GetPatentType() string {
+	if o == nil || IsNil(o.PatentType.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PatentType.Get()
+}
+
+// GetPatentTypeOk returns a tuple with the PatentType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DrugDeclaredPatentsRow) GetPatentTypeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PatentType.Get(), o.PatentType.IsSet()
+}
+
+// HasPatentType returns a boolean if a field has been set.
+func (o *DrugDeclaredPatentsRow) HasPatentType() bool {
+	if o != nil && o.PatentType.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPatentType gets a reference to the given NullableString and assigns it to the PatentType field.
+func (o *DrugDeclaredPatentsRow) SetPatentType(v string) {
+	o.PatentType.Set(&v)
+}
+// SetPatentTypeNil sets the value for PatentType to be an explicit nil
+func (o *DrugDeclaredPatentsRow) SetPatentTypeNil() {
+	o.PatentType.Set(nil)
+}
+
+// UnsetPatentType ensures that no value is present for PatentType, not even an explicit nil
+func (o *DrugDeclaredPatentsRow) UnsetPatentType() {
+	o.PatentType.Unset()
+}
+
+// GetUseCodes returns the UseCodes field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DrugDeclaredPatentsRow) GetUseCodes() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.UseCodes
+}
+
+// GetUseCodesOk returns a tuple with the UseCodes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DrugDeclaredPatentsRow) GetUseCodesOk() ([]string, bool) {
+	if o == nil || IsNil(o.UseCodes) {
+		return nil, false
+	}
+	return o.UseCodes, true
+}
+
+// HasUseCodes returns a boolean if a field has been set.
+func (o *DrugDeclaredPatentsRow) HasUseCodes() bool {
+	if o != nil && !IsNil(o.UseCodes) {
+		return true
+	}
+
+	return false
+}
+
+// SetUseCodes gets a reference to the given []string and assigns it to the UseCodes field.
+func (o *DrugDeclaredPatentsRow) SetUseCodes(v []string) {
+	o.UseCodes = v
+}
+
+// GetDelistRequested returns the DelistRequested field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DrugDeclaredPatentsRow) GetDelistRequested() bool {
+	if o == nil || IsNil(o.DelistRequested.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.DelistRequested.Get()
+}
+
+// GetDelistRequestedOk returns a tuple with the DelistRequested field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DrugDeclaredPatentsRow) GetDelistRequestedOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DelistRequested.Get(), o.DelistRequested.IsSet()
+}
+
+// HasDelistRequested returns a boolean if a field has been set.
+func (o *DrugDeclaredPatentsRow) HasDelistRequested() bool {
+	if o != nil && o.DelistRequested.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDelistRequested gets a reference to the given NullableBool and assigns it to the DelistRequested field.
+func (o *DrugDeclaredPatentsRow) SetDelistRequested(v bool) {
+	o.DelistRequested.Set(&v)
+}
+// SetDelistRequestedNil sets the value for DelistRequested to be an explicit nil
+func (o *DrugDeclaredPatentsRow) SetDelistRequestedNil() {
+	o.DelistRequested.Set(nil)
+}
+
+// UnsetDelistRequested ensures that no value is present for DelistRequested, not even an explicit nil
+func (o *DrugDeclaredPatentsRow) UnsetDelistRequested() {
+	o.DelistRequested.Unset()
+}
+
 // GetAssigneeOrganization returns the AssigneeOrganization field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *DrugDeclaredPatentsRow) GetAssigneeOrganization() string {
 	if o == nil || IsNil(o.AssigneeOrganization.Get()) {
@@ -990,6 +1113,15 @@ func (o DrugDeclaredPatentsRow) ToMap() (map[string]interface{}, error) {
 	if o.HasPedExtension.IsSet() {
 		toSerialize["has_ped_extension"] = o.HasPedExtension.Get()
 	}
+	if o.PatentType.IsSet() {
+		toSerialize["patent_type"] = o.PatentType.Get()
+	}
+	if o.UseCodes != nil {
+		toSerialize["use_codes"] = o.UseCodes
+	}
+	if o.DelistRequested.IsSet() {
+		toSerialize["delist_requested"] = o.DelistRequested.Get()
+	}
 	if o.AssigneeOrganization.IsSet() {
 		toSerialize["assignee_organization"] = o.AssigneeOrganization.Get()
 	}
@@ -1053,6 +1185,9 @@ func (o *DrugDeclaredPatentsRow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "link_basis")
 		delete(additionalProperties, "link_bases")
 		delete(additionalProperties, "has_ped_extension")
+		delete(additionalProperties, "patent_type")
+		delete(additionalProperties, "use_codes")
+		delete(additionalProperties, "delist_requested")
 		delete(additionalProperties, "assignee_organization")
 		delete(additionalProperties, "assignee_org_id")
 		delete(additionalProperties, "assignee_company_id")

@@ -22,6 +22,12 @@ module PharmaObservatory
     # The PubMed id of the paper.
     attr_accessor :pmid
 
+    # Site-relative path of this paper's page on the app (/app/papers/<pmid>): the citations, scores and entities of the paper. A signed-in page, not the public-domain PubMed record.
+    attr_accessor :paper_url
+
+    # The PubMed record of the paper (https://pubmed.ncbi.nlm.nih.gov/<pmid>/), the secondary link beside paper_url.
+    attr_accessor :pubmed_url
+
     # The paper's title.
     attr_accessor :title
 
@@ -48,6 +54,8 @@ module PharmaObservatory
       {
         :'trial_id' => :'trial_id',
         :'pmid' => :'pmid',
+        :'paper_url' => :'paper_url',
+        :'pubmed_url' => :'pubmed_url',
         :'title' => :'title',
         :'journal_title' => :'journal_title',
         :'pub_year' => :'pub_year',
@@ -73,6 +81,8 @@ module PharmaObservatory
       {
         :'trial_id' => :'String',
         :'pmid' => :'String',
+        :'paper_url' => :'String',
+        :'pubmed_url' => :'String',
         :'title' => :'String',
         :'journal_title' => :'String',
         :'pub_year' => :'Integer',
@@ -88,6 +98,8 @@ module PharmaObservatory
       Set.new([
         :'trial_id',
         :'pmid',
+        :'paper_url',
+        :'pubmed_url',
         :'title',
         :'journal_title',
         :'pub_year',
@@ -120,6 +132,14 @@ module PharmaObservatory
 
       if attributes.key?(:'pmid')
         self.pmid = attributes[:'pmid']
+      end
+
+      if attributes.key?(:'paper_url')
+        self.paper_url = attributes[:'paper_url']
+      end
+
+      if attributes.key?(:'pubmed_url')
+        self.pubmed_url = attributes[:'pubmed_url']
       end
 
       if attributes.key?(:'title')
@@ -175,6 +195,8 @@ module PharmaObservatory
       self.class == o.class &&
           trial_id == o.trial_id &&
           pmid == o.pmid &&
+          paper_url == o.paper_url &&
+          pubmed_url == o.pubmed_url &&
           title == o.title &&
           journal_title == o.journal_title &&
           pub_year == o.pub_year &&
@@ -193,7 +215,7 @@ module PharmaObservatory
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [trial_id, pmid, title, journal_title, pub_year, evidence_type, citation, reference_types, results].hash
+      [trial_id, pmid, paper_url, pubmed_url, title, journal_title, pub_year, evidence_type, citation, reference_types, results].hash
     end
 
     # Builds the object from hash

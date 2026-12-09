@@ -37,6 +37,9 @@ Name | Type | Description | Notes
 **NPatentFamilies** | Pointer to **NullableInt32** | Distinct patent families among those mentions. | [optional] 
 **FirstPatentMention** | Pointer to **NullableString** | Publication date of the earliest mentioning patent. | [optional] 
 **LastPatentMention** | Pointer to **NullableString** | Publication date of the latest mentioning patent. | [optional] 
+**HasOrphanDesignation** | Pointer to **NullableBool** | True when the drug holds an orphan designation on record with the FDA or the EMA, in any status except a refused EMA application. A designation is not an approval; the orphan_designations dataset has the filed condition and status. | [optional] 
+**OrphanDesignationAuthorities** | Pointer to **[]string** | The authorities (FDA, EMA) that hold an orphan designation on record for the drug; empty when none. | [optional] 
+**NOrphanDesignations** | Pointer to **NullableInt32** | Orphan designations on record for the drug across both authorities, counted as rows of orphan_designations (more than one per authority is possible). | [optional] 
 
 ## Methods
 
@@ -1212,6 +1215,111 @@ HasLastPatentMention returns a boolean if a field has been set.
 `func (o *DrugsRow) UnsetLastPatentMention()`
 
 UnsetLastPatentMention ensures that no value is present for LastPatentMention, not even an explicit nil
+### GetHasOrphanDesignation
+
+`func (o *DrugsRow) GetHasOrphanDesignation() bool`
+
+GetHasOrphanDesignation returns the HasOrphanDesignation field if non-nil, zero value otherwise.
+
+### GetHasOrphanDesignationOk
+
+`func (o *DrugsRow) GetHasOrphanDesignationOk() (*bool, bool)`
+
+GetHasOrphanDesignationOk returns a tuple with the HasOrphanDesignation field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHasOrphanDesignation
+
+`func (o *DrugsRow) SetHasOrphanDesignation(v bool)`
+
+SetHasOrphanDesignation sets HasOrphanDesignation field to given value.
+
+### HasHasOrphanDesignation
+
+`func (o *DrugsRow) HasHasOrphanDesignation() bool`
+
+HasHasOrphanDesignation returns a boolean if a field has been set.
+
+### SetHasOrphanDesignationNil
+
+`func (o *DrugsRow) SetHasOrphanDesignationNil(b bool)`
+
+ SetHasOrphanDesignationNil sets the value for HasOrphanDesignation to be an explicit nil
+
+### UnsetHasOrphanDesignation
+`func (o *DrugsRow) UnsetHasOrphanDesignation()`
+
+UnsetHasOrphanDesignation ensures that no value is present for HasOrphanDesignation, not even an explicit nil
+### GetOrphanDesignationAuthorities
+
+`func (o *DrugsRow) GetOrphanDesignationAuthorities() []string`
+
+GetOrphanDesignationAuthorities returns the OrphanDesignationAuthorities field if non-nil, zero value otherwise.
+
+### GetOrphanDesignationAuthoritiesOk
+
+`func (o *DrugsRow) GetOrphanDesignationAuthoritiesOk() (*[]string, bool)`
+
+GetOrphanDesignationAuthoritiesOk returns a tuple with the OrphanDesignationAuthorities field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOrphanDesignationAuthorities
+
+`func (o *DrugsRow) SetOrphanDesignationAuthorities(v []string)`
+
+SetOrphanDesignationAuthorities sets OrphanDesignationAuthorities field to given value.
+
+### HasOrphanDesignationAuthorities
+
+`func (o *DrugsRow) HasOrphanDesignationAuthorities() bool`
+
+HasOrphanDesignationAuthorities returns a boolean if a field has been set.
+
+### SetOrphanDesignationAuthoritiesNil
+
+`func (o *DrugsRow) SetOrphanDesignationAuthoritiesNil(b bool)`
+
+ SetOrphanDesignationAuthoritiesNil sets the value for OrphanDesignationAuthorities to be an explicit nil
+
+### UnsetOrphanDesignationAuthorities
+`func (o *DrugsRow) UnsetOrphanDesignationAuthorities()`
+
+UnsetOrphanDesignationAuthorities ensures that no value is present for OrphanDesignationAuthorities, not even an explicit nil
+### GetNOrphanDesignations
+
+`func (o *DrugsRow) GetNOrphanDesignations() int32`
+
+GetNOrphanDesignations returns the NOrphanDesignations field if non-nil, zero value otherwise.
+
+### GetNOrphanDesignationsOk
+
+`func (o *DrugsRow) GetNOrphanDesignationsOk() (*int32, bool)`
+
+GetNOrphanDesignationsOk returns a tuple with the NOrphanDesignations field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNOrphanDesignations
+
+`func (o *DrugsRow) SetNOrphanDesignations(v int32)`
+
+SetNOrphanDesignations sets NOrphanDesignations field to given value.
+
+### HasNOrphanDesignations
+
+`func (o *DrugsRow) HasNOrphanDesignations() bool`
+
+HasNOrphanDesignations returns a boolean if a field has been set.
+
+### SetNOrphanDesignationsNil
+
+`func (o *DrugsRow) SetNOrphanDesignationsNil(b bool)`
+
+ SetNOrphanDesignationsNil sets the value for NOrphanDesignations to be an explicit nil
+
+### UnsetNOrphanDesignations
+`func (o *DrugsRow) UnsetNOrphanDesignations()`
+
+UnsetNOrphanDesignations ensures that no value is present for NOrphanDesignations, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

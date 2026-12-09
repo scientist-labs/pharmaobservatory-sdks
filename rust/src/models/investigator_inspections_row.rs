@@ -53,10 +53,13 @@ pub struct InvestigatorInspectionsRow {
     /// The inspected site's country.
     #[serde(rename = "site_country", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub site_country: Option<Option<String>>,
-    /// How the CLIIL investigator was matched to the person: low is a bare-name match that reaches exactly one person (the only tier published; an ambiguous or unresolved name has no person and no row).
+    /// How the CLIIL investigator was matched to the person: curated (a reviewer recorded the decision that this investigator is this person), high (one person has this name and the site agrees), medium (several people share the name and exactly one agrees with the site, or the match used a middle-initial-tolerant name), low (a bare-name match that reaches exactly one person, nothing corroborates it). An ambiguous or unresolved name has no person and no row.
     #[serde(rename = "match_tier", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub match_tier: Option<Option<String>>,
-    /// The match's confidence (0.45 for the low tier).
+    /// Why the tier holds: decision for curated; the strongest site evidence that agreed (site_postal, site_city, npi_city; at medium prefixed strict_ or loose_ for the name rung), or for low name_only or name_only_state (the state agrees, the city does not). Investigators whose only candidate is located wholly outside the inspection state are not attached.
+    #[serde(rename = "match_basis", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub match_basis: Option<Option<String>>,
+    /// The match's confidence (1.0 curated, 0.90 high, 0.75 medium, 0.45 low).
     #[serde(rename = "match_confidence", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub match_confidence: Option<Option<f64>>,
 }
@@ -79,6 +82,7 @@ impl InvestigatorInspectionsRow {
             site_state: None,
             site_country: None,
             match_tier: None,
+            match_basis: None,
             match_confidence: None,
         }
     }

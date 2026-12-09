@@ -6,6 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **InvestigatorPersonId** | Pointer to **NullableString** | The investigator&#39;s resolved person key, the id in the web page address (/people/&lt;id&gt;). The entry key of the investigators object type. | [optional] 
 **Pmid** | Pointer to **NullableString** | The PubMed id of the publication. | [optional] 
+**PaperUrl** | Pointer to **NullableString** | Site-relative path of this paper&#39;s page on the app (/app/papers/&lt;pmid&gt;): the citations, scores and entities of the paper. A signed-in page, not the public-domain PubMed record. | [optional] 
+**PubmedUrl** | Pointer to **NullableString** | The PubMed record of the paper (https://pubmed.ncbi.nlm.nih.gov/&lt;pmid&gt;/), the secondary link beside paper_url. | [optional] 
 **LinkBasis** | Pointer to **NullableString** | authored when the person is linked to the paper as an author; trial_reference when a trial the person is on registers the paper (not authorship). | [optional] 
 **AuthorPosition** | Pointer to **NullableString** | first, middle or last for an authored row; null for a trial_reference row. | [optional] 
 **AuthorMatchMethod** | Pointer to **NullableString** | How the author was matched to the person (orcid, name_on_linked_trial and so on); null for a trial_reference row. | [optional] 
@@ -13,6 +15,7 @@ Name | Type | Description | Notes
 **Title** | Pointer to **NullableString** | The paper&#39;s title (null when no registered trial cites it). | [optional] 
 **PubYear** | Pointer to **NullableInt32** | The publication year (null when no registered trial cites the paper). | [optional] 
 **NTrialsCiting** | Pointer to **NullableInt32** | Registered trials that cite the paper (null when none does). | [optional] 
+**PkgAuthorId** | Pointer to **NullableInt32** | The PKG author id on the person&#39;s byline for an authored row, when the paper&#39;s PKG byline count matches ours and PKG resolved the byline; null otherwise and for a trial_reference row. A probabilistic PKG identity, not an ORCID. | [optional] 
 
 ## Methods
 
@@ -103,6 +106,76 @@ HasPmid returns a boolean if a field has been set.
 `func (o *InvestigatorPublicationsRow) UnsetPmid()`
 
 UnsetPmid ensures that no value is present for Pmid, not even an explicit nil
+### GetPaperUrl
+
+`func (o *InvestigatorPublicationsRow) GetPaperUrl() string`
+
+GetPaperUrl returns the PaperUrl field if non-nil, zero value otherwise.
+
+### GetPaperUrlOk
+
+`func (o *InvestigatorPublicationsRow) GetPaperUrlOk() (*string, bool)`
+
+GetPaperUrlOk returns a tuple with the PaperUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPaperUrl
+
+`func (o *InvestigatorPublicationsRow) SetPaperUrl(v string)`
+
+SetPaperUrl sets PaperUrl field to given value.
+
+### HasPaperUrl
+
+`func (o *InvestigatorPublicationsRow) HasPaperUrl() bool`
+
+HasPaperUrl returns a boolean if a field has been set.
+
+### SetPaperUrlNil
+
+`func (o *InvestigatorPublicationsRow) SetPaperUrlNil(b bool)`
+
+ SetPaperUrlNil sets the value for PaperUrl to be an explicit nil
+
+### UnsetPaperUrl
+`func (o *InvestigatorPublicationsRow) UnsetPaperUrl()`
+
+UnsetPaperUrl ensures that no value is present for PaperUrl, not even an explicit nil
+### GetPubmedUrl
+
+`func (o *InvestigatorPublicationsRow) GetPubmedUrl() string`
+
+GetPubmedUrl returns the PubmedUrl field if non-nil, zero value otherwise.
+
+### GetPubmedUrlOk
+
+`func (o *InvestigatorPublicationsRow) GetPubmedUrlOk() (*string, bool)`
+
+GetPubmedUrlOk returns a tuple with the PubmedUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPubmedUrl
+
+`func (o *InvestigatorPublicationsRow) SetPubmedUrl(v string)`
+
+SetPubmedUrl sets PubmedUrl field to given value.
+
+### HasPubmedUrl
+
+`func (o *InvestigatorPublicationsRow) HasPubmedUrl() bool`
+
+HasPubmedUrl returns a boolean if a field has been set.
+
+### SetPubmedUrlNil
+
+`func (o *InvestigatorPublicationsRow) SetPubmedUrlNil(b bool)`
+
+ SetPubmedUrlNil sets the value for PubmedUrl to be an explicit nil
+
+### UnsetPubmedUrl
+`func (o *InvestigatorPublicationsRow) UnsetPubmedUrl()`
+
+UnsetPubmedUrl ensures that no value is present for PubmedUrl, not even an explicit nil
 ### GetLinkBasis
 
 `func (o *InvestigatorPublicationsRow) GetLinkBasis() string`
@@ -348,6 +421,41 @@ HasNTrialsCiting returns a boolean if a field has been set.
 `func (o *InvestigatorPublicationsRow) UnsetNTrialsCiting()`
 
 UnsetNTrialsCiting ensures that no value is present for NTrialsCiting, not even an explicit nil
+### GetPkgAuthorId
+
+`func (o *InvestigatorPublicationsRow) GetPkgAuthorId() int32`
+
+GetPkgAuthorId returns the PkgAuthorId field if non-nil, zero value otherwise.
+
+### GetPkgAuthorIdOk
+
+`func (o *InvestigatorPublicationsRow) GetPkgAuthorIdOk() (*int32, bool)`
+
+GetPkgAuthorIdOk returns a tuple with the PkgAuthorId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPkgAuthorId
+
+`func (o *InvestigatorPublicationsRow) SetPkgAuthorId(v int32)`
+
+SetPkgAuthorId sets PkgAuthorId field to given value.
+
+### HasPkgAuthorId
+
+`func (o *InvestigatorPublicationsRow) HasPkgAuthorId() bool`
+
+HasPkgAuthorId returns a boolean if a field has been set.
+
+### SetPkgAuthorIdNil
+
+`func (o *InvestigatorPublicationsRow) SetPkgAuthorIdNil(b bool)`
+
+ SetPkgAuthorIdNil sets the value for PkgAuthorId to be an explicit nil
+
+### UnsetPkgAuthorId
+`func (o *InvestigatorPublicationsRow) UnsetPkgAuthorId()`
+
+UnsetPkgAuthorId ensures that no value is present for PkgAuthorId, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

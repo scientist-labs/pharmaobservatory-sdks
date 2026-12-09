@@ -20,6 +20,12 @@ pub struct TrialPublicationsRow {
     /// The PubMed id of the paper.
     #[serde(rename = "pmid", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub pmid: Option<Option<String>>,
+    /// Site-relative path of this paper's page on the app (/app/papers/<pmid>): the citations, scores and entities of the paper. A signed-in page, not the public-domain PubMed record.
+    #[serde(rename = "paper_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub paper_url: Option<Option<String>>,
+    /// The PubMed record of the paper (https://pubmed.ncbi.nlm.nih.gov/<pmid>/), the secondary link beside paper_url.
+    #[serde(rename = "pubmed_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub pubmed_url: Option<Option<String>>,
     /// The paper's title.
     #[serde(rename = "title", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub title: Option<Option<String>>,
@@ -49,6 +55,8 @@ impl TrialPublicationsRow {
         TrialPublicationsRow {
             trial_id: None,
             pmid: None,
+            paper_url: None,
+            pubmed_url: None,
             title: None,
             journal_title: None,
             pub_year: None,

@@ -32,6 +32,21 @@ pub struct LegalEntitiesRow {
     /// Organization type: Academic, Government, Hospital, Industry, Nonprofit or Other (from the Research Organization Registry (ROR) record or the filing), or the lowercase tags investor and manufacturer that mark a minted adviser or manufacturer record.
     #[serde(rename = "org_type", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub org_type: Option<Option<String>>,
+    /// What the organization does, one value: drug_developer, cro, cdmo, manufacturer, supplier, investor, academic, hospital, government, nonprofit, or unclassified. Chosen by a fixed order over the named roles in roles.
+    #[serde(rename = "primary_role", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub primary_role: Option<Option<String>>,
+    /// Every role a naming source supports (a regulator or registry listing, an observed trial or marketplace record), sorted. Empty when unclassified.
+    #[serde(rename = "roles", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub roles: Option<Option<Vec<String>>>,
+    /// Roles that only an as-filed candidate signal points at (an SEC industry code, a Form D industry group, a marketplace service area), not assigned. Empty when none.
+    #[serde(rename = "candidate_roles", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub candidate_roles: Option<Option<Vec<String>>>,
+    /// The source arm that decided primary_role, for example approval_holder or ror_type. Null when unclassified.
+    #[serde(rename = "primary_evidence_arm", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub primary_evidence_arm: Option<Option<String>>,
+    /// The as-filed label of the deciding evidence, for example \"FDA approval holder\". Null when unclassified.
+    #[serde(rename = "primary_evidence_label", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub primary_evidence_label: Option<Option<String>>,
     /// Central index key (CIK) in EDGAR, the US Securities and Exchange Commission (SEC) filing system, when it files.
     #[serde(rename = "edgar_cik", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub edgar_cik: Option<Option<String>>,
@@ -86,6 +101,11 @@ impl LegalEntitiesRow {
             org_origin: None,
             country: None,
             org_type: None,
+            primary_role: None,
+            roles: None,
+            candidate_roles: None,
+            primary_evidence_arm: None,
+            primary_evidence_label: None,
             edgar_cik: None,
             edgar_ticker: None,
             ror_id: None,
