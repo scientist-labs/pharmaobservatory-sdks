@@ -53,6 +53,8 @@ type RareDiseaseFamilyMembersRow struct {
 	LicenseName NullableString `json:"license_name,omitempty"`
 	// The attribution line the sources require; quote it with any figure taken from the row.
 	Attribution NullableString `json:"attribution,omitempty"`
+	// The clinical trials whose own condition list names the disease under an exact mapping: the figure the disease page and the family page print, and the paid MCP tool returns. Null when the disease has no exact mapping or no trials figure, so it differs from rare_diseases.n_trials_exact_direct, which is 0 for such a disease; 0 here means an exact mapping that reaches no trial. Count within this column only.
+	Trials NullableInt64 `json:"trials,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -771,6 +773,48 @@ func (o *RareDiseaseFamilyMembersRow) UnsetAttribution() {
 	o.Attribution.Unset()
 }
 
+// GetTrials returns the Trials field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RareDiseaseFamilyMembersRow) GetTrials() int64 {
+	if o == nil || IsNil(o.Trials.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.Trials.Get()
+}
+
+// GetTrialsOk returns a tuple with the Trials field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RareDiseaseFamilyMembersRow) GetTrialsOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Trials.Get(), o.Trials.IsSet()
+}
+
+// HasTrials returns a boolean if a field has been set.
+func (o *RareDiseaseFamilyMembersRow) HasTrials() bool {
+	if o != nil && o.Trials.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTrials gets a reference to the given NullableInt64 and assigns it to the Trials field.
+func (o *RareDiseaseFamilyMembersRow) SetTrials(v int64) {
+	o.Trials.Set(&v)
+}
+// SetTrialsNil sets the value for Trials to be an explicit nil
+func (o *RareDiseaseFamilyMembersRow) SetTrialsNil() {
+	o.Trials.Set(nil)
+}
+
+// UnsetTrials ensures that no value is present for Trials, not even an explicit nil
+func (o *RareDiseaseFamilyMembersRow) UnsetTrials() {
+	o.Trials.Unset()
+}
+
 func (o RareDiseaseFamilyMembersRow) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -832,6 +876,9 @@ func (o RareDiseaseFamilyMembersRow) ToMap() (map[string]interface{}, error) {
 	if o.Attribution.IsSet() {
 		toSerialize["attribution"] = o.Attribution.Get()
 	}
+	if o.Trials.IsSet() {
+		toSerialize["trials"] = o.Trials.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -871,6 +918,7 @@ func (o *RareDiseaseFamilyMembersRow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "source_url")
 		delete(additionalProperties, "license_name")
 		delete(additionalProperties, "attribution")
+		delete(additionalProperties, "trials")
 		o.AdditionalProperties = additionalProperties
 	}
 

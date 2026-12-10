@@ -65,6 +65,9 @@ pub struct RareDiseaseFamilyMembersRow {
     /// The attribution line the sources require; quote it with any figure taken from the row.
     #[serde(rename = "attribution", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub attribution: Option<Option<String>>,
+    /// The clinical trials whose own condition list names the disease under an exact mapping: the figure the disease page and the family page print, and the paid MCP tool returns. Null when the disease has no exact mapping or no trials figure, so it differs from rare_diseases.n_trials_exact_direct, which is 0 for such a disease; 0 here means an exact mapping that reaches no trial. Count within this column only.
+    #[serde(rename = "trials", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub trials: Option<Option<i64>>,
 }
 
 impl RareDiseaseFamilyMembersRow {
@@ -88,6 +91,7 @@ impl RareDiseaseFamilyMembersRow {
             source_url: None,
             license_name: None,
             attribution: None,
+            trials: None,
         }
     }
 }

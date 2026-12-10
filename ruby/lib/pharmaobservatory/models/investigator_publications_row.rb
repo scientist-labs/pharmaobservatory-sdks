@@ -49,6 +49,9 @@ module PharmaObservatory
     # Registered trials that cite the paper (null when none does).
     attr_accessor :n_trials_citing
 
+    # The PKG author id on the person's byline for an authored row, when the paper's PKG byline count matches ours and PKG resolved the byline; null otherwise and for a trial_reference row. A probabilistic PKG identity, not an ORCID.
+    attr_accessor :pkg_author_id
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -62,7 +65,8 @@ module PharmaObservatory
         :'citation' => :'citation',
         :'title' => :'title',
         :'pub_year' => :'pub_year',
-        :'n_trials_citing' => :'n_trials_citing'
+        :'n_trials_citing' => :'n_trials_citing',
+        :'pkg_author_id' => :'pkg_author_id'
       }
     end
 
@@ -89,7 +93,8 @@ module PharmaObservatory
         :'citation' => :'String',
         :'title' => :'String',
         :'pub_year' => :'Integer',
-        :'n_trials_citing' => :'Integer'
+        :'n_trials_citing' => :'Integer',
+        :'pkg_author_id' => :'Integer'
       }
     end
 
@@ -106,7 +111,8 @@ module PharmaObservatory
         :'citation',
         :'title',
         :'pub_year',
-        :'n_trials_citing'
+        :'n_trials_citing',
+        :'pkg_author_id'
       ])
     end
 
@@ -169,6 +175,10 @@ module PharmaObservatory
       if attributes.key?(:'n_trials_citing')
         self.n_trials_citing = attributes[:'n_trials_citing']
       end
+
+      if attributes.key?(:'pkg_author_id')
+        self.pkg_author_id = attributes[:'pkg_author_id']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -201,7 +211,8 @@ module PharmaObservatory
           citation == o.citation &&
           title == o.title &&
           pub_year == o.pub_year &&
-          n_trials_citing == o.n_trials_citing
+          n_trials_citing == o.n_trials_citing &&
+          pkg_author_id == o.pkg_author_id
     end
 
     # @see the `==` method
@@ -213,7 +224,7 @@ module PharmaObservatory
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [investigator_person_id, pmid, paper_url, pubmed_url, link_basis, author_position, author_match_method, citation, title, pub_year, n_trials_citing].hash
+      [investigator_person_id, pmid, paper_url, pubmed_url, link_basis, author_position, author_match_method, citation, title, pub_year, n_trials_citing, pkg_author_id].hash
     end
 
     # Builds the object from hash

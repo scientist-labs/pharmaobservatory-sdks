@@ -55,10 +55,13 @@ module PharmaObservatory
     # The inspected site's country.
     attr_accessor :site_country
 
-    # How the CLIIL investigator was matched to the person: low is a bare-name match that reaches exactly one person (the only tier published; an ambiguous or unresolved name has no person and no row).
+    # How the CLIIL investigator was matched to the person: curated (a reviewer recorded the decision that this investigator is this person), high (one person has this name and the site agrees), medium (several people share the name and exactly one agrees with the site, or the match used a middle-initial-tolerant name), low (a bare-name match that reaches exactly one person, nothing corroborates it). An ambiguous or unresolved name has no person and no row.
     attr_accessor :match_tier
 
-    # The match's confidence (0.45 for the low tier).
+    # Why the tier holds: decision for curated; the strongest site evidence that agreed (site_postal, site_city, npi_city; at medium prefixed strict_ or loose_ for the name rung), or for low name_only or name_only_state (the state agrees, the city does not). Investigators whose only candidate is located wholly outside the inspection state are not attached.
+    attr_accessor :match_basis
+
+    # The match's confidence (1.0 curated, 0.90 high, 0.75 medium, 0.45 low).
     attr_accessor :match_confidence
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -78,6 +81,7 @@ module PharmaObservatory
         :'site_state' => :'site_state',
         :'site_country' => :'site_country',
         :'match_tier' => :'match_tier',
+        :'match_basis' => :'match_basis',
         :'match_confidence' => :'match_confidence'
       }
     end
@@ -109,6 +113,7 @@ module PharmaObservatory
         :'site_state' => :'String',
         :'site_country' => :'String',
         :'match_tier' => :'String',
+        :'match_basis' => :'String',
         :'match_confidence' => :'Float'
       }
     end
@@ -130,6 +135,7 @@ module PharmaObservatory
         :'site_state',
         :'site_country',
         :'match_tier',
+        :'match_basis',
         :'match_confidence'
       ])
     end
@@ -206,6 +212,10 @@ module PharmaObservatory
         self.match_tier = attributes[:'match_tier']
       end
 
+      if attributes.key?(:'match_basis')
+        self.match_basis = attributes[:'match_basis']
+      end
+
       if attributes.key?(:'match_confidence')
         self.match_confidence = attributes[:'match_confidence']
       end
@@ -245,6 +255,7 @@ module PharmaObservatory
           site_state == o.site_state &&
           site_country == o.site_country &&
           match_tier == o.match_tier &&
+          match_basis == o.match_basis &&
           match_confidence == o.match_confidence
     end
 
@@ -257,7 +268,7 @@ module PharmaObservatory
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [investigator_person_id, bimo_record_id, bimo_investigator_id, inspected_investigator_name, inspection_date, inspection_type, inspection_classification, deficiency_code, has_deficiency, site_name, site_city, site_state, site_country, match_tier, match_confidence].hash
+      [investigator_person_id, bimo_record_id, bimo_investigator_id, inspected_investigator_name, inspection_date, inspection_type, inspection_classification, deficiency_code, has_deficiency, site_name, site_city, site_state, site_country, match_tier, match_basis, match_confidence].hash
     end
 
     # Builds the object from hash

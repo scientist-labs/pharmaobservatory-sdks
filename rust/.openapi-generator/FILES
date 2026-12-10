@@ -371,6 +371,8 @@ docs/RareDiseaseSiteCoverageResponse.md
 docs/RareDiseaseSiteCoverageRow.md
 docs/RareDiseaseSponsorsResponse.md
 docs/RareDiseaseSponsorsRow.md
+docs/RareDiseaseSummariesResponse.md
+docs/RareDiseaseSummariesRow.md
 docs/RareDiseaseTrialCoverageResponse.md
 docs/RareDiseaseTrialCoverageRow.md
 docs/RareDiseaseTrialSitesResponse.md
@@ -973,6 +975,8 @@ src/models/rare_disease_site_coverage_response.rs
 src/models/rare_disease_site_coverage_row.rs
 src/models/rare_disease_sponsors_response.rs
 src/models/rare_disease_sponsors_row.rs
+src/models/rare_disease_summaries_response.rs
+src/models/rare_disease_summaries_row.rs
 src/models/rare_disease_trial_coverage_response.rs
 src/models/rare_disease_trial_coverage_row.rs
 src/models/rare_disease_trial_sites_response.rs

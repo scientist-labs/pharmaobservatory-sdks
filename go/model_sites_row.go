@@ -57,6 +57,10 @@ type SitesRow struct {
 	FirstYear NullableInt32 `json:"first_year,omitempty"`
 	// Year of the latest trial start at the site.
 	LastYear NullableInt32 `json:"last_year,omitempty"`
+	// Whether the site is academic or community: academic, community or unclassified. Community is positive evidence of a hospital without a major medical-school affiliation, a practice or a commercial research site; unclassified is a site the rule cannot place (a registrant placeholder name, or no evidence), never a default to community.
+	SiteClass NullableString `json:"site_class,omitempty"`
+	// The evidence that decided site_class, for example cms_major_medical_school, ror_education or name_community; null exactly when site_class is unclassified. The set of values may grow, so do not switch on a closed list.
+	SiteClassBasis NullableString `json:"site_class_basis,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -877,6 +881,90 @@ func (o *SitesRow) UnsetLastYear() {
 	o.LastYear.Unset()
 }
 
+// GetSiteClass returns the SiteClass field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SitesRow) GetSiteClass() string {
+	if o == nil || IsNil(o.SiteClass.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.SiteClass.Get()
+}
+
+// GetSiteClassOk returns a tuple with the SiteClass field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SitesRow) GetSiteClassOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SiteClass.Get(), o.SiteClass.IsSet()
+}
+
+// HasSiteClass returns a boolean if a field has been set.
+func (o *SitesRow) HasSiteClass() bool {
+	if o != nil && o.SiteClass.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSiteClass gets a reference to the given NullableString and assigns it to the SiteClass field.
+func (o *SitesRow) SetSiteClass(v string) {
+	o.SiteClass.Set(&v)
+}
+// SetSiteClassNil sets the value for SiteClass to be an explicit nil
+func (o *SitesRow) SetSiteClassNil() {
+	o.SiteClass.Set(nil)
+}
+
+// UnsetSiteClass ensures that no value is present for SiteClass, not even an explicit nil
+func (o *SitesRow) UnsetSiteClass() {
+	o.SiteClass.Unset()
+}
+
+// GetSiteClassBasis returns the SiteClassBasis field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SitesRow) GetSiteClassBasis() string {
+	if o == nil || IsNil(o.SiteClassBasis.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.SiteClassBasis.Get()
+}
+
+// GetSiteClassBasisOk returns a tuple with the SiteClassBasis field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SitesRow) GetSiteClassBasisOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SiteClassBasis.Get(), o.SiteClassBasis.IsSet()
+}
+
+// HasSiteClassBasis returns a boolean if a field has been set.
+func (o *SitesRow) HasSiteClassBasis() bool {
+	if o != nil && o.SiteClassBasis.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSiteClassBasis gets a reference to the given NullableString and assigns it to the SiteClassBasis field.
+func (o *SitesRow) SetSiteClassBasis(v string) {
+	o.SiteClassBasis.Set(&v)
+}
+// SetSiteClassBasisNil sets the value for SiteClassBasis to be an explicit nil
+func (o *SitesRow) SetSiteClassBasisNil() {
+	o.SiteClassBasis.Set(nil)
+}
+
+// UnsetSiteClassBasis ensures that no value is present for SiteClassBasis, not even an explicit nil
+func (o *SitesRow) UnsetSiteClassBasis() {
+	o.SiteClassBasis.Unset()
+}
+
 func (o SitesRow) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -944,6 +1032,12 @@ func (o SitesRow) ToMap() (map[string]interface{}, error) {
 	if o.LastYear.IsSet() {
 		toSerialize["last_year"] = o.LastYear.Get()
 	}
+	if o.SiteClass.IsSet() {
+		toSerialize["site_class"] = o.SiteClass.Get()
+	}
+	if o.SiteClassBasis.IsSet() {
+		toSerialize["site_class_basis"] = o.SiteClassBasis.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -985,6 +1079,8 @@ func (o *SitesRow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "n_active")
 		delete(additionalProperties, "first_year")
 		delete(additionalProperties, "last_year")
+		delete(additionalProperties, "site_class")
+		delete(additionalProperties, "site_class_basis")
 		o.AdditionalProperties = additionalProperties
 	}
 

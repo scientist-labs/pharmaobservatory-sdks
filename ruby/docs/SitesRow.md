@@ -23,6 +23,8 @@
 | **n_active** | **Integer** | Those trials whose status is ongoing. | [optional] |
 | **first_year** | **Integer** | Year of the earliest trial start at the site. | [optional] |
 | **last_year** | **Integer** | Year of the latest trial start at the site. | [optional] |
+| **site_class** | **String** | Whether the site is academic or community: academic, community or unclassified. Community is positive evidence of a hospital without a major medical-school affiliation, a practice or a commercial research site; unclassified is a site the rule cannot place (a registrant placeholder name, or no evidence), never a default to community. | [optional] |
+| **site_class_basis** | **String** | The evidence that decided site_class, for example cms_major_medical_school, ror_education or name_community; null exactly when site_class is unclassified. The set of values may grow, so do not switch on a closed list. | [optional] |
 
 ## Example
 
@@ -48,7 +50,9 @@ instance = PharmaObservatory::SitesRow.new(
   n_trials: null,
   n_active: null,
   first_year: null,
-  last_year: null
+  last_year: null,
+  site_class: null,
+  site_class_basis: null
 )
 ```
 

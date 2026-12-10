@@ -30115,6 +30115,118 @@ paths:
       summary: Rare disease sponsors
       tags:
       - rare_diseases
+  /api/v1/rare_diseases/{id}/rare_disease_summaries:
+    get:
+      operationId: rare_diseases_rare_disease_summaries
+      parameters:
+      - example: 95708
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      - description: The next_cursor of the previous page. Opaque; it is bound to
+          the filters and the warehouse build that issued it.
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Rows per page, up to 500 (default 50)."
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          maximum: 500
+          minimum: 1
+          type: integer
+        style: form
+      - description: "Comma separated columns, a leading minus for descending: sort=a,-b."
+        explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "A dimension to group by; a date takes :year, :quarter or :month."
+        explode: true
+        in: query
+        name: group_by
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "count, sum(col), avg(col), min(col), max(col), median(col) or\
+          \ count_distinct(col)."
+        explode: true
+        in: query
+        name: measure
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RareDiseaseSummariesResponse'
+          description: "Rare disease summaries: one row per rare disease and summary\
+            \ source (today MedlinePlus Genetics, at most one page per disease). Filters:\
+            \ {column}=v (repeat a key for IN), {column}.gt, .gte, .lt, .lte, .ne,\
+            \ .contains (text), .null=true|false. sort=a,-b. group_by=dimension (a\
+            \ date takes :year, :quarter or :month). measure=count, sum(col), avg(col),\
+            \ min(col), max(col), median(col), count_distinct(col). cursor=next_cursor\
+            \ of the previous page. limit up to 500, default 50. On company routes\
+            \ scope=company|group. The columns, dimensions and measures of a dataset\
+            \ are at GET /api/v1/datasets/{name}."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 400 when the request names something the catalog does
+            not declare (the body teaches the valid set)
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 401 when the bearer token is missing, invalid, expired,\
+            \ or scoped to the wrong audience (BearerJwtAuthentication#authenticate_bearer,\
+            \ shared by every /api/v1 endpoint)"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 403 when the caller's token is valid but the account\
+            \ has no product access yet (BearerJwtAuthentication#authorize_product_access,\
+            \ shared by every /api/v1 endpoint)"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 404 when the record or dataset does not exist
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 409 when the warehouse was rebuilt since the cursor
+            was issued (GENERATION_CHANGED)
+      security:
+      - ApiBearerJwt: []
+      summary: Rare disease summaries
+      tags:
+      - rare_diseases
   /api/v1/rare_diseases/{id}/rare_disease_trial_coverage:
     get:
       operationId: rare_diseases_rare_disease_trial_coverage
@@ -98914,6 +99026,7 @@ components:
         site_org_id: site_org_id
         site_company_name: site_company_name
         is_location_source_asserted_only: true
+        site_class: site_class
         site_name: site_name
         site_group_id: site_group_id
         n_trials: 1
@@ -98921,6 +99034,7 @@ components:
         site_id: site_id
         state: state
         longitude: 6.027456183070403
+        site_class_basis: site_class_basis
       properties:
         site_id:
           description: "The site key: one facility spelling from the registry; the\
@@ -99009,6 +99123,20 @@ components:
           format: int32
           nullable: true
           type: integer
+        site_class:
+          description: "Whether the site is academic or community: academic, community\
+            \ or unclassified. Community is positive evidence of a hospital without\
+            \ a major medical-school affiliation, a practice or a commercial research\
+            \ site; unclassified is a site the rule cannot place (a registrant placeholder\
+            \ name, or no evidence), never a default to community."
+          nullable: true
+          type: string
+        site_class_basis:
+          description: "The evidence that decided site_class, for example cms_major_medical_school,\
+            \ ror_education or name_community; null exactly when site_class is unclassified.\
+            \ The set of values may grow, so do not switch on a closed list."
+          nullable: true
+          type: string
       type: object
     SitesResponse:
       example:
@@ -99053,6 +99181,7 @@ components:
           site_org_id: site_org_id
           site_company_name: site_company_name
           is_location_source_asserted_only: true
+          site_class: site_class
           site_name: site_name
           site_group_id: site_group_id
           n_trials: 1
@@ -99060,6 +99189,7 @@ components:
           site_id: site_id
           state: state
           longitude: 6.027456183070403
+          site_class_basis: site_class_basis
         - site_company_id: site_company_id
           first_year: 5
           country: country
@@ -99072,6 +99202,7 @@ components:
           site_org_id: site_org_id
           site_company_name: site_company_name
           is_location_source_asserted_only: true
+          site_class: site_class
           site_name: site_name
           site_group_id: site_group_id
           n_trials: 1
@@ -99079,6 +99210,7 @@ components:
           site_id: site_id
           state: state
           longitude: 6.027456183070403
+          site_class_basis: site_class_basis
         freshness:
           last_loaded: last_loaded
           source: source
@@ -112508,6 +112640,7 @@ components:
           site_org_id: site_org_id
           site_company_name: site_company_name
           is_location_source_asserted_only: true
+          site_class: site_class
           site_name: site_name
           site_group_id: site_group_id
           n_trials: 1
@@ -112515,6 +112648,7 @@ components:
           site_id: site_id
           state: state
           longitude: 6.027456183070403
+          site_class_basis: site_class_basis
         attribution:
         - license: license
           license_href: license_href
@@ -118393,6 +118527,7 @@ components:
         source_release: source_release
         min_distance: 0
         membership_basis: membership_basis
+        trials: 6
         classification_label: classification_label
         is_primary_family: true
         attribution: attribution
@@ -118485,6 +118620,16 @@ components:
             figure taken from the row.
           nullable: true
           type: string
+        trials:
+          description: "The clinical trials whose own condition list names the disease\
+            \ under an exact mapping: the figure the disease page and the family page\
+            \ print, and the paid MCP tool returns. Null when the disease has no exact\
+            \ mapping or no trials figure, so it differs from rare_diseases.n_trials_exact_direct,\
+            \ which is 0 for such a disease; 0 here means an exact mapping that reaches\
+            \ no trial. Count within this column only."
+          format: int64
+          nullable: true
+          type: integer
       type: object
     RareDiseaseFamilyMembersResponse:
       example:
@@ -118529,6 +118674,7 @@ components:
           source_release: source_release
           min_distance: 0
           membership_basis: membership_basis
+          trials: 6
           classification_label: classification_label
           is_primary_family: true
           attribution: attribution
@@ -118550,6 +118696,7 @@ components:
           source_release: source_release
           min_distance: 0
           membership_basis: membership_basis
+          trials: 6
           classification_label: classification_label
           is_primary_family: true
           attribution: attribution
@@ -118562,7 +118709,7 @@ components:
         freshness:
           last_loaded: last_loaded
           source: source
-        total: 6
+        total: 1
         measures:
         - measures
         - measures
@@ -121415,6 +121562,261 @@ components:
         rows:
           items:
             $ref: '#/components/schemas/InvestigatorDisqualificationsRow'
+          type: array
+        total:
+          description: "The exact count of the filtered rows on an ungrouped read,\
+            \ carried by the cursor; null when grouped."
+          nullable: true
+          type: integer
+        next_cursor:
+          nullable: true
+          type: string
+        sort:
+          items:
+            type: string
+          type: array
+        filters:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+        group_by:
+          items:
+            type: string
+          type: array
+        measures:
+          items:
+            type: string
+          type: array
+        attribution:
+          items:
+            $ref: '#/components/schemas/DatasetAttribution'
+          type: array
+        source_credit:
+          type: string
+        withheld_tiers:
+          items:
+            type: string
+          type: array
+        withheld_columns:
+          items:
+            type: string
+          type: array
+        freshness:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_freshness'
+        build:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_build'
+        build_state:
+          $ref: '#/components/schemas/DatasetBuildState'
+        restriction:
+          additionalProperties: true
+          nullable: true
+          type: object
+      required:
+      - columns
+      - dataset
+      - rows
+      type: object
+    RareDiseaseSummariesRow:
+      additionalProperties: true
+      description: "One row of the rare_disease_summaries dataset: one row per rare\
+        \ disease and summary source (today MedlinePlus Genetics, at most one page\
+        \ per disease). A grouped request returns the group columns and the measures\
+        \ instead, as additional properties."
+      example:
+        license_name: license_name
+        source_release: source_release
+        match_basis: match_basis
+        attribution: attribution
+        summary_text: summary_text
+        orpha_code: orpha_code
+        reviewed_on: 2000-01-23
+        summary_paragraphs:
+        - summary_paragraphs
+        - summary_paragraphs
+        title_matches_disease_name: true
+        source_key: source_key
+        source_url: source_url
+        source_title: source_title
+      properties:
+        orpha_code:
+          description: "The ORPHA code of the disease, the digits in the web page\
+            \ address (/rare-diseases/558). The entry key of the rare_diseases object\
+            \ type."
+          nullable: true
+          type: string
+        source_key:
+          description: The summary source. Today always medlineplus_genetics.
+          nullable: true
+          type: string
+        source_title:
+          description: "The title of the source page, as the publisher gives it. A\
+            \ page broader than the disease reads as what it is."
+          nullable: true
+          type: string
+        source_url:
+          description: The address of the original page at the publisher.
+          nullable: true
+          type: string
+        summary_paragraphs:
+          description: "The summary as plain text, one element per paragraph. A line\
+            \ break inside a paragraph (a bulleted list) is a newline."
+          items:
+            type: string
+          nullable: true
+          type: array
+        summary_text:
+          description: The same paragraphs joined by a blank line.
+          nullable: true
+          type: string
+        reviewed_on:
+          description: The first day of the month the publisher last reviewed the
+            page.
+          format: date
+          nullable: true
+          type: string
+        title_matches_disease_name:
+          description: True when the page's title or one of its synonyms is the disease's
+            preferred name or an alias.
+          nullable: true
+          type: boolean
+        match_basis:
+          description: "How the page was matched: name_and_code, the name and at least\
+            \ one exact OMIM or UMLS code. A code match without a name match is never\
+            \ served."
+          nullable: true
+          type: string
+        source_release:
+          description: The load of the publisher's file this row was read from.
+          nullable: true
+          type: string
+        license_name:
+          description: The licence of the text.
+          nullable: true
+          type: string
+        attribution:
+          description: The credit every surface that shows the text must carry.
+          nullable: true
+          type: string
+      type: object
+    RareDiseaseSummariesResponse:
+      example:
+        next_cursor: next_cursor
+        source_credit: source_credit
+        build_state:
+          generation: generation
+          last_loaded: last_loaded
+          built: true
+        object_type: object_type
+        columns:
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        sort:
+        - sort
+        - sort
+        filters:
+        - key: ""
+        - key: ""
+        rows:
+        - license_name: license_name
+          source_release: source_release
+          match_basis: match_basis
+          attribution: attribution
+          summary_text: summary_text
+          orpha_code: orpha_code
+          reviewed_on: 2000-01-23
+          summary_paragraphs:
+          - summary_paragraphs
+          - summary_paragraphs
+          title_matches_disease_name: true
+          source_key: source_key
+          source_url: source_url
+          source_title: source_title
+        - license_name: license_name
+          source_release: source_release
+          match_basis: match_basis
+          attribution: attribution
+          summary_text: summary_text
+          orpha_code: orpha_code
+          reviewed_on: 2000-01-23
+          summary_paragraphs:
+          - summary_paragraphs
+          - summary_paragraphs
+          title_matches_disease_name: true
+          source_key: source_key
+          source_url: source_url
+          source_title: source_title
+        freshness:
+          last_loaded: last_loaded
+          source: source
+        total: 0
+        measures:
+        - measures
+        - measures
+        build:
+          generation: generation
+          fingerprint: fingerprint
+        scope:
+          group_id: group_id
+          group_name: group_name
+          kind: company
+        withheld_columns:
+        - withheld_columns
+        - withheld_columns
+        attribution:
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        restriction:
+          key: ""
+        group_by:
+        - group_by
+        - group_by
+        grain: grain
+        id: id
+        dataset: dataset
+        withheld_tiers:
+        - withheld_tiers
+        - withheld_tiers
+      properties:
+        dataset:
+          type: string
+        grain:
+          type: string
+        object_type:
+          nullable: true
+          type: string
+        id:
+          nullable: true
+          type: string
+        scope:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_scope'
+        columns:
+          items:
+            $ref: '#/components/schemas/DatasetColumn'
+          type: array
+        rows:
+          items:
+            $ref: '#/components/schemas/RareDiseaseSummariesRow'
           type: array
         total:
           description: "The exact count of the filtered rows on an ungrouped read,\

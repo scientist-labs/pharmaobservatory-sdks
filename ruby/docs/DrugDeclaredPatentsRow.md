@@ -15,6 +15,9 @@
 | **link_basis** | **String** | The record that ties the patent to the drug (orange_book or uspto_pte). | [optional] |
 | **link_bases** | **Array&lt;String&gt;** | Every record that ties the patent to the drug. | [optional] |
 | **has_ped_extension** | **Boolean** | True when the Orange Book lists a pediatric exclusivity extension. | [optional] |
+| **patent_type** | **String** | What the Orange Book flags say the patent claims: substance (the compound), product, substance_and_product, method_of_use (a use code and neither flag) or unclassified. | [optional] |
+| **use_codes** | **Array&lt;String&gt;** | The Orange Book patent use codes listed for the patent, for example U-1501; empty when none. | [optional] |
+| **delist_requested** | **Boolean** | True when every Orange Book listing of the patent carries a delisting request. | [optional] |
 | **assignee_organization** | **String** | The assignee as filed. | [optional] |
 | **assignee_org_id** | **String** | Legal-entity level: the assignee&#39;s organization record (null when unresolved). | [optional] |
 | **assignee_company_id** | **String** | Company level: the assignee&#39;s company (null when unresolved). | [optional] |
@@ -43,6 +46,9 @@ instance = PharmaObservatory::DrugDeclaredPatentsRow.new(
   link_basis: null,
   link_bases: null,
   has_ped_extension: null,
+  patent_type: null,
+  use_codes: null,
+  delist_requested: null,
   assignee_organization: null,
   assignee_org_id: null,
   assignee_company_id: null,

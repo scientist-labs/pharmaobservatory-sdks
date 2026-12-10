@@ -43,8 +43,17 @@ module PharmaObservatory
     # The year of cliff_date.
     attr_accessor :cliff_year
 
-    # Which regime set the date: curated_loe, orange_book_patent, pte_expiry or bpcia_exclusivity.
+    # Which regime set the date: curated_loe, orange_book_pte_patent, orange_book_substance_patent, orange_book_nce_exclusivity, orange_book_patent (the last listed patent), pte_expiry or bpcia_exclusivity.
     attr_accessor :cliff_basis
+
+    # The latest expiry among the patents the Orange Book lists for the drug, on every row whatever set the date. Null for a drug with no Orange Book patent.
+    attr_accessor :last_listed_patent_expiry
+
+    # The compound patent the date is read from, when cliff_basis is orange_book_pte_patent or orange_book_substance_patent (null on the other bases).
+    attr_accessor :cliff_patent_number
+
+    # True when an Orange Book date includes a 6-month pediatric extension (null when cliff_basis is not an Orange Book basis).
+    attr_accessor :cliff_includes_pediatric
 
     # Source of a curated date (null on the other bases).
     attr_accessor :cliff_source
@@ -110,6 +119,9 @@ module PharmaObservatory
         :'cliff_date' => :'cliff_date',
         :'cliff_year' => :'cliff_year',
         :'cliff_basis' => :'cliff_basis',
+        :'last_listed_patent_expiry' => :'last_listed_patent_expiry',
+        :'cliff_patent_number' => :'cliff_patent_number',
+        :'cliff_includes_pediatric' => :'cliff_includes_pediatric',
         :'cliff_source' => :'cliff_source',
         :'cliff_confidence' => :'cliff_confidence',
         :'has_generic' => :'has_generic',
@@ -153,6 +165,9 @@ module PharmaObservatory
         :'cliff_date' => :'Date',
         :'cliff_year' => :'Integer',
         :'cliff_basis' => :'String',
+        :'last_listed_patent_expiry' => :'Date',
+        :'cliff_patent_number' => :'String',
+        :'cliff_includes_pediatric' => :'Boolean',
         :'cliff_source' => :'String',
         :'cliff_confidence' => :'String',
         :'has_generic' => :'Boolean',
@@ -186,6 +201,9 @@ module PharmaObservatory
         :'cliff_date',
         :'cliff_year',
         :'cliff_basis',
+        :'last_listed_patent_expiry',
+        :'cliff_patent_number',
+        :'cliff_includes_pediatric',
         :'cliff_source',
         :'cliff_confidence',
         :'has_generic',
@@ -260,6 +278,18 @@ module PharmaObservatory
 
       if attributes.key?(:'cliff_basis')
         self.cliff_basis = attributes[:'cliff_basis']
+      end
+
+      if attributes.key?(:'last_listed_patent_expiry')
+        self.last_listed_patent_expiry = attributes[:'last_listed_patent_expiry']
+      end
+
+      if attributes.key?(:'cliff_patent_number')
+        self.cliff_patent_number = attributes[:'cliff_patent_number']
+      end
+
+      if attributes.key?(:'cliff_includes_pediatric')
+        self.cliff_includes_pediatric = attributes[:'cliff_includes_pediatric']
       end
 
       if attributes.key?(:'cliff_source')
@@ -361,6 +391,9 @@ module PharmaObservatory
           cliff_date == o.cliff_date &&
           cliff_year == o.cliff_year &&
           cliff_basis == o.cliff_basis &&
+          last_listed_patent_expiry == o.last_listed_patent_expiry &&
+          cliff_patent_number == o.cliff_patent_number &&
+          cliff_includes_pediatric == o.cliff_includes_pediatric &&
           cliff_source == o.cliff_source &&
           cliff_confidence == o.cliff_confidence &&
           has_generic == o.has_generic &&
@@ -389,7 +422,7 @@ module PharmaObservatory
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [drug_id, molecule_id, drug_name, pharm_class, atc_class, brand, candidate_brands, cliff_date, cliff_year, cliff_basis, cliff_source, cliff_confidence, has_generic, biosimilar_available, applicant_name, applicant_org_id, applicant_company_id, applicant_company_name, applicant_group_id, applicant_group_name, applicant_match_scope, medicare_spend, medicare_spend_year, disclosed_revenue_usd_millions, disclosed_revenue_year, size_usd, size_basis].hash
+      [drug_id, molecule_id, drug_name, pharm_class, atc_class, brand, candidate_brands, cliff_date, cliff_year, cliff_basis, last_listed_patent_expiry, cliff_patent_number, cliff_includes_pediatric, cliff_source, cliff_confidence, has_generic, biosimilar_available, applicant_name, applicant_org_id, applicant_company_id, applicant_company_name, applicant_group_id, applicant_group_name, applicant_match_scope, medicare_spend, medicare_spend_year, disclosed_revenue_usd_millions, disclosed_revenue_year, size_usd, size_basis].hash
     end
 
     # Builds the object from hash

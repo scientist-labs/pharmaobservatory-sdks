@@ -22,6 +22,7 @@ Method | HTTP request | Description
 [**rare_diseases_rare_disease_replacements**](RareDiseasesApi.md#rare_diseases_rare_disease_replacements) | **GET** /api/v1/rare_diseases/{id}/rare_disease_replacements | Rare disease replacements
 [**rare_diseases_rare_disease_site_coverage**](RareDiseasesApi.md#rare_diseases_rare_disease_site_coverage) | **GET** /api/v1/rare_diseases/{id}/rare_disease_site_coverage | Rare disease site coverage
 [**rare_diseases_rare_disease_sponsors**](RareDiseasesApi.md#rare_diseases_rare_disease_sponsors) | **GET** /api/v1/rare_diseases/{id}/rare_disease_sponsors | Rare disease sponsors
+[**rare_diseases_rare_disease_summaries**](RareDiseasesApi.md#rare_diseases_rare_disease_summaries) | **GET** /api/v1/rare_diseases/{id}/rare_disease_summaries | Rare disease summaries
 [**rare_diseases_rare_disease_trial_coverage**](RareDiseasesApi.md#rare_diseases_rare_disease_trial_coverage) | **GET** /api/v1/rare_diseases/{id}/rare_disease_trial_coverage | Rare disease trial coverage
 [**rare_diseases_rare_disease_trial_sites**](RareDiseasesApi.md#rare_diseases_rare_disease_trial_sites) | **GET** /api/v1/rare_diseases/{id}/rare_disease_trial_sites | Rare disease trial sites
 [**rare_diseases_rare_disease_trials**](RareDiseasesApi.md#rare_diseases_rare_disease_trials) | **GET** /api/v1/rare_diseases/{id}/rare_disease_trials | Rare disease trials
@@ -603,6 +604,39 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::RareDiseaseSponsorsResponse**](RareDiseaseSponsorsResponse.md)
+
+### Authorization
+
+[ApiBearerJwt](../README.md#ApiBearerJwt)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## rare_diseases_rare_disease_summaries
+
+> models::RareDiseaseSummariesResponse rare_diseases_rare_disease_summaries(id, cursor, limit, sort, group_by, measure)
+Rare disease summaries
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **i32** |  | [required] |
+**cursor** | Option<**String**> | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it. |  |
+**limit** | Option<**i32**> | Rows per page, up to 500 (default 50). |  |
+**sort** | Option<**String**> | Comma separated columns, a leading minus for descending: sort=a,-b. |  |
+**group_by** | Option<**String**> | A dimension to group by; a date takes :year, :quarter or :month. |  |
+**measure** | Option<**String**> | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col). |  |
+
+### Return type
+
+[**models::RareDiseaseSummariesResponse**](RareDiseaseSummariesResponse.md)
 
 ### Authorization
 

@@ -34,6 +34,18 @@ module PharmaObservatory
     # Distinct trials the person is named on in the condition.
     attr_accessor :n_trials
 
+    # Rated trials (computable trial-level accrual rate) the person is named on in the condition; null when the pair has fewer than three.
+    attr_accessor :n_trials_rated
+
+    # Median trial-level patients per site per month over the person's rated trials in the condition; null when the pair has fewer than three.
+    attr_accessor :accrual_rate_median
+
+    # Median trial-level patients per site per month over all rated trials in the condition (all phases and countries, includes the person's own trials); null when the pair has no row or the benchmark cell is suppressed.
+    attr_accessor :benchmark_rate_median
+
+    # Rated trials in the condition's benchmark cell, the N behind benchmark_rate_median.
+    attr_accessor :benchmark_n_trials
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -42,7 +54,11 @@ module PharmaObservatory
         :'investigator_affiliation' => :'investigator_affiliation',
         :'condition_id' => :'condition_id',
         :'condition_name' => :'condition_name',
-        :'n_trials' => :'n_trials'
+        :'n_trials' => :'n_trials',
+        :'n_trials_rated' => :'n_trials_rated',
+        :'accrual_rate_median' => :'accrual_rate_median',
+        :'benchmark_rate_median' => :'benchmark_rate_median',
+        :'benchmark_n_trials' => :'benchmark_n_trials'
       }
     end
 
@@ -64,7 +80,11 @@ module PharmaObservatory
         :'investigator_affiliation' => :'String',
         :'condition_id' => :'String',
         :'condition_name' => :'String',
-        :'n_trials' => :'Integer'
+        :'n_trials' => :'Integer',
+        :'n_trials_rated' => :'Integer',
+        :'accrual_rate_median' => :'Float',
+        :'benchmark_rate_median' => :'Float',
+        :'benchmark_n_trials' => :'Integer'
       }
     end
 
@@ -76,7 +96,11 @@ module PharmaObservatory
         :'investigator_affiliation',
         :'condition_id',
         :'condition_name',
-        :'n_trials'
+        :'n_trials',
+        :'n_trials_rated',
+        :'accrual_rate_median',
+        :'benchmark_rate_median',
+        :'benchmark_n_trials'
       ])
     end
 
@@ -119,6 +143,22 @@ module PharmaObservatory
       if attributes.key?(:'n_trials')
         self.n_trials = attributes[:'n_trials']
       end
+
+      if attributes.key?(:'n_trials_rated')
+        self.n_trials_rated = attributes[:'n_trials_rated']
+      end
+
+      if attributes.key?(:'accrual_rate_median')
+        self.accrual_rate_median = attributes[:'accrual_rate_median']
+      end
+
+      if attributes.key?(:'benchmark_rate_median')
+        self.benchmark_rate_median = attributes[:'benchmark_rate_median']
+      end
+
+      if attributes.key?(:'benchmark_n_trials')
+        self.benchmark_n_trials = attributes[:'benchmark_n_trials']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -146,7 +186,11 @@ module PharmaObservatory
           investigator_affiliation == o.investigator_affiliation &&
           condition_id == o.condition_id &&
           condition_name == o.condition_name &&
-          n_trials == o.n_trials
+          n_trials == o.n_trials &&
+          n_trials_rated == o.n_trials_rated &&
+          accrual_rate_median == o.accrual_rate_median &&
+          benchmark_rate_median == o.benchmark_rate_median &&
+          benchmark_n_trials == o.benchmark_n_trials
     end
 
     # @see the `==` method
@@ -158,7 +202,7 @@ module PharmaObservatory
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [investigator_person_id, investigator_person_name, investigator_affiliation, condition_id, condition_name, n_trials].hash
+      [investigator_person_id, investigator_person_name, investigator_affiliation, condition_id, condition_name, n_trials, n_trials_rated, accrual_rate_median, benchmark_rate_median, benchmark_n_trials].hash
     end
 
     # Builds the object from hash

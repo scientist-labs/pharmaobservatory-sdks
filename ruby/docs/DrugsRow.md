@@ -37,6 +37,9 @@
 | **n_patent_families** | **Integer** | Distinct patent families among those mentions. | [optional] |
 | **first_patent_mention** | **Date** | Publication date of the earliest mentioning patent. | [optional] |
 | **last_patent_mention** | **Date** | Publication date of the latest mentioning patent. | [optional] |
+| **has_orphan_designation** | **Boolean** | True when the drug holds an orphan designation on record with the FDA or the EMA, in any status except a refused EMA application. A designation is not an approval; the orphan_designations dataset has the filed condition and status. | [optional] |
+| **orphan_designation_authorities** | **Array&lt;String&gt;** | The authorities (FDA, EMA) that hold an orphan designation on record for the drug; empty when none. | [optional] |
+| **n_orphan_designations** | **Integer** | Orphan designations on record for the drug across both authorities, counted as rows of orphan_designations (more than one per authority is possible). | [optional] |
 
 ## Example
 
@@ -76,7 +79,10 @@ instance = PharmaObservatory::DrugsRow.new(
   n_patent_mentions: null,
   n_patent_families: null,
   first_patent_mention: null,
-  last_patent_mention: null
+  last_patent_mention: null,
+  has_orphan_designation: null,
+  orphan_designation_authorities: null,
+  n_orphan_designations: null
 )
 ```
 

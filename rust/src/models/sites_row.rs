@@ -71,6 +71,12 @@ pub struct SitesRow {
     /// Year of the latest trial start at the site.
     #[serde(rename = "last_year", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub last_year: Option<Option<i32>>,
+    /// Whether the site is academic or community: academic, community or unclassified. Community is positive evidence of a hospital without a major medical-school affiliation, a practice or a commercial research site; unclassified is a site the rule cannot place (a registrant placeholder name, or no evidence), never a default to community.
+    #[serde(rename = "site_class", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub site_class: Option<Option<String>>,
+    /// The evidence that decided site_class, for example cms_major_medical_school, ror_education or name_community; null exactly when site_class is unclassified. The set of values may grow, so do not switch on a closed list.
+    #[serde(rename = "site_class_basis", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub site_class_basis: Option<Option<String>>,
 }
 
 impl SitesRow {
@@ -96,6 +102,8 @@ impl SitesRow {
             n_active: None,
             first_year: None,
             last_year: None,
+            site_class: None,
+            site_class_basis: None,
         }
     }
 }

@@ -7,16 +7,20 @@ All URIs are relative to *https://pharmaobservatory.com*
 | [**investigators_biomarker_literature_people**](InvestigatorsApi.md#investigators_biomarker_literature_people) | **GET** /api/v1/investigators/{id}/biomarker_literature_people | Biomarker literature, most active authors |
 | [**investigators_condition_literature_people**](InvestigatorsApi.md#investigators_condition_literature_people) | **GET** /api/v1/investigators/{id}/condition_literature_people | Condition literature, most active authors |
 | [**investigators_drug_investigators**](InvestigatorsApi.md#investigators_drug_investigators) | **GET** /api/v1/investigators/{id}/drug_investigators | Investigators on a drug&#39;s trials |
+| [**investigators_fda_disqualification_proceedings**](InvestigatorsApi.md#investigators_fda_disqualification_proceedings) | **GET** /api/v1/investigators/{id}/fda_disqualification_proceedings | FDA disqualification proceedings list |
 | [**investigators_get**](InvestigatorsApi.md#investigators_get) | **GET** /api/v1/investigators/{id} | One investigator |
 | [**investigators_investigator_conditions**](InvestigatorsApi.md#investigators_investigator_conditions) | **GET** /api/v1/investigators/{id}/investigator_conditions | Investigator conditions |
 | [**investigators_investigator_debarments**](InvestigatorsApi.md#investigators_investigator_debarments) | **GET** /api/v1/investigators/{id}/investigator_debarments | Investigator FDA debarments |
+| [**investigators_investigator_disqualifications**](InvestigatorsApi.md#investigators_investigator_disqualifications) | **GET** /api/v1/investigators/{id}/investigator_disqualifications | Investigator FDA disqualification proceedings |
 | [**investigators_investigator_hospitals**](InvestigatorsApi.md#investigators_investigator_hospitals) | **GET** /api/v1/investigators/{id}/investigator_hospitals | Investigator hospital affiliations |
 | [**investigators_investigator_inspections**](InvestigatorsApi.md#investigators_investigator_inspections) | **GET** /api/v1/investigators/{id}/investigator_inspections | Investigator FDA BIMO inspections |
+| [**investigators_investigator_orcid_profiles**](InvestigatorsApi.md#investigators_investigator_orcid_profiles) | **GET** /api/v1/investigators/{id}/investigator_orcid_profiles | Investigator ORCID profiles |
 | [**investigators_investigator_publications**](InvestigatorsApi.md#investigators_investigator_publications) | **GET** /api/v1/investigators/{id}/investigator_publications | Investigator publications |
 | [**investigators_investigator_topics**](InvestigatorsApi.md#investigators_investigator_topics) | **GET** /api/v1/investigators/{id}/investigator_topics | Investigator expertise topics |
 | [**investigators_investigator_trials**](InvestigatorsApi.md#investigators_investigator_trials) | **GET** /api/v1/investigators/{id}/investigator_trials | Investigator trials |
 | [**investigators_list**](InvestigatorsApi.md#investigators_list) | **GET** /api/v1/investigators | List investigators |
 | [**investigators_org_literature_people**](InvestigatorsApi.md#investigators_org_literature_people) | **GET** /api/v1/investigators/{id}/org_literature_people | Organization literature, authors on affiliated papers |
+| [**investigators_person_author_ids**](InvestigatorsApi.md#investigators_person_author_ids) | **GET** /api/v1/investigators/{id}/person_author_ids | Investigator PKG author ids |
 | [**investigators_rare_disease_investigators**](InvestigatorsApi.md#investigators_rare_disease_investigators) | **GET** /api/v1/investigators/{id}/rare_disease_investigators | Rare disease investigators |
 | [**investigators_rwd_us_network_projects**](InvestigatorsApi.md#investigators_rwd_us_network_projects) | **GET** /api/v1/investigators/{id}/rwd_us_network_projects | US real-world data network projects (N3C) |
 | [**investigators_site_investigators**](InvestigatorsApi.md#investigators_site_investigators) | **GET** /api/v1/investigators/{id}/site_investigators | Site investigators |
@@ -262,6 +266,85 @@ end
 - **Accept**: application/json
 
 
+## investigators_fda_disqualification_proceedings
+
+> <FdaDisqualificationProceedingsResponse> investigators_fda_disqualification_proceedings(id, opts)
+
+FDA disqualification proceedings list
+
+### Examples
+
+```ruby
+require 'time'
+require 'pharmaobservatory'
+# setup authorization
+PharmaObservatory.configure do |config|
+  # Configure Bearer authorization (JWT): ApiBearerJwt
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = PharmaObservatory::InvestigatorsApi.new
+id = 'npi:9900000381' # String | 
+opts = {
+  cursor: 'cursor_example', # String | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it.
+  limit: 56, # Integer | Rows per page, up to 500 (default 50).
+  sort: 'sort_example', # String | Comma separated columns, a leading minus for descending: sort=a,-b.
+  group_by: 'group_by_example', # String | A dimension to group by; a date takes :year, :quarter or :month.
+  measure: 'measure_example' # String | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col).
+}
+
+begin
+  # FDA disqualification proceedings list
+  result = api_instance.investigators_fda_disqualification_proceedings(id, opts)
+  p result
+rescue PharmaObservatory::ApiError => e
+  puts "Error when calling InvestigatorsApi->investigators_fda_disqualification_proceedings: #{e}"
+end
+```
+
+#### Using the investigators_fda_disqualification_proceedings_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<FdaDisqualificationProceedingsResponse>, Integer, Hash)> investigators_fda_disqualification_proceedings_with_http_info(id, opts)
+
+```ruby
+begin
+  # FDA disqualification proceedings list
+  data, status_code, headers = api_instance.investigators_fda_disqualification_proceedings_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <FdaDisqualificationProceedingsResponse>
+rescue PharmaObservatory::ApiError => e
+  puts "Error when calling InvestigatorsApi->investigators_fda_disqualification_proceedings_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **cursor** | **String** | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it. | [optional] |
+| **limit** | **Integer** | Rows per page, up to 500 (default 50). | [optional] |
+| **sort** | **String** | Comma separated columns, a leading minus for descending: sort&#x3D;a,-b. | [optional] |
+| **group_by** | **String** | A dimension to group by; a date takes :year, :quarter or :month. | [optional] |
+| **measure** | **String** | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col). | [optional] |
+
+### Return type
+
+[**FdaDisqualificationProceedingsResponse**](FdaDisqualificationProceedingsResponse.md)
+
+### Authorization
+
+[ApiBearerJwt](../README.md#ApiBearerJwt)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## investigators_get
 
 > <InvestigatorsRecord> investigators_get(id)
@@ -487,6 +570,85 @@ end
 - **Accept**: application/json
 
 
+## investigators_investigator_disqualifications
+
+> <InvestigatorDisqualificationsResponse> investigators_investigator_disqualifications(id, opts)
+
+Investigator FDA disqualification proceedings
+
+### Examples
+
+```ruby
+require 'time'
+require 'pharmaobservatory'
+# setup authorization
+PharmaObservatory.configure do |config|
+  # Configure Bearer authorization (JWT): ApiBearerJwt
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = PharmaObservatory::InvestigatorsApi.new
+id = 'npi:9900000381' # String | 
+opts = {
+  cursor: 'cursor_example', # String | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it.
+  limit: 56, # Integer | Rows per page, up to 500 (default 50).
+  sort: 'sort_example', # String | Comma separated columns, a leading minus for descending: sort=a,-b.
+  group_by: 'group_by_example', # String | A dimension to group by; a date takes :year, :quarter or :month.
+  measure: 'measure_example' # String | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col).
+}
+
+begin
+  # Investigator FDA disqualification proceedings
+  result = api_instance.investigators_investigator_disqualifications(id, opts)
+  p result
+rescue PharmaObservatory::ApiError => e
+  puts "Error when calling InvestigatorsApi->investigators_investigator_disqualifications: #{e}"
+end
+```
+
+#### Using the investigators_investigator_disqualifications_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<InvestigatorDisqualificationsResponse>, Integer, Hash)> investigators_investigator_disqualifications_with_http_info(id, opts)
+
+```ruby
+begin
+  # Investigator FDA disqualification proceedings
+  data, status_code, headers = api_instance.investigators_investigator_disqualifications_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <InvestigatorDisqualificationsResponse>
+rescue PharmaObservatory::ApiError => e
+  puts "Error when calling InvestigatorsApi->investigators_investigator_disqualifications_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **cursor** | **String** | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it. | [optional] |
+| **limit** | **Integer** | Rows per page, up to 500 (default 50). | [optional] |
+| **sort** | **String** | Comma separated columns, a leading minus for descending: sort&#x3D;a,-b. | [optional] |
+| **group_by** | **String** | A dimension to group by; a date takes :year, :quarter or :month. | [optional] |
+| **measure** | **String** | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col). | [optional] |
+
+### Return type
+
+[**InvestigatorDisqualificationsResponse**](InvestigatorDisqualificationsResponse.md)
+
+### Authorization
+
+[ApiBearerJwt](../README.md#ApiBearerJwt)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## investigators_investigator_hospitals
 
 > <InvestigatorHospitalsResponse> investigators_investigator_hospitals(id, opts)
@@ -634,6 +796,85 @@ end
 ### Return type
 
 [**InvestigatorInspectionsResponse**](InvestigatorInspectionsResponse.md)
+
+### Authorization
+
+[ApiBearerJwt](../README.md#ApiBearerJwt)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## investigators_investigator_orcid_profiles
+
+> <InvestigatorOrcidProfilesResponse> investigators_investigator_orcid_profiles(id, opts)
+
+Investigator ORCID profiles
+
+### Examples
+
+```ruby
+require 'time'
+require 'pharmaobservatory'
+# setup authorization
+PharmaObservatory.configure do |config|
+  # Configure Bearer authorization (JWT): ApiBearerJwt
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = PharmaObservatory::InvestigatorsApi.new
+id = 'npi:9900000381' # String | 
+opts = {
+  cursor: 'cursor_example', # String | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it.
+  limit: 56, # Integer | Rows per page, up to 500 (default 50).
+  sort: 'sort_example', # String | Comma separated columns, a leading minus for descending: sort=a,-b.
+  group_by: 'group_by_example', # String | A dimension to group by; a date takes :year, :quarter or :month.
+  measure: 'measure_example' # String | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col).
+}
+
+begin
+  # Investigator ORCID profiles
+  result = api_instance.investigators_investigator_orcid_profiles(id, opts)
+  p result
+rescue PharmaObservatory::ApiError => e
+  puts "Error when calling InvestigatorsApi->investigators_investigator_orcid_profiles: #{e}"
+end
+```
+
+#### Using the investigators_investigator_orcid_profiles_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<InvestigatorOrcidProfilesResponse>, Integer, Hash)> investigators_investigator_orcid_profiles_with_http_info(id, opts)
+
+```ruby
+begin
+  # Investigator ORCID profiles
+  data, status_code, headers = api_instance.investigators_investigator_orcid_profiles_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <InvestigatorOrcidProfilesResponse>
+rescue PharmaObservatory::ApiError => e
+  puts "Error when calling InvestigatorsApi->investigators_investigator_orcid_profiles_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **cursor** | **String** | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it. | [optional] |
+| **limit** | **Integer** | Rows per page, up to 500 (default 50). | [optional] |
+| **sort** | **String** | Comma separated columns, a leading minus for descending: sort&#x3D;a,-b. | [optional] |
+| **group_by** | **String** | A dimension to group by; a date takes :year, :quarter or :month. | [optional] |
+| **measure** | **String** | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col). | [optional] |
+
+### Return type
+
+[**InvestigatorOrcidProfilesResponse**](InvestigatorOrcidProfilesResponse.md)
 
 ### Authorization
 
@@ -1027,6 +1268,85 @@ end
 ### Return type
 
 [**OrgLiteraturePeopleResponse**](OrgLiteraturePeopleResponse.md)
+
+### Authorization
+
+[ApiBearerJwt](../README.md#ApiBearerJwt)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## investigators_person_author_ids
+
+> <PersonAuthorIdsResponse> investigators_person_author_ids(id, opts)
+
+Investigator PKG author ids
+
+### Examples
+
+```ruby
+require 'time'
+require 'pharmaobservatory'
+# setup authorization
+PharmaObservatory.configure do |config|
+  # Configure Bearer authorization (JWT): ApiBearerJwt
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = PharmaObservatory::InvestigatorsApi.new
+id = 'npi:9900000381' # String | 
+opts = {
+  cursor: 'cursor_example', # String | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it.
+  limit: 56, # Integer | Rows per page, up to 500 (default 50).
+  sort: 'sort_example', # String | Comma separated columns, a leading minus for descending: sort=a,-b.
+  group_by: 'group_by_example', # String | A dimension to group by; a date takes :year, :quarter or :month.
+  measure: 'measure_example' # String | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col).
+}
+
+begin
+  # Investigator PKG author ids
+  result = api_instance.investigators_person_author_ids(id, opts)
+  p result
+rescue PharmaObservatory::ApiError => e
+  puts "Error when calling InvestigatorsApi->investigators_person_author_ids: #{e}"
+end
+```
+
+#### Using the investigators_person_author_ids_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<PersonAuthorIdsResponse>, Integer, Hash)> investigators_person_author_ids_with_http_info(id, opts)
+
+```ruby
+begin
+  # Investigator PKG author ids
+  data, status_code, headers = api_instance.investigators_person_author_ids_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <PersonAuthorIdsResponse>
+rescue PharmaObservatory::ApiError => e
+  puts "Error when calling InvestigatorsApi->investigators_person_author_ids_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **cursor** | **String** | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it. | [optional] |
+| **limit** | **Integer** | Rows per page, up to 500 (default 50). | [optional] |
+| **sort** | **String** | Comma separated columns, a leading minus for descending: sort&#x3D;a,-b. | [optional] |
+| **group_by** | **String** | A dimension to group by; a date takes :year, :quarter or :month. | [optional] |
+| **measure** | **String** | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col). | [optional] |
+
+### Return type
+
+[**PersonAuthorIdsResponse**](PersonAuthorIdsResponse.md)
 
 ### Authorization
 

@@ -13,7 +13,10 @@
 | **candidate_brands** | **String** | Other candidate brand names, comma separated. | [optional] |
 | **cliff_date** | **Date** | The date exclusivity is expected to end (loss of exclusivity); always in the future when the dataset is built. | [optional] |
 | **cliff_year** | **Integer** | The year of cliff_date. | [optional] |
-| **cliff_basis** | **String** | Which regime set the date: curated_loe, orange_book_patent, pte_expiry or bpcia_exclusivity. | [optional] |
+| **cliff_basis** | **String** | Which regime set the date: curated_loe, orange_book_pte_patent, orange_book_substance_patent, orange_book_nce_exclusivity, orange_book_patent (the last listed patent), pte_expiry or bpcia_exclusivity. | [optional] |
+| **last_listed_patent_expiry** | **Date** | The latest expiry among the patents the Orange Book lists for the drug, on every row whatever set the date. Null for a drug with no Orange Book patent. | [optional] |
+| **cliff_patent_number** | **String** | The compound patent the date is read from, when cliff_basis is orange_book_pte_patent or orange_book_substance_patent (null on the other bases). | [optional] |
+| **cliff_includes_pediatric** | **Boolean** | True when an Orange Book date includes a 6-month pediatric extension (null when cliff_basis is not an Orange Book basis). | [optional] |
 | **cliff_source** | **String** | Source of a curated date (null on the other bases). | [optional] |
 | **cliff_confidence** | **String** | Confidence of a curated date (null on the other bases). | [optional] |
 | **has_generic** | **Boolean** | True when a generic is already marketed. | [optional] |
@@ -48,6 +51,9 @@ instance = PharmaObservatory::DrugPatentCliffRow.new(
   cliff_date: null,
   cliff_year: null,
   cliff_basis: null,
+  last_listed_patent_expiry: null,
+  cliff_patent_number: null,
+  cliff_includes_pediatric: null,
   cliff_source: null,
   cliff_confidence: null,
   has_generic: null,

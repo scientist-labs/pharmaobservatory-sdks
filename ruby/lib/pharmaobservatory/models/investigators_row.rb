@@ -97,6 +97,30 @@ module PharmaObservatory
     # True when the person has authored papers with MeSH topics (investigator_topics has rows for them).
     attr_accessor :has_expertise_topics
 
+    # Completed interventional trials the person is named on that have a computable trial-level accrual rate; null when the person is named on no completed interventional trial.
+    attr_accessor :n_trials_rated
+
+    # Median trial-level patients per site per month over the person's rated trials, any role. Null below three rated trials, never zero. A property of the trials the person is named on, not of the person.
+    attr_accessor :accrual_rate_median
+
+    # The lowest trial-level patients per site per month among the person's rated trials; null below three rated trials.
+    attr_accessor :accrual_rate_min
+
+    # The highest trial-level patients per site per month among the person's rated trials; null below three rated trials.
+    attr_accessor :accrual_rate_max
+
+    # Median active site count of the person's rated trials; null below three rated trials. The trial rate falls steeply as sites rise, so read the rate with this.
+    attr_accessor :accrual_sites_median
+
+    # Latest primary completion date among the person's rated trials, the as-of date of the accrual figures.
+    attr_accessor :accrual_last_primary_completion_date
+
+    # The person's own page at their institution (http or https), concluded by a mechanical gate over ORCID researcher URLs and a search, or pinned by a reviewer; null when no page is concluded. One URL per person.
+    attr_accessor :faculty_page_url
+
+    # How faculty_page_url was concluded: orcid_researcher_url (the researcher's own ORCID link), exa_search (a web search hit the gate accepted) or ledger (a reviewer pinned it). Null when faculty_page_url is null.
+    attr_accessor :faculty_page_source
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -126,7 +150,15 @@ module PharmaObservatory
         :'has_hospital_affiliation' => :'has_hospital_affiliation',
         :'n_affiliated_hospitals' => :'n_affiliated_hospitals',
         :'primary_ccn' => :'primary_ccn',
-        :'has_expertise_topics' => :'has_expertise_topics'
+        :'has_expertise_topics' => :'has_expertise_topics',
+        :'n_trials_rated' => :'n_trials_rated',
+        :'accrual_rate_median' => :'accrual_rate_median',
+        :'accrual_rate_min' => :'accrual_rate_min',
+        :'accrual_rate_max' => :'accrual_rate_max',
+        :'accrual_sites_median' => :'accrual_sites_median',
+        :'accrual_last_primary_completion_date' => :'accrual_last_primary_completion_date',
+        :'faculty_page_url' => :'faculty_page_url',
+        :'faculty_page_source' => :'faculty_page_source'
       }
     end
 
@@ -169,7 +201,15 @@ module PharmaObservatory
         :'has_hospital_affiliation' => :'Boolean',
         :'n_affiliated_hospitals' => :'Integer',
         :'primary_ccn' => :'String',
-        :'has_expertise_topics' => :'Boolean'
+        :'has_expertise_topics' => :'Boolean',
+        :'n_trials_rated' => :'Integer',
+        :'accrual_rate_median' => :'Float',
+        :'accrual_rate_min' => :'Float',
+        :'accrual_rate_max' => :'Float',
+        :'accrual_sites_median' => :'Float',
+        :'accrual_last_primary_completion_date' => :'Date',
+        :'faculty_page_url' => :'String',
+        :'faculty_page_source' => :'String'
       }
     end
 
@@ -202,7 +242,15 @@ module PharmaObservatory
         :'has_hospital_affiliation',
         :'n_affiliated_hospitals',
         :'primary_ccn',
-        :'has_expertise_topics'
+        :'has_expertise_topics',
+        :'n_trials_rated',
+        :'accrual_rate_median',
+        :'accrual_rate_min',
+        :'accrual_rate_max',
+        :'accrual_sites_median',
+        :'accrual_last_primary_completion_date',
+        :'faculty_page_url',
+        :'faculty_page_source'
       ])
     end
 
@@ -331,6 +379,38 @@ module PharmaObservatory
       if attributes.key?(:'has_expertise_topics')
         self.has_expertise_topics = attributes[:'has_expertise_topics']
       end
+
+      if attributes.key?(:'n_trials_rated')
+        self.n_trials_rated = attributes[:'n_trials_rated']
+      end
+
+      if attributes.key?(:'accrual_rate_median')
+        self.accrual_rate_median = attributes[:'accrual_rate_median']
+      end
+
+      if attributes.key?(:'accrual_rate_min')
+        self.accrual_rate_min = attributes[:'accrual_rate_min']
+      end
+
+      if attributes.key?(:'accrual_rate_max')
+        self.accrual_rate_max = attributes[:'accrual_rate_max']
+      end
+
+      if attributes.key?(:'accrual_sites_median')
+        self.accrual_sites_median = attributes[:'accrual_sites_median']
+      end
+
+      if attributes.key?(:'accrual_last_primary_completion_date')
+        self.accrual_last_primary_completion_date = attributes[:'accrual_last_primary_completion_date']
+      end
+
+      if attributes.key?(:'faculty_page_url')
+        self.faculty_page_url = attributes[:'faculty_page_url']
+      end
+
+      if attributes.key?(:'faculty_page_source')
+        self.faculty_page_source = attributes[:'faculty_page_source']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -379,7 +459,15 @@ module PharmaObservatory
           has_hospital_affiliation == o.has_hospital_affiliation &&
           n_affiliated_hospitals == o.n_affiliated_hospitals &&
           primary_ccn == o.primary_ccn &&
-          has_expertise_topics == o.has_expertise_topics
+          has_expertise_topics == o.has_expertise_topics &&
+          n_trials_rated == o.n_trials_rated &&
+          accrual_rate_median == o.accrual_rate_median &&
+          accrual_rate_min == o.accrual_rate_min &&
+          accrual_rate_max == o.accrual_rate_max &&
+          accrual_sites_median == o.accrual_sites_median &&
+          accrual_last_primary_completion_date == o.accrual_last_primary_completion_date &&
+          faculty_page_url == o.faculty_page_url &&
+          faculty_page_source == o.faculty_page_source
     end
 
     # @see the `==` method
@@ -391,7 +479,7 @@ module PharmaObservatory
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [investigator_person_id, investigator_person_name, investigator_affiliation, roles, is_principal_investigator, n_trials, n_trial_publications, n_authored_publications, merged_fragment_count, npi_anchored, orcid_anchored, identity_anchor, primary_specialty, has_nih_funding, nih_award_dollars, nih_project_count, nih_award_dollars_incl_uncorroborated, nih_project_count_incl_uncorroborated, nih_corroborated, nih_award_count, nih_first_fiscal_year, nih_last_fiscal_year, nih_top_ic, has_hospital_affiliation, n_affiliated_hospitals, primary_ccn, has_expertise_topics].hash
+      [investigator_person_id, investigator_person_name, investigator_affiliation, roles, is_principal_investigator, n_trials, n_trial_publications, n_authored_publications, merged_fragment_count, npi_anchored, orcid_anchored, identity_anchor, primary_specialty, has_nih_funding, nih_award_dollars, nih_project_count, nih_award_dollars_incl_uncorroborated, nih_project_count_incl_uncorroborated, nih_corroborated, nih_award_count, nih_first_fiscal_year, nih_last_fiscal_year, nih_top_ic, has_hospital_affiliation, n_affiliated_hospitals, primary_ccn, has_expertise_topics, n_trials_rated, accrual_rate_median, accrual_rate_min, accrual_rate_max, accrual_sites_median, accrual_last_primary_completion_date, faculty_page_url, faculty_page_source].hash
     end
 
     # Builds the object from hash

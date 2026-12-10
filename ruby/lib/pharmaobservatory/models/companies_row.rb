@@ -37,6 +37,21 @@ module PharmaObservatory
     # The roles the company's organizations play (Manufacturer, Sponsor and so on).
     attr_accessor :org_kinds
 
+    # What the organization does, one value: drug_developer, cro, cdmo, manufacturer, supplier, investor, academic, hospital, government, nonprofit, or unclassified. Chosen by a fixed order over the named roles in roles.
+    attr_accessor :primary_role
+
+    # Every role a naming source supports (a regulator or registry listing, an observed trial or marketplace record), sorted. Empty when unclassified.
+    attr_accessor :roles
+
+    # Roles that only an as-filed candidate signal points at (an SEC industry code, a Form D industry group, a marketplace service area), not assigned. Empty when none.
+    attr_accessor :candidate_roles
+
+    # The source arm that decided primary_role, for example approval_holder or ror_type. Null when unclassified.
+    attr_accessor :primary_evidence_arm
+
+    # The as-filed label of the deciding evidence, for example \"FDA approval holder\". Null when unclassified.
+    attr_accessor :primary_evidence_label
+
     # Central index key (CIK) in EDGAR, the US Securities and Exchange Commission (SEC) filing system, of the representative record, when it files.
     attr_accessor :edgar_cik
 
@@ -107,6 +122,11 @@ module PharmaObservatory
         :'country' => :'country',
         :'org_type' => :'org_type',
         :'org_kinds' => :'org_kinds',
+        :'primary_role' => :'primary_role',
+        :'roles' => :'roles',
+        :'candidate_roles' => :'candidate_roles',
+        :'primary_evidence_arm' => :'primary_evidence_arm',
+        :'primary_evidence_label' => :'primary_evidence_label',
         :'edgar_cik' => :'edgar_cik',
         :'edgar_ticker' => :'edgar_ticker',
         :'representative_org_id' => :'representative_org_id',
@@ -150,6 +170,11 @@ module PharmaObservatory
         :'country' => :'String',
         :'org_type' => :'String',
         :'org_kinds' => :'Array<String>',
+        :'primary_role' => :'String',
+        :'roles' => :'Array<String>',
+        :'candidate_roles' => :'Array<String>',
+        :'primary_evidence_arm' => :'String',
+        :'primary_evidence_label' => :'String',
         :'edgar_cik' => :'String',
         :'edgar_ticker' => :'String',
         :'representative_org_id' => :'String',
@@ -183,6 +208,11 @@ module PharmaObservatory
         :'country',
         :'org_type',
         :'org_kinds',
+        :'primary_role',
+        :'roles',
+        :'candidate_roles',
+        :'primary_evidence_arm',
+        :'primary_evidence_label',
         :'edgar_cik',
         :'edgar_ticker',
         :'representative_org_id',
@@ -250,6 +280,30 @@ module PharmaObservatory
         if (value = attributes[:'org_kinds']).is_a?(Array)
           self.org_kinds = value
         end
+      end
+
+      if attributes.key?(:'primary_role')
+        self.primary_role = attributes[:'primary_role']
+      end
+
+      if attributes.key?(:'roles')
+        if (value = attributes[:'roles']).is_a?(Array)
+          self.roles = value
+        end
+      end
+
+      if attributes.key?(:'candidate_roles')
+        if (value = attributes[:'candidate_roles']).is_a?(Array)
+          self.candidate_roles = value
+        end
+      end
+
+      if attributes.key?(:'primary_evidence_arm')
+        self.primary_evidence_arm = attributes[:'primary_evidence_arm']
+      end
+
+      if attributes.key?(:'primary_evidence_label')
+        self.primary_evidence_label = attributes[:'primary_evidence_label']
       end
 
       if attributes.key?(:'edgar_cik')
@@ -360,6 +414,11 @@ module PharmaObservatory
           country == o.country &&
           org_type == o.org_type &&
           org_kinds == o.org_kinds &&
+          primary_role == o.primary_role &&
+          roles == o.roles &&
+          candidate_roles == o.candidate_roles &&
+          primary_evidence_arm == o.primary_evidence_arm &&
+          primary_evidence_label == o.primary_evidence_label &&
           edgar_cik == o.edgar_cik &&
           edgar_ticker == o.edgar_ticker &&
           representative_org_id == o.representative_org_id &&
@@ -391,7 +450,7 @@ module PharmaObservatory
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [company_id, company_name, name_basis, registry_name, country, org_type, org_kinds, edgar_cik, edgar_ticker, representative_org_id, parent_company_id, parent_company_name, part_of_since, part_of_since_precision, group_id, group_name, rollup_depth, n_legal_entities, n_member_companies, num_lead_trials, num_collaborator_trials, num_trials, total_lead_enrollment, num_recent_lead_trials, activity_score, is_admitted, has_public_page].hash
+      [company_id, company_name, name_basis, registry_name, country, org_type, org_kinds, primary_role, roles, candidate_roles, primary_evidence_arm, primary_evidence_label, edgar_cik, edgar_ticker, representative_org_id, parent_company_id, parent_company_name, part_of_since, part_of_since_precision, group_id, group_name, rollup_depth, n_legal_entities, n_member_companies, num_lead_trials, num_collaborator_trials, num_trials, total_lead_enrollment, num_recent_lead_trials, activity_score, is_admitted, has_public_page].hash
     end
 
     # Builds the object from hash

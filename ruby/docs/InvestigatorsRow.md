@@ -31,6 +31,14 @@
 | **n_affiliated_hospitals** | **Integer** | CMS hospitals the person is affiliated with. | [optional] |
 | **primary_ccn** | **String** | The lowest affiliated CMS Certification Number, the key into the hospitals dataset. | [optional] |
 | **has_expertise_topics** | **Boolean** | True when the person has authored papers with MeSH topics (investigator_topics has rows for them). | [optional] |
+| **n_trials_rated** | **Integer** | Completed interventional trials the person is named on that have a computable trial-level accrual rate; null when the person is named on no completed interventional trial. | [optional] |
+| **accrual_rate_median** | **Float** | Median trial-level patients per site per month over the person&#39;s rated trials, any role. Null below three rated trials, never zero. A property of the trials the person is named on, not of the person. | [optional] |
+| **accrual_rate_min** | **Float** | The lowest trial-level patients per site per month among the person&#39;s rated trials; null below three rated trials. | [optional] |
+| **accrual_rate_max** | **Float** | The highest trial-level patients per site per month among the person&#39;s rated trials; null below three rated trials. | [optional] |
+| **accrual_sites_median** | **Float** | Median active site count of the person&#39;s rated trials; null below three rated trials. The trial rate falls steeply as sites rise, so read the rate with this. | [optional] |
+| **accrual_last_primary_completion_date** | **Date** | Latest primary completion date among the person&#39;s rated trials, the as-of date of the accrual figures. | [optional] |
+| **faculty_page_url** | **String** | The person&#39;s own page at their institution (http or https), concluded by a mechanical gate over ORCID researcher URLs and a search, or pinned by a reviewer; null when no page is concluded. One URL per person. | [optional] |
+| **faculty_page_source** | **String** | How faculty_page_url was concluded: orcid_researcher_url (the researcher&#39;s own ORCID link), exa_search (a web search hit the gate accepted) or ledger (a reviewer pinned it). Null when faculty_page_url is null. | [optional] |
 
 ## Example
 
@@ -64,7 +72,15 @@ instance = PharmaObservatory::InvestigatorsRow.new(
   has_hospital_affiliation: null,
   n_affiliated_hospitals: null,
   primary_ccn: null,
-  has_expertise_topics: null
+  has_expertise_topics: null,
+  n_trials_rated: null,
+  accrual_rate_median: null,
+  accrual_rate_min: null,
+  accrual_rate_max: null,
+  accrual_sites_median: null,
+  accrual_last_primary_completion_date: null,
+  faculty_page_url: null,
+  faculty_page_source: null
 )
 ```
 
