@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **source_url** | Option<**String**> | The URL of the MONDO source the row was read from. | [optional]
 **license_name** | Option<**String**> | The licence of the MONDO release. | [optional]
 **attribution** | Option<**String**> | The attribution line the sources require; quote it with any figure taken from the row. | [optional]
+**trials** | Option<**i64**> | The clinical trials whose own condition list names the disease under an exact mapping: the figure the disease page and the family page print, and the paid MCP tool returns. Null when the disease has no exact mapping or no trials figure, so it differs from rare_diseases.n_trials_exact_direct, which is 0 for such a disease; 0 here means an exact mapping that reaches no trial. Count within this column only. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

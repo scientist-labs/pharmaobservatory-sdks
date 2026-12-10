@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **SourceUrl** | Pointer to **NullableString** | The URL of the MONDO source the row was read from. | [optional] 
 **LicenseName** | Pointer to **NullableString** | The licence of the MONDO release. | [optional] 
 **Attribution** | Pointer to **NullableString** | The attribution line the sources require; quote it with any figure taken from the row. | [optional] 
+**Trials** | Pointer to **NullableInt64** | The clinical trials whose own condition list names the disease under an exact mapping: the figure the disease page and the family page print, and the paid MCP tool returns. Null when the disease has no exact mapping or no trials figure, so it differs from rare_diseases.n_trials_exact_direct, which is 0 for such a disease; 0 here means an exact mapping that reaches no trial. Count within this column only. | [optional] 
 
 ## Methods
 
@@ -636,6 +637,41 @@ HasAttribution returns a boolean if a field has been set.
 `func (o *RareDiseaseFamilyMembersRow) UnsetAttribution()`
 
 UnsetAttribution ensures that no value is present for Attribution, not even an explicit nil
+### GetTrials
+
+`func (o *RareDiseaseFamilyMembersRow) GetTrials() int64`
+
+GetTrials returns the Trials field if non-nil, zero value otherwise.
+
+### GetTrialsOk
+
+`func (o *RareDiseaseFamilyMembersRow) GetTrialsOk() (*int64, bool)`
+
+GetTrialsOk returns a tuple with the Trials field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTrials
+
+`func (o *RareDiseaseFamilyMembersRow) SetTrials(v int64)`
+
+SetTrials sets Trials field to given value.
+
+### HasTrials
+
+`func (o *RareDiseaseFamilyMembersRow) HasTrials() bool`
+
+HasTrials returns a boolean if a field has been set.
+
+### SetTrialsNil
+
+`func (o *RareDiseaseFamilyMembersRow) SetTrialsNil(b bool)`
+
+ SetTrialsNil sets the value for Trials to be an explicit nil
+
+### UnsetTrials
+`func (o *RareDiseaseFamilyMembersRow) UnsetTrials()`
+
+UnsetTrials ensures that no value is present for Trials, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

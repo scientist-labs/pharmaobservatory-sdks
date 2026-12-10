@@ -115,6 +115,15 @@ module PharmaObservatory
     # Publication date of the latest mentioning patent.
     attr_accessor :last_patent_mention
 
+    # True when the drug holds an orphan designation on record with the FDA or the EMA, in any status except a refused EMA application. A designation is not an approval; the orphan_designations dataset has the filed condition and status.
+    attr_accessor :has_orphan_designation
+
+    # The authorities (FDA, EMA) that hold an orphan designation on record for the drug; empty when none.
+    attr_accessor :orphan_designation_authorities
+
+    # Orphan designations on record for the drug across both authorities, counted as rows of orphan_designations (more than one per authority is possible).
+    attr_accessor :n_orphan_designations
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -150,7 +159,10 @@ module PharmaObservatory
         :'n_patent_mentions' => :'n_patent_mentions',
         :'n_patent_families' => :'n_patent_families',
         :'first_patent_mention' => :'first_patent_mention',
-        :'last_patent_mention' => :'last_patent_mention'
+        :'last_patent_mention' => :'last_patent_mention',
+        :'has_orphan_designation' => :'has_orphan_designation',
+        :'orphan_designation_authorities' => :'orphan_designation_authorities',
+        :'n_orphan_designations' => :'n_orphan_designations'
       }
     end
 
@@ -199,7 +211,10 @@ module PharmaObservatory
         :'n_patent_mentions' => :'Integer',
         :'n_patent_families' => :'Integer',
         :'first_patent_mention' => :'Date',
-        :'last_patent_mention' => :'Date'
+        :'last_patent_mention' => :'Date',
+        :'has_orphan_designation' => :'Boolean',
+        :'orphan_designation_authorities' => :'Array<String>',
+        :'n_orphan_designations' => :'Integer'
       }
     end
 
@@ -238,7 +253,10 @@ module PharmaObservatory
         :'n_patent_mentions',
         :'n_patent_families',
         :'first_patent_mention',
-        :'last_patent_mention'
+        :'last_patent_mention',
+        :'has_orphan_designation',
+        :'orphan_designation_authorities',
+        :'n_orphan_designations'
       ])
     end
 
@@ -395,6 +413,20 @@ module PharmaObservatory
       if attributes.key?(:'last_patent_mention')
         self.last_patent_mention = attributes[:'last_patent_mention']
       end
+
+      if attributes.key?(:'has_orphan_designation')
+        self.has_orphan_designation = attributes[:'has_orphan_designation']
+      end
+
+      if attributes.key?(:'orphan_designation_authorities')
+        if (value = attributes[:'orphan_designation_authorities']).is_a?(Array)
+          self.orphan_designation_authorities = value
+        end
+      end
+
+      if attributes.key?(:'n_orphan_designations')
+        self.n_orphan_designations = attributes[:'n_orphan_designations']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -449,7 +481,10 @@ module PharmaObservatory
           n_patent_mentions == o.n_patent_mentions &&
           n_patent_families == o.n_patent_families &&
           first_patent_mention == o.first_patent_mention &&
-          last_patent_mention == o.last_patent_mention
+          last_patent_mention == o.last_patent_mention &&
+          has_orphan_designation == o.has_orphan_designation &&
+          orphan_designation_authorities == o.orphan_designation_authorities &&
+          n_orphan_designations == o.n_orphan_designations
     end
 
     # @see the `==` method
@@ -461,7 +496,7 @@ module PharmaObservatory
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [molecule_id, molecule_name, substance_name, inn_name, unii, cas, chembl_id, substance_type, atc_code, atc_class, pharm_class, is_biologic, is_marketed, withdrawn, approved_anywhere, approved_in, first_approval_year, max_phase, n_trials, n_members, member_ids, variant_count, brands, brand_count, is_molecule, is_combination, has_boxed_warning, smiles, inchikey, n_patent_mentions, n_patent_families, first_patent_mention, last_patent_mention].hash
+      [molecule_id, molecule_name, substance_name, inn_name, unii, cas, chembl_id, substance_type, atc_code, atc_class, pharm_class, is_biologic, is_marketed, withdrawn, approved_anywhere, approved_in, first_approval_year, max_phase, n_trials, n_members, member_ids, variant_count, brands, brand_count, is_molecule, is_combination, has_boxed_warning, smiles, inchikey, n_patent_mentions, n_patent_families, first_patent_mention, last_patent_mention, has_orphan_designation, orphan_designation_authorities, n_orphan_designations].hash
     end
 
     # Builds the object from hash

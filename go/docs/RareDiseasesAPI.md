@@ -22,6 +22,7 @@ Method | HTTP request | Description
 [**RareDiseasesRareDiseaseReplacements**](RareDiseasesAPI.md#RareDiseasesRareDiseaseReplacements) | **Get** /api/v1/rare_diseases/{id}/rare_disease_replacements | Rare disease replacements
 [**RareDiseasesRareDiseaseSiteCoverage**](RareDiseasesAPI.md#RareDiseasesRareDiseaseSiteCoverage) | **Get** /api/v1/rare_diseases/{id}/rare_disease_site_coverage | Rare disease site coverage
 [**RareDiseasesRareDiseaseSponsors**](RareDiseasesAPI.md#RareDiseasesRareDiseaseSponsors) | **Get** /api/v1/rare_diseases/{id}/rare_disease_sponsors | Rare disease sponsors
+[**RareDiseasesRareDiseaseSummaries**](RareDiseasesAPI.md#RareDiseasesRareDiseaseSummaries) | **Get** /api/v1/rare_diseases/{id}/rare_disease_summaries | Rare disease summaries
 [**RareDiseasesRareDiseaseTrialCoverage**](RareDiseasesAPI.md#RareDiseasesRareDiseaseTrialCoverage) | **Get** /api/v1/rare_diseases/{id}/rare_disease_trial_coverage | Rare disease trial coverage
 [**RareDiseasesRareDiseaseTrialSites**](RareDiseasesAPI.md#RareDiseasesRareDiseaseTrialSites) | **Get** /api/v1/rare_diseases/{id}/rare_disease_trial_sites | Rare disease trial sites
 [**RareDiseasesRareDiseaseTrials**](RareDiseasesAPI.md#RareDiseasesRareDiseaseTrials) | **Get** /api/v1/rare_diseases/{id}/rare_disease_trials | Rare disease trials
@@ -1401,6 +1402,84 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**RareDiseaseSponsorsResponse**](RareDiseaseSponsorsResponse.md)
+
+### Authorization
+
+[ApiBearerJwt](../README.md#ApiBearerJwt)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## RareDiseasesRareDiseaseSummaries
+
+> RareDiseaseSummariesResponse RareDiseasesRareDiseaseSummaries(ctx, id).Cursor(cursor).Limit(limit).Sort(sort).GroupBy(groupBy).Measure(measure).Execute()
+
+Rare disease summaries
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/scientist-labs/pharmaobservatory-sdks/go"
+)
+
+func main() {
+	id := int32(95708) // int32 | 
+	cursor := "cursor_example" // string | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it. (optional)
+	limit := int32(56) // int32 | Rows per page, up to 500 (default 50). (optional)
+	sort := "sort_example" // string | Comma separated columns, a leading minus for descending: sort=a,-b. (optional)
+	groupBy := "groupBy_example" // string | A dimension to group by; a date takes :year, :quarter or :month. (optional)
+	measure := "measure_example" // string | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col). (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.RareDiseasesAPI.RareDiseasesRareDiseaseSummaries(context.Background(), id).Cursor(cursor).Limit(limit).Sort(sort).GroupBy(groupBy).Measure(measure).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `RareDiseasesAPI.RareDiseasesRareDiseaseSummaries``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `RareDiseasesRareDiseaseSummaries`: RareDiseaseSummariesResponse
+	fmt.Fprintf(os.Stdout, "Response from `RareDiseasesAPI.RareDiseasesRareDiseaseSummaries`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **int32** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiRareDiseasesRareDiseaseSummariesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **cursor** | **string** | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it. | 
+ **limit** | **int32** | Rows per page, up to 500 (default 50). | 
+ **sort** | **string** | Comma separated columns, a leading minus for descending: sort&#x3D;a,-b. | 
+ **groupBy** | **string** | A dimension to group by; a date takes :year, :quarter or :month. | 
+ **measure** | **string** | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col). | 
+
+### Return type
+
+[**RareDiseaseSummariesResponse**](RareDiseaseSummariesResponse.md)
 
 ### Authorization
 

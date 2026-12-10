@@ -1,6 +1,6 @@
 {
   "packageName": "pharmaobservatory",
-  "packageVersion": "0.1.29",
+  "packageVersion": "0.1.30",
   "library": "reqwest",
   "supportAsync": true,
   "inlineSchemaNameMappings": {

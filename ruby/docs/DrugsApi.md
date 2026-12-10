@@ -28,6 +28,7 @@ All URIs are relative to *https://pharmaobservatory.com*
 | [**drugs_drug_variants**](DrugsApi.md#drugs_drug_variants) | **GET** /api/v1/drugs/{id}/drug_variants | Drug variants |
 | [**drugs_get**](DrugsApi.md#drugs_get) | **GET** /api/v1/drugs/{id} | One drug |
 | [**drugs_list**](DrugsApi.md#drugs_list) | **GET** /api/v1/drugs | List drugs |
+| [**drugs_orphan_designations**](DrugsApi.md#drugs_orphan_designations) | **GET** /api/v1/drugs/{id}/orphan_designations | Orphan designations |
 | [**drugs_pdufa_dates**](DrugsApi.md#drugs_pdufa_dates) | **GET** /api/v1/drugs/{id}/pdufa_dates | FDA decision dates (PDUFA) and catalysts |
 | [**drugs_programs**](DrugsApi.md#drugs_programs) | **GET** /api/v1/drugs/{id}/programs | Programs |
 | [**drugs_sec_pdufa_dates**](DrugsApi.md#drugs_sec_pdufa_dates) | **GET** /api/v1/drugs/{id}/sec_pdufa_dates | FDA dates disclosed in SEC filings |
@@ -1905,6 +1906,85 @@ end
 ### Return type
 
 [**DrugsResponse**](DrugsResponse.md)
+
+### Authorization
+
+[ApiBearerJwt](../README.md#ApiBearerJwt)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## drugs_orphan_designations
+
+> <OrphanDesignationsResponse> drugs_orphan_designations(id, opts)
+
+Orphan designations
+
+### Examples
+
+```ruby
+require 'time'
+require 'pharmaobservatory'
+# setup authorization
+PharmaObservatory.configure do |config|
+  # Configure Bearer authorization (JWT): ApiBearerJwt
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = PharmaObservatory::DrugsApi.new
+id = 'unii:53AXN4NNHX' # String | 
+opts = {
+  cursor: 'cursor_example', # String | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it.
+  limit: 56, # Integer | Rows per page, up to 500 (default 50).
+  sort: 'sort_example', # String | Comma separated columns, a leading minus for descending: sort=a,-b.
+  group_by: 'group_by_example', # String | A dimension to group by; a date takes :year, :quarter or :month.
+  measure: 'measure_example' # String | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col).
+}
+
+begin
+  # Orphan designations
+  result = api_instance.drugs_orphan_designations(id, opts)
+  p result
+rescue PharmaObservatory::ApiError => e
+  puts "Error when calling DrugsApi->drugs_orphan_designations: #{e}"
+end
+```
+
+#### Using the drugs_orphan_designations_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<OrphanDesignationsResponse>, Integer, Hash)> drugs_orphan_designations_with_http_info(id, opts)
+
+```ruby
+begin
+  # Orphan designations
+  data, status_code, headers = api_instance.drugs_orphan_designations_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <OrphanDesignationsResponse>
+rescue PharmaObservatory::ApiError => e
+  puts "Error when calling DrugsApi->drugs_orphan_designations_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **cursor** | **String** | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it. | [optional] |
+| **limit** | **Integer** | Rows per page, up to 500 (default 50). | [optional] |
+| **sort** | **String** | Comma separated columns, a leading minus for descending: sort&#x3D;a,-b. | [optional] |
+| **group_by** | **String** | A dimension to group by; a date takes :year, :quarter or :month. | [optional] |
+| **measure** | **String** | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col). | [optional] |
+
+### Return type
+
+[**OrphanDesignationsResponse**](OrphanDesignationsResponse.md)
 
 ### Authorization
 

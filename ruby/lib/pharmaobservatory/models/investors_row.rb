@@ -28,7 +28,7 @@ module PharmaObservatory
     # The source lane: sec_adv (Form ADV advisers) or reporter (NIH RePORTER funding agencies).
     attr_accessor :source
 
-    # The adviser's main-office country, or United States for an NIH funding agency.
+    # The adviser's main-office country as an ISO 3166-1 alpha-2 code (DE), or US for an NIH funding agency.
     attr_accessor :country
 
     # Regulatory assets under management (RAUM) in whole US dollars, as the adviser reports it on Form ADV. Null for an agency or an adviser that reports none.

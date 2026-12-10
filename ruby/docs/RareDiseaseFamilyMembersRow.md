@@ -21,6 +21,7 @@
 | **source_url** | **String** | The URL of the MONDO source the row was read from. | [optional] |
 | **license_name** | **String** | The licence of the MONDO release. | [optional] |
 | **attribution** | **String** | The attribution line the sources require; quote it with any figure taken from the row. | [optional] |
+| **trials** | **Integer** | The clinical trials whose own condition list names the disease under an exact mapping: the figure the disease page and the family page print, and the paid MCP tool returns. Null when the disease has no exact mapping or no trials figure, so it differs from rare_diseases.n_trials_exact_direct, which is 0 for such a disease; 0 here means an exact mapping that reaches no trial. Count within this column only. | [optional] |
 
 ## Example
 
@@ -44,7 +45,8 @@ instance = PharmaObservatory::RareDiseaseFamilyMembersRow.new(
   source_release: null,
   source_url: null,
   license_name: null,
-  attribution: null
+  attribution: null,
+  trials: null
 )
 ```
 

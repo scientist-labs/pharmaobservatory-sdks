@@ -49,6 +49,15 @@ module PharmaObservatory
     # True when the Orange Book lists a pediatric exclusivity extension.
     attr_accessor :has_ped_extension
 
+    # What the Orange Book flags say the patent claims: substance (the compound), product, substance_and_product, method_of_use (a use code and neither flag) or unclassified.
+    attr_accessor :patent_type
+
+    # The Orange Book patent use codes listed for the patent, for example U-1501; empty when none.
+    attr_accessor :use_codes
+
+    # True when every Orange Book listing of the patent carries a delisting request.
+    attr_accessor :delist_requested
+
     # The assignee as filed.
     attr_accessor :assignee_organization
 
@@ -93,6 +102,9 @@ module PharmaObservatory
         :'link_basis' => :'link_basis',
         :'link_bases' => :'link_bases',
         :'has_ped_extension' => :'has_ped_extension',
+        :'patent_type' => :'patent_type',
+        :'use_codes' => :'use_codes',
+        :'delist_requested' => :'delist_requested',
         :'assignee_organization' => :'assignee_organization',
         :'assignee_org_id' => :'assignee_org_id',
         :'assignee_company_id' => :'assignee_company_id',
@@ -130,6 +142,9 @@ module PharmaObservatory
         :'link_basis' => :'String',
         :'link_bases' => :'Array<String>',
         :'has_ped_extension' => :'Boolean',
+        :'patent_type' => :'String',
+        :'use_codes' => :'Array<String>',
+        :'delist_requested' => :'Boolean',
         :'assignee_organization' => :'String',
         :'assignee_org_id' => :'String',
         :'assignee_company_id' => :'String',
@@ -157,6 +172,9 @@ module PharmaObservatory
         :'link_basis',
         :'link_bases',
         :'has_ped_extension',
+        :'patent_type',
+        :'use_codes',
+        :'delist_requested',
         :'assignee_organization',
         :'assignee_org_id',
         :'assignee_company_id',
@@ -234,6 +252,20 @@ module PharmaObservatory
         self.has_ped_extension = attributes[:'has_ped_extension']
       end
 
+      if attributes.key?(:'patent_type')
+        self.patent_type = attributes[:'patent_type']
+      end
+
+      if attributes.key?(:'use_codes')
+        if (value = attributes[:'use_codes']).is_a?(Array)
+          self.use_codes = value
+        end
+      end
+
+      if attributes.key?(:'delist_requested')
+        self.delist_requested = attributes[:'delist_requested']
+      end
+
       if attributes.key?(:'assignee_organization')
         self.assignee_organization = attributes[:'assignee_organization']
       end
@@ -306,6 +338,9 @@ module PharmaObservatory
           link_basis == o.link_basis &&
           link_bases == o.link_bases &&
           has_ped_extension == o.has_ped_extension &&
+          patent_type == o.patent_type &&
+          use_codes == o.use_codes &&
+          delist_requested == o.delist_requested &&
           assignee_organization == o.assignee_organization &&
           assignee_org_id == o.assignee_org_id &&
           assignee_company_id == o.assignee_company_id &&
@@ -327,7 +362,7 @@ module PharmaObservatory
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [molecule_id, patent_id, assignee_sequence, patent_number, patent_title, patent_date, declared_expiry, appl_nos, link_basis, link_bases, has_ped_extension, assignee_organization, assignee_org_id, assignee_company_id, assignee_company_name, assignee_group_id, assignee_group_name, org_in_spine, resolution_method, match_confidence, owner_basis].hash
+      [molecule_id, patent_id, assignee_sequence, patent_number, patent_title, patent_date, declared_expiry, appl_nos, link_basis, link_bases, has_ped_extension, patent_type, use_codes, delist_requested, assignee_organization, assignee_org_id, assignee_company_id, assignee_company_name, assignee_group_id, assignee_group_name, org_in_spine, resolution_method, match_confidence, owner_basis].hash
     end
 
     # Builds the object from hash

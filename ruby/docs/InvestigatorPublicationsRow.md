@@ -15,6 +15,7 @@
 | **title** | **String** | The paper&#39;s title (null when no registered trial cites it). | [optional] |
 | **pub_year** | **Integer** | The publication year (null when no registered trial cites the paper). | [optional] |
 | **n_trials_citing** | **Integer** | Registered trials that cite the paper (null when none does). | [optional] |
+| **pkg_author_id** | **Integer** | The PKG author id on the person&#39;s byline for an authored row, when the paper&#39;s PKG byline count matches ours and PKG resolved the byline; null otherwise and for a trial_reference row. A probabilistic PKG identity, not an ORCID. | [optional] |
 
 ## Example
 
@@ -32,7 +33,8 @@ instance = PharmaObservatory::InvestigatorPublicationsRow.new(
   citation: null,
   title: null,
   pub_year: null,
-  n_trials_citing: null
+  n_trials_citing: null,
+  pkg_author_id: null
 )
 ```
 

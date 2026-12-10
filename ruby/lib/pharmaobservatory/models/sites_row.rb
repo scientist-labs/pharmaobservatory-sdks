@@ -73,6 +73,12 @@ module PharmaObservatory
     # Year of the latest trial start at the site.
     attr_accessor :last_year
 
+    # Whether the site is academic or community: academic, community or unclassified. Community is positive evidence of a hospital without a major medical-school affiliation, a practice or a commercial research site; unclassified is a site the rule cannot place (a registrant placeholder name, or no evidence), never a default to community.
+    attr_accessor :site_class
+
+    # The evidence that decided site_class, for example cms_major_medical_school, ror_education or name_community; null exactly when site_class is unclassified. The set of values may grow, so do not switch on a closed list.
+    attr_accessor :site_class_basis
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -94,7 +100,9 @@ module PharmaObservatory
         :'n_trials' => :'n_trials',
         :'n_active' => :'n_active',
         :'first_year' => :'first_year',
-        :'last_year' => :'last_year'
+        :'last_year' => :'last_year',
+        :'site_class' => :'site_class',
+        :'site_class_basis' => :'site_class_basis'
       }
     end
 
@@ -129,7 +137,9 @@ module PharmaObservatory
         :'n_trials' => :'Integer',
         :'n_active' => :'Integer',
         :'first_year' => :'Integer',
-        :'last_year' => :'Integer'
+        :'last_year' => :'Integer',
+        :'site_class' => :'String',
+        :'site_class_basis' => :'String'
       }
     end
 
@@ -154,7 +164,9 @@ module PharmaObservatory
         :'n_trials',
         :'n_active',
         :'first_year',
-        :'last_year'
+        :'last_year',
+        :'site_class',
+        :'site_class_basis'
       ])
     end
 
@@ -249,6 +261,14 @@ module PharmaObservatory
       if attributes.key?(:'last_year')
         self.last_year = attributes[:'last_year']
       end
+
+      if attributes.key?(:'site_class')
+        self.site_class = attributes[:'site_class']
+      end
+
+      if attributes.key?(:'site_class_basis')
+        self.site_class_basis = attributes[:'site_class_basis']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -289,7 +309,9 @@ module PharmaObservatory
           n_trials == o.n_trials &&
           n_active == o.n_active &&
           first_year == o.first_year &&
-          last_year == o.last_year
+          last_year == o.last_year &&
+          site_class == o.site_class &&
+          site_class_basis == o.site_class_basis
     end
 
     # @see the `==` method
@@ -301,7 +323,7 @@ module PharmaObservatory
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [site_id, site_name, city, state, country, latitude, longitude, geo_precision, coord_source, is_location_source_asserted_only, site_org_id, site_company_id, site_company_name, site_group_id, site_group_name, n_trials, n_active, first_year, last_year].hash
+      [site_id, site_name, city, state, country, latitude, longitude, geo_precision, coord_source, is_location_source_asserted_only, site_org_id, site_company_id, site_company_name, site_group_id, site_group_name, n_trials, n_active, first_year, last_year, site_class, site_class_basis].hash
     end
 
     # Builds the object from hash

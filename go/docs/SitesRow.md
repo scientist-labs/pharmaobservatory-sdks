@@ -23,6 +23,8 @@ Name | Type | Description | Notes
 **NActive** | Pointer to **NullableInt64** | Those trials whose status is ongoing. | [optional] 
 **FirstYear** | Pointer to **NullableInt32** | Year of the earliest trial start at the site. | [optional] 
 **LastYear** | Pointer to **NullableInt32** | Year of the latest trial start at the site. | [optional] 
+**SiteClass** | Pointer to **NullableString** | Whether the site is academic or community: academic, community or unclassified. Community is positive evidence of a hospital without a major medical-school affiliation, a practice or a commercial research site; unclassified is a site the rule cannot place (a registrant placeholder name, or no evidence), never a default to community. | [optional] 
+**SiteClassBasis** | Pointer to **NullableString** | The evidence that decided site_class, for example cms_major_medical_school, ror_education or name_community; null exactly when site_class is unclassified. The set of values may grow, so do not switch on a closed list. | [optional] 
 
 ## Methods
 
@@ -708,6 +710,76 @@ HasLastYear returns a boolean if a field has been set.
 `func (o *SitesRow) UnsetLastYear()`
 
 UnsetLastYear ensures that no value is present for LastYear, not even an explicit nil
+### GetSiteClass
+
+`func (o *SitesRow) GetSiteClass() string`
+
+GetSiteClass returns the SiteClass field if non-nil, zero value otherwise.
+
+### GetSiteClassOk
+
+`func (o *SitesRow) GetSiteClassOk() (*string, bool)`
+
+GetSiteClassOk returns a tuple with the SiteClass field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSiteClass
+
+`func (o *SitesRow) SetSiteClass(v string)`
+
+SetSiteClass sets SiteClass field to given value.
+
+### HasSiteClass
+
+`func (o *SitesRow) HasSiteClass() bool`
+
+HasSiteClass returns a boolean if a field has been set.
+
+### SetSiteClassNil
+
+`func (o *SitesRow) SetSiteClassNil(b bool)`
+
+ SetSiteClassNil sets the value for SiteClass to be an explicit nil
+
+### UnsetSiteClass
+`func (o *SitesRow) UnsetSiteClass()`
+
+UnsetSiteClass ensures that no value is present for SiteClass, not even an explicit nil
+### GetSiteClassBasis
+
+`func (o *SitesRow) GetSiteClassBasis() string`
+
+GetSiteClassBasis returns the SiteClassBasis field if non-nil, zero value otherwise.
+
+### GetSiteClassBasisOk
+
+`func (o *SitesRow) GetSiteClassBasisOk() (*string, bool)`
+
+GetSiteClassBasisOk returns a tuple with the SiteClassBasis field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSiteClassBasis
+
+`func (o *SitesRow) SetSiteClassBasis(v string)`
+
+SetSiteClassBasis sets SiteClassBasis field to given value.
+
+### HasSiteClassBasis
+
+`func (o *SitesRow) HasSiteClassBasis() bool`
+
+HasSiteClassBasis returns a boolean if a field has been set.
+
+### SetSiteClassBasisNil
+
+`func (o *SitesRow) SetSiteClassBasisNil(b bool)`
+
+ SetSiteClassBasisNil sets the value for SiteClassBasis to be an explicit nil
+
+### UnsetSiteClassBasis
+`func (o *SitesRow) UnsetSiteClassBasis()`
+
+UnsetSiteClassBasis ensures that no value is present for SiteClassBasis, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

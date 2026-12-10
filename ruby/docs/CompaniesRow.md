@@ -11,6 +11,11 @@
 | **country** | **String** | Country of the company&#39;s own legal entity, as the source states it. | [optional] |
 | **org_type** | **String** | The organization type of the company&#39;s representative record: Academic, Government, Hospital, Industry, Nonprofit or Other (from the Research Organization Registry (ROR) record or the filing), or the lowercase tags investor and manufacturer that mark a minted adviser or manufacturer record. | [optional] |
 | **org_kinds** | **Array&lt;String&gt;** | The roles the company&#39;s organizations play (Manufacturer, Sponsor and so on). | [optional] |
+| **primary_role** | **String** | What the organization does, one value: drug_developer, cro, cdmo, manufacturer, supplier, investor, academic, hospital, government, nonprofit, or unclassified. Chosen by a fixed order over the named roles in roles. | [optional] |
+| **roles** | **Array&lt;String&gt;** | Every role a naming source supports (a regulator or registry listing, an observed trial or marketplace record), sorted. Empty when unclassified. | [optional] |
+| **candidate_roles** | **Array&lt;String&gt;** | Roles that only an as-filed candidate signal points at (an SEC industry code, a Form D industry group, a marketplace service area), not assigned. Empty when none. | [optional] |
+| **primary_evidence_arm** | **String** | The source arm that decided primary_role, for example approval_holder or ror_type. Null when unclassified. | [optional] |
+| **primary_evidence_label** | **String** | The as-filed label of the deciding evidence, for example \&quot;FDA approval holder\&quot;. Null when unclassified. | [optional] |
 | **edgar_cik** | **String** | Central index key (CIK) in EDGAR, the US Securities and Exchange Commission (SEC) filing system, of the representative record, when it files. | [optional] |
 | **edgar_ticker** | **String** | Exchange ticker of the representative record, when listed. | [optional] |
 | **representative_org_id** | **String** | Legal-entity level: the organization record the company&#39;s page shows. | [optional] |
@@ -45,6 +50,11 @@ instance = PharmaObservatory::CompaniesRow.new(
   country: null,
   org_type: null,
   org_kinds: null,
+  primary_role: null,
+  roles: null,
+  candidate_roles: null,
+  primary_evidence_arm: null,
+  primary_evidence_label: null,
   edgar_cik: null,
   edgar_ticker: null,
   representative_org_id: null,

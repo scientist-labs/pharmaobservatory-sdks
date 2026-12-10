@@ -67,6 +67,9 @@ module PharmaObservatory
     # The attribution line the sources require; quote it with any figure taken from the row.
     attr_accessor :attribution
 
+    # The clinical trials whose own condition list names the disease under an exact mapping: the figure the disease page and the family page print, and the paid MCP tool returns. Null when the disease has no exact mapping or no trials figure, so it differs from rare_diseases.n_trials_exact_direct, which is 0 for such a disease; 0 here means an exact mapping that reaches no trial. Count within this column only.
+    attr_accessor :trials
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -86,7 +89,8 @@ module PharmaObservatory
         :'source_release' => :'source_release',
         :'source_url' => :'source_url',
         :'license_name' => :'license_name',
-        :'attribution' => :'attribution'
+        :'attribution' => :'attribution',
+        :'trials' => :'trials'
       }
     end
 
@@ -119,7 +123,8 @@ module PharmaObservatory
         :'source_release' => :'String',
         :'source_url' => :'String',
         :'license_name' => :'String',
-        :'attribution' => :'String'
+        :'attribution' => :'String',
+        :'trials' => :'Integer'
       }
     end
 
@@ -142,7 +147,8 @@ module PharmaObservatory
         :'source_release',
         :'source_url',
         :'license_name',
-        :'attribution'
+        :'attribution',
+        :'trials'
       ])
     end
 
@@ -233,6 +239,10 @@ module PharmaObservatory
       if attributes.key?(:'attribution')
         self.attribution = attributes[:'attribution']
       end
+
+      if attributes.key?(:'trials')
+        self.trials = attributes[:'trials']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -271,7 +281,8 @@ module PharmaObservatory
           source_release == o.source_release &&
           source_url == o.source_url &&
           license_name == o.license_name &&
-          attribution == o.attribution
+          attribution == o.attribution &&
+          trials == o.trials
     end
 
     # @see the `==` method
@@ -283,7 +294,7 @@ module PharmaObservatory
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [family_member_id, orpha_code, family_id, family_name, preferred_name, concept_type, min_distance, membership_basis, is_primary_family, onset_labels, inheritance_labels, classification_label, classification_orpha_code, source_release, source_url, license_name, attribution].hash
+      [family_member_id, orpha_code, family_id, family_name, preferred_name, concept_type, min_distance, membership_basis, is_primary_family, onset_labels, inheritance_labels, classification_label, classification_orpha_code, source_release, source_url, license_name, attribution, trials].hash
     end
 
     # Builds the object from hash

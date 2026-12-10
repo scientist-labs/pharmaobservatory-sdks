@@ -8,7 +8,7 @@
 | **legal_name** | **String** | The investor&#39;s legal or display name. | [optional] |
 | **investor_type** | **String** | venture_capital, private_equity, hedge_fund (from the plurality of the adviser&#39;s Form ADV Item 7.B fund types), government_agency or other. | [optional] |
 | **source** | **String** | The source lane: sec_adv (Form ADV advisers) or reporter (NIH RePORTER funding agencies). | [optional] |
-| **country** | **String** | The adviser&#39;s main-office country, or United States for an NIH funding agency. | [optional] |
+| **country** | **String** | The adviser&#39;s main-office country as an ISO 3166-1 alpha-2 code (DE), or US for an NIH funding agency. | [optional] |
 | **raum_usd** | **Float** | Regulatory assets under management (RAUM) in whole US dollars, as the adviser reports it on Form ADV. Null for an agency or an adviser that reports none. | [optional] |
 | **raum_band** | **String** | The RAUM band the amount falls in. | [optional] |
 | **is_era** | **Boolean** | True for an exempt reporting adviser (ERA), false for a registered adviser, null for an agency. | [optional] |

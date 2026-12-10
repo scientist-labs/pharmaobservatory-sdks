@@ -70,7 +70,7 @@ module PharmaObservatory
         :'object_type' => :'String',
         :'id' => :'String',
         :'record' => :'InvestigatorsRow',
-        :'attributes' => :'Object',
+        :'attributes' => :'InvestigatorsRecordAttributes',
         :'datasets' => :'Array<DatasetListing>',
         :'attribution' => :'Array<DatasetAttribution>',
         :'source_credit' => :'String',
