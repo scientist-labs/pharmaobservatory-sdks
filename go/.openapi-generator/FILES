@@ -323,6 +323,8 @@ docs/OrgLiteratureResponse.md
 docs/OrgLiteratureRow.md
 docs/OrgRelationshipsResponse.md
 docs/OrgRelationshipsRow.md
+docs/OrgSiteNetworkCompetitorsResponse.md
+docs/OrgSiteNetworkCompetitorsRow.md
 docs/OrphanDesignationsResponse.md
 docs/OrphanDesignationsRow.md
 docs/OwnershipObservationsResponse.md
@@ -900,6 +902,8 @@ model_org_literature_response.go
 model_org_literature_row.go
 model_org_relationships_response.go
 model_org_relationships_row.go
+model_org_site_network_competitors_response.go
+model_org_site_network_competitors_row.go
 model_orphan_designations_response.go
 model_orphan_designations_row.go
 model_ownership_observations_response.go
