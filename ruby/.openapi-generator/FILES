@@ -296,6 +296,8 @@ docs/OrgLiteratureResponse.md
 docs/OrgLiteratureRow.md
 docs/OrgRelationshipsResponse.md
 docs/OrgRelationshipsRow.md
+docs/OrgSiteNetworkCompetitorsResponse.md
+docs/OrgSiteNetworkCompetitorsRow.md
 docs/OrphanDesignationsResponse.md
 docs/OrphanDesignationsRow.md
 docs/OwnershipObservationsResponse.md
@@ -902,6 +904,8 @@ lib/pharmaobservatory/models/org_literature_response.rb
 lib/pharmaobservatory/models/org_literature_row.rb
 lib/pharmaobservatory/models/org_relationships_response.rb
 lib/pharmaobservatory/models/org_relationships_row.rb
+lib/pharmaobservatory/models/org_site_network_competitors_response.rb
+lib/pharmaobservatory/models/org_site_network_competitors_row.rb
 lib/pharmaobservatory/models/orphan_designations_response.rb
 lib/pharmaobservatory/models/orphan_designations_row.rb
 lib/pharmaobservatory/models/ownership_observations_response.rb
@@ -1491,6 +1495,8 @@ spec/models/org_literature_response_spec.rb
 spec/models/org_literature_row_spec.rb
 spec/models/org_relationships_response_spec.rb
 spec/models/org_relationships_row_spec.rb
+spec/models/org_site_network_competitors_response_spec.rb
+spec/models/org_site_network_competitors_row_spec.rb
 spec/models/orphan_designations_response_spec.rb
 spec/models/orphan_designations_row_spec.rb
 spec/models/ownership_observations_response_spec.rb

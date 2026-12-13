@@ -73,20 +73,74 @@ module PharmaObservatory
     # Net cash from operating activities of that latest quarter alone (year-to-date figures differenced; Q4 is the full year less nine months), in USD; negative means burning.
     attr_accessor :operating_cash_flow_latest_q
 
-    # How many contiguous quarters burn_basis_quarterly_usd averages over, 1 or 2.
+    # DEPRECATED, replaced by cash_runway_months and removed in a later release. How many contiguous quarters burn_basis_quarterly_usd averages over, 1 or 2.
     attr_accessor :burn_basis_quarters
 
-    # The mean quarterly operating cash flow over the latest two contiguous quarters (the latest alone when no contiguous earlier quarter has a figure), in USD; negative means burning.
+    # DEPRECATED, replaced by cash_runway_months and removed in a later release. The mean quarterly operating cash flow over the latest two contiguous quarters (the latest alone when no contiguous earlier quarter has a figure), in USD; negative means burning.
     attr_accessor :burn_basis_quarterly_usd
 
-    # An estimate, derived not reported: cash_and_investments_latest_q divided by the monthly burn (burn_basis_quarterly_usd over 3), in months at quarter_end_date, rounded to 0.1. Null whenever runway_quarterly_null_reason is set.
+    # DEPRECATED, replaced by cash_runway_months and removed in a later release. An estimate, derived not reported: cash_and_investments_latest_q divided by the monthly burn (burn_basis_quarterly_usd over 3), in months at quarter_end_date, rounded to 0.1. Null whenever runway_quarterly_null_reason is set.
     attr_accessor :runway_months_quarterly
 
-    # The version of the derivation behind runway_months_quarterly; trailing_quarter_mean_v1 is the mean of the latest two contiguous discrete quarters.
+    # DEPRECATED, replaced by cash_runway_months and removed in a later release. The version of the derivation behind runway_months_quarterly; trailing_quarter_mean_v1 is the mean of the latest two contiguous discrete quarters.
     attr_accessor :runway_quarterly_method
 
-    # Why runway_months_quarterly is null, in precedence order: no_quarterly_facts (no 10-Q cash-flow facts: a private company or a 20-F/40-F filer), stale (the latest quarter ended over a year before the newest SEC filing loaded), no_fx_rate, no_cash_at_quarter_end, positive_cash_flow (no burn to run out of), or mixed_sign_window (the latest quarter burned but the previous quarter was cash-positive, so no runway is published). Null when the runway is published.
+    # DEPRECATED, replaced by cash_runway_months and removed in a later release. Why runway_months_quarterly is null, in precedence order: no_quarterly_facts (no 10-Q cash-flow facts: a private company or a 20-F/40-F filer), stale (the latest quarter ended over a year before the newest SEC filing loaded), no_fx_rate, no_cash_at_quarter_end, positive_cash_flow (no burn to run out of), or mixed_sign_window (the latest quarter burned but the previous quarter was cash-positive, so no runway is published). Null when the runway is published.
     attr_accessor :runway_quarterly_null_reason
+
+    # The end of the period (quarter, or fiscal year for a filer with no quarterly rows) whose cash balance the estimate starts from. Repeated on every year row of the filer; null when the filer has no operating cash flow period.
+    attr_accessor :cash_runway_period_end_date
+
+    # The date SEC received the filing of that period.
+    attr_accessor :cash_runway_period_filed_date
+
+    # quarterly, or annual for a filer without quarterly rows (20-F and 40-F filers).
+    attr_accessor :cash_runway_period_basis
+
+    # Cash plus short-term investments at cash_runway_period_end_date, in USD (non-current investments are not counted).
+    attr_accessor :cash_runway_cash_usd
+
+    # How many contiguous quarters the burn averages over, 1 to 4 (4 on the annual basis).
+    attr_accessor :cash_runway_burn_quarters
+
+    # Net cash from operating activities over that burn window, in USD; negative means burning.
+    attr_accessor :cash_runway_ocf_trailing_usd
+
+    # Monthly burn in USD, positive when cash is being consumed: the negated trailing operating cash flow over three times the quarters in the window.
+    attr_accessor :cash_runway_monthly_burn_usd
+
+    # The date the estimate is projected to: the newest SEC filing date landed, not the calendar date. Same on every row.
+    attr_accessor :cash_runway_as_of_date
+
+    # Months from the period end to the as-of date.
+    attr_accessor :cash_runway_months_since_period
+
+    # Realized financings (8-K, 6-K and Form D) closing after the period end and on or before the as-of date, in USD, added to the period-end cash; 0 when none.
+    attr_accessor :cash_runway_adjustments_usd
+
+    # Number of financings behind cash_runway_adjustments_usd.
+    attr_accessor :cash_runway_adjustments_count
+
+    # The covered-through date: the newest filing date the 8-K and 6-K financing extraction holds. A financing filed after it cannot be in cash_runway_adjustments_usd.
+    attr_accessor :cash_runway_adjustments_through_date
+
+    # Estimated cash at cash_runway_as_of_date in USD (period-end cash plus financings less the burn since, never below 0). Null whenever cash_runway_null_reason is set.
+    attr_accessor :cash_runway_est_cash_usd
+
+    # An estimate, derived not reported: estimated cash at the as-of date over the monthly burn, in months, rounded to 0.1. 0 when the projection reaches zero (flag floored_at_zero). Null whenever cash_runway_null_reason is set.
+    attr_accessor :cash_runway_months
+
+    # The projected date the cash runs out. Null whenever cash_runway_null_reason is set.
+    attr_accessor :cash_runway_exhaustion_date
+
+    # Caveat flags of the estimate, empty when none: burn_partial_trailing (fewer than four quarters in the burn window), burn_from_annual, burn_window_has_positive_quarter, floored_at_zero (the projection reached zero), stale (more than seven months from the period end to the as-of date), fx_converted, adjustments_applied (at least one financing was added) and adjustments_not_covered (the financing extraction ends more than 30 days before the as-of date).
+    attr_accessor :cash_runway_flags
+
+    # The version of the derivation; ttm_projected_v2 projects the cash of the latest period at the trailing-year burn to the as-of date.
+    attr_accessor :cash_runway_method
+
+    # Why cash_runway_months is null: no_sec_filer (the company has no SEC CIK), no_sec_cash_flow_facts (a CIK with no operating cash flow period in the SEC filings), period_too_old, no_fx_rate, no_cash_at_period_end or cash_generative (no burn to run out of). Null when the estimate is published.
+    attr_accessor :cash_runway_null_reason
 
     # Total revenue for the fiscal year, in USD (a non-USD filer is converted at the calendar-year average rate; null when no rate exists).
     attr_accessor :revenue
@@ -208,6 +262,24 @@ module PharmaObservatory
         :'runway_months_quarterly' => :'runway_months_quarterly',
         :'runway_quarterly_method' => :'runway_quarterly_method',
         :'runway_quarterly_null_reason' => :'runway_quarterly_null_reason',
+        :'cash_runway_period_end_date' => :'cash_runway_period_end_date',
+        :'cash_runway_period_filed_date' => :'cash_runway_period_filed_date',
+        :'cash_runway_period_basis' => :'cash_runway_period_basis',
+        :'cash_runway_cash_usd' => :'cash_runway_cash_usd',
+        :'cash_runway_burn_quarters' => :'cash_runway_burn_quarters',
+        :'cash_runway_ocf_trailing_usd' => :'cash_runway_ocf_trailing_usd',
+        :'cash_runway_monthly_burn_usd' => :'cash_runway_monthly_burn_usd',
+        :'cash_runway_as_of_date' => :'cash_runway_as_of_date',
+        :'cash_runway_months_since_period' => :'cash_runway_months_since_period',
+        :'cash_runway_adjustments_usd' => :'cash_runway_adjustments_usd',
+        :'cash_runway_adjustments_count' => :'cash_runway_adjustments_count',
+        :'cash_runway_adjustments_through_date' => :'cash_runway_adjustments_through_date',
+        :'cash_runway_est_cash_usd' => :'cash_runway_est_cash_usd',
+        :'cash_runway_months' => :'cash_runway_months',
+        :'cash_runway_exhaustion_date' => :'cash_runway_exhaustion_date',
+        :'cash_runway_flags' => :'cash_runway_flags',
+        :'cash_runway_method' => :'cash_runway_method',
+        :'cash_runway_null_reason' => :'cash_runway_null_reason',
         :'revenue' => :'revenue',
         :'net_income' => :'net_income',
         :'rnd' => :'rnd',
@@ -279,6 +351,24 @@ module PharmaObservatory
         :'runway_months_quarterly' => :'Float',
         :'runway_quarterly_method' => :'String',
         :'runway_quarterly_null_reason' => :'String',
+        :'cash_runway_period_end_date' => :'Date',
+        :'cash_runway_period_filed_date' => :'Date',
+        :'cash_runway_period_basis' => :'String',
+        :'cash_runway_cash_usd' => :'Float',
+        :'cash_runway_burn_quarters' => :'Integer',
+        :'cash_runway_ocf_trailing_usd' => :'Float',
+        :'cash_runway_monthly_burn_usd' => :'Float',
+        :'cash_runway_as_of_date' => :'Date',
+        :'cash_runway_months_since_period' => :'Float',
+        :'cash_runway_adjustments_usd' => :'Float',
+        :'cash_runway_adjustments_count' => :'Integer',
+        :'cash_runway_adjustments_through_date' => :'Date',
+        :'cash_runway_est_cash_usd' => :'Float',
+        :'cash_runway_months' => :'Float',
+        :'cash_runway_exhaustion_date' => :'Date',
+        :'cash_runway_flags' => :'Array<String>',
+        :'cash_runway_method' => :'String',
+        :'cash_runway_null_reason' => :'String',
         :'revenue' => :'Float',
         :'net_income' => :'Float',
         :'rnd' => :'Float',
@@ -340,6 +430,24 @@ module PharmaObservatory
         :'runway_months_quarterly',
         :'runway_quarterly_method',
         :'runway_quarterly_null_reason',
+        :'cash_runway_period_end_date',
+        :'cash_runway_period_filed_date',
+        :'cash_runway_period_basis',
+        :'cash_runway_cash_usd',
+        :'cash_runway_burn_quarters',
+        :'cash_runway_ocf_trailing_usd',
+        :'cash_runway_monthly_burn_usd',
+        :'cash_runway_as_of_date',
+        :'cash_runway_months_since_period',
+        :'cash_runway_adjustments_usd',
+        :'cash_runway_adjustments_count',
+        :'cash_runway_adjustments_through_date',
+        :'cash_runway_est_cash_usd',
+        :'cash_runway_months',
+        :'cash_runway_exhaustion_date',
+        :'cash_runway_flags',
+        :'cash_runway_method',
+        :'cash_runway_null_reason',
         :'revenue',
         :'net_income',
         :'rnd',
@@ -484,6 +592,80 @@ module PharmaObservatory
 
       if attributes.key?(:'runway_quarterly_null_reason')
         self.runway_quarterly_null_reason = attributes[:'runway_quarterly_null_reason']
+      end
+
+      if attributes.key?(:'cash_runway_period_end_date')
+        self.cash_runway_period_end_date = attributes[:'cash_runway_period_end_date']
+      end
+
+      if attributes.key?(:'cash_runway_period_filed_date')
+        self.cash_runway_period_filed_date = attributes[:'cash_runway_period_filed_date']
+      end
+
+      if attributes.key?(:'cash_runway_period_basis')
+        self.cash_runway_period_basis = attributes[:'cash_runway_period_basis']
+      end
+
+      if attributes.key?(:'cash_runway_cash_usd')
+        self.cash_runway_cash_usd = attributes[:'cash_runway_cash_usd']
+      end
+
+      if attributes.key?(:'cash_runway_burn_quarters')
+        self.cash_runway_burn_quarters = attributes[:'cash_runway_burn_quarters']
+      end
+
+      if attributes.key?(:'cash_runway_ocf_trailing_usd')
+        self.cash_runway_ocf_trailing_usd = attributes[:'cash_runway_ocf_trailing_usd']
+      end
+
+      if attributes.key?(:'cash_runway_monthly_burn_usd')
+        self.cash_runway_monthly_burn_usd = attributes[:'cash_runway_monthly_burn_usd']
+      end
+
+      if attributes.key?(:'cash_runway_as_of_date')
+        self.cash_runway_as_of_date = attributes[:'cash_runway_as_of_date']
+      end
+
+      if attributes.key?(:'cash_runway_months_since_period')
+        self.cash_runway_months_since_period = attributes[:'cash_runway_months_since_period']
+      end
+
+      if attributes.key?(:'cash_runway_adjustments_usd')
+        self.cash_runway_adjustments_usd = attributes[:'cash_runway_adjustments_usd']
+      end
+
+      if attributes.key?(:'cash_runway_adjustments_count')
+        self.cash_runway_adjustments_count = attributes[:'cash_runway_adjustments_count']
+      end
+
+      if attributes.key?(:'cash_runway_adjustments_through_date')
+        self.cash_runway_adjustments_through_date = attributes[:'cash_runway_adjustments_through_date']
+      end
+
+      if attributes.key?(:'cash_runway_est_cash_usd')
+        self.cash_runway_est_cash_usd = attributes[:'cash_runway_est_cash_usd']
+      end
+
+      if attributes.key?(:'cash_runway_months')
+        self.cash_runway_months = attributes[:'cash_runway_months']
+      end
+
+      if attributes.key?(:'cash_runway_exhaustion_date')
+        self.cash_runway_exhaustion_date = attributes[:'cash_runway_exhaustion_date']
+      end
+
+      if attributes.key?(:'cash_runway_flags')
+        if (value = attributes[:'cash_runway_flags']).is_a?(Array)
+          self.cash_runway_flags = value
+        end
+      end
+
+      if attributes.key?(:'cash_runway_method')
+        self.cash_runway_method = attributes[:'cash_runway_method']
+      end
+
+      if attributes.key?(:'cash_runway_null_reason')
+        self.cash_runway_null_reason = attributes[:'cash_runway_null_reason']
       end
 
       if attributes.key?(:'revenue')
@@ -655,6 +837,24 @@ module PharmaObservatory
           runway_months_quarterly == o.runway_months_quarterly &&
           runway_quarterly_method == o.runway_quarterly_method &&
           runway_quarterly_null_reason == o.runway_quarterly_null_reason &&
+          cash_runway_period_end_date == o.cash_runway_period_end_date &&
+          cash_runway_period_filed_date == o.cash_runway_period_filed_date &&
+          cash_runway_period_basis == o.cash_runway_period_basis &&
+          cash_runway_cash_usd == o.cash_runway_cash_usd &&
+          cash_runway_burn_quarters == o.cash_runway_burn_quarters &&
+          cash_runway_ocf_trailing_usd == o.cash_runway_ocf_trailing_usd &&
+          cash_runway_monthly_burn_usd == o.cash_runway_monthly_burn_usd &&
+          cash_runway_as_of_date == o.cash_runway_as_of_date &&
+          cash_runway_months_since_period == o.cash_runway_months_since_period &&
+          cash_runway_adjustments_usd == o.cash_runway_adjustments_usd &&
+          cash_runway_adjustments_count == o.cash_runway_adjustments_count &&
+          cash_runway_adjustments_through_date == o.cash_runway_adjustments_through_date &&
+          cash_runway_est_cash_usd == o.cash_runway_est_cash_usd &&
+          cash_runway_months == o.cash_runway_months &&
+          cash_runway_exhaustion_date == o.cash_runway_exhaustion_date &&
+          cash_runway_flags == o.cash_runway_flags &&
+          cash_runway_method == o.cash_runway_method &&
+          cash_runway_null_reason == o.cash_runway_null_reason &&
           revenue == o.revenue &&
           net_income == o.net_income &&
           rnd == o.rnd &&
@@ -697,7 +897,7 @@ module PharmaObservatory
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [company_id, company_name, group_id, group_name, reporting_org_id, fiscal_year, is_public, edgar_cik, ticker, exchange, public_float_usd, public_float_fy, latest_shares_outstanding, latest_shares_outstanding_fy, latest_financial_fy, quarter_end_date, quarter_filed_date, cash_and_investments_latest_q, operating_cash_flow_latest_q, burn_basis_quarters, burn_basis_quarterly_usd, runway_months_quarterly, runway_quarterly_method, runway_quarterly_null_reason, revenue, net_income, rnd, assets, equity, public_float, cash, short_term_investments, cash_and_investments, operating_cash_flow, shares_outstanding, stock_based_compensation, operating_expenses, dividends_paid, eps_basic, eps_diluted, total_liabilities, long_term_debt_noncurrent, long_term_debt_total, intangible_assets, property_plant_equipment, goodwill, inventory, accounts_payable, accounts_receivable, weighted_average_shares_basic, weighted_average_shares_diluted, burn_basis_usd, burn_basis_years, runway_months, sec_total_revenue_usd_millions].hash
+      [company_id, company_name, group_id, group_name, reporting_org_id, fiscal_year, is_public, edgar_cik, ticker, exchange, public_float_usd, public_float_fy, latest_shares_outstanding, latest_shares_outstanding_fy, latest_financial_fy, quarter_end_date, quarter_filed_date, cash_and_investments_latest_q, operating_cash_flow_latest_q, burn_basis_quarters, burn_basis_quarterly_usd, runway_months_quarterly, runway_quarterly_method, runway_quarterly_null_reason, cash_runway_period_end_date, cash_runway_period_filed_date, cash_runway_period_basis, cash_runway_cash_usd, cash_runway_burn_quarters, cash_runway_ocf_trailing_usd, cash_runway_monthly_burn_usd, cash_runway_as_of_date, cash_runway_months_since_period, cash_runway_adjustments_usd, cash_runway_adjustments_count, cash_runway_adjustments_through_date, cash_runway_est_cash_usd, cash_runway_months, cash_runway_exhaustion_date, cash_runway_flags, cash_runway_method, cash_runway_null_reason, revenue, net_income, rnd, assets, equity, public_float, cash, short_term_investments, cash_and_investments, operating_cash_flow, shares_outstanding, stock_based_compensation, operating_expenses, dividends_paid, eps_basic, eps_diluted, total_liabilities, long_term_debt_noncurrent, long_term_debt_total, intangible_assets, property_plant_equipment, goodwill, inventory, accounts_payable, accounts_receivable, weighted_average_shares_basic, weighted_average_shares_diluted, burn_basis_usd, burn_basis_years, runway_months, sec_total_revenue_usd_millions].hash
     end
 
     # Builds the object from hash

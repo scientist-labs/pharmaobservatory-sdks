@@ -25065,6 +25065,117 @@ paths:
       summary: Organization relationships
       tags:
       - legal_entities
+  /api/v1/legal_entities/{id}/org_site_network_competitors:
+    get:
+      operationId: legal_entities_org_site_network_competitors
+      parameters:
+      - example: edgar:0001114448
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: The next_cursor of the previous page. Opaque; it is bound to
+          the filters and the warehouse build that issued it.
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Rows per page, up to 500 (default 50)."
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          maximum: 500
+          minimum: 1
+          type: integer
+        style: form
+      - description: "Comma separated columns, a leading minus for descending: sort=a,-b."
+        explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "A dimension to group by; a date takes :year, :quarter or :month."
+        explode: true
+        in: query
+        name: group_by
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "count, sum(col), avg(col), min(col), max(col), median(col) or\
+          \ count_distinct(col)."
+        explode: true
+        in: query
+        name: measure
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrgSiteNetworkCompetitorsResponse'
+          description: "Competing site networks: one row per site network and competing\
+            \ site network. Filters: {column}=v (repeat a key for IN), {column}.gt,\
+            \ .gte, .lt, .lte, .ne, .contains (text), .null=true|false. sort=a,-b.\
+            \ group_by=dimension (a date takes :year, :quarter or :month). measure=count,\
+            \ sum(col), avg(col), min(col), max(col), median(col), count_distinct(col).\
+            \ cursor=next_cursor of the previous page. limit up to 500, default 50.\
+            \ On company routes scope=company|group. The columns, dimensions and measures\
+            \ of a dataset are at GET /api/v1/datasets/{name}."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 400 when the request names something the catalog does
+            not declare (the body teaches the valid set)
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 401 when the bearer token is missing, invalid, expired,\
+            \ or scoped to the wrong audience (BearerJwtAuthentication#authenticate_bearer,\
+            \ shared by every /api/v1 endpoint)"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 403 when the caller's token is valid but the account\
+            \ has no product access yet (BearerJwtAuthentication#authorize_product_access,\
+            \ shared by every /api/v1 endpoint)"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 404 when the record or dataset does not exist
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 409 when the warehouse was rebuilt since the cursor
+            was issued (GENERATION_CHANGED)
+      security:
+      - ApiBearerJwt: []
+      summary: Competing site networks
+      tags:
+      - legal_entities
   /api/v1/legal_entities/{id}/ownership_observations:
     get:
       operationId: legal_entities_ownership_observations
@@ -51072,61 +51183,81 @@ components:
         \ organization record and fiscal year. A grouped request returns the group\
         \ columns and the measures instead, as additional properties."
       example:
-        eps_diluted: 3.5571952270680973
-        goodwill: 5.944895607614016
-        runway_months: 0.10263654006109402
+        eps_diluted: 3.0937452626664474
+        goodwill: 4.652396432933246
+        runway_months: 4.078845849666752
+        cash_runway_months_since_period: 6.84685269835264
         operating_cash_flow_latest_q: 9.301444243932576
-        operating_cash_flow: 9.965781217890562
-        long_term_debt_noncurrent: 1.284659006116532
-        shares_outstanding: 9.369310271410669
-        long_term_debt_total: 2.8841621266687802
+        operating_cash_flow: 2.8841621266687802
+        long_term_debt_noncurrent: 0.8851374739011653
+        shares_outstanding: 6.778324963048013
+        long_term_debt_total: 7.058770351582356
         reporting_org_id: reporting_org_id
-        equity: 6.84685269835264
-        public_float: 7.457744773683766
-        intangible_assets: 6.778324963048013
-        revenue: 7.386281948385884
-        assets: 1.4894159098541704
+        cash_runway_period_filed_date: 2000-01-23
+        equity: 9.018348186070783
+        public_float: 6.438423552598547
+        cash_runway_burn_quarters: 1
+        intangible_assets: 6.519180951018382
+        revenue: 9.965781217890562
+        assets: 8.762042012749001
         fiscal_year: 0
-        cash: 1.1730742509559433
-        burn_basis_usd: 7.058770351582356
-        cash_and_investments: 5.025004791520295
-        total_liabilities: 6.965117697638846
+        cash_runway_adjustments_through_date: 2000-01-23
+        cash_runway_period_basis: cash_runway_period_basis
+        cash: 3.5571952270680973
+        burn_basis_usd: 5.533258397034986
+        cash_and_investments: 1.284659006116532
+        total_liabilities: 7.143538047012306
         group_name: group_name
-        rnd: 1.0246457001441578
-        operating_expenses: 8.762042012749001
-        property_plant_equipment: 6.878052220127876
+        cash_runway_monthly_burn_usd: 1.4894159098541704
+        rnd: 6.683562403749608
+        operating_expenses: 5.944895607614016
+        property_plant_equipment: 0.10263654006109402
         runway_quarterly_method: runway_quarterly_method
         burn_basis_quarterly_usd: 2.027123023002322
+        cash_runway_method: cash_runway_method
+        cash_runway_cash_usd: 7.386281948385884
         company_name: company_name
+        cash_runway_period_end_date: 2000-01-23
+        cash_runway_exhaustion_date: 2000-01-23
         exchange: exchange
-        short_term_investments: 4.965218492984954
+        short_term_investments: 6.965117697638846
         latest_shares_outstanding: 5.962133916683182
-        eps_basic: 6.438423552598547
+        eps_basic: 3.353193347011243
+        cash_runway_as_of_date: 2000-01-23
         runway_quarterly_null_reason: runway_quarterly_null_reason
-        inventory: 6.704019297950036
-        weighted_average_shares_basic: 7.143538047012306
+        inventory: 8.969578798196912
+        weighted_average_shares_basic: 3.0576100241049344
         latest_shares_outstanding_fy: 5
         edgar_cik: edgar_cik
         public_float_usd: 6.027456183070403
-        burn_basis_years: 6
+        cash_runway_adjustments_count: 1
+        cash_runway_months: 5.025004791520295
+        burn_basis_years: 3
         cash_and_investments_latest_q: 7.061401241503109
+        cash_runway_null_reason: cash_runway_null_reason
         burn_basis_quarters: 3
-        sec_total_revenue_usd_millions: 4.652396432933246
-        dividends_paid: 9.018348186070783
+        cash_runway_adjustments_usd: 7.457744773683766
+        cash_runway_flags:
+        - cash_runway_flags
+        - cash_runway_flags
+        sec_total_revenue_usd_millions: 0.2025324113236393
+        dividends_paid: 6.704019297950036
+        cash_runway_ocf_trailing_usd: 1.0246457001441578
         ticker: ticker
         company_id: company_id
-        accounts_receivable: 3.0937452626664474
+        accounts_receivable: 3.0205796992916243
+        cash_runway_est_cash_usd: 4.965218492984954
         latest_financial_fy: 2
-        stock_based_compensation: 6.683562403749608
+        stock_based_compensation: 6.878052220127876
         public_float_fy: 1
         group_id: group_id
         runway_months_quarterly: 4.145608029883936
         quarter_end_date: 2000-01-23
         is_public: true
         quarter_filed_date: 2000-01-23
-        net_income: 1.2315135367772556
-        accounts_payable: 3.353193347011243
-        weighted_average_shares_diluted: 0.8851374739011653
+        net_income: 9.369310271410669
+        accounts_payable: 7.740351818741173
+        weighted_average_shares_diluted: 7.04836565559697
       properties:
         company_id:
           description: "Company level: the company the row is about; the entry key\
@@ -51224,38 +51355,154 @@ components:
           nullable: true
           type: number
         burn_basis_quarters:
-          description: "How many contiguous quarters burn_basis_quarterly_usd averages\
-            \ over, 1 or 2."
+          description: "DEPRECATED, replaced by cash_runway_months and removed in\
+            \ a later release. How many contiguous quarters burn_basis_quarterly_usd\
+            \ averages over, 1 or 2."
           format: int32
           nullable: true
           type: integer
         burn_basis_quarterly_usd:
-          description: "The mean quarterly operating cash flow over the latest two\
-            \ contiguous quarters (the latest alone when no contiguous earlier quarter\
-            \ has a figure), in USD; negative means burning."
+          description: "DEPRECATED, replaced by cash_runway_months and removed in\
+            \ a later release. The mean quarterly operating cash flow over the latest\
+            \ two contiguous quarters (the latest alone when no contiguous earlier\
+            \ quarter has a figure), in USD; negative means burning."
           nullable: true
           type: number
         runway_months_quarterly:
-          description: "An estimate, derived not reported: cash_and_investments_latest_q\
+          description: "DEPRECATED, replaced by cash_runway_months and removed in\
+            \ a later release. An estimate, derived not reported: cash_and_investments_latest_q\
             \ divided by the monthly burn (burn_basis_quarterly_usd over 3), in months\
             \ at quarter_end_date, rounded to 0.1. Null whenever runway_quarterly_null_reason\
             \ is set."
           nullable: true
           type: number
         runway_quarterly_method:
-          description: The version of the derivation behind runway_months_quarterly;
-            trailing_quarter_mean_v1 is the mean of the latest two contiguous discrete
-            quarters.
+          description: "DEPRECATED, replaced by cash_runway_months and removed in\
+            \ a later release. The version of the derivation behind runway_months_quarterly;\
+            \ trailing_quarter_mean_v1 is the mean of the latest two contiguous discrete\
+            \ quarters."
           nullable: true
           type: string
         runway_quarterly_null_reason:
-          description: "Why runway_months_quarterly is null, in precedence order:\
-            \ no_quarterly_facts (no 10-Q cash-flow facts: a private company or a\
-            \ 20-F/40-F filer), stale (the latest quarter ended over a year before\
+          description: "DEPRECATED, replaced by cash_runway_months and removed in\
+            \ a later release. Why runway_months_quarterly is null, in precedence\
+            \ order: no_quarterly_facts (no 10-Q cash-flow facts: a private company\
+            \ or a 20-F/40-F filer), stale (the latest quarter ended over a year before\
             \ the newest SEC filing loaded), no_fx_rate, no_cash_at_quarter_end, positive_cash_flow\
             \ (no burn to run out of), or mixed_sign_window (the latest quarter burned\
             \ but the previous quarter was cash-positive, so no runway is published).\
             \ Null when the runway is published."
+          nullable: true
+          type: string
+        cash_runway_period_end_date:
+          description: "The end of the period (quarter, or fiscal year for a filer\
+            \ with no quarterly rows) whose cash balance the estimate starts from.\
+            \ Repeated on every year row of the filer; null when the filer has no\
+            \ operating cash flow period."
+          format: date
+          nullable: true
+          type: string
+        cash_runway_period_filed_date:
+          description: The date SEC received the filing of that period.
+          format: date
+          nullable: true
+          type: string
+        cash_runway_period_basis:
+          description: "quarterly, or annual for a filer without quarterly rows (20-F\
+            \ and 40-F filers)."
+          nullable: true
+          type: string
+        cash_runway_cash_usd:
+          description: "Cash plus short-term investments at cash_runway_period_end_date,\
+            \ in USD (non-current investments are not counted)."
+          nullable: true
+          type: number
+        cash_runway_burn_quarters:
+          description: "How many contiguous quarters the burn averages over, 1 to\
+            \ 4 (4 on the annual basis)."
+          format: int32
+          nullable: true
+          type: integer
+        cash_runway_ocf_trailing_usd:
+          description: "Net cash from operating activities over that burn window,\
+            \ in USD; negative means burning."
+          nullable: true
+          type: number
+        cash_runway_monthly_burn_usd:
+          description: "Monthly burn in USD, positive when cash is being consumed:\
+            \ the negated trailing operating cash flow over three times the quarters\
+            \ in the window."
+          nullable: true
+          type: number
+        cash_runway_as_of_date:
+          description: "The date the estimate is projected to: the newest SEC filing\
+            \ date landed, not the calendar date. Same on every row."
+          format: date
+          nullable: true
+          type: string
+        cash_runway_months_since_period:
+          description: Months from the period end to the as-of date.
+          nullable: true
+          type: number
+        cash_runway_adjustments_usd:
+          description: "Realized financings (8-K, 6-K and Form D) closing after the\
+            \ period end and on or before the as-of date, in USD, added to the period-end\
+            \ cash; 0 when none."
+          nullable: true
+          type: number
+        cash_runway_adjustments_count:
+          description: Number of financings behind cash_runway_adjustments_usd.
+          format: int32
+          nullable: true
+          type: integer
+        cash_runway_adjustments_through_date:
+          description: "The covered-through date: the newest filing date the 8-K and\
+            \ 6-K financing extraction holds. A financing filed after it cannot be\
+            \ in cash_runway_adjustments_usd."
+          format: date
+          nullable: true
+          type: string
+        cash_runway_est_cash_usd:
+          description: "Estimated cash at cash_runway_as_of_date in USD (period-end\
+            \ cash plus financings less the burn since, never below 0). Null whenever\
+            \ cash_runway_null_reason is set."
+          nullable: true
+          type: number
+        cash_runway_months:
+          description: "An estimate, derived not reported: estimated cash at the as-of\
+            \ date over the monthly burn, in months, rounded to 0.1. 0 when the projection\
+            \ reaches zero (flag floored_at_zero). Null whenever cash_runway_null_reason\
+            \ is set."
+          nullable: true
+          type: number
+        cash_runway_exhaustion_date:
+          description: The projected date the cash runs out. Null whenever cash_runway_null_reason
+            is set.
+          format: date
+          nullable: true
+          type: string
+        cash_runway_flags:
+          description: "Caveat flags of the estimate, empty when none: burn_partial_trailing\
+            \ (fewer than four quarters in the burn window), burn_from_annual, burn_window_has_positive_quarter,\
+            \ floored_at_zero (the projection reached zero), stale (more than seven\
+            \ months from the period end to the as-of date), fx_converted, adjustments_applied\
+            \ (at least one financing was added) and adjustments_not_covered (the\
+            \ financing extraction ends more than 30 days before the as-of date)."
+          items:
+            type: string
+          nullable: true
+          type: array
+        cash_runway_method:
+          description: The version of the derivation; ttm_projected_v2 projects the
+            cash of the latest period at the trailing-year burn to the as-of date.
+          nullable: true
+          type: string
+        cash_runway_null_reason:
+          description: "Why cash_runway_months is null: no_sec_filer (the company\
+            \ has no SEC CIK), no_sec_cash_flow_facts (a CIK with no operating cash\
+            \ flow period in the SEC filings), period_too_old, no_fx_rate, no_cash_at_period_end\
+            \ or cash_generative (no burn to run out of). Null when the estimate is\
+            \ published."
           nullable: true
           type: string
         revenue:
@@ -51431,120 +51678,160 @@ components:
         - key: ""
         - key: ""
         rows:
-        - eps_diluted: 3.5571952270680973
-          goodwill: 5.944895607614016
-          runway_months: 0.10263654006109402
+        - eps_diluted: 3.0937452626664474
+          goodwill: 4.652396432933246
+          runway_months: 4.078845849666752
+          cash_runway_months_since_period: 6.84685269835264
           operating_cash_flow_latest_q: 9.301444243932576
-          operating_cash_flow: 9.965781217890562
-          long_term_debt_noncurrent: 1.284659006116532
-          shares_outstanding: 9.369310271410669
-          long_term_debt_total: 2.8841621266687802
+          operating_cash_flow: 2.8841621266687802
+          long_term_debt_noncurrent: 0.8851374739011653
+          shares_outstanding: 6.778324963048013
+          long_term_debt_total: 7.058770351582356
           reporting_org_id: reporting_org_id
-          equity: 6.84685269835264
-          public_float: 7.457744773683766
-          intangible_assets: 6.778324963048013
-          revenue: 7.386281948385884
-          assets: 1.4894159098541704
+          cash_runway_period_filed_date: 2000-01-23
+          equity: 9.018348186070783
+          public_float: 6.438423552598547
+          cash_runway_burn_quarters: 1
+          intangible_assets: 6.519180951018382
+          revenue: 9.965781217890562
+          assets: 8.762042012749001
           fiscal_year: 0
-          cash: 1.1730742509559433
-          burn_basis_usd: 7.058770351582356
-          cash_and_investments: 5.025004791520295
-          total_liabilities: 6.965117697638846
+          cash_runway_adjustments_through_date: 2000-01-23
+          cash_runway_period_basis: cash_runway_period_basis
+          cash: 3.5571952270680973
+          burn_basis_usd: 5.533258397034986
+          cash_and_investments: 1.284659006116532
+          total_liabilities: 7.143538047012306
           group_name: group_name
-          rnd: 1.0246457001441578
-          operating_expenses: 8.762042012749001
-          property_plant_equipment: 6.878052220127876
+          cash_runway_monthly_burn_usd: 1.4894159098541704
+          rnd: 6.683562403749608
+          operating_expenses: 5.944895607614016
+          property_plant_equipment: 0.10263654006109402
           runway_quarterly_method: runway_quarterly_method
           burn_basis_quarterly_usd: 2.027123023002322
+          cash_runway_method: cash_runway_method
+          cash_runway_cash_usd: 7.386281948385884
           company_name: company_name
+          cash_runway_period_end_date: 2000-01-23
+          cash_runway_exhaustion_date: 2000-01-23
           exchange: exchange
-          short_term_investments: 4.965218492984954
+          short_term_investments: 6.965117697638846
           latest_shares_outstanding: 5.962133916683182
-          eps_basic: 6.438423552598547
+          eps_basic: 3.353193347011243
+          cash_runway_as_of_date: 2000-01-23
           runway_quarterly_null_reason: runway_quarterly_null_reason
-          inventory: 6.704019297950036
-          weighted_average_shares_basic: 7.143538047012306
+          inventory: 8.969578798196912
+          weighted_average_shares_basic: 3.0576100241049344
           latest_shares_outstanding_fy: 5
           edgar_cik: edgar_cik
           public_float_usd: 6.027456183070403
-          burn_basis_years: 6
+          cash_runway_adjustments_count: 1
+          cash_runway_months: 5.025004791520295
+          burn_basis_years: 3
           cash_and_investments_latest_q: 7.061401241503109
+          cash_runway_null_reason: cash_runway_null_reason
           burn_basis_quarters: 3
-          sec_total_revenue_usd_millions: 4.652396432933246
-          dividends_paid: 9.018348186070783
+          cash_runway_adjustments_usd: 7.457744773683766
+          cash_runway_flags:
+          - cash_runway_flags
+          - cash_runway_flags
+          sec_total_revenue_usd_millions: 0.2025324113236393
+          dividends_paid: 6.704019297950036
+          cash_runway_ocf_trailing_usd: 1.0246457001441578
           ticker: ticker
           company_id: company_id
-          accounts_receivable: 3.0937452626664474
+          accounts_receivable: 3.0205796992916243
+          cash_runway_est_cash_usd: 4.965218492984954
           latest_financial_fy: 2
-          stock_based_compensation: 6.683562403749608
+          stock_based_compensation: 6.878052220127876
           public_float_fy: 1
           group_id: group_id
           runway_months_quarterly: 4.145608029883936
           quarter_end_date: 2000-01-23
           is_public: true
           quarter_filed_date: 2000-01-23
-          net_income: 1.2315135367772556
-          accounts_payable: 3.353193347011243
-          weighted_average_shares_diluted: 0.8851374739011653
-        - eps_diluted: 3.5571952270680973
-          goodwill: 5.944895607614016
-          runway_months: 0.10263654006109402
+          net_income: 9.369310271410669
+          accounts_payable: 7.740351818741173
+          weighted_average_shares_diluted: 7.04836565559697
+        - eps_diluted: 3.0937452626664474
+          goodwill: 4.652396432933246
+          runway_months: 4.078845849666752
+          cash_runway_months_since_period: 6.84685269835264
           operating_cash_flow_latest_q: 9.301444243932576
-          operating_cash_flow: 9.965781217890562
-          long_term_debt_noncurrent: 1.284659006116532
-          shares_outstanding: 9.369310271410669
-          long_term_debt_total: 2.8841621266687802
+          operating_cash_flow: 2.8841621266687802
+          long_term_debt_noncurrent: 0.8851374739011653
+          shares_outstanding: 6.778324963048013
+          long_term_debt_total: 7.058770351582356
           reporting_org_id: reporting_org_id
-          equity: 6.84685269835264
-          public_float: 7.457744773683766
-          intangible_assets: 6.778324963048013
-          revenue: 7.386281948385884
-          assets: 1.4894159098541704
+          cash_runway_period_filed_date: 2000-01-23
+          equity: 9.018348186070783
+          public_float: 6.438423552598547
+          cash_runway_burn_quarters: 1
+          intangible_assets: 6.519180951018382
+          revenue: 9.965781217890562
+          assets: 8.762042012749001
           fiscal_year: 0
-          cash: 1.1730742509559433
-          burn_basis_usd: 7.058770351582356
-          cash_and_investments: 5.025004791520295
-          total_liabilities: 6.965117697638846
+          cash_runway_adjustments_through_date: 2000-01-23
+          cash_runway_period_basis: cash_runway_period_basis
+          cash: 3.5571952270680973
+          burn_basis_usd: 5.533258397034986
+          cash_and_investments: 1.284659006116532
+          total_liabilities: 7.143538047012306
           group_name: group_name
-          rnd: 1.0246457001441578
-          operating_expenses: 8.762042012749001
-          property_plant_equipment: 6.878052220127876
+          cash_runway_monthly_burn_usd: 1.4894159098541704
+          rnd: 6.683562403749608
+          operating_expenses: 5.944895607614016
+          property_plant_equipment: 0.10263654006109402
           runway_quarterly_method: runway_quarterly_method
           burn_basis_quarterly_usd: 2.027123023002322
+          cash_runway_method: cash_runway_method
+          cash_runway_cash_usd: 7.386281948385884
           company_name: company_name
+          cash_runway_period_end_date: 2000-01-23
+          cash_runway_exhaustion_date: 2000-01-23
           exchange: exchange
-          short_term_investments: 4.965218492984954
+          short_term_investments: 6.965117697638846
           latest_shares_outstanding: 5.962133916683182
-          eps_basic: 6.438423552598547
+          eps_basic: 3.353193347011243
+          cash_runway_as_of_date: 2000-01-23
           runway_quarterly_null_reason: runway_quarterly_null_reason
-          inventory: 6.704019297950036
-          weighted_average_shares_basic: 7.143538047012306
+          inventory: 8.969578798196912
+          weighted_average_shares_basic: 3.0576100241049344
           latest_shares_outstanding_fy: 5
           edgar_cik: edgar_cik
           public_float_usd: 6.027456183070403
-          burn_basis_years: 6
+          cash_runway_adjustments_count: 1
+          cash_runway_months: 5.025004791520295
+          burn_basis_years: 3
           cash_and_investments_latest_q: 7.061401241503109
+          cash_runway_null_reason: cash_runway_null_reason
           burn_basis_quarters: 3
-          sec_total_revenue_usd_millions: 4.652396432933246
-          dividends_paid: 9.018348186070783
+          cash_runway_adjustments_usd: 7.457744773683766
+          cash_runway_flags:
+          - cash_runway_flags
+          - cash_runway_flags
+          sec_total_revenue_usd_millions: 0.2025324113236393
+          dividends_paid: 6.704019297950036
+          cash_runway_ocf_trailing_usd: 1.0246457001441578
           ticker: ticker
           company_id: company_id
-          accounts_receivable: 3.0937452626664474
+          accounts_receivable: 3.0205796992916243
+          cash_runway_est_cash_usd: 4.965218492984954
           latest_financial_fy: 2
-          stock_based_compensation: 6.683562403749608
+          stock_based_compensation: 6.878052220127876
           public_float_fy: 1
           group_id: group_id
           runway_months_quarterly: 4.145608029883936
           quarter_end_date: 2000-01-23
           is_public: true
           quarter_filed_date: 2000-01-23
-          net_income: 1.2315135367772556
-          accounts_payable: 3.353193347011243
-          weighted_average_shares_diluted: 0.8851374739011653
+          net_income: 9.369310271410669
+          accounts_payable: 7.740351818741173
+          weighted_average_shares_diluted: 7.04836565559697
         freshness:
           last_loaded: last_loaded
           source: source
-        total: 8
+        total: 6
         measures:
         - measures
         - measures
@@ -121817,6 +122104,409 @@ components:
         rows:
           items:
             $ref: '#/components/schemas/RareDiseaseSummariesRow'
+          type: array
+        total:
+          description: "The exact count of the filtered rows on an ungrouped read,\
+            \ carried by the cursor; null when grouped."
+          nullable: true
+          type: integer
+        next_cursor:
+          nullable: true
+          type: string
+        sort:
+          items:
+            type: string
+          type: array
+        filters:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+        group_by:
+          items:
+            type: string
+          type: array
+        measures:
+          items:
+            type: string
+          type: array
+        attribution:
+          items:
+            $ref: '#/components/schemas/DatasetAttribution'
+          type: array
+        source_credit:
+          type: string
+        withheld_tiers:
+          items:
+            type: string
+          type: array
+        withheld_columns:
+          items:
+            type: string
+          type: array
+        freshness:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_freshness'
+        build:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_build'
+        build_state:
+          $ref: '#/components/schemas/DatasetBuildState'
+        restriction:
+          additionalProperties: true
+          nullable: true
+          type: object
+      required:
+      - columns
+      - dataset
+      - rows
+      type: object
+    OrgSiteNetworkCompetitorsRow:
+      additionalProperties: true
+      description: "One row of the org_site_network_competitors dataset: one row per\
+        \ site network and competing site network. A grouped request returns the group\
+        \ columns and the measures instead, as additional properties."
+      example:
+        competitor_org_id: competitor_org_id
+        n_shared_us_states: 9
+        n_shared_conditions: 2
+        competitor_last_start_year: 1
+        n_shared_sponsors: 7
+        top_shared_regions:
+        - top_shared_regions
+        - top_shared_regions
+        competitor_kind: competitor_kind
+        competitor_rank: 0
+        n_subject_recent_trials: 6
+        n_candidates: 1
+        competitor_n_places: 7
+        n_shared_countries: 3
+        method_version: method_version
+        org_name: org_name
+        competitor_n_site_records: 4
+        window_start_year: 1
+        competitor_n_hosted_trials: 1
+        geo_share: 5.637376656633329
+        n_subject_regions: 7
+        sponsor_share: 5.962133916683182
+        competitor_score: 6.027456183070403
+        top_shared_conditions:
+        - top_shared_conditions
+        - top_shared_conditions
+        competitor_name: competitor_name
+        org_id: org_id
+        condition_share: 2.3021358869347655
+        top_shared_sponsors:
+        - top_shared_sponsors
+        - top_shared_sponsors
+        competitor_n_recent_trials: 1
+      properties:
+        competitor_kind:
+          description: The competitor kind of the row; always site_network here. The
+            drug-program kind lives in company_competitors.
+          nullable: true
+          type: string
+        org_id:
+          description: "Legal-entity level: the site network the row is about (edgar:...,\
+            \ ror:... or sponsor:...), the entry key for the legal_entities object\
+            \ type."
+          nullable: true
+          type: string
+        org_name:
+          description: Display name of the site network.
+          nullable: true
+          type: string
+        competitor_org_id:
+          description: "Legal-entity level: the competing site network."
+          nullable: true
+          type: string
+        competitor_name:
+          description: Display name of the competing site network.
+          nullable: true
+          type: string
+        competitor_rank:
+          description: "The competitor's rank among the site network's competitors,\
+            \ from 1, by score then shared lead sponsors."
+          format: int32
+          nullable: true
+          type: integer
+        competitor_score:
+          description: "site_network_v1 score, 0 to 100, denominated on org_id: 100\
+            \ times the weighted sum of sponsor_share (0.5), geo_share (0.25) and\
+            \ condition_share (0.25)."
+          nullable: true
+          type: number
+        n_candidates:
+          description: "Judged site networks with a shared lead sponsor for this org_id,\
+            \ before the top-25 cut."
+          format: int32
+          nullable: true
+          type: integer
+        sponsor_share:
+          description: "The share of org_id's trials since window_start_year, among\
+            \ those with a lead sponsor, whose lead sponsor the competitor also hosted\
+            \ a trial for (0 to 1)."
+          nullable: true
+          type: number
+        geo_share:
+          description: "The share of org_id's locations in a region (a US state, or\
+            \ a country outside the US) where the competitor also has a location (0\
+            \ to 1)."
+          nullable: true
+          type: number
+        condition_share:
+          description: The share of org_id's trial and MeSH condition term pairs since
+            window_start_year whose term the competitor also has in the window (0
+            to 1).
+          nullable: true
+          type: number
+        n_shared_sponsors:
+          description: "Distinct lead sponsors, rolled to their consolidated organization,\
+            \ that both hosted a trial for since window_start_year."
+          format: int32
+          nullable: true
+          type: integer
+        n_shared_us_states:
+          description: US states where both have a location.
+          format: int32
+          nullable: true
+          type: integer
+        n_shared_countries:
+          description: "Countries where both have a location, the US included."
+          format: int32
+          nullable: true
+          type: integer
+        n_shared_conditions:
+          description: Distinct MeSH condition terms both have on trials since window_start_year.
+          format: int32
+          nullable: true
+          type: integer
+        top_shared_sponsors:
+          description: "Up to five shared lead sponsors, by the number of org_id's\
+            \ trials they led, then name."
+          items:
+            type: string
+          nullable: true
+          type: array
+        top_shared_regions:
+          description: "Up to five shared regions (US states and countries), by org_id's\
+            \ locations in them, then name."
+          items:
+            type: string
+          nullable: true
+          type: array
+        top_shared_conditions:
+          description: "Up to five shared MeSH condition terms, by the number of org_id's\
+            \ trials carrying them, then name."
+          items:
+            type: string
+          nullable: true
+          type: array
+        competitor_n_site_records:
+          description: "Site records linked to the competitor, as its organization\
+            \ page shows."
+          format: int64
+          nullable: true
+          type: integer
+        competitor_n_places:
+          description: "Distinct locations (city, state, country) of the competitor,\
+            \ the figure its organization page labels locations."
+          format: int64
+          nullable: true
+          type: integer
+        competitor_n_hosted_trials:
+          description: "Trials the competitor hosts at its sites, all years."
+          format: int64
+          nullable: true
+          type: integer
+        competitor_n_recent_trials:
+          description: "Of those, trials that started since window_start_year."
+          format: int32
+          nullable: true
+          type: integer
+        competitor_last_start_year:
+          description: The latest start year among the competitor's hosted trials;
+            null when none is dated.
+          format: int32
+          nullable: true
+          type: integer
+        n_subject_recent_trials:
+          description: "The denominator behind sponsor_share and condition_share:\
+            \ org_id's hosted trials that started since window_start_year."
+          format: int32
+          nullable: true
+          type: integer
+        n_subject_regions:
+          description: "The regions org_id has locations in (the denominator behind\
+            \ geo_share counts places, not regions; this is the distinct region count)."
+          format: int32
+          nullable: true
+          type: integer
+        window_start_year:
+          description: The first trial start year inside the window (the build year
+            minus five).
+          format: int32
+          nullable: true
+          type: integer
+        method_version:
+          description: The score method; changes whenever the formula does.
+          nullable: true
+          type: string
+      type: object
+    OrgSiteNetworkCompetitorsResponse:
+      example:
+        next_cursor: next_cursor
+        source_credit: source_credit
+        build_state:
+          generation: generation
+          last_loaded: last_loaded
+          built: true
+        object_type: object_type
+        columns:
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        sort:
+        - sort
+        - sort
+        filters:
+        - key: ""
+        - key: ""
+        rows:
+        - competitor_org_id: competitor_org_id
+          n_shared_us_states: 9
+          n_shared_conditions: 2
+          competitor_last_start_year: 1
+          n_shared_sponsors: 7
+          top_shared_regions:
+          - top_shared_regions
+          - top_shared_regions
+          competitor_kind: competitor_kind
+          competitor_rank: 0
+          n_subject_recent_trials: 6
+          n_candidates: 1
+          competitor_n_places: 7
+          n_shared_countries: 3
+          method_version: method_version
+          org_name: org_name
+          competitor_n_site_records: 4
+          window_start_year: 1
+          competitor_n_hosted_trials: 1
+          geo_share: 5.637376656633329
+          n_subject_regions: 7
+          sponsor_share: 5.962133916683182
+          competitor_score: 6.027456183070403
+          top_shared_conditions:
+          - top_shared_conditions
+          - top_shared_conditions
+          competitor_name: competitor_name
+          org_id: org_id
+          condition_share: 2.3021358869347655
+          top_shared_sponsors:
+          - top_shared_sponsors
+          - top_shared_sponsors
+          competitor_n_recent_trials: 1
+        - competitor_org_id: competitor_org_id
+          n_shared_us_states: 9
+          n_shared_conditions: 2
+          competitor_last_start_year: 1
+          n_shared_sponsors: 7
+          top_shared_regions:
+          - top_shared_regions
+          - top_shared_regions
+          competitor_kind: competitor_kind
+          competitor_rank: 0
+          n_subject_recent_trials: 6
+          n_candidates: 1
+          competitor_n_places: 7
+          n_shared_countries: 3
+          method_version: method_version
+          org_name: org_name
+          competitor_n_site_records: 4
+          window_start_year: 1
+          competitor_n_hosted_trials: 1
+          geo_share: 5.637376656633329
+          n_subject_regions: 7
+          sponsor_share: 5.962133916683182
+          competitor_score: 6.027456183070403
+          top_shared_conditions:
+          - top_shared_conditions
+          - top_shared_conditions
+          competitor_name: competitor_name
+          org_id: org_id
+          condition_share: 2.3021358869347655
+          top_shared_sponsors:
+          - top_shared_sponsors
+          - top_shared_sponsors
+          competitor_n_recent_trials: 1
+        freshness:
+          last_loaded: last_loaded
+          source: source
+        total: 4
+        measures:
+        - measures
+        - measures
+        build:
+          generation: generation
+          fingerprint: fingerprint
+        scope:
+          group_id: group_id
+          group_name: group_name
+          kind: company
+        withheld_columns:
+        - withheld_columns
+        - withheld_columns
+        attribution:
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        restriction:
+          key: ""
+        group_by:
+        - group_by
+        - group_by
+        grain: grain
+        id: id
+        dataset: dataset
+        withheld_tiers:
+        - withheld_tiers
+        - withheld_tiers
+      properties:
+        dataset:
+          type: string
+        grain:
+          type: string
+        object_type:
+          nullable: true
+          type: string
+        id:
+          nullable: true
+          type: string
+        scope:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_scope'
+        columns:
+          items:
+            $ref: '#/components/schemas/DatasetColumn'
+          type: array
+        rows:
+          items:
+            $ref: '#/components/schemas/OrgSiteNetworkCompetitorsRow'
           type: array
         total:
           description: "The exact count of the filtered rows on an ungrouped read,\

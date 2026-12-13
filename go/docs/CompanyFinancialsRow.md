@@ -23,11 +23,29 @@ Name | Type | Description | Notes
 **QuarterFiledDate** | Pointer to **NullableString** | The date SEC received the filing of that latest quarter. | [optional] 
 **CashAndInvestmentsLatestQ** | Pointer to **NullableFloat32** | Cash plus short-term investments at quarter_end_date, in USD (non-current investments are not counted). | [optional] 
 **OperatingCashFlowLatestQ** | Pointer to **NullableFloat32** | Net cash from operating activities of that latest quarter alone (year-to-date figures differenced; Q4 is the full year less nine months), in USD; negative means burning. | [optional] 
-**BurnBasisQuarters** | Pointer to **NullableInt32** | How many contiguous quarters burn_basis_quarterly_usd averages over, 1 or 2. | [optional] 
-**BurnBasisQuarterlyUsd** | Pointer to **NullableFloat32** | The mean quarterly operating cash flow over the latest two contiguous quarters (the latest alone when no contiguous earlier quarter has a figure), in USD; negative means burning. | [optional] 
-**RunwayMonthsQuarterly** | Pointer to **NullableFloat32** | An estimate, derived not reported: cash_and_investments_latest_q divided by the monthly burn (burn_basis_quarterly_usd over 3), in months at quarter_end_date, rounded to 0.1. Null whenever runway_quarterly_null_reason is set. | [optional] 
-**RunwayQuarterlyMethod** | Pointer to **NullableString** | The version of the derivation behind runway_months_quarterly; trailing_quarter_mean_v1 is the mean of the latest two contiguous discrete quarters. | [optional] 
-**RunwayQuarterlyNullReason** | Pointer to **NullableString** | Why runway_months_quarterly is null, in precedence order: no_quarterly_facts (no 10-Q cash-flow facts: a private company or a 20-F/40-F filer), stale (the latest quarter ended over a year before the newest SEC filing loaded), no_fx_rate, no_cash_at_quarter_end, positive_cash_flow (no burn to run out of), or mixed_sign_window (the latest quarter burned but the previous quarter was cash-positive, so no runway is published). Null when the runway is published. | [optional] 
+**BurnBasisQuarters** | Pointer to **NullableInt32** | DEPRECATED, replaced by cash_runway_months and removed in a later release. How many contiguous quarters burn_basis_quarterly_usd averages over, 1 or 2. | [optional] 
+**BurnBasisQuarterlyUsd** | Pointer to **NullableFloat32** | DEPRECATED, replaced by cash_runway_months and removed in a later release. The mean quarterly operating cash flow over the latest two contiguous quarters (the latest alone when no contiguous earlier quarter has a figure), in USD; negative means burning. | [optional] 
+**RunwayMonthsQuarterly** | Pointer to **NullableFloat32** | DEPRECATED, replaced by cash_runway_months and removed in a later release. An estimate, derived not reported: cash_and_investments_latest_q divided by the monthly burn (burn_basis_quarterly_usd over 3), in months at quarter_end_date, rounded to 0.1. Null whenever runway_quarterly_null_reason is set. | [optional] 
+**RunwayQuarterlyMethod** | Pointer to **NullableString** | DEPRECATED, replaced by cash_runway_months and removed in a later release. The version of the derivation behind runway_months_quarterly; trailing_quarter_mean_v1 is the mean of the latest two contiguous discrete quarters. | [optional] 
+**RunwayQuarterlyNullReason** | Pointer to **NullableString** | DEPRECATED, replaced by cash_runway_months and removed in a later release. Why runway_months_quarterly is null, in precedence order: no_quarterly_facts (no 10-Q cash-flow facts: a private company or a 20-F/40-F filer), stale (the latest quarter ended over a year before the newest SEC filing loaded), no_fx_rate, no_cash_at_quarter_end, positive_cash_flow (no burn to run out of), or mixed_sign_window (the latest quarter burned but the previous quarter was cash-positive, so no runway is published). Null when the runway is published. | [optional] 
+**CashRunwayPeriodEndDate** | Pointer to **NullableString** | The end of the period (quarter, or fiscal year for a filer with no quarterly rows) whose cash balance the estimate starts from. Repeated on every year row of the filer; null when the filer has no operating cash flow period. | [optional] 
+**CashRunwayPeriodFiledDate** | Pointer to **NullableString** | The date SEC received the filing of that period. | [optional] 
+**CashRunwayPeriodBasis** | Pointer to **NullableString** | quarterly, or annual for a filer without quarterly rows (20-F and 40-F filers). | [optional] 
+**CashRunwayCashUsd** | Pointer to **NullableFloat32** | Cash plus short-term investments at cash_runway_period_end_date, in USD (non-current investments are not counted). | [optional] 
+**CashRunwayBurnQuarters** | Pointer to **NullableInt32** | How many contiguous quarters the burn averages over, 1 to 4 (4 on the annual basis). | [optional] 
+**CashRunwayOcfTrailingUsd** | Pointer to **NullableFloat32** | Net cash from operating activities over that burn window, in USD; negative means burning. | [optional] 
+**CashRunwayMonthlyBurnUsd** | Pointer to **NullableFloat32** | Monthly burn in USD, positive when cash is being consumed: the negated trailing operating cash flow over three times the quarters in the window. | [optional] 
+**CashRunwayAsOfDate** | Pointer to **NullableString** | The date the estimate is projected to: the newest SEC filing date landed, not the calendar date. Same on every row. | [optional] 
+**CashRunwayMonthsSincePeriod** | Pointer to **NullableFloat32** | Months from the period end to the as-of date. | [optional] 
+**CashRunwayAdjustmentsUsd** | Pointer to **NullableFloat32** | Realized financings (8-K, 6-K and Form D) closing after the period end and on or before the as-of date, in USD, added to the period-end cash; 0 when none. | [optional] 
+**CashRunwayAdjustmentsCount** | Pointer to **NullableInt32** | Number of financings behind cash_runway_adjustments_usd. | [optional] 
+**CashRunwayAdjustmentsThroughDate** | Pointer to **NullableString** | The covered-through date: the newest filing date the 8-K and 6-K financing extraction holds. A financing filed after it cannot be in cash_runway_adjustments_usd. | [optional] 
+**CashRunwayEstCashUsd** | Pointer to **NullableFloat32** | Estimated cash at cash_runway_as_of_date in USD (period-end cash plus financings less the burn since, never below 0). Null whenever cash_runway_null_reason is set. | [optional] 
+**CashRunwayMonths** | Pointer to **NullableFloat32** | An estimate, derived not reported: estimated cash at the as-of date over the monthly burn, in months, rounded to 0.1. 0 when the projection reaches zero (flag floored_at_zero). Null whenever cash_runway_null_reason is set. | [optional] 
+**CashRunwayExhaustionDate** | Pointer to **NullableString** | The projected date the cash runs out. Null whenever cash_runway_null_reason is set. | [optional] 
+**CashRunwayFlags** | Pointer to **[]string** | Caveat flags of the estimate, empty when none: burn_partial_trailing (fewer than four quarters in the burn window), burn_from_annual, burn_window_has_positive_quarter, floored_at_zero (the projection reached zero), stale (more than seven months from the period end to the as-of date), fx_converted, adjustments_applied (at least one financing was added) and adjustments_not_covered (the financing extraction ends more than 30 days before the as-of date). | [optional] 
+**CashRunwayMethod** | Pointer to **NullableString** | The version of the derivation; ttm_projected_v2 projects the cash of the latest period at the trailing-year burn to the as-of date. | [optional] 
+**CashRunwayNullReason** | Pointer to **NullableString** | Why cash_runway_months is null: no_sec_filer (the company has no SEC CIK), no_sec_cash_flow_facts (a CIK with no operating cash flow period in the SEC filings), period_too_old, no_fx_rate, no_cash_at_period_end or cash_generative (no burn to run out of). Null when the estimate is published. | [optional] 
 **Revenue** | Pointer to **NullableFloat32** | Total revenue for the fiscal year, in USD (a non-USD filer is converted at the calendar-year average rate; null when no rate exists). | [optional] 
 **NetIncome** | Pointer to **NullableFloat32** | Net income for the fiscal year, in USD. | [optional] 
 **Rnd** | Pointer to **NullableFloat32** | Research and development expense for the fiscal year, in USD. | [optional] 
@@ -919,6 +937,636 @@ HasRunwayQuarterlyNullReason returns a boolean if a field has been set.
 `func (o *CompanyFinancialsRow) UnsetRunwayQuarterlyNullReason()`
 
 UnsetRunwayQuarterlyNullReason ensures that no value is present for RunwayQuarterlyNullReason, not even an explicit nil
+### GetCashRunwayPeriodEndDate
+
+`func (o *CompanyFinancialsRow) GetCashRunwayPeriodEndDate() string`
+
+GetCashRunwayPeriodEndDate returns the CashRunwayPeriodEndDate field if non-nil, zero value otherwise.
+
+### GetCashRunwayPeriodEndDateOk
+
+`func (o *CompanyFinancialsRow) GetCashRunwayPeriodEndDateOk() (*string, bool)`
+
+GetCashRunwayPeriodEndDateOk returns a tuple with the CashRunwayPeriodEndDate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCashRunwayPeriodEndDate
+
+`func (o *CompanyFinancialsRow) SetCashRunwayPeriodEndDate(v string)`
+
+SetCashRunwayPeriodEndDate sets CashRunwayPeriodEndDate field to given value.
+
+### HasCashRunwayPeriodEndDate
+
+`func (o *CompanyFinancialsRow) HasCashRunwayPeriodEndDate() bool`
+
+HasCashRunwayPeriodEndDate returns a boolean if a field has been set.
+
+### SetCashRunwayPeriodEndDateNil
+
+`func (o *CompanyFinancialsRow) SetCashRunwayPeriodEndDateNil(b bool)`
+
+ SetCashRunwayPeriodEndDateNil sets the value for CashRunwayPeriodEndDate to be an explicit nil
+
+### UnsetCashRunwayPeriodEndDate
+`func (o *CompanyFinancialsRow) UnsetCashRunwayPeriodEndDate()`
+
+UnsetCashRunwayPeriodEndDate ensures that no value is present for CashRunwayPeriodEndDate, not even an explicit nil
+### GetCashRunwayPeriodFiledDate
+
+`func (o *CompanyFinancialsRow) GetCashRunwayPeriodFiledDate() string`
+
+GetCashRunwayPeriodFiledDate returns the CashRunwayPeriodFiledDate field if non-nil, zero value otherwise.
+
+### GetCashRunwayPeriodFiledDateOk
+
+`func (o *CompanyFinancialsRow) GetCashRunwayPeriodFiledDateOk() (*string, bool)`
+
+GetCashRunwayPeriodFiledDateOk returns a tuple with the CashRunwayPeriodFiledDate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCashRunwayPeriodFiledDate
+
+`func (o *CompanyFinancialsRow) SetCashRunwayPeriodFiledDate(v string)`
+
+SetCashRunwayPeriodFiledDate sets CashRunwayPeriodFiledDate field to given value.
+
+### HasCashRunwayPeriodFiledDate
+
+`func (o *CompanyFinancialsRow) HasCashRunwayPeriodFiledDate() bool`
+
+HasCashRunwayPeriodFiledDate returns a boolean if a field has been set.
+
+### SetCashRunwayPeriodFiledDateNil
+
+`func (o *CompanyFinancialsRow) SetCashRunwayPeriodFiledDateNil(b bool)`
+
+ SetCashRunwayPeriodFiledDateNil sets the value for CashRunwayPeriodFiledDate to be an explicit nil
+
+### UnsetCashRunwayPeriodFiledDate
+`func (o *CompanyFinancialsRow) UnsetCashRunwayPeriodFiledDate()`
+
+UnsetCashRunwayPeriodFiledDate ensures that no value is present for CashRunwayPeriodFiledDate, not even an explicit nil
+### GetCashRunwayPeriodBasis
+
+`func (o *CompanyFinancialsRow) GetCashRunwayPeriodBasis() string`
+
+GetCashRunwayPeriodBasis returns the CashRunwayPeriodBasis field if non-nil, zero value otherwise.
+
+### GetCashRunwayPeriodBasisOk
+
+`func (o *CompanyFinancialsRow) GetCashRunwayPeriodBasisOk() (*string, bool)`
+
+GetCashRunwayPeriodBasisOk returns a tuple with the CashRunwayPeriodBasis field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCashRunwayPeriodBasis
+
+`func (o *CompanyFinancialsRow) SetCashRunwayPeriodBasis(v string)`
+
+SetCashRunwayPeriodBasis sets CashRunwayPeriodBasis field to given value.
+
+### HasCashRunwayPeriodBasis
+
+`func (o *CompanyFinancialsRow) HasCashRunwayPeriodBasis() bool`
+
+HasCashRunwayPeriodBasis returns a boolean if a field has been set.
+
+### SetCashRunwayPeriodBasisNil
+
+`func (o *CompanyFinancialsRow) SetCashRunwayPeriodBasisNil(b bool)`
+
+ SetCashRunwayPeriodBasisNil sets the value for CashRunwayPeriodBasis to be an explicit nil
+
+### UnsetCashRunwayPeriodBasis
+`func (o *CompanyFinancialsRow) UnsetCashRunwayPeriodBasis()`
+
+UnsetCashRunwayPeriodBasis ensures that no value is present for CashRunwayPeriodBasis, not even an explicit nil
+### GetCashRunwayCashUsd
+
+`func (o *CompanyFinancialsRow) GetCashRunwayCashUsd() float32`
+
+GetCashRunwayCashUsd returns the CashRunwayCashUsd field if non-nil, zero value otherwise.
+
+### GetCashRunwayCashUsdOk
+
+`func (o *CompanyFinancialsRow) GetCashRunwayCashUsdOk() (*float32, bool)`
+
+GetCashRunwayCashUsdOk returns a tuple with the CashRunwayCashUsd field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCashRunwayCashUsd
+
+`func (o *CompanyFinancialsRow) SetCashRunwayCashUsd(v float32)`
+
+SetCashRunwayCashUsd sets CashRunwayCashUsd field to given value.
+
+### HasCashRunwayCashUsd
+
+`func (o *CompanyFinancialsRow) HasCashRunwayCashUsd() bool`
+
+HasCashRunwayCashUsd returns a boolean if a field has been set.
+
+### SetCashRunwayCashUsdNil
+
+`func (o *CompanyFinancialsRow) SetCashRunwayCashUsdNil(b bool)`
+
+ SetCashRunwayCashUsdNil sets the value for CashRunwayCashUsd to be an explicit nil
+
+### UnsetCashRunwayCashUsd
+`func (o *CompanyFinancialsRow) UnsetCashRunwayCashUsd()`
+
+UnsetCashRunwayCashUsd ensures that no value is present for CashRunwayCashUsd, not even an explicit nil
+### GetCashRunwayBurnQuarters
+
+`func (o *CompanyFinancialsRow) GetCashRunwayBurnQuarters() int32`
+
+GetCashRunwayBurnQuarters returns the CashRunwayBurnQuarters field if non-nil, zero value otherwise.
+
+### GetCashRunwayBurnQuartersOk
+
+`func (o *CompanyFinancialsRow) GetCashRunwayBurnQuartersOk() (*int32, bool)`
+
+GetCashRunwayBurnQuartersOk returns a tuple with the CashRunwayBurnQuarters field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCashRunwayBurnQuarters
+
+`func (o *CompanyFinancialsRow) SetCashRunwayBurnQuarters(v int32)`
+
+SetCashRunwayBurnQuarters sets CashRunwayBurnQuarters field to given value.
+
+### HasCashRunwayBurnQuarters
+
+`func (o *CompanyFinancialsRow) HasCashRunwayBurnQuarters() bool`
+
+HasCashRunwayBurnQuarters returns a boolean if a field has been set.
+
+### SetCashRunwayBurnQuartersNil
+
+`func (o *CompanyFinancialsRow) SetCashRunwayBurnQuartersNil(b bool)`
+
+ SetCashRunwayBurnQuartersNil sets the value for CashRunwayBurnQuarters to be an explicit nil
+
+### UnsetCashRunwayBurnQuarters
+`func (o *CompanyFinancialsRow) UnsetCashRunwayBurnQuarters()`
+
+UnsetCashRunwayBurnQuarters ensures that no value is present for CashRunwayBurnQuarters, not even an explicit nil
+### GetCashRunwayOcfTrailingUsd
+
+`func (o *CompanyFinancialsRow) GetCashRunwayOcfTrailingUsd() float32`
+
+GetCashRunwayOcfTrailingUsd returns the CashRunwayOcfTrailingUsd field if non-nil, zero value otherwise.
+
+### GetCashRunwayOcfTrailingUsdOk
+
+`func (o *CompanyFinancialsRow) GetCashRunwayOcfTrailingUsdOk() (*float32, bool)`
+
+GetCashRunwayOcfTrailingUsdOk returns a tuple with the CashRunwayOcfTrailingUsd field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCashRunwayOcfTrailingUsd
+
+`func (o *CompanyFinancialsRow) SetCashRunwayOcfTrailingUsd(v float32)`
+
+SetCashRunwayOcfTrailingUsd sets CashRunwayOcfTrailingUsd field to given value.
+
+### HasCashRunwayOcfTrailingUsd
+
+`func (o *CompanyFinancialsRow) HasCashRunwayOcfTrailingUsd() bool`
+
+HasCashRunwayOcfTrailingUsd returns a boolean if a field has been set.
+
+### SetCashRunwayOcfTrailingUsdNil
+
+`func (o *CompanyFinancialsRow) SetCashRunwayOcfTrailingUsdNil(b bool)`
+
+ SetCashRunwayOcfTrailingUsdNil sets the value for CashRunwayOcfTrailingUsd to be an explicit nil
+
+### UnsetCashRunwayOcfTrailingUsd
+`func (o *CompanyFinancialsRow) UnsetCashRunwayOcfTrailingUsd()`
+
+UnsetCashRunwayOcfTrailingUsd ensures that no value is present for CashRunwayOcfTrailingUsd, not even an explicit nil
+### GetCashRunwayMonthlyBurnUsd
+
+`func (o *CompanyFinancialsRow) GetCashRunwayMonthlyBurnUsd() float32`
+
+GetCashRunwayMonthlyBurnUsd returns the CashRunwayMonthlyBurnUsd field if non-nil, zero value otherwise.
+
+### GetCashRunwayMonthlyBurnUsdOk
+
+`func (o *CompanyFinancialsRow) GetCashRunwayMonthlyBurnUsdOk() (*float32, bool)`
+
+GetCashRunwayMonthlyBurnUsdOk returns a tuple with the CashRunwayMonthlyBurnUsd field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCashRunwayMonthlyBurnUsd
+
+`func (o *CompanyFinancialsRow) SetCashRunwayMonthlyBurnUsd(v float32)`
+
+SetCashRunwayMonthlyBurnUsd sets CashRunwayMonthlyBurnUsd field to given value.
+
+### HasCashRunwayMonthlyBurnUsd
+
+`func (o *CompanyFinancialsRow) HasCashRunwayMonthlyBurnUsd() bool`
+
+HasCashRunwayMonthlyBurnUsd returns a boolean if a field has been set.
+
+### SetCashRunwayMonthlyBurnUsdNil
+
+`func (o *CompanyFinancialsRow) SetCashRunwayMonthlyBurnUsdNil(b bool)`
+
+ SetCashRunwayMonthlyBurnUsdNil sets the value for CashRunwayMonthlyBurnUsd to be an explicit nil
+
+### UnsetCashRunwayMonthlyBurnUsd
+`func (o *CompanyFinancialsRow) UnsetCashRunwayMonthlyBurnUsd()`
+
+UnsetCashRunwayMonthlyBurnUsd ensures that no value is present for CashRunwayMonthlyBurnUsd, not even an explicit nil
+### GetCashRunwayAsOfDate
+
+`func (o *CompanyFinancialsRow) GetCashRunwayAsOfDate() string`
+
+GetCashRunwayAsOfDate returns the CashRunwayAsOfDate field if non-nil, zero value otherwise.
+
+### GetCashRunwayAsOfDateOk
+
+`func (o *CompanyFinancialsRow) GetCashRunwayAsOfDateOk() (*string, bool)`
+
+GetCashRunwayAsOfDateOk returns a tuple with the CashRunwayAsOfDate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCashRunwayAsOfDate
+
+`func (o *CompanyFinancialsRow) SetCashRunwayAsOfDate(v string)`
+
+SetCashRunwayAsOfDate sets CashRunwayAsOfDate field to given value.
+
+### HasCashRunwayAsOfDate
+
+`func (o *CompanyFinancialsRow) HasCashRunwayAsOfDate() bool`
+
+HasCashRunwayAsOfDate returns a boolean if a field has been set.
+
+### SetCashRunwayAsOfDateNil
+
+`func (o *CompanyFinancialsRow) SetCashRunwayAsOfDateNil(b bool)`
+
+ SetCashRunwayAsOfDateNil sets the value for CashRunwayAsOfDate to be an explicit nil
+
+### UnsetCashRunwayAsOfDate
+`func (o *CompanyFinancialsRow) UnsetCashRunwayAsOfDate()`
+
+UnsetCashRunwayAsOfDate ensures that no value is present for CashRunwayAsOfDate, not even an explicit nil
+### GetCashRunwayMonthsSincePeriod
+
+`func (o *CompanyFinancialsRow) GetCashRunwayMonthsSincePeriod() float32`
+
+GetCashRunwayMonthsSincePeriod returns the CashRunwayMonthsSincePeriod field if non-nil, zero value otherwise.
+
+### GetCashRunwayMonthsSincePeriodOk
+
+`func (o *CompanyFinancialsRow) GetCashRunwayMonthsSincePeriodOk() (*float32, bool)`
+
+GetCashRunwayMonthsSincePeriodOk returns a tuple with the CashRunwayMonthsSincePeriod field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCashRunwayMonthsSincePeriod
+
+`func (o *CompanyFinancialsRow) SetCashRunwayMonthsSincePeriod(v float32)`
+
+SetCashRunwayMonthsSincePeriod sets CashRunwayMonthsSincePeriod field to given value.
+
+### HasCashRunwayMonthsSincePeriod
+
+`func (o *CompanyFinancialsRow) HasCashRunwayMonthsSincePeriod() bool`
+
+HasCashRunwayMonthsSincePeriod returns a boolean if a field has been set.
+
+### SetCashRunwayMonthsSincePeriodNil
+
+`func (o *CompanyFinancialsRow) SetCashRunwayMonthsSincePeriodNil(b bool)`
+
+ SetCashRunwayMonthsSincePeriodNil sets the value for CashRunwayMonthsSincePeriod to be an explicit nil
+
+### UnsetCashRunwayMonthsSincePeriod
+`func (o *CompanyFinancialsRow) UnsetCashRunwayMonthsSincePeriod()`
+
+UnsetCashRunwayMonthsSincePeriod ensures that no value is present for CashRunwayMonthsSincePeriod, not even an explicit nil
+### GetCashRunwayAdjustmentsUsd
+
+`func (o *CompanyFinancialsRow) GetCashRunwayAdjustmentsUsd() float32`
+
+GetCashRunwayAdjustmentsUsd returns the CashRunwayAdjustmentsUsd field if non-nil, zero value otherwise.
+
+### GetCashRunwayAdjustmentsUsdOk
+
+`func (o *CompanyFinancialsRow) GetCashRunwayAdjustmentsUsdOk() (*float32, bool)`
+
+GetCashRunwayAdjustmentsUsdOk returns a tuple with the CashRunwayAdjustmentsUsd field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCashRunwayAdjustmentsUsd
+
+`func (o *CompanyFinancialsRow) SetCashRunwayAdjustmentsUsd(v float32)`
+
+SetCashRunwayAdjustmentsUsd sets CashRunwayAdjustmentsUsd field to given value.
+
+### HasCashRunwayAdjustmentsUsd
+
+`func (o *CompanyFinancialsRow) HasCashRunwayAdjustmentsUsd() bool`
+
+HasCashRunwayAdjustmentsUsd returns a boolean if a field has been set.
+
+### SetCashRunwayAdjustmentsUsdNil
+
+`func (o *CompanyFinancialsRow) SetCashRunwayAdjustmentsUsdNil(b bool)`
+
+ SetCashRunwayAdjustmentsUsdNil sets the value for CashRunwayAdjustmentsUsd to be an explicit nil
+
+### UnsetCashRunwayAdjustmentsUsd
+`func (o *CompanyFinancialsRow) UnsetCashRunwayAdjustmentsUsd()`
+
+UnsetCashRunwayAdjustmentsUsd ensures that no value is present for CashRunwayAdjustmentsUsd, not even an explicit nil
+### GetCashRunwayAdjustmentsCount
+
+`func (o *CompanyFinancialsRow) GetCashRunwayAdjustmentsCount() int32`
+
+GetCashRunwayAdjustmentsCount returns the CashRunwayAdjustmentsCount field if non-nil, zero value otherwise.
+
+### GetCashRunwayAdjustmentsCountOk
+
+`func (o *CompanyFinancialsRow) GetCashRunwayAdjustmentsCountOk() (*int32, bool)`
+
+GetCashRunwayAdjustmentsCountOk returns a tuple with the CashRunwayAdjustmentsCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCashRunwayAdjustmentsCount
+
+`func (o *CompanyFinancialsRow) SetCashRunwayAdjustmentsCount(v int32)`
+
+SetCashRunwayAdjustmentsCount sets CashRunwayAdjustmentsCount field to given value.
+
+### HasCashRunwayAdjustmentsCount
+
+`func (o *CompanyFinancialsRow) HasCashRunwayAdjustmentsCount() bool`
+
+HasCashRunwayAdjustmentsCount returns a boolean if a field has been set.
+
+### SetCashRunwayAdjustmentsCountNil
+
+`func (o *CompanyFinancialsRow) SetCashRunwayAdjustmentsCountNil(b bool)`
+
+ SetCashRunwayAdjustmentsCountNil sets the value for CashRunwayAdjustmentsCount to be an explicit nil
+
+### UnsetCashRunwayAdjustmentsCount
+`func (o *CompanyFinancialsRow) UnsetCashRunwayAdjustmentsCount()`
+
+UnsetCashRunwayAdjustmentsCount ensures that no value is present for CashRunwayAdjustmentsCount, not even an explicit nil
+### GetCashRunwayAdjustmentsThroughDate
+
+`func (o *CompanyFinancialsRow) GetCashRunwayAdjustmentsThroughDate() string`
+
+GetCashRunwayAdjustmentsThroughDate returns the CashRunwayAdjustmentsThroughDate field if non-nil, zero value otherwise.
+
+### GetCashRunwayAdjustmentsThroughDateOk
+
+`func (o *CompanyFinancialsRow) GetCashRunwayAdjustmentsThroughDateOk() (*string, bool)`
+
+GetCashRunwayAdjustmentsThroughDateOk returns a tuple with the CashRunwayAdjustmentsThroughDate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCashRunwayAdjustmentsThroughDate
+
+`func (o *CompanyFinancialsRow) SetCashRunwayAdjustmentsThroughDate(v string)`
+
+SetCashRunwayAdjustmentsThroughDate sets CashRunwayAdjustmentsThroughDate field to given value.
+
+### HasCashRunwayAdjustmentsThroughDate
+
+`func (o *CompanyFinancialsRow) HasCashRunwayAdjustmentsThroughDate() bool`
+
+HasCashRunwayAdjustmentsThroughDate returns a boolean if a field has been set.
+
+### SetCashRunwayAdjustmentsThroughDateNil
+
+`func (o *CompanyFinancialsRow) SetCashRunwayAdjustmentsThroughDateNil(b bool)`
+
+ SetCashRunwayAdjustmentsThroughDateNil sets the value for CashRunwayAdjustmentsThroughDate to be an explicit nil
+
+### UnsetCashRunwayAdjustmentsThroughDate
+`func (o *CompanyFinancialsRow) UnsetCashRunwayAdjustmentsThroughDate()`
+
+UnsetCashRunwayAdjustmentsThroughDate ensures that no value is present for CashRunwayAdjustmentsThroughDate, not even an explicit nil
+### GetCashRunwayEstCashUsd
+
+`func (o *CompanyFinancialsRow) GetCashRunwayEstCashUsd() float32`
+
+GetCashRunwayEstCashUsd returns the CashRunwayEstCashUsd field if non-nil, zero value otherwise.
+
+### GetCashRunwayEstCashUsdOk
+
+`func (o *CompanyFinancialsRow) GetCashRunwayEstCashUsdOk() (*float32, bool)`
+
+GetCashRunwayEstCashUsdOk returns a tuple with the CashRunwayEstCashUsd field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCashRunwayEstCashUsd
+
+`func (o *CompanyFinancialsRow) SetCashRunwayEstCashUsd(v float32)`
+
+SetCashRunwayEstCashUsd sets CashRunwayEstCashUsd field to given value.
+
+### HasCashRunwayEstCashUsd
+
+`func (o *CompanyFinancialsRow) HasCashRunwayEstCashUsd() bool`
+
+HasCashRunwayEstCashUsd returns a boolean if a field has been set.
+
+### SetCashRunwayEstCashUsdNil
+
+`func (o *CompanyFinancialsRow) SetCashRunwayEstCashUsdNil(b bool)`
+
+ SetCashRunwayEstCashUsdNil sets the value for CashRunwayEstCashUsd to be an explicit nil
+
+### UnsetCashRunwayEstCashUsd
+`func (o *CompanyFinancialsRow) UnsetCashRunwayEstCashUsd()`
+
+UnsetCashRunwayEstCashUsd ensures that no value is present for CashRunwayEstCashUsd, not even an explicit nil
+### GetCashRunwayMonths
+
+`func (o *CompanyFinancialsRow) GetCashRunwayMonths() float32`
+
+GetCashRunwayMonths returns the CashRunwayMonths field if non-nil, zero value otherwise.
+
+### GetCashRunwayMonthsOk
+
+`func (o *CompanyFinancialsRow) GetCashRunwayMonthsOk() (*float32, bool)`
+
+GetCashRunwayMonthsOk returns a tuple with the CashRunwayMonths field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCashRunwayMonths
+
+`func (o *CompanyFinancialsRow) SetCashRunwayMonths(v float32)`
+
+SetCashRunwayMonths sets CashRunwayMonths field to given value.
+
+### HasCashRunwayMonths
+
+`func (o *CompanyFinancialsRow) HasCashRunwayMonths() bool`
+
+HasCashRunwayMonths returns a boolean if a field has been set.
+
+### SetCashRunwayMonthsNil
+
+`func (o *CompanyFinancialsRow) SetCashRunwayMonthsNil(b bool)`
+
+ SetCashRunwayMonthsNil sets the value for CashRunwayMonths to be an explicit nil
+
+### UnsetCashRunwayMonths
+`func (o *CompanyFinancialsRow) UnsetCashRunwayMonths()`
+
+UnsetCashRunwayMonths ensures that no value is present for CashRunwayMonths, not even an explicit nil
+### GetCashRunwayExhaustionDate
+
+`func (o *CompanyFinancialsRow) GetCashRunwayExhaustionDate() string`
+
+GetCashRunwayExhaustionDate returns the CashRunwayExhaustionDate field if non-nil, zero value otherwise.
+
+### GetCashRunwayExhaustionDateOk
+
+`func (o *CompanyFinancialsRow) GetCashRunwayExhaustionDateOk() (*string, bool)`
+
+GetCashRunwayExhaustionDateOk returns a tuple with the CashRunwayExhaustionDate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCashRunwayExhaustionDate
+
+`func (o *CompanyFinancialsRow) SetCashRunwayExhaustionDate(v string)`
+
+SetCashRunwayExhaustionDate sets CashRunwayExhaustionDate field to given value.
+
+### HasCashRunwayExhaustionDate
+
+`func (o *CompanyFinancialsRow) HasCashRunwayExhaustionDate() bool`
+
+HasCashRunwayExhaustionDate returns a boolean if a field has been set.
+
+### SetCashRunwayExhaustionDateNil
+
+`func (o *CompanyFinancialsRow) SetCashRunwayExhaustionDateNil(b bool)`
+
+ SetCashRunwayExhaustionDateNil sets the value for CashRunwayExhaustionDate to be an explicit nil
+
+### UnsetCashRunwayExhaustionDate
+`func (o *CompanyFinancialsRow) UnsetCashRunwayExhaustionDate()`
+
+UnsetCashRunwayExhaustionDate ensures that no value is present for CashRunwayExhaustionDate, not even an explicit nil
+### GetCashRunwayFlags
+
+`func (o *CompanyFinancialsRow) GetCashRunwayFlags() []string`
+
+GetCashRunwayFlags returns the CashRunwayFlags field if non-nil, zero value otherwise.
+
+### GetCashRunwayFlagsOk
+
+`func (o *CompanyFinancialsRow) GetCashRunwayFlagsOk() (*[]string, bool)`
+
+GetCashRunwayFlagsOk returns a tuple with the CashRunwayFlags field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCashRunwayFlags
+
+`func (o *CompanyFinancialsRow) SetCashRunwayFlags(v []string)`
+
+SetCashRunwayFlags sets CashRunwayFlags field to given value.
+
+### HasCashRunwayFlags
+
+`func (o *CompanyFinancialsRow) HasCashRunwayFlags() bool`
+
+HasCashRunwayFlags returns a boolean if a field has been set.
+
+### SetCashRunwayFlagsNil
+
+`func (o *CompanyFinancialsRow) SetCashRunwayFlagsNil(b bool)`
+
+ SetCashRunwayFlagsNil sets the value for CashRunwayFlags to be an explicit nil
+
+### UnsetCashRunwayFlags
+`func (o *CompanyFinancialsRow) UnsetCashRunwayFlags()`
+
+UnsetCashRunwayFlags ensures that no value is present for CashRunwayFlags, not even an explicit nil
+### GetCashRunwayMethod
+
+`func (o *CompanyFinancialsRow) GetCashRunwayMethod() string`
+
+GetCashRunwayMethod returns the CashRunwayMethod field if non-nil, zero value otherwise.
+
+### GetCashRunwayMethodOk
+
+`func (o *CompanyFinancialsRow) GetCashRunwayMethodOk() (*string, bool)`
+
+GetCashRunwayMethodOk returns a tuple with the CashRunwayMethod field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCashRunwayMethod
+
+`func (o *CompanyFinancialsRow) SetCashRunwayMethod(v string)`
+
+SetCashRunwayMethod sets CashRunwayMethod field to given value.
+
+### HasCashRunwayMethod
+
+`func (o *CompanyFinancialsRow) HasCashRunwayMethod() bool`
+
+HasCashRunwayMethod returns a boolean if a field has been set.
+
+### SetCashRunwayMethodNil
+
+`func (o *CompanyFinancialsRow) SetCashRunwayMethodNil(b bool)`
+
+ SetCashRunwayMethodNil sets the value for CashRunwayMethod to be an explicit nil
+
+### UnsetCashRunwayMethod
+`func (o *CompanyFinancialsRow) UnsetCashRunwayMethod()`
+
+UnsetCashRunwayMethod ensures that no value is present for CashRunwayMethod, not even an explicit nil
+### GetCashRunwayNullReason
+
+`func (o *CompanyFinancialsRow) GetCashRunwayNullReason() string`
+
+GetCashRunwayNullReason returns the CashRunwayNullReason field if non-nil, zero value otherwise.
+
+### GetCashRunwayNullReasonOk
+
+`func (o *CompanyFinancialsRow) GetCashRunwayNullReasonOk() (*string, bool)`
+
+GetCashRunwayNullReasonOk returns a tuple with the CashRunwayNullReason field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCashRunwayNullReason
+
+`func (o *CompanyFinancialsRow) SetCashRunwayNullReason(v string)`
+
+SetCashRunwayNullReason sets CashRunwayNullReason field to given value.
+
+### HasCashRunwayNullReason
+
+`func (o *CompanyFinancialsRow) HasCashRunwayNullReason() bool`
+
+HasCashRunwayNullReason returns a boolean if a field has been set.
+
+### SetCashRunwayNullReasonNil
+
+`func (o *CompanyFinancialsRow) SetCashRunwayNullReasonNil(b bool)`
+
+ SetCashRunwayNullReasonNil sets the value for CashRunwayNullReason to be an explicit nil
+
+### UnsetCashRunwayNullReason
+`func (o *CompanyFinancialsRow) UnsetCashRunwayNullReason()`
+
+UnsetCashRunwayNullReason ensures that no value is present for CashRunwayNullReason, not even an explicit nil
 ### GetRevenue
 
 `func (o *CompanyFinancialsRow) GetRevenue() float32`
