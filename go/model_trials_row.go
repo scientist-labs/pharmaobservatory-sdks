@@ -87,7 +87,7 @@ type TrialsRow struct {
 	EligibilityCriteria NullableString `json:"eligibility_criteria,omitempty"`
 	// The lead sponsor name as filed.
 	LeadSponsorName NullableString `json:"lead_sponsor_name,omitempty"`
-	// Legal-entity level: the organization record the lead sponsor resolved to (null when unresolved).
+	// Legal-entity level: the organization record the lead sponsor resolved to (null when unresolved, including a WHO ICTRP lead sponsor that matched no organization).
 	LeadSponsorOrgId NullableString `json:"lead_sponsor_org_id,omitempty"`
 	// Company level: the company the lead sponsor belongs to (null when unresolved).
 	LeadSponsorCompanyId NullableString `json:"lead_sponsor_company_id,omitempty"`
@@ -121,11 +121,11 @@ type TrialsRow struct {
 	FacilityCountryCount NullableInt32 `json:"facility_country_count,omitempty"`
 	// Countries with a listed site.
 	FacilityCountries []string `json:"facility_countries,omitempty"`
-	// MeSH condition ids the trial is linked to, direct and through the MeSH tree. Filter on one id to match the trials that carry it.
+	// MeSH condition ids the trial is linked to, direct and through the MeSH tree. Filter on one id to match the trials that carry it. Null on a WHO ICTRP trial whose registry text matched no MeSH term.
 	ConditionIds []string `json:"condition_ids,omitempty"`
-	// Drug ids the trial's interventions resolved to. Filter on one id to match the trials that carry it.
+	// Drug ids the trial's interventions resolved to. Filter on one id to match the trials that carry it. Null on a WHO ICTRP trial whose interventions matched no drug name.
 	DrugIds []string `json:"drug_ids,omitempty"`
-	// Organization record ids of the sponsors on the trial, lead and collaborator. Filter on one id to match the trials that carry it.
+	// Organization record ids of the sponsors on the trial, lead and collaborator. Filter on one id to match the trials that carry it. On a WHO ICTRP trial, the organizations its sponsors resolved to; null where none did.
 	SponsorOrgIds []string `json:"sponsor_org_ids,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

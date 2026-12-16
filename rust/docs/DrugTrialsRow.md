@@ -5,7 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **molecule_id** | Option<**String**> | The molecule key: the resolved drug a brand, a salt form or an investigational arm resolves to, and the entry key for the drugs object type. A member id (a salt or a folded trial arm) is not a value here; it redirects to its molecule. | [optional]
-**trial_id** | Option<**String**> | The trial's ClinicalTrials.gov registry id (NCT, National Clinical Trial, number). | [optional]
+**trial_id** | Option<**String**> | The trial's registry id: the ClinicalTrials.gov NCT (National Clinical Trial) number, or the WHO TrialID for a trial registered only with a WHO ICTRP member registry. | [optional]
+**source_registry** | Option<**String**> | The registry source of the row: clinicaltrials or ictrp (a trial registered only with a WHO ICTRP member registry). | [optional]
+**restriction_tier** | Option<**String**> | none for a ClinicalTrials.gov row; licensable for a WHO ICTRP row, which only a caller holding the licensable tier receives. | [optional]
 **title** | Option<**String**> | The trial's brief title. | [optional]
 **phase** | Option<**String**> | The registry's phase code. Null when the registry gives no phase; phase_label carries the display label for those. | [optional]
 **phase_label** | Option<**String**> | The trial phase as a display label (Phase 2, Phase 3, Observational, Not applicable, Expanded access, Unknown). | [optional]

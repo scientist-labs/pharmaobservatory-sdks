@@ -35,6 +35,10 @@ type ConditionsRow struct {
 	NTrials NullableInt64 `json:"n_trials,omitempty"`
 	// Trials tagged with the condition itself.
 	NDirectTrials NullableInt64 `json:"n_direct_trials,omitempty"`
+	// ClinicalTrials.gov plus WHO ICTRP (World Health Organization International Clinical Trials Registry Platform) trials tagged with the condition or a condition beneath it in the MeSH tree; the figure the condition page shows a licensed viewer. Null for a caller without the WHO ICTRP licence; see withheld_columns.
+	NTrialsAll NullableInt64 `json:"n_trials_all,omitempty"`
+	// ClinicalTrials.gov plus WHO ICTRP trials tagged with the condition itself. Null for a caller without the WHO ICTRP licence; see withheld_columns.
+	NDirectTrialsAll NullableInt64 `json:"n_direct_trials_all,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -375,6 +379,90 @@ func (o *ConditionsRow) UnsetNDirectTrials() {
 	o.NDirectTrials.Unset()
 }
 
+// GetNTrialsAll returns the NTrialsAll field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ConditionsRow) GetNTrialsAll() int64 {
+	if o == nil || IsNil(o.NTrialsAll.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.NTrialsAll.Get()
+}
+
+// GetNTrialsAllOk returns a tuple with the NTrialsAll field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ConditionsRow) GetNTrialsAllOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.NTrialsAll.Get(), o.NTrialsAll.IsSet()
+}
+
+// HasNTrialsAll returns a boolean if a field has been set.
+func (o *ConditionsRow) HasNTrialsAll() bool {
+	if o != nil && o.NTrialsAll.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNTrialsAll gets a reference to the given NullableInt64 and assigns it to the NTrialsAll field.
+func (o *ConditionsRow) SetNTrialsAll(v int64) {
+	o.NTrialsAll.Set(&v)
+}
+// SetNTrialsAllNil sets the value for NTrialsAll to be an explicit nil
+func (o *ConditionsRow) SetNTrialsAllNil() {
+	o.NTrialsAll.Set(nil)
+}
+
+// UnsetNTrialsAll ensures that no value is present for NTrialsAll, not even an explicit nil
+func (o *ConditionsRow) UnsetNTrialsAll() {
+	o.NTrialsAll.Unset()
+}
+
+// GetNDirectTrialsAll returns the NDirectTrialsAll field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ConditionsRow) GetNDirectTrialsAll() int64 {
+	if o == nil || IsNil(o.NDirectTrialsAll.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.NDirectTrialsAll.Get()
+}
+
+// GetNDirectTrialsAllOk returns a tuple with the NDirectTrialsAll field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ConditionsRow) GetNDirectTrialsAllOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.NDirectTrialsAll.Get(), o.NDirectTrialsAll.IsSet()
+}
+
+// HasNDirectTrialsAll returns a boolean if a field has been set.
+func (o *ConditionsRow) HasNDirectTrialsAll() bool {
+	if o != nil && o.NDirectTrialsAll.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNDirectTrialsAll gets a reference to the given NullableInt64 and assigns it to the NDirectTrialsAll field.
+func (o *ConditionsRow) SetNDirectTrialsAll(v int64) {
+	o.NDirectTrialsAll.Set(&v)
+}
+// SetNDirectTrialsAllNil sets the value for NDirectTrialsAll to be an explicit nil
+func (o *ConditionsRow) SetNDirectTrialsAllNil() {
+	o.NDirectTrialsAll.Set(nil)
+}
+
+// UnsetNDirectTrialsAll ensures that no value is present for NDirectTrialsAll, not even an explicit nil
+func (o *ConditionsRow) UnsetNDirectTrialsAll() {
+	o.NDirectTrialsAll.Unset()
+}
+
 func (o ConditionsRow) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -409,6 +497,12 @@ func (o ConditionsRow) ToMap() (map[string]interface{}, error) {
 	if o.NDirectTrials.IsSet() {
 		toSerialize["n_direct_trials"] = o.NDirectTrials.Get()
 	}
+	if o.NTrialsAll.IsSet() {
+		toSerialize["n_trials_all"] = o.NTrialsAll.Get()
+	}
+	if o.NDirectTrialsAll.IsSet() {
+		toSerialize["n_direct_trials_all"] = o.NDirectTrialsAll.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -439,6 +533,8 @@ func (o *ConditionsRow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "tree_numbers")
 		delete(additionalProperties, "n_trials")
 		delete(additionalProperties, "n_direct_trials")
+		delete(additionalProperties, "n_trials_all")
+		delete(additionalProperties, "n_direct_trials_all")
 		o.AdditionalProperties = additionalProperties
 	}
 

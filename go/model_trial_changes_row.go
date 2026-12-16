@@ -40,7 +40,7 @@ type TrialChangesRow struct {
 	TrialTitle NullableString `json:"trial_title,omitempty"`
 	// MeSH (Medical Subject Headings) condition ids the trial is linked to, direct and through the MeSH tree. Filter on one id to scope changes to a condition's trials.
 	ConditionIds []string `json:"condition_ids,omitempty"`
-	// Drug ids the trial's interventions resolved to. Filter on one id to scope changes to a drug's trials.
+	// Drug ids the trial's interventions resolved to. Filter on one id to scope changes to a drug's trials. Null on a WHO ICTRP trial whose interventions matched no drug name.
 	DrugIds []string `json:"drug_ids,omitempty"`
 	// Organization record ids of the sponsors on the trial, lead and collaborator. Filter on one id to scope changes to a sponsor's trials.
 	SponsorOrgIds []string `json:"sponsor_org_ids,omitempty"`

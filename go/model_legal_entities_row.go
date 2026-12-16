@@ -69,6 +69,10 @@ type LegalEntitiesRow struct {
 	GroupId NullableString `json:"group_id,omitempty"`
 	// Display name of the group.
 	GroupName NullableString `json:"group_name,omitempty"`
+	// ClinicalTrials.gov plus WHO ICTRP (World Health Organization International Clinical Trials Registry Platform) trials the organization leads or collaborates on. Null for a caller without the WHO ICTRP licence; see withheld_columns.
+	NumTrialsAll NullableInt64 `json:"num_trials_all,omitempty"`
+	// ClinicalTrials.gov plus WHO ICTRP trials the organization leads. Null for a caller without the WHO ICTRP licence; see withheld_columns.
+	NumLeadTrialsAll NullableInt64 `json:"num_lead_trials_all,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -1123,6 +1127,90 @@ func (o *LegalEntitiesRow) UnsetGroupName() {
 	o.GroupName.Unset()
 }
 
+// GetNumTrialsAll returns the NumTrialsAll field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *LegalEntitiesRow) GetNumTrialsAll() int64 {
+	if o == nil || IsNil(o.NumTrialsAll.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.NumTrialsAll.Get()
+}
+
+// GetNumTrialsAllOk returns a tuple with the NumTrialsAll field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *LegalEntitiesRow) GetNumTrialsAllOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.NumTrialsAll.Get(), o.NumTrialsAll.IsSet()
+}
+
+// HasNumTrialsAll returns a boolean if a field has been set.
+func (o *LegalEntitiesRow) HasNumTrialsAll() bool {
+	if o != nil && o.NumTrialsAll.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNumTrialsAll gets a reference to the given NullableInt64 and assigns it to the NumTrialsAll field.
+func (o *LegalEntitiesRow) SetNumTrialsAll(v int64) {
+	o.NumTrialsAll.Set(&v)
+}
+// SetNumTrialsAllNil sets the value for NumTrialsAll to be an explicit nil
+func (o *LegalEntitiesRow) SetNumTrialsAllNil() {
+	o.NumTrialsAll.Set(nil)
+}
+
+// UnsetNumTrialsAll ensures that no value is present for NumTrialsAll, not even an explicit nil
+func (o *LegalEntitiesRow) UnsetNumTrialsAll() {
+	o.NumTrialsAll.Unset()
+}
+
+// GetNumLeadTrialsAll returns the NumLeadTrialsAll field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *LegalEntitiesRow) GetNumLeadTrialsAll() int64 {
+	if o == nil || IsNil(o.NumLeadTrialsAll.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.NumLeadTrialsAll.Get()
+}
+
+// GetNumLeadTrialsAllOk returns a tuple with the NumLeadTrialsAll field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *LegalEntitiesRow) GetNumLeadTrialsAllOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.NumLeadTrialsAll.Get(), o.NumLeadTrialsAll.IsSet()
+}
+
+// HasNumLeadTrialsAll returns a boolean if a field has been set.
+func (o *LegalEntitiesRow) HasNumLeadTrialsAll() bool {
+	if o != nil && o.NumLeadTrialsAll.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNumLeadTrialsAll gets a reference to the given NullableInt64 and assigns it to the NumLeadTrialsAll field.
+func (o *LegalEntitiesRow) SetNumLeadTrialsAll(v int64) {
+	o.NumLeadTrialsAll.Set(&v)
+}
+// SetNumLeadTrialsAllNil sets the value for NumLeadTrialsAll to be an explicit nil
+func (o *LegalEntitiesRow) SetNumLeadTrialsAllNil() {
+	o.NumLeadTrialsAll.Set(nil)
+}
+
+// UnsetNumLeadTrialsAll ensures that no value is present for NumLeadTrialsAll, not even an explicit nil
+func (o *LegalEntitiesRow) UnsetNumLeadTrialsAll() {
+	o.NumLeadTrialsAll.Unset()
+}
+
 func (o LegalEntitiesRow) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1208,6 +1296,12 @@ func (o LegalEntitiesRow) ToMap() (map[string]interface{}, error) {
 	if o.GroupName.IsSet() {
 		toSerialize["group_name"] = o.GroupName.Get()
 	}
+	if o.NumTrialsAll.IsSet() {
+		toSerialize["num_trials_all"] = o.NumTrialsAll.Get()
+	}
+	if o.NumLeadTrialsAll.IsSet() {
+		toSerialize["num_lead_trials_all"] = o.NumLeadTrialsAll.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -1255,6 +1349,8 @@ func (o *LegalEntitiesRow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "company_name")
 		delete(additionalProperties, "group_id")
 		delete(additionalProperties, "group_name")
+		delete(additionalProperties, "num_trials_all")
+		delete(additionalProperties, "num_lead_trials_all")
 		o.AdditionalProperties = additionalProperties
 	}
 

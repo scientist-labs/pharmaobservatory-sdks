@@ -5,7 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **MoleculeId** | Pointer to **NullableString** | The molecule key: the resolved drug a brand, a salt form or an investigational arm resolves to, and the entry key for the drugs object type. A member id (a salt or a folded trial arm) is not a value here; it redirects to its molecule. | [optional] 
-**TrialId** | Pointer to **NullableString** | The trial&#39;s ClinicalTrials.gov registry id (NCT, National Clinical Trial, number). | [optional] 
+**TrialId** | Pointer to **NullableString** | The trial&#39;s registry id: the ClinicalTrials.gov NCT (National Clinical Trial) number, or the WHO TrialID for a trial registered only with a WHO ICTRP member registry. | [optional] 
+**SourceRegistry** | Pointer to **NullableString** | The registry source of the row: clinicaltrials or ictrp (a trial registered only with a WHO ICTRP member registry). | [optional] 
+**RestrictionTier** | Pointer to **NullableString** | none for a ClinicalTrials.gov row; licensable for a WHO ICTRP row, which only a caller holding the licensable tier receives. | [optional] 
 **Title** | Pointer to **NullableString** | The trial&#39;s brief title. | [optional] 
 **Phase** | Pointer to **NullableString** | The registry&#39;s phase code. Null when the registry gives no phase; phase_label carries the display label for those. | [optional] 
 **PhaseLabel** | Pointer to **NullableString** | The trial phase as a display label (Phase 2, Phase 3, Observational, Not applicable, Expanded access, Unknown). | [optional] 
@@ -115,6 +117,76 @@ HasTrialId returns a boolean if a field has been set.
 `func (o *DrugTrialsRow) UnsetTrialId()`
 
 UnsetTrialId ensures that no value is present for TrialId, not even an explicit nil
+### GetSourceRegistry
+
+`func (o *DrugTrialsRow) GetSourceRegistry() string`
+
+GetSourceRegistry returns the SourceRegistry field if non-nil, zero value otherwise.
+
+### GetSourceRegistryOk
+
+`func (o *DrugTrialsRow) GetSourceRegistryOk() (*string, bool)`
+
+GetSourceRegistryOk returns a tuple with the SourceRegistry field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSourceRegistry
+
+`func (o *DrugTrialsRow) SetSourceRegistry(v string)`
+
+SetSourceRegistry sets SourceRegistry field to given value.
+
+### HasSourceRegistry
+
+`func (o *DrugTrialsRow) HasSourceRegistry() bool`
+
+HasSourceRegistry returns a boolean if a field has been set.
+
+### SetSourceRegistryNil
+
+`func (o *DrugTrialsRow) SetSourceRegistryNil(b bool)`
+
+ SetSourceRegistryNil sets the value for SourceRegistry to be an explicit nil
+
+### UnsetSourceRegistry
+`func (o *DrugTrialsRow) UnsetSourceRegistry()`
+
+UnsetSourceRegistry ensures that no value is present for SourceRegistry, not even an explicit nil
+### GetRestrictionTier
+
+`func (o *DrugTrialsRow) GetRestrictionTier() string`
+
+GetRestrictionTier returns the RestrictionTier field if non-nil, zero value otherwise.
+
+### GetRestrictionTierOk
+
+`func (o *DrugTrialsRow) GetRestrictionTierOk() (*string, bool)`
+
+GetRestrictionTierOk returns a tuple with the RestrictionTier field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRestrictionTier
+
+`func (o *DrugTrialsRow) SetRestrictionTier(v string)`
+
+SetRestrictionTier sets RestrictionTier field to given value.
+
+### HasRestrictionTier
+
+`func (o *DrugTrialsRow) HasRestrictionTier() bool`
+
+HasRestrictionTier returns a boolean if a field has been set.
+
+### SetRestrictionTierNil
+
+`func (o *DrugTrialsRow) SetRestrictionTierNil(b bool)`
+
+ SetRestrictionTierNil sets the value for RestrictionTier to be an explicit nil
+
+### UnsetRestrictionTier
+`func (o *DrugTrialsRow) UnsetRestrictionTier()`
+
+UnsetRestrictionTier ensures that no value is present for RestrictionTier, not even an explicit nil
 ### GetTitle
 
 `func (o *DrugTrialsRow) GetTitle() string`

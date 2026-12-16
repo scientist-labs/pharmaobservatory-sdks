@@ -4,7 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**trial_id** | Option<**String**> | The trial's ClinicalTrials.gov registry id (NCT, National Clinical Trial, number). | [optional]
+**trial_id** | Option<**String**> | The trial's registry id: the ClinicalTrials.gov NCT (National Clinical Trial) number, or the WHO TrialID for a trial registered only with a WHO ICTRP member registry. | [optional]
+**source_registry** | Option<**String**> | The registry source of the row: clinicaltrials or ictrp (a trial registered only with a WHO ICTRP member registry). | [optional]
+**restriction_tier** | Option<**String**> | none for a ClinicalTrials.gov row; licensable for a WHO ICTRP row, which only a caller holding the licensable tier receives. | [optional]
 **drug_key** | Option<**String**> | The molecule key, or the drug name as registered prefixed unresolved: for a drug that reached no molecule. | [optional]
 **molecule_id** | Option<**String**> | The molecule key the drugs resolved to (null for a drug with no molecule). | [optional]
 **molecule_name** | Option<**String**> | The molecule's display name (null for a drug with no molecule). | [optional]

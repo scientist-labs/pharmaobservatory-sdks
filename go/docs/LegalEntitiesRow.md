@@ -29,6 +29,8 @@ Name | Type | Description | Notes
 **CompanyName** | Pointer to **NullableString** | Display name of the company. | [optional] 
 **GroupId** | Pointer to **NullableString** | Group level: the company&#39;s current ultimate parent; a root&#39;s group is itself. | [optional] 
 **GroupName** | Pointer to **NullableString** | Display name of the group. | [optional] 
+**NumTrialsAll** | Pointer to **NullableInt64** | ClinicalTrials.gov plus WHO ICTRP (World Health Organization International Clinical Trials Registry Platform) trials the organization leads or collaborates on. Null for a caller without the WHO ICTRP licence; see withheld_columns. | [optional] 
+**NumLeadTrialsAll** | Pointer to **NullableInt64** | ClinicalTrials.gov plus WHO ICTRP trials the organization leads. Null for a caller without the WHO ICTRP licence; see withheld_columns. | [optional] 
 
 ## Methods
 
@@ -924,6 +926,76 @@ HasGroupName returns a boolean if a field has been set.
 `func (o *LegalEntitiesRow) UnsetGroupName()`
 
 UnsetGroupName ensures that no value is present for GroupName, not even an explicit nil
+### GetNumTrialsAll
+
+`func (o *LegalEntitiesRow) GetNumTrialsAll() int64`
+
+GetNumTrialsAll returns the NumTrialsAll field if non-nil, zero value otherwise.
+
+### GetNumTrialsAllOk
+
+`func (o *LegalEntitiesRow) GetNumTrialsAllOk() (*int64, bool)`
+
+GetNumTrialsAllOk returns a tuple with the NumTrialsAll field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNumTrialsAll
+
+`func (o *LegalEntitiesRow) SetNumTrialsAll(v int64)`
+
+SetNumTrialsAll sets NumTrialsAll field to given value.
+
+### HasNumTrialsAll
+
+`func (o *LegalEntitiesRow) HasNumTrialsAll() bool`
+
+HasNumTrialsAll returns a boolean if a field has been set.
+
+### SetNumTrialsAllNil
+
+`func (o *LegalEntitiesRow) SetNumTrialsAllNil(b bool)`
+
+ SetNumTrialsAllNil sets the value for NumTrialsAll to be an explicit nil
+
+### UnsetNumTrialsAll
+`func (o *LegalEntitiesRow) UnsetNumTrialsAll()`
+
+UnsetNumTrialsAll ensures that no value is present for NumTrialsAll, not even an explicit nil
+### GetNumLeadTrialsAll
+
+`func (o *LegalEntitiesRow) GetNumLeadTrialsAll() int64`
+
+GetNumLeadTrialsAll returns the NumLeadTrialsAll field if non-nil, zero value otherwise.
+
+### GetNumLeadTrialsAllOk
+
+`func (o *LegalEntitiesRow) GetNumLeadTrialsAllOk() (*int64, bool)`
+
+GetNumLeadTrialsAllOk returns a tuple with the NumLeadTrialsAll field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNumLeadTrialsAll
+
+`func (o *LegalEntitiesRow) SetNumLeadTrialsAll(v int64)`
+
+SetNumLeadTrialsAll sets NumLeadTrialsAll field to given value.
+
+### HasNumLeadTrialsAll
+
+`func (o *LegalEntitiesRow) HasNumLeadTrialsAll() bool`
+
+HasNumLeadTrialsAll returns a boolean if a field has been set.
+
+### SetNumLeadTrialsAllNil
+
+`func (o *LegalEntitiesRow) SetNumLeadTrialsAllNil(b bool)`
+
+ SetNumLeadTrialsAllNil sets the value for NumLeadTrialsAll to be an explicit nil
+
+### UnsetNumLeadTrialsAll
+`func (o *LegalEntitiesRow) UnsetNumLeadTrialsAll()`
+
+UnsetNumLeadTrialsAll ensures that no value is present for NumLeadTrialsAll, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

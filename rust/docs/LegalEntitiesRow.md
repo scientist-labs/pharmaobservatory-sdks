@@ -29,6 +29,8 @@ Name | Type | Description | Notes
 **company_name** | Option<**String**> | Display name of the company. | [optional]
 **group_id** | Option<**String**> | Group level: the company's current ultimate parent; a root's group is itself. | [optional]
 **group_name** | Option<**String**> | Display name of the group. | [optional]
+**num_trials_all** | Option<**i64**> | ClinicalTrials.gov plus WHO ICTRP (World Health Organization International Clinical Trials Registry Platform) trials the organization leads or collaborates on. Null for a caller without the WHO ICTRP licence; see withheld_columns. | [optional]
+**num_lead_trials_all** | Option<**i64**> | ClinicalTrials.gov plus WHO ICTRP trials the organization leads. Null for a caller without the WHO ICTRP licence; see withheld_columns. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -44,7 +44,7 @@ pub struct TrialChangesRow {
     /// MeSH (Medical Subject Headings) condition ids the trial is linked to, direct and through the MeSH tree. Filter on one id to scope changes to a condition's trials.
     #[serde(rename = "condition_ids", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub condition_ids: Option<Option<Vec<String>>>,
-    /// Drug ids the trial's interventions resolved to. Filter on one id to scope changes to a drug's trials.
+    /// Drug ids the trial's interventions resolved to. Filter on one id to scope changes to a drug's trials. Null on a WHO ICTRP trial whose interventions matched no drug name.
     #[serde(rename = "drug_ids", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub drug_ids: Option<Option<Vec<String>>>,
     /// Organization record ids of the sponsors on the trial, lead and collaborator. Filter on one id to scope changes to a sponsor's trials.

@@ -14,7 +14,7 @@
 | **new_value** | **String** | The value after the change. | [optional] |
 | **trial_title** | **String** | The trial&#39;s brief title. | [optional] |
 | **condition_ids** | **Array&lt;String&gt;** | MeSH (Medical Subject Headings) condition ids the trial is linked to, direct and through the MeSH tree. Filter on one id to scope changes to a condition&#39;s trials. | [optional] |
-| **drug_ids** | **Array&lt;String&gt;** | Drug ids the trial&#39;s interventions resolved to. Filter on one id to scope changes to a drug&#39;s trials. | [optional] |
+| **drug_ids** | **Array&lt;String&gt;** | Drug ids the trial&#39;s interventions resolved to. Filter on one id to scope changes to a drug&#39;s trials. Always null on a WHO ICTRP trial for now. | [optional] |
 | **sponsor_org_ids** | **Array&lt;String&gt;** | Organization record ids of the sponsors on the trial, lead and collaborator. Filter on one id to scope changes to a sponsor&#39;s trials. | [optional] |
 
 ## Example

@@ -20,9 +20,15 @@ pub struct ConditionTrialsRow {
     /// The condition's MeSH heading.
     #[serde(rename = "condition_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub condition_name: Option<Option<String>>,
-    /// The trial's ClinicalTrials.gov registry id (NCT, National Clinical Trial, number).
+    /// The trial's registry id: the ClinicalTrials.gov NCT (National Clinical Trial) number, or the WHO TrialID for a trial registered only with a WHO ICTRP member registry.
     #[serde(rename = "trial_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub trial_id: Option<Option<String>>,
+    /// The registry source of the row: clinicaltrials or ictrp (a trial registered only with a WHO ICTRP member registry).
+    #[serde(rename = "source_registry", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub source_registry: Option<Option<String>>,
+    /// none for a ClinicalTrials.gov row; licensable for a WHO ICTRP row, which only a caller holding the licensable tier receives.
+    #[serde(rename = "restriction_tier", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub restriction_tier: Option<Option<String>>,
     /// True when the trial is tagged with this condition itself; false when it is tagged with a condition beneath it in the MeSH tree.
     #[serde(rename = "is_direct", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub is_direct: Option<Option<bool>>,
@@ -89,6 +95,8 @@ impl ConditionTrialsRow {
             condition_id: None,
             condition_name: None,
             trial_id: None,
+            source_registry: None,
+            restriction_tier: None,
             is_direct: None,
             trial_title: None,
             study_type: None,

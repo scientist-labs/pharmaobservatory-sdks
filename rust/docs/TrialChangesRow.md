@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **new_value** | Option<**String**> | The value after the change. | [optional]
 **trial_title** | Option<**String**> | The trial's brief title. | [optional]
 **condition_ids** | Option<**Vec<String>**> | MeSH (Medical Subject Headings) condition ids the trial is linked to, direct and through the MeSH tree. Filter on one id to scope changes to a condition's trials. | [optional]
-**drug_ids** | Option<**Vec<String>**> | Drug ids the trial's interventions resolved to. Filter on one id to scope changes to a drug's trials. | [optional]
+**drug_ids** | Option<**Vec<String>**> | Drug ids the trial's interventions resolved to. Filter on one id to scope changes to a drug's trials. Null on a WHO ICTRP trial whose interventions matched no drug name. | [optional]
 **sponsor_org_ids** | Option<**Vec<String>**> | Organization record ids of the sponsors on the trial, lead and collaborator. Filter on one id to scope changes to a sponsor's trials. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

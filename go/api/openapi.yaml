@@ -6039,6 +6039,128 @@ paths:
       summary: Company timeline
       tags:
       - companies
+  /api/v1/companies/{id}/company_trial_counts:
+    get:
+      operationId: companies_company_trial_counts
+      parameters:
+      - example: company:c0185cf6c39a2536ad436cf6255494c0
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: The next_cursor of the previous page. Opaque; it is bound to
+          the filters and the warehouse build that issued it.
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Rows per page, up to 500 (default 50)."
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          maximum: 500
+          minimum: 1
+          type: integer
+        style: form
+      - description: "Comma separated columns, a leading minus for descending: sort=a,-b."
+        explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "A dimension to group by; a date takes :year, :quarter or :month."
+        explode: true
+        in: query
+        name: group_by
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "count, sum(col), avg(col), min(col), max(col), median(col) or\
+          \ count_distinct(col)."
+        explode: true
+        in: query
+        name: measure
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: company (this company only) or group (its corporate group).
+        explode: true
+        in: query
+        name: scope
+        required: false
+        schema:
+          enum:
+          - company
+          - group
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompanyTrialCountsResponse'
+          description: "Company trial counts (ClinicalTrials.gov and WHO ICTRP): one\
+            \ row per company. Filters: {column}=v (repeat a key for IN), {column}.gt,\
+            \ .gte, .lt, .lte, .ne, .contains (text), .null=true|false. sort=a,-b.\
+            \ group_by=dimension (a date takes :year, :quarter or :month). measure=count,\
+            \ sum(col), avg(col), min(col), max(col), median(col), count_distinct(col).\
+            \ cursor=next_cursor of the previous page. limit up to 500, default 50.\
+            \ On company routes scope=company|group. The columns, dimensions and measures\
+            \ of a dataset are at GET /api/v1/datasets/{name}."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 400 when the request names something the catalog does
+            not declare (the body teaches the valid set)
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 401 when the bearer token is missing, invalid, expired,\
+            \ or scoped to the wrong audience (BearerJwtAuthentication#authenticate_bearer,\
+            \ shared by every /api/v1 endpoint)"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+          description: "answers 403 when the caller's token is valid but the account\
+            \ has no product access yet (BearerJwtAuthentication#authorize_product_access,\
+            \ shared by every /api/v1 endpoint)"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 404 when the record or dataset does not exist
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryError'
+          description: answers 409 when the warehouse was rebuilt since the cursor
+            was issued (GENERATION_CHANGED)
+      security:
+      - ApiBearerJwt: []
+      summary: Company trial counts (ClinicalTrials.gov and WHO ICTRP)
+      tags:
+      - companies
   /api/v1/companies/{id}/company_trial_geography:
     get:
       operationId: companies_company_trial_geography
@@ -51183,81 +51305,76 @@ components:
         \ organization record and fiscal year. A grouped request returns the group\
         \ columns and the measures instead, as additional properties."
       example:
-        eps_diluted: 3.0937452626664474
-        goodwill: 4.652396432933246
-        runway_months: 4.078845849666752
-        cash_runway_months_since_period: 6.84685269835264
+        eps_diluted: 5.944895607614016
+        goodwill: 7.058770351582356
+        runway_months: 7.04836565559697
+        cash_runway_months_since_period: 1.2315135367772556
         operating_cash_flow_latest_q: 9.301444243932576
-        operating_cash_flow: 2.8841621266687802
-        long_term_debt_noncurrent: 0.8851374739011653
-        shares_outstanding: 6.778324963048013
-        long_term_debt_total: 7.058770351582356
+        operating_cash_flow: 3.5571952270680973
+        long_term_debt_noncurrent: 3.353193347011243
+        shares_outstanding: 6.965117697638846
+        long_term_debt_total: 3.0937452626664474
         reporting_org_id: reporting_org_id
         cash_runway_period_filed_date: 2000-01-23
-        equity: 9.018348186070783
-        public_float: 6.438423552598547
-        cash_runway_burn_quarters: 1
-        intangible_assets: 6.519180951018382
-        revenue: 9.965781217890562
-        assets: 8.762042012749001
+        equity: 9.369310271410669
+        public_float: 6.683562403749608
+        cash_runway_burn_quarters: 2
+        intangible_assets: 7.143538047012306
+        revenue: 1.1730742509559433
+        assets: 9.965781217890562
         fiscal_year: 0
         cash_runway_adjustments_through_date: 2000-01-23
         cash_runway_period_basis: cash_runway_period_basis
-        cash: 3.5571952270680973
-        burn_basis_usd: 5.533258397034986
-        cash_and_investments: 1.284659006116532
-        total_liabilities: 7.143538047012306
+        cash: 8.762042012749001
+        burn_basis_usd: 3.0205796992916243
+        cash_and_investments: 6.438423552598547
+        total_liabilities: 6.704019297950036
         group_name: group_name
-        cash_runway_monthly_burn_usd: 1.4894159098541704
-        rnd: 6.683562403749608
-        operating_expenses: 5.944895607614016
-        property_plant_equipment: 0.10263654006109402
-        runway_quarterly_method: runway_quarterly_method
-        burn_basis_quarterly_usd: 2.027123023002322
+        cash_runway_monthly_burn_usd: 7.386281948385884
+        rnd: 5.025004791520295
+        operating_expenses: 2.8841621266687802
+        property_plant_equipment: 0.8851374739011653
         cash_runway_method: cash_runway_method
-        cash_runway_cash_usd: 7.386281948385884
+        cash_runway_cash_usd: 3.616076749251911
         company_name: company_name
         cash_runway_period_end_date: 2000-01-23
         cash_runway_exhaustion_date: 2000-01-23
         exchange: exchange
-        short_term_investments: 6.965117697638846
+        short_term_investments: 9.018348186070783
         latest_shares_outstanding: 5.962133916683182
-        eps_basic: 3.353193347011243
+        eps_basic: 6.878052220127876
         cash_runway_as_of_date: 2000-01-23
-        runway_quarterly_null_reason: runway_quarterly_null_reason
-        inventory: 8.969578798196912
-        weighted_average_shares_basic: 3.0576100241049344
+        inventory: 6.519180951018382
+        weighted_average_shares_basic: 8.969578798196912
         latest_shares_outstanding_fy: 5
         edgar_cik: edgar_cik
         public_float_usd: 6.027456183070403
         cash_runway_adjustments_count: 1
-        cash_runway_months: 5.025004791520295
+        cash_runway_months: 7.457744773683766
         burn_basis_years: 3
         cash_and_investments_latest_q: 7.061401241503109
         cash_runway_null_reason: cash_runway_null_reason
-        burn_basis_quarters: 3
-        cash_runway_adjustments_usd: 7.457744773683766
+        cash_runway_adjustments_usd: 1.0246457001441578
         cash_runway_flags:
         - cash_runway_flags
         - cash_runway_flags
-        sec_total_revenue_usd_millions: 0.2025324113236393
-        dividends_paid: 6.704019297950036
-        cash_runway_ocf_trailing_usd: 1.0246457001441578
+        sec_total_revenue_usd_millions: 5.533258397034986
+        dividends_paid: 6.778324963048013
+        cash_runway_ocf_trailing_usd: 4.145608029883936
         ticker: ticker
         company_id: company_id
-        accounts_receivable: 3.0205796992916243
-        cash_runway_est_cash_usd: 4.965218492984954
+        accounts_receivable: 4.652396432933246
+        cash_runway_est_cash_usd: 6.84685269835264
         latest_financial_fy: 2
-        stock_based_compensation: 6.878052220127876
+        stock_based_compensation: 1.284659006116532
         public_float_fy: 1
         group_id: group_id
-        runway_months_quarterly: 4.145608029883936
         quarter_end_date: 2000-01-23
         is_public: true
         quarter_filed_date: 2000-01-23
-        net_income: 9.369310271410669
-        accounts_payable: 7.740351818741173
-        weighted_average_shares_diluted: 7.04836565559697
+        net_income: 4.965218492984954
+        accounts_payable: 0.10263654006109402
+        weighted_average_shares_diluted: 7.740351818741173
       properties:
         company_id:
           description: "Company level: the company the row is about; the entry key\
@@ -51354,46 +51471,6 @@ components:
             \ months), in USD; negative means burning."
           nullable: true
           type: number
-        burn_basis_quarters:
-          description: "DEPRECATED, replaced by cash_runway_months and removed in\
-            \ a later release. How many contiguous quarters burn_basis_quarterly_usd\
-            \ averages over, 1 or 2."
-          format: int32
-          nullable: true
-          type: integer
-        burn_basis_quarterly_usd:
-          description: "DEPRECATED, replaced by cash_runway_months and removed in\
-            \ a later release. The mean quarterly operating cash flow over the latest\
-            \ two contiguous quarters (the latest alone when no contiguous earlier\
-            \ quarter has a figure), in USD; negative means burning."
-          nullable: true
-          type: number
-        runway_months_quarterly:
-          description: "DEPRECATED, replaced by cash_runway_months and removed in\
-            \ a later release. An estimate, derived not reported: cash_and_investments_latest_q\
-            \ divided by the monthly burn (burn_basis_quarterly_usd over 3), in months\
-            \ at quarter_end_date, rounded to 0.1. Null whenever runway_quarterly_null_reason\
-            \ is set."
-          nullable: true
-          type: number
-        runway_quarterly_method:
-          description: "DEPRECATED, replaced by cash_runway_months and removed in\
-            \ a later release. The version of the derivation behind runway_months_quarterly;\
-            \ trailing_quarter_mean_v1 is the mean of the latest two contiguous discrete\
-            \ quarters."
-          nullable: true
-          type: string
-        runway_quarterly_null_reason:
-          description: "DEPRECATED, replaced by cash_runway_months and removed in\
-            \ a later release. Why runway_months_quarterly is null, in precedence\
-            \ order: no_quarterly_facts (no 10-Q cash-flow facts: a private company\
-            \ or a 20-F/40-F filer), stale (the latest quarter ended over a year before\
-            \ the newest SEC filing loaded), no_fx_rate, no_cash_at_quarter_end, positive_cash_flow\
-            \ (no burn to run out of), or mixed_sign_window (the latest quarter burned\
-            \ but the previous quarter was cash-positive, so no runway is published).\
-            \ Null when the runway is published."
-          nullable: true
-          type: string
         cash_runway_period_end_date:
           description: "The end of the period (quarter, or fiscal year for a filer\
             \ with no quarterly rows) whose cash balance the estimate starts from.\
@@ -51678,160 +51755,150 @@ components:
         - key: ""
         - key: ""
         rows:
-        - eps_diluted: 3.0937452626664474
-          goodwill: 4.652396432933246
-          runway_months: 4.078845849666752
-          cash_runway_months_since_period: 6.84685269835264
+        - eps_diluted: 5.944895607614016
+          goodwill: 7.058770351582356
+          runway_months: 7.04836565559697
+          cash_runway_months_since_period: 1.2315135367772556
           operating_cash_flow_latest_q: 9.301444243932576
-          operating_cash_flow: 2.8841621266687802
-          long_term_debt_noncurrent: 0.8851374739011653
-          shares_outstanding: 6.778324963048013
-          long_term_debt_total: 7.058770351582356
+          operating_cash_flow: 3.5571952270680973
+          long_term_debt_noncurrent: 3.353193347011243
+          shares_outstanding: 6.965117697638846
+          long_term_debt_total: 3.0937452626664474
           reporting_org_id: reporting_org_id
           cash_runway_period_filed_date: 2000-01-23
-          equity: 9.018348186070783
-          public_float: 6.438423552598547
-          cash_runway_burn_quarters: 1
-          intangible_assets: 6.519180951018382
-          revenue: 9.965781217890562
-          assets: 8.762042012749001
+          equity: 9.369310271410669
+          public_float: 6.683562403749608
+          cash_runway_burn_quarters: 2
+          intangible_assets: 7.143538047012306
+          revenue: 1.1730742509559433
+          assets: 9.965781217890562
           fiscal_year: 0
           cash_runway_adjustments_through_date: 2000-01-23
           cash_runway_period_basis: cash_runway_period_basis
-          cash: 3.5571952270680973
-          burn_basis_usd: 5.533258397034986
-          cash_and_investments: 1.284659006116532
-          total_liabilities: 7.143538047012306
+          cash: 8.762042012749001
+          burn_basis_usd: 3.0205796992916243
+          cash_and_investments: 6.438423552598547
+          total_liabilities: 6.704019297950036
           group_name: group_name
-          cash_runway_monthly_burn_usd: 1.4894159098541704
-          rnd: 6.683562403749608
-          operating_expenses: 5.944895607614016
-          property_plant_equipment: 0.10263654006109402
-          runway_quarterly_method: runway_quarterly_method
-          burn_basis_quarterly_usd: 2.027123023002322
+          cash_runway_monthly_burn_usd: 7.386281948385884
+          rnd: 5.025004791520295
+          operating_expenses: 2.8841621266687802
+          property_plant_equipment: 0.8851374739011653
           cash_runway_method: cash_runway_method
-          cash_runway_cash_usd: 7.386281948385884
+          cash_runway_cash_usd: 3.616076749251911
           company_name: company_name
           cash_runway_period_end_date: 2000-01-23
           cash_runway_exhaustion_date: 2000-01-23
           exchange: exchange
-          short_term_investments: 6.965117697638846
+          short_term_investments: 9.018348186070783
           latest_shares_outstanding: 5.962133916683182
-          eps_basic: 3.353193347011243
+          eps_basic: 6.878052220127876
           cash_runway_as_of_date: 2000-01-23
-          runway_quarterly_null_reason: runway_quarterly_null_reason
-          inventory: 8.969578798196912
-          weighted_average_shares_basic: 3.0576100241049344
+          inventory: 6.519180951018382
+          weighted_average_shares_basic: 8.969578798196912
           latest_shares_outstanding_fy: 5
           edgar_cik: edgar_cik
           public_float_usd: 6.027456183070403
           cash_runway_adjustments_count: 1
-          cash_runway_months: 5.025004791520295
+          cash_runway_months: 7.457744773683766
           burn_basis_years: 3
           cash_and_investments_latest_q: 7.061401241503109
           cash_runway_null_reason: cash_runway_null_reason
-          burn_basis_quarters: 3
-          cash_runway_adjustments_usd: 7.457744773683766
+          cash_runway_adjustments_usd: 1.0246457001441578
           cash_runway_flags:
           - cash_runway_flags
           - cash_runway_flags
-          sec_total_revenue_usd_millions: 0.2025324113236393
-          dividends_paid: 6.704019297950036
-          cash_runway_ocf_trailing_usd: 1.0246457001441578
+          sec_total_revenue_usd_millions: 5.533258397034986
+          dividends_paid: 6.778324963048013
+          cash_runway_ocf_trailing_usd: 4.145608029883936
           ticker: ticker
           company_id: company_id
-          accounts_receivable: 3.0205796992916243
-          cash_runway_est_cash_usd: 4.965218492984954
+          accounts_receivable: 4.652396432933246
+          cash_runway_est_cash_usd: 6.84685269835264
           latest_financial_fy: 2
-          stock_based_compensation: 6.878052220127876
+          stock_based_compensation: 1.284659006116532
           public_float_fy: 1
           group_id: group_id
-          runway_months_quarterly: 4.145608029883936
           quarter_end_date: 2000-01-23
           is_public: true
           quarter_filed_date: 2000-01-23
-          net_income: 9.369310271410669
-          accounts_payable: 7.740351818741173
-          weighted_average_shares_diluted: 7.04836565559697
-        - eps_diluted: 3.0937452626664474
-          goodwill: 4.652396432933246
-          runway_months: 4.078845849666752
-          cash_runway_months_since_period: 6.84685269835264
+          net_income: 4.965218492984954
+          accounts_payable: 0.10263654006109402
+          weighted_average_shares_diluted: 7.740351818741173
+        - eps_diluted: 5.944895607614016
+          goodwill: 7.058770351582356
+          runway_months: 7.04836565559697
+          cash_runway_months_since_period: 1.2315135367772556
           operating_cash_flow_latest_q: 9.301444243932576
-          operating_cash_flow: 2.8841621266687802
-          long_term_debt_noncurrent: 0.8851374739011653
-          shares_outstanding: 6.778324963048013
-          long_term_debt_total: 7.058770351582356
+          operating_cash_flow: 3.5571952270680973
+          long_term_debt_noncurrent: 3.353193347011243
+          shares_outstanding: 6.965117697638846
+          long_term_debt_total: 3.0937452626664474
           reporting_org_id: reporting_org_id
           cash_runway_period_filed_date: 2000-01-23
-          equity: 9.018348186070783
-          public_float: 6.438423552598547
-          cash_runway_burn_quarters: 1
-          intangible_assets: 6.519180951018382
-          revenue: 9.965781217890562
-          assets: 8.762042012749001
+          equity: 9.369310271410669
+          public_float: 6.683562403749608
+          cash_runway_burn_quarters: 2
+          intangible_assets: 7.143538047012306
+          revenue: 1.1730742509559433
+          assets: 9.965781217890562
           fiscal_year: 0
           cash_runway_adjustments_through_date: 2000-01-23
           cash_runway_period_basis: cash_runway_period_basis
-          cash: 3.5571952270680973
-          burn_basis_usd: 5.533258397034986
-          cash_and_investments: 1.284659006116532
-          total_liabilities: 7.143538047012306
+          cash: 8.762042012749001
+          burn_basis_usd: 3.0205796992916243
+          cash_and_investments: 6.438423552598547
+          total_liabilities: 6.704019297950036
           group_name: group_name
-          cash_runway_monthly_burn_usd: 1.4894159098541704
-          rnd: 6.683562403749608
-          operating_expenses: 5.944895607614016
-          property_plant_equipment: 0.10263654006109402
-          runway_quarterly_method: runway_quarterly_method
-          burn_basis_quarterly_usd: 2.027123023002322
+          cash_runway_monthly_burn_usd: 7.386281948385884
+          rnd: 5.025004791520295
+          operating_expenses: 2.8841621266687802
+          property_plant_equipment: 0.8851374739011653
           cash_runway_method: cash_runway_method
-          cash_runway_cash_usd: 7.386281948385884
+          cash_runway_cash_usd: 3.616076749251911
           company_name: company_name
           cash_runway_period_end_date: 2000-01-23
           cash_runway_exhaustion_date: 2000-01-23
           exchange: exchange
-          short_term_investments: 6.965117697638846
+          short_term_investments: 9.018348186070783
           latest_shares_outstanding: 5.962133916683182
-          eps_basic: 3.353193347011243
+          eps_basic: 6.878052220127876
           cash_runway_as_of_date: 2000-01-23
-          runway_quarterly_null_reason: runway_quarterly_null_reason
-          inventory: 8.969578798196912
-          weighted_average_shares_basic: 3.0576100241049344
+          inventory: 6.519180951018382
+          weighted_average_shares_basic: 8.969578798196912
           latest_shares_outstanding_fy: 5
           edgar_cik: edgar_cik
           public_float_usd: 6.027456183070403
           cash_runway_adjustments_count: 1
-          cash_runway_months: 5.025004791520295
+          cash_runway_months: 7.457744773683766
           burn_basis_years: 3
           cash_and_investments_latest_q: 7.061401241503109
           cash_runway_null_reason: cash_runway_null_reason
-          burn_basis_quarters: 3
-          cash_runway_adjustments_usd: 7.457744773683766
+          cash_runway_adjustments_usd: 1.0246457001441578
           cash_runway_flags:
           - cash_runway_flags
           - cash_runway_flags
-          sec_total_revenue_usd_millions: 0.2025324113236393
-          dividends_paid: 6.704019297950036
-          cash_runway_ocf_trailing_usd: 1.0246457001441578
+          sec_total_revenue_usd_millions: 5.533258397034986
+          dividends_paid: 6.778324963048013
+          cash_runway_ocf_trailing_usd: 4.145608029883936
           ticker: ticker
           company_id: company_id
-          accounts_receivable: 3.0205796992916243
-          cash_runway_est_cash_usd: 4.965218492984954
+          accounts_receivable: 4.652396432933246
+          cash_runway_est_cash_usd: 6.84685269835264
           latest_financial_fy: 2
-          stock_based_compensation: 6.878052220127876
+          stock_based_compensation: 1.284659006116532
           public_float_fy: 1
           group_id: group_id
-          runway_months_quarterly: 4.145608029883936
           quarter_end_date: 2000-01-23
           is_public: true
           quarter_filed_date: 2000-01-23
-          net_income: 9.369310271410669
-          accounts_payable: 7.740351818741173
-          weighted_average_shares_diluted: 7.04836565559697
+          net_income: 4.965218492984954
+          accounts_payable: 0.10263654006109402
+          weighted_average_shares_diluted: 7.740351818741173
         freshness:
           last_loaded: last_loaded
           source: source
-        total: 6
+        total: 3
         measures:
         - measures
         - measures
@@ -55417,19 +55484,19 @@ components:
         roster_root_id: roster_root_id
         company_id: company_id
         group_name: group_name
-        roster_lead_trials: 5
+        roster_lead_trials: 6
         map_country_basis: map_country_basis
-        n_unresolved_sites: 8
+        n_unresolved_sites: 3
         is_public_roster_root: true
         domicile_country: domicile_country
-        roster_n_located_sites: 9
+        roster_n_located_sites: 6
         group_id: group_id
         site_country: site_country
         company_name: company_name
         map_country: map_country
         roster_map_country_basis: roster_map_country_basis
         n_unlocated_sites: 9
-        n_located_sites: 9
+        n_located_sites: 8
         roster_map_country: roster_map_country
         n_site_countries: 6
       properties:
@@ -55563,37 +55630,37 @@ components:
         - roster_root_id: roster_root_id
           company_id: company_id
           group_name: group_name
-          roster_lead_trials: 5
+          roster_lead_trials: 6
           map_country_basis: map_country_basis
-          n_unresolved_sites: 8
+          n_unresolved_sites: 3
           is_public_roster_root: true
           domicile_country: domicile_country
-          roster_n_located_sites: 9
+          roster_n_located_sites: 6
           group_id: group_id
           site_country: site_country
           company_name: company_name
           map_country: map_country
           roster_map_country_basis: roster_map_country_basis
           n_unlocated_sites: 9
-          n_located_sites: 9
+          n_located_sites: 8
           roster_map_country: roster_map_country
           n_site_countries: 6
         - roster_root_id: roster_root_id
           company_id: company_id
           group_name: group_name
-          roster_lead_trials: 5
+          roster_lead_trials: 6
           map_country_basis: map_country_basis
-          n_unresolved_sites: 8
+          n_unresolved_sites: 3
           is_public_roster_root: true
           domicile_country: domicile_country
-          roster_n_located_sites: 9
+          roster_n_located_sites: 6
           group_id: group_id
           site_country: site_country
           company_name: company_name
           map_country: map_country
           roster_map_country_basis: roster_map_country_basis
           n_unlocated_sites: 9
-          n_located_sites: 9
+          n_located_sites: 8
           roster_map_country: roster_map_country
           n_site_countries: 6
         freshness:
@@ -59631,6 +59698,7 @@ components:
       example:
         phase: phase
         trial_id: trial_id
+        source_registry: source_registry
         trial_title: trial_title
         sponsor_agency_class: sponsor_agency_class
         start_year: 0
@@ -59645,6 +59713,7 @@ components:
         is_direct: true
         study_type: study_type
         primary_completion_date: 2000-01-23
+        restriction_tier: restriction_tier
         phase_label: phase_label
         sponsor_org_id: sponsor_org_id
         sponsor_group_id: sponsor_group_id
@@ -59662,8 +59731,19 @@ components:
           nullable: true
           type: string
         trial_id:
-          description: "The trial's ClinicalTrials.gov registry id (NCT, National\
-            \ Clinical Trial, number)."
+          description: "The trial's registry id: the ClinicalTrials.gov NCT (National\
+            \ Clinical Trial) number, or the WHO TrialID for a trial registered only\
+            \ with a WHO ICTRP member registry."
+          nullable: true
+          type: string
+        source_registry:
+          description: "The registry source of the row: clinicaltrials or ictrp (a\
+            \ trial registered only with a WHO ICTRP member registry)."
+          nullable: true
+          type: string
+        restriction_tier:
+          description: "none for a ClinicalTrials.gov row; licensable for a WHO ICTRP\
+            \ row, which only a caller holding the licensable tier receives."
           nullable: true
           type: string
         is_direct:
@@ -59794,6 +59874,7 @@ components:
         rows:
         - phase: phase
           trial_id: trial_id
+          source_registry: source_registry
           trial_title: trial_title
           sponsor_agency_class: sponsor_agency_class
           start_year: 0
@@ -59808,6 +59889,7 @@ components:
           is_direct: true
           study_type: study_type
           primary_completion_date: 2000-01-23
+          restriction_tier: restriction_tier
           phase_label: phase_label
           sponsor_org_id: sponsor_org_id
           sponsor_group_id: sponsor_group_id
@@ -59816,6 +59898,7 @@ components:
           start_date: 2000-01-23
         - phase: phase
           trial_id: trial_id
+          source_registry: source_registry
           trial_title: trial_title
           sponsor_agency_class: sponsor_agency_class
           start_year: 0
@@ -59830,6 +59913,7 @@ components:
           is_direct: true
           study_type: study_type
           primary_completion_date: 2000-01-23
+          restriction_tier: restriction_tier
           phase_label: phase_label
           sponsor_org_id: sponsor_org_id
           sponsor_group_id: sponsor_group_id
@@ -59959,6 +60043,7 @@ components:
         is_neoplasm: true
         n_trials: 0
         primary_category: primary_category
+        n_trials_all: 1
         n_direct_trials: 6
         categories:
         - categories
@@ -59968,6 +60053,7 @@ components:
         - tree_numbers
         condition_name: condition_name
         condition_id: condition_id
+        n_direct_trials_all: 5
       properties:
         condition_id:
           description: "The condition key, a MeSH (Medical Subject Headings) descriptor\
@@ -60011,6 +60097,21 @@ components:
           format: int64
           nullable: true
           type: integer
+        n_trials_all:
+          description: ClinicalTrials.gov plus WHO ICTRP (World Health Organization
+            International Clinical Trials Registry Platform) trials tagged with the
+            condition or a condition beneath it in the MeSH tree; the figure the condition
+            page shows a licensed viewer. Null for a caller without the WHO ICTRP
+            licence; see withheld_columns.
+          format: int64
+          nullable: true
+          type: integer
+        n_direct_trials_all:
+          description: ClinicalTrials.gov plus WHO ICTRP trials tagged with the condition
+            itself. Null for a caller without the WHO ICTRP licence; see withheld_columns.
+          format: int64
+          nullable: true
+          type: integer
       type: object
     ConditionsResponse:
       example:
@@ -60046,6 +60147,7 @@ components:
         - is_neoplasm: true
           n_trials: 0
           primary_category: primary_category
+          n_trials_all: 1
           n_direct_trials: 6
           categories:
           - categories
@@ -60055,9 +60157,11 @@ components:
           - tree_numbers
           condition_name: condition_name
           condition_id: condition_id
+          n_direct_trials_all: 5
         - is_neoplasm: true
           n_trials: 0
           primary_category: primary_category
+          n_trials_all: 1
           n_direct_trials: 6
           categories:
           - categories
@@ -60067,10 +60171,11 @@ components:
           - tree_numbers
           condition_name: condition_name
           condition_id: condition_id
+          n_direct_trials_all: 5
         freshness:
           last_loaded: last_loaded
           source: source
-        total: 1
+        total: 5
         measures:
         - measures
         - measures
@@ -65086,6 +65191,7 @@ components:
         trial_id: trial_id
         lead_sponsor_group_name: lead_sponsor_group_name
         has_results: true
+        source_registry: source_registry
         phase_rank: 0
         overall_status: overall_status
         molecule_id: molecule_id
@@ -65095,6 +65201,7 @@ components:
         lead_sponsor_group_id: lead_sponsor_group_id
         study_type: study_type
         primary_completion_date: 2000-01-23
+        restriction_tier: restriction_tier
         overall_status_summary: overall_status_summary
         lead_sponsor_company_name: lead_sponsor_company_name
         phase_label: phase_label
@@ -65111,8 +65218,19 @@ components:
           nullable: true
           type: string
         trial_id:
-          description: "The trial's ClinicalTrials.gov registry id (NCT, National\
-            \ Clinical Trial, number)."
+          description: "The trial's registry id: the ClinicalTrials.gov NCT (National\
+            \ Clinical Trial) number, or the WHO TrialID for a trial registered only\
+            \ with a WHO ICTRP member registry."
+          nullable: true
+          type: string
+        source_registry:
+          description: "The registry source of the row: clinicaltrials or ictrp (a\
+            \ trial registered only with a WHO ICTRP member registry)."
+          nullable: true
+          type: string
+        restriction_tier:
+          description: "none for a ClinicalTrials.gov row; licensable for a WHO ICTRP\
+            \ row, which only a caller holding the licensable tier receives."
           nullable: true
           type: string
         title:
@@ -65247,6 +65365,7 @@ components:
           trial_id: trial_id
           lead_sponsor_group_name: lead_sponsor_group_name
           has_results: true
+          source_registry: source_registry
           phase_rank: 0
           overall_status: overall_status
           molecule_id: molecule_id
@@ -65256,6 +65375,7 @@ components:
           lead_sponsor_group_id: lead_sponsor_group_id
           study_type: study_type
           primary_completion_date: 2000-01-23
+          restriction_tier: restriction_tier
           overall_status_summary: overall_status_summary
           lead_sponsor_company_name: lead_sponsor_company_name
           phase_label: phase_label
@@ -65270,6 +65390,7 @@ components:
           trial_id: trial_id
           lead_sponsor_group_name: lead_sponsor_group_name
           has_results: true
+          source_registry: source_registry
           phase_rank: 0
           overall_status: overall_status
           molecule_id: molecule_id
@@ -65279,6 +65400,7 @@ components:
           lead_sponsor_group_id: lead_sponsor_group_id
           study_type: study_type
           primary_completion_date: 2000-01-23
+          restriction_tier: restriction_tier
           overall_status_summary: overall_status_summary
           lead_sponsor_company_name: lead_sponsor_company_name
           phase_label: phase_label
@@ -65676,6 +65798,7 @@ components:
         - brands
         variant_count: 5
         n_patent_mentions: 7
+        n_trials_all: 2
         molecule_name: molecule_name
         is_biologic: true
         approved_anywhere: true
@@ -65875,6 +65998,15 @@ components:
           format: int32
           nullable: true
           type: integer
+        n_trials_all:
+          description: "ClinicalTrials.gov plus WHO ICTRP (World Health Organization\
+            \ International Clinical Trials Registry Platform) trials that study the\
+            \ drug or a record folded under it: the ClinicalTrials.gov figure as published\
+            \ in n_trials plus the distinct ICTRP trials linked to the same folded\
+            \ records. Null for a caller without the WHO ICTRP licence; see withheld_columns."
+          format: int64
+          nullable: true
+          type: integer
       type: object
     DrugsResponse:
       example:
@@ -65936,6 +66068,7 @@ components:
           - brands
           variant_count: 5
           n_patent_mentions: 7
+          n_trials_all: 2
           molecule_name: molecule_name
           is_biologic: true
           approved_anywhere: true
@@ -65980,6 +66113,7 @@ components:
           - brands
           variant_count: 5
           n_patent_mentions: 7
+          n_trials_all: 2
           molecule_name: molecule_name
           is_biologic: true
           approved_anywhere: true
@@ -65998,7 +66132,7 @@ components:
         freshness:
           last_loaded: last_loaded
           source: source
-        total: 2
+        total: 4
         measures:
         - measures
         - measures
@@ -74446,6 +74580,7 @@ components:
         roles:
         - roles
         - roles
+        num_trials_all: 2
         edgar_cik: edgar_cik
         lei: lei
         num_recent_lead_trials: 5
@@ -74469,6 +74604,7 @@ components:
         org_id: org_id
         company_name: company_name
         num_trials: 6
+        num_lead_trials_all: 7
       properties:
         org_id:
           description: "The organization record id: a registered legal entity (edgar:,\
@@ -74594,6 +74730,20 @@ components:
           description: Display name of the group.
           nullable: true
           type: string
+        num_trials_all:
+          description: ClinicalTrials.gov plus WHO ICTRP (World Health Organization
+            International Clinical Trials Registry Platform) trials the organization
+            leads or collaborates on. Null for a caller without the WHO ICTRP licence;
+            see withheld_columns.
+          format: int64
+          nullable: true
+          type: integer
+        num_lead_trials_all:
+          description: ClinicalTrials.gov plus WHO ICTRP trials the organization leads.
+            Null for a caller without the WHO ICTRP licence; see withheld_columns.
+          format: int64
+          nullable: true
+          type: integer
       type: object
     LegalEntitiesResponse:
       example:
@@ -74632,6 +74782,7 @@ components:
           roles:
           - roles
           - roles
+          num_trials_all: 2
           edgar_cik: edgar_cik
           lei: lei
           num_recent_lead_trials: 5
@@ -74655,12 +74806,14 @@ components:
           org_id: org_id
           company_name: company_name
           num_trials: 6
+          num_lead_trials_all: 7
         - country: country
           activity_score: 5.637376656633329
           primary_role: primary_role
           roles:
           - roles
           - roles
+          num_trials_all: 2
           edgar_cik: edgar_cik
           lei: lei
           num_recent_lead_trials: 5
@@ -74684,10 +74837,11 @@ components:
           org_id: org_id
           company_name: company_name
           num_trials: 6
+          num_lead_trials_all: 7
         freshness:
           last_loaded: last_loaded
           source: source
-        total: 2
+        total: 9
         measures:
         - measures
         - measures
@@ -102033,6 +102187,7 @@ components:
       example:
         phase: phase
         trial_id: trial_id
+        source_registry: source_registry
         sponsor_agency_class: sponsor_agency_class
         trial_title: trial_title
         sponsor_company_id: sponsor_company_id
@@ -102049,6 +102204,7 @@ components:
         study_type: study_type
         sponsor_role: sponsor_role
         primary_completion_date: 2000-01-23
+        restriction_tier: restriction_tier
         phase_label: phase_label
         sponsor_org_id: sponsor_org_id
         sponsor_group_id: sponsor_group_id
@@ -102059,8 +102215,19 @@ components:
         start_date: 2000-01-23
       properties:
         trial_id:
-          description: "The trial's ClinicalTrials.gov registry id (NCT, National\
-            \ Clinical Trial, number)."
+          description: "The trial's registry id: the ClinicalTrials.gov NCT (National\
+            \ Clinical Trial) number, or the WHO TrialID for a trial registered only\
+            \ with a WHO ICTRP member registry."
+          nullable: true
+          type: string
+        source_registry:
+          description: "The registry source of the row: clinicaltrials or ictrp (a\
+            \ trial registered only with a WHO ICTRP member registry)."
+          nullable: true
+          type: string
+        restriction_tier:
+          description: "none for a ClinicalTrials.gov row; licensable for a WHO ICTRP\
+            \ row, which only a caller holding the licensable tier receives."
           nullable: true
           type: string
         sponsor_role:
@@ -102102,7 +102269,10 @@ components:
           nullable: true
           type: string
         sponsor_resolution_method:
-          description: How the sponsor name was resolved to an organization record.
+          description: "How the sponsor name was resolved to an organization record.\
+            \ A ClinicalTrials.gov row carries the public methods (edgar_exact, ror_exact,\
+            \ unmatched and so on); a WHO ICTRP row carries the WHO bridge methods\
+            \ as built (xref_ prefixed, ror_name_key, unmatched)."
           nullable: true
           type: string
         trial_title:
@@ -102200,6 +102370,7 @@ components:
         rows:
         - phase: phase
           trial_id: trial_id
+          source_registry: source_registry
           sponsor_agency_class: sponsor_agency_class
           trial_title: trial_title
           sponsor_company_id: sponsor_company_id
@@ -102216,6 +102387,7 @@ components:
           study_type: study_type
           sponsor_role: sponsor_role
           primary_completion_date: 2000-01-23
+          restriction_tier: restriction_tier
           phase_label: phase_label
           sponsor_org_id: sponsor_org_id
           sponsor_group_id: sponsor_group_id
@@ -102226,6 +102398,7 @@ components:
           start_date: 2000-01-23
         - phase: phase
           trial_id: trial_id
+          source_registry: source_registry
           sponsor_agency_class: sponsor_agency_class
           trial_title: trial_title
           sponsor_company_id: sponsor_company_id
@@ -102242,6 +102415,7 @@ components:
           study_type: study_type
           sponsor_role: sponsor_role
           primary_completion_date: 2000-01-23
+          restriction_tier: restriction_tier
           phase_label: phase_label
           sponsor_org_id: sponsor_org_id
           sponsor_group_id: sponsor_group_id
@@ -107155,7 +107329,8 @@ components:
           type: array
         drug_ids:
           description: Drug ids the trial's interventions resolved to. Filter on one
-            id to scope changes to a drug's trials.
+            id to scope changes to a drug's trials. Null on a WHO ICTRP trial whose
+            interventions matched no drug name.
           items:
             type: string
           nullable: true
@@ -108119,7 +108294,9 @@ components:
         \ returns the group columns and the measures instead, as additional properties."
       example:
         trial_id: trial_id
+        source_registry: source_registry
         brand_count: 0
+        restriction_tier: restriction_tier
         molecule_id: molecule_id
         molecule_name: molecule_name
         drug_key: drug_key
@@ -108129,8 +108306,19 @@ components:
         matched_from_name_part: true
       properties:
         trial_id:
-          description: "The trial's ClinicalTrials.gov registry id (NCT, National\
-            \ Clinical Trial, number)."
+          description: "The trial's registry id: the ClinicalTrials.gov NCT (National\
+            \ Clinical Trial) number, or the WHO TrialID for a trial registered only\
+            \ with a WHO ICTRP member registry."
+          nullable: true
+          type: string
+        source_registry:
+          description: "The registry source of the row: clinicaltrials or ictrp (a\
+            \ trial registered only with a WHO ICTRP member registry)."
+          nullable: true
+          type: string
+        restriction_tier:
+          description: "none for a ClinicalTrials.gov row; licensable for a WHO ICTRP\
+            \ row, which only a caller holding the licensable tier receives."
           nullable: true
           type: string
         drug_key:
@@ -108197,7 +108385,9 @@ components:
         - key: ""
         rows:
         - trial_id: trial_id
+          source_registry: source_registry
           brand_count: 0
+          restriction_tier: restriction_tier
           molecule_id: molecule_id
           molecule_name: molecule_name
           drug_key: drug_key
@@ -108206,7 +108396,9 @@ components:
           - registered_as
           matched_from_name_part: true
         - trial_id: trial_id
+          source_registry: source_registry
           brand_count: 0
+          restriction_tier: restriction_tier
           molecule_id: molecule_id
           molecule_name: molecule_name
           drug_key: drug_key
@@ -110878,7 +111070,8 @@ components:
           type: string
         lead_sponsor_org_id:
           description: "Legal-entity level: the organization record the lead sponsor\
-            \ resolved to (null when unresolved)."
+            \ resolved to (null when unresolved, including a WHO ICTRP lead sponsor\
+            \ that matched no organization)."
           nullable: true
           type: string
         lead_sponsor_company_id:
@@ -110970,21 +111163,25 @@ components:
           type: array
         condition_ids:
           description: "MeSH condition ids the trial is linked to, direct and through\
-            \ the MeSH tree. Filter on one id to match the trials that carry it."
+            \ the MeSH tree. Filter on one id to match the trials that carry it. Null\
+            \ on a WHO ICTRP trial whose registry text matched no MeSH term."
           items:
             type: string
           nullable: true
           type: array
         drug_ids:
           description: Drug ids the trial's interventions resolved to. Filter on one
-            id to match the trials that carry it.
+            id to match the trials that carry it. Null on a WHO ICTRP trial whose
+            interventions matched no drug name.
           items:
             type: string
           nullable: true
           type: array
         sponsor_org_ids:
           description: "Organization record ids of the sponsors on the trial, lead\
-            \ and collaborator. Filter on one id to match the trials that carry it."
+            \ and collaborator. Filter on one id to match the trials that carry it.\
+            \ On a WHO ICTRP trial, the organizations its sponsors resolved to; null\
+            \ where none did."
           items:
             type: string
           nullable: true
@@ -112358,6 +112555,11 @@ components:
             company_name: company_name
             total_raised_usd: 9.301444243932576
             n_rounds: 1
+          company_trial_counts:
+            company_id: company_id
+            num_collaborator_trials_all: 9
+            num_trials_all: 5
+            num_lead_trials_all: 9
           company_peer_profile:
             primary_area_trials: 1
             size_band: size_band
@@ -112385,19 +112587,19 @@ components:
             roster_root_id: roster_root_id
             company_id: company_id
             group_name: group_name
-            roster_lead_trials: 5
+            roster_lead_trials: 6
             map_country_basis: map_country_basis
-            n_unresolved_sites: 8
+            n_unresolved_sites: 3
             is_public_roster_root: true
             domicile_country: domicile_country
-            roster_n_located_sites: 9
+            roster_n_located_sites: 6
             group_id: group_id
             site_country: site_country
             company_name: company_name
             map_country: map_country
             roster_map_country_basis: roster_map_country_basis
             n_unlocated_sites: 9
-            n_located_sites: 9
+            n_located_sites: 8
             roster_map_country: roster_map_country
             n_site_countries: 6
         id: id
@@ -112474,6 +112676,7 @@ components:
           roles:
           - roles
           - roles
+          num_trials_all: 2
           edgar_cik: edgar_cik
           lei: lei
           num_recent_lead_trials: 5
@@ -112497,6 +112700,7 @@ components:
           org_id: org_id
           company_name: company_name
           num_trials: 6
+          num_lead_trials_all: 7
         attribution:
         - license: license
           license_href: license_href
@@ -113154,6 +113358,7 @@ components:
           is_neoplasm: true
           n_trials: 0
           primary_category: primary_category
+          n_trials_all: 1
           n_direct_trials: 6
           categories:
           - categories
@@ -113163,6 +113368,7 @@ components:
           - tree_numbers
           condition_name: condition_name
           condition_id: condition_id
+          n_direct_trials_all: 5
         attribution:
         - license: license
           license_href: license_href
@@ -113888,6 +114094,7 @@ components:
           - brands
           variant_count: 5
           n_patent_mentions: 7
+          n_trials_all: 2
           molecule_name: molecule_name
           is_biologic: true
           approved_anywhere: true
@@ -122565,6 +122772,195 @@ components:
       - dataset
       - rows
       type: object
+    CompanyTrialCountsRow:
+      additionalProperties: true
+      description: "One row of the company_trial_counts dataset: one row per company.\
+        \ A grouped request returns the group columns and the measures instead, as\
+        \ additional properties."
+      example:
+        company_id: company_id
+        num_collaborator_trials_all: 9
+        num_trials_all: 5
+        num_lead_trials_all: 9
+      properties:
+        company_id:
+          description: "Company level: the company the row is about; the entry key\
+            \ for the companies object type."
+          nullable: true
+          type: string
+        num_trials_all:
+          description: ClinicalTrials.gov plus WHO ICTRP trials the company's organizations
+            lead or collaborate on. Null for a caller without the WHO ICTRP licence;
+            see withheld_columns.
+          format: int64
+          nullable: true
+          type: integer
+        num_lead_trials_all:
+          description: ClinicalTrials.gov plus WHO ICTRP trials the company's organizations
+            lead. Null for a caller without the WHO ICTRP licence; see withheld_columns.
+          format: int64
+          nullable: true
+          type: integer
+        num_collaborator_trials_all:
+          description: ClinicalTrials.gov plus WHO ICTRP trials the company's organizations
+            collaborate on. Null for a caller without the WHO ICTRP licence; see withheld_columns.
+          format: int64
+          nullable: true
+          type: integer
+      type: object
+    CompanyTrialCountsResponse:
+      example:
+        next_cursor: next_cursor
+        source_credit: source_credit
+        build_state:
+          generation: generation
+          last_loaded: last_loaded
+          built: true
+        object_type: object_type
+        columns:
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        - unit: unit
+          tier: tier
+          level: level
+          name: name
+          description: description
+          type: type
+          entity: entity
+        sort:
+        - sort
+        - sort
+        filters:
+        - key: ""
+        - key: ""
+        rows:
+        - company_id: company_id
+          num_collaborator_trials_all: 9
+          num_trials_all: 5
+          num_lead_trials_all: 9
+        - company_id: company_id
+          num_collaborator_trials_all: 9
+          num_trials_all: 5
+          num_lead_trials_all: 9
+        freshness:
+          last_loaded: last_loaded
+          source: source
+        total: 0
+        measures:
+        - measures
+        - measures
+        build:
+          generation: generation
+          fingerprint: fingerprint
+        scope:
+          group_id: group_id
+          group_name: group_name
+          kind: company
+        withheld_columns:
+        - withheld_columns
+        - withheld_columns
+        attribution:
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        - license: license
+          license_href: license_href
+          note: note
+          name: name
+          href: href
+        restriction:
+          key: ""
+        group_by:
+        - group_by
+        - group_by
+        grain: grain
+        id: id
+        dataset: dataset
+        withheld_tiers:
+        - withheld_tiers
+        - withheld_tiers
+      properties:
+        dataset:
+          type: string
+        grain:
+          type: string
+        object_type:
+          nullable: true
+          type: string
+        id:
+          nullable: true
+          type: string
+        scope:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_scope'
+        columns:
+          items:
+            $ref: '#/components/schemas/DatasetColumn'
+          type: array
+        rows:
+          items:
+            $ref: '#/components/schemas/CompanyTrialCountsRow'
+          type: array
+        total:
+          description: "The exact count of the filtered rows on an ungrouped read,\
+            \ carried by the cursor; null when grouped."
+          nullable: true
+          type: integer
+        next_cursor:
+          nullable: true
+          type: string
+        sort:
+          items:
+            type: string
+          type: array
+        filters:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+        group_by:
+          items:
+            type: string
+          type: array
+        measures:
+          items:
+            type: string
+          type: array
+        attribution:
+          items:
+            $ref: '#/components/schemas/DatasetAttribution'
+          type: array
+        source_credit:
+          type: string
+        withheld_tiers:
+          items:
+            type: string
+          type: array
+        withheld_columns:
+          items:
+            type: string
+          type: array
+        freshness:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_freshness'
+        build:
+          $ref: '#/components/schemas/AnimalWelfareAssurancesResponse_build'
+        build_state:
+          $ref: '#/components/schemas/DatasetBuildState'
+        restriction:
+          additionalProperties: true
+          nullable: true
+          type: object
+      required:
+      - columns
+      - dataset
+      - rows
+      type: object
     changes_list_200_response_items_inner_entry_keys:
       example:
         trials: trials
@@ -123387,6 +123783,11 @@ components:
           company_name: company_name
           total_raised_usd: 9.301444243932576
           n_rounds: 1
+        company_trial_counts:
+          company_id: company_id
+          num_collaborator_trials_all: 9
+          num_trials_all: 5
+          num_lead_trials_all: 9
         company_peer_profile:
           primary_area_trials: 1
           size_band: size_band
@@ -123414,19 +123815,19 @@ components:
           roster_root_id: roster_root_id
           company_id: company_id
           group_name: group_name
-          roster_lead_trials: 5
+          roster_lead_trials: 6
           map_country_basis: map_country_basis
-          n_unresolved_sites: 8
+          n_unresolved_sites: 3
           is_public_roster_root: true
           domicile_country: domicile_country
-          roster_n_located_sites: 9
+          roster_n_located_sites: 6
           group_id: group_id
           site_country: site_country
           company_name: company_name
           map_country: map_country
           roster_map_country_basis: roster_map_country_basis
           n_unlocated_sites: 9
-          n_located_sites: 9
+          n_located_sites: 8
           roster_map_country: roster_map_country
           n_site_countries: 6
       properties:
@@ -123436,6 +123837,8 @@ components:
           $ref: '#/components/schemas/CompanyFundingSummaryRow'
         company_peer_profile:
           $ref: '#/components/schemas/CompanyPeerProfileRow'
+        company_trial_counts:
+          $ref: '#/components/schemas/CompanyTrialCountsRow'
         company_trial_geography:
           $ref: '#/components/schemas/CompanyTrialGeographyRow'
       type: object

@@ -46,7 +46,7 @@ module PharmaObservatory
     # MeSH (Medical Subject Headings) condition ids the trial is linked to, direct and through the MeSH tree. Filter on one id to scope changes to a condition's trials.
     attr_accessor :condition_ids
 
-    # Drug ids the trial's interventions resolved to. Filter on one id to scope changes to a drug's trials.
+    # Drug ids the trial's interventions resolved to. Filter on one id to scope changes to a drug's trials. Always null on a WHO ICTRP trial for now.
     attr_accessor :drug_ids
 
     # Organization record ids of the sponsors on the trial, lead and collaborator. Filter on one id to scope changes to a sponsor's trials.

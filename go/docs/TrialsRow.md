@@ -38,7 +38,7 @@ Name | Type | Description | Notes
 **HealthyVolunteers** | Pointer to **NullableBool** | Whether healthy volunteers are accepted. | [optional] 
 **EligibilityCriteria** | Pointer to **NullableString** | The inclusion and exclusion criteria text, as filed. | [optional] 
 **LeadSponsorName** | Pointer to **NullableString** | The lead sponsor name as filed. | [optional] 
-**LeadSponsorOrgId** | Pointer to **NullableString** | Legal-entity level: the organization record the lead sponsor resolved to (null when unresolved). | [optional] 
+**LeadSponsorOrgId** | Pointer to **NullableString** | Legal-entity level: the organization record the lead sponsor resolved to (null when unresolved, including a WHO ICTRP lead sponsor that matched no organization). | [optional] 
 **LeadSponsorCompanyId** | Pointer to **NullableString** | Company level: the company the lead sponsor belongs to (null when unresolved). | [optional] 
 **LeadSponsorCompanyName** | Pointer to **NullableString** | Display name of the lead sponsor&#39;s company. | [optional] 
 **LeadSponsorGroupId** | Pointer to **NullableString** | Group level: the lead sponsor&#39;s current ultimate parent company; a root company&#39;s group is itself. | [optional] 
@@ -55,9 +55,9 @@ Name | Type | Description | Notes
 **HasUsFacility** | Pointer to **NullableBool** | Whether any listed site is in the United States. | [optional] 
 **FacilityCountryCount** | Pointer to **NullableInt32** | Number of countries with a listed site. | [optional] 
 **FacilityCountries** | Pointer to **[]string** | Countries with a listed site. | [optional] 
-**ConditionIds** | Pointer to **[]string** | MeSH condition ids the trial is linked to, direct and through the MeSH tree. Filter on one id to match the trials that carry it. | [optional] 
-**DrugIds** | Pointer to **[]string** | Drug ids the trial&#39;s interventions resolved to. Filter on one id to match the trials that carry it. | [optional] 
-**SponsorOrgIds** | Pointer to **[]string** | Organization record ids of the sponsors on the trial, lead and collaborator. Filter on one id to match the trials that carry it. | [optional] 
+**ConditionIds** | Pointer to **[]string** | MeSH condition ids the trial is linked to, direct and through the MeSH tree. Filter on one id to match the trials that carry it. Null on a WHO ICTRP trial whose registry text matched no MeSH term. | [optional] 
+**DrugIds** | Pointer to **[]string** | Drug ids the trial&#39;s interventions resolved to. Filter on one id to match the trials that carry it. Null on a WHO ICTRP trial whose interventions matched no drug name. | [optional] 
+**SponsorOrgIds** | Pointer to **[]string** | Organization record ids of the sponsors on the trial, lead and collaborator. Filter on one id to match the trials that carry it. On a WHO ICTRP trial, the organizations its sponsors resolved to; null where none did. | [optional] 
 
 ## Methods
 

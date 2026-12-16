@@ -12,6 +12,8 @@ Name | Type | Description | Notes
 **TreeNumbers** | Pointer to **[]string** | The condition&#39;s MeSH tree numbers. | [optional] 
 **NTrials** | Pointer to **NullableInt64** | Trials tagged with the condition or with a condition beneath it in the MeSH tree. | [optional] 
 **NDirectTrials** | Pointer to **NullableInt64** | Trials tagged with the condition itself. | [optional] 
+**NTrialsAll** | Pointer to **NullableInt64** | ClinicalTrials.gov plus WHO ICTRP (World Health Organization International Clinical Trials Registry Platform) trials tagged with the condition or a condition beneath it in the MeSH tree; the figure the condition page shows a licensed viewer. Null for a caller without the WHO ICTRP licence; see withheld_columns. | [optional] 
+**NDirectTrialsAll** | Pointer to **NullableInt64** | ClinicalTrials.gov plus WHO ICTRP trials tagged with the condition itself. Null for a caller without the WHO ICTRP licence; see withheld_columns. | [optional] 
 
 ## Methods
 
@@ -312,6 +314,76 @@ HasNDirectTrials returns a boolean if a field has been set.
 `func (o *ConditionsRow) UnsetNDirectTrials()`
 
 UnsetNDirectTrials ensures that no value is present for NDirectTrials, not even an explicit nil
+### GetNTrialsAll
+
+`func (o *ConditionsRow) GetNTrialsAll() int64`
+
+GetNTrialsAll returns the NTrialsAll field if non-nil, zero value otherwise.
+
+### GetNTrialsAllOk
+
+`func (o *ConditionsRow) GetNTrialsAllOk() (*int64, bool)`
+
+GetNTrialsAllOk returns a tuple with the NTrialsAll field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNTrialsAll
+
+`func (o *ConditionsRow) SetNTrialsAll(v int64)`
+
+SetNTrialsAll sets NTrialsAll field to given value.
+
+### HasNTrialsAll
+
+`func (o *ConditionsRow) HasNTrialsAll() bool`
+
+HasNTrialsAll returns a boolean if a field has been set.
+
+### SetNTrialsAllNil
+
+`func (o *ConditionsRow) SetNTrialsAllNil(b bool)`
+
+ SetNTrialsAllNil sets the value for NTrialsAll to be an explicit nil
+
+### UnsetNTrialsAll
+`func (o *ConditionsRow) UnsetNTrialsAll()`
+
+UnsetNTrialsAll ensures that no value is present for NTrialsAll, not even an explicit nil
+### GetNDirectTrialsAll
+
+`func (o *ConditionsRow) GetNDirectTrialsAll() int64`
+
+GetNDirectTrialsAll returns the NDirectTrialsAll field if non-nil, zero value otherwise.
+
+### GetNDirectTrialsAllOk
+
+`func (o *ConditionsRow) GetNDirectTrialsAllOk() (*int64, bool)`
+
+GetNDirectTrialsAllOk returns a tuple with the NDirectTrialsAll field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNDirectTrialsAll
+
+`func (o *ConditionsRow) SetNDirectTrialsAll(v int64)`
+
+SetNDirectTrialsAll sets NDirectTrialsAll field to given value.
+
+### HasNDirectTrialsAll
+
+`func (o *ConditionsRow) HasNDirectTrialsAll() bool`
+
+HasNDirectTrialsAll returns a boolean if a field has been set.
+
+### SetNDirectTrialsAllNil
+
+`func (o *ConditionsRow) SetNDirectTrialsAllNil(b bool)`
+
+ SetNDirectTrialsAllNil sets the value for NDirectTrialsAll to be an explicit nil
+
+### UnsetNDirectTrialsAll
+`func (o *ConditionsRow) UnsetNDirectTrialsAll()`
+
+UnsetNDirectTrialsAll ensures that no value is present for NDirectTrialsAll, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

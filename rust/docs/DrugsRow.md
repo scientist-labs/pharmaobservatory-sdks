@@ -40,6 +40,7 @@ Name | Type | Description | Notes
 **has_orphan_designation** | Option<**bool**> | True when the drug holds an orphan designation on record with the FDA or the EMA, in any status except a refused EMA application. A designation is not an approval; the orphan_designations dataset has the filed condition and status. | [optional]
 **orphan_designation_authorities** | Option<**Vec<String>**> | The authorities (FDA, EMA) that hold an orphan designation on record for the drug; empty when none. | [optional]
 **n_orphan_designations** | Option<**i32**> | Orphan designations on record for the drug across both authorities, counted as rows of orphan_designations (more than one per authority is possible). | [optional]
+**n_trials_all** | Option<**i64**> | ClinicalTrials.gov plus WHO ICTRP (World Health Organization International Clinical Trials Registry Platform) trials that study the drug or a record folded under it: the ClinicalTrials.gov figure as published in n_trials plus the distinct ICTRP trials linked to the same folded records. Null for a caller without the WHO ICTRP licence; see withheld_columns. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

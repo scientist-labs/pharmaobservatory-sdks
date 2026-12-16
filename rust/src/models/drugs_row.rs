@@ -122,6 +122,9 @@ pub struct DrugsRow {
     /// Orphan designations on record for the drug across both authorities, counted as rows of orphan_designations (more than one per authority is possible).
     #[serde(rename = "n_orphan_designations", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub n_orphan_designations: Option<Option<i32>>,
+    /// ClinicalTrials.gov plus WHO ICTRP (World Health Organization International Clinical Trials Registry Platform) trials that study the drug or a record folded under it: the ClinicalTrials.gov figure as published in n_trials plus the distinct ICTRP trials linked to the same folded records. Null for a caller without the WHO ICTRP licence; see withheld_columns.
+    #[serde(rename = "n_trials_all", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub n_trials_all: Option<Option<i64>>,
 }
 
 impl DrugsRow {
@@ -164,6 +167,7 @@ impl DrugsRow {
             has_orphan_designation: None,
             orphan_designation_authorities: None,
             n_orphan_designations: None,
+            n_trials_all: None,
         }
     }
 }

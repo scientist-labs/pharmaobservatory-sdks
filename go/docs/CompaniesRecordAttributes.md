@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **CompanyFirmographics** | Pointer to [**CompanyFirmographicsRow**](CompanyFirmographicsRow.md) |  | [optional] 
 **CompanyFundingSummary** | Pointer to [**CompanyFundingSummaryRow**](CompanyFundingSummaryRow.md) |  | [optional] 
 **CompanyPeerProfile** | Pointer to [**CompanyPeerProfileRow**](CompanyPeerProfileRow.md) |  | [optional] 
+**CompanyTrialCounts** | Pointer to [**CompanyTrialCountsRow**](CompanyTrialCountsRow.md) |  | [optional] 
 **CompanyTrialGeography** | Pointer to [**CompanyTrialGeographyRow**](CompanyTrialGeographyRow.md) |  | [optional] 
 
 ## Methods
@@ -102,6 +103,31 @@ SetCompanyPeerProfile sets CompanyPeerProfile field to given value.
 `func (o *CompaniesRecordAttributes) HasCompanyPeerProfile() bool`
 
 HasCompanyPeerProfile returns a boolean if a field has been set.
+
+### GetCompanyTrialCounts
+
+`func (o *CompaniesRecordAttributes) GetCompanyTrialCounts() CompanyTrialCountsRow`
+
+GetCompanyTrialCounts returns the CompanyTrialCounts field if non-nil, zero value otherwise.
+
+### GetCompanyTrialCountsOk
+
+`func (o *CompaniesRecordAttributes) GetCompanyTrialCountsOk() (*CompanyTrialCountsRow, bool)`
+
+GetCompanyTrialCountsOk returns a tuple with the CompanyTrialCounts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCompanyTrialCounts
+
+`func (o *CompaniesRecordAttributes) SetCompanyTrialCounts(v CompanyTrialCountsRow)`
+
+SetCompanyTrialCounts sets CompanyTrialCounts field to given value.
+
+### HasCompanyTrialCounts
+
+`func (o *CompaniesRecordAttributes) HasCompanyTrialCounts() bool`
+
+HasCompanyTrialCounts returns a boolean if a field has been set.
 
 ### GetCompanyTrialGeography
 

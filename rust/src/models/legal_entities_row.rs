@@ -89,6 +89,12 @@ pub struct LegalEntitiesRow {
     /// Display name of the group.
     #[serde(rename = "group_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub group_name: Option<Option<String>>,
+    /// ClinicalTrials.gov plus WHO ICTRP (World Health Organization International Clinical Trials Registry Platform) trials the organization leads or collaborates on. Null for a caller without the WHO ICTRP licence; see withheld_columns.
+    #[serde(rename = "num_trials_all", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub num_trials_all: Option<Option<i64>>,
+    /// ClinicalTrials.gov plus WHO ICTRP trials the organization leads. Null for a caller without the WHO ICTRP licence; see withheld_columns.
+    #[serde(rename = "num_lead_trials_all", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub num_lead_trials_all: Option<Option<i64>>,
 }
 
 impl LegalEntitiesRow {
@@ -120,6 +126,8 @@ impl LegalEntitiesRow {
             company_name: None,
             group_id: None,
             group_name: None,
+            num_trials_all: None,
+            num_lead_trials_all: None,
         }
     }
 }

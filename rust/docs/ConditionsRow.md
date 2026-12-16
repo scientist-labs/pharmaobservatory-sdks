@@ -12,6 +12,8 @@ Name | Type | Description | Notes
 **tree_numbers** | Option<**Vec<String>**> | The condition's MeSH tree numbers. | [optional]
 **n_trials** | Option<**i64**> | Trials tagged with the condition or with a condition beneath it in the MeSH tree. | [optional]
 **n_direct_trials** | Option<**i64**> | Trials tagged with the condition itself. | [optional]
+**n_trials_all** | Option<**i64**> | ClinicalTrials.gov plus WHO ICTRP (World Health Organization International Clinical Trials Registry Platform) trials tagged with the condition or a condition beneath it in the MeSH tree; the figure the condition page shows a licensed viewer. Null for a caller without the WHO ICTRP licence; see withheld_columns. | [optional]
+**n_direct_trials_all** | Option<**i64**> | ClinicalTrials.gov plus WHO ICTRP trials tagged with the condition itself. Null for a caller without the WHO ICTRP licence; see withheld_columns. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
