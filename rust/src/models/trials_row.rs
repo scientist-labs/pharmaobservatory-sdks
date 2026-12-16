@@ -116,7 +116,7 @@ pub struct TrialsRow {
     /// The lead sponsor name as filed.
     #[serde(rename = "lead_sponsor_name", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub lead_sponsor_name: Option<Option<String>>,
-    /// Legal-entity level: the organization record the lead sponsor resolved to (null when unresolved).
+    /// Legal-entity level: the organization record the lead sponsor resolved to (null when unresolved, including a WHO ICTRP lead sponsor that matched no organization).
     #[serde(rename = "lead_sponsor_org_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub lead_sponsor_org_id: Option<Option<String>>,
     /// Company level: the company the lead sponsor belongs to (null when unresolved).
@@ -167,13 +167,13 @@ pub struct TrialsRow {
     /// Countries with a listed site.
     #[serde(rename = "facility_countries", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub facility_countries: Option<Option<Vec<String>>>,
-    /// MeSH condition ids the trial is linked to, direct and through the MeSH tree. Filter on one id to match the trials that carry it.
+    /// MeSH condition ids the trial is linked to, direct and through the MeSH tree. Filter on one id to match the trials that carry it. Null on a WHO ICTRP trial whose registry text matched no MeSH term.
     #[serde(rename = "condition_ids", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub condition_ids: Option<Option<Vec<String>>>,
-    /// Drug ids the trial's interventions resolved to. Filter on one id to match the trials that carry it.
+    /// Drug ids the trial's interventions resolved to. Filter on one id to match the trials that carry it. Null on a WHO ICTRP trial whose interventions matched no drug name.
     #[serde(rename = "drug_ids", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub drug_ids: Option<Option<Vec<String>>>,
-    /// Organization record ids of the sponsors on the trial, lead and collaborator. Filter on one id to match the trials that carry it.
+    /// Organization record ids of the sponsors on the trial, lead and collaborator. Filter on one id to match the trials that carry it. On a WHO ICTRP trial, the organizations its sponsors resolved to; null where none did.
     #[serde(rename = "sponsor_org_ids", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub sponsor_org_ids: Option<Option<Vec<String>>>,
 }

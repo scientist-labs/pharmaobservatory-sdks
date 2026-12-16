@@ -91,6 +91,8 @@ type DrugsRow struct {
 	OrphanDesignationAuthorities []string `json:"orphan_designation_authorities,omitempty"`
 	// Orphan designations on record for the drug across both authorities, counted as rows of orphan_designations (more than one per authority is possible).
 	NOrphanDesignations NullableInt32 `json:"n_orphan_designations,omitempty"`
+	// ClinicalTrials.gov plus WHO ICTRP (World Health Organization International Clinical Trials Registry Platform) trials that study the drug or a record folded under it: the ClinicalTrials.gov figure as published in n_trials plus the distinct ICTRP trials linked to the same folded records. Null for a caller without the WHO ICTRP licence; see withheld_columns.
+	NTrialsAll NullableInt64 `json:"n_trials_all,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -1589,6 +1591,48 @@ func (o *DrugsRow) UnsetNOrphanDesignations() {
 	o.NOrphanDesignations.Unset()
 }
 
+// GetNTrialsAll returns the NTrialsAll field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DrugsRow) GetNTrialsAll() int64 {
+	if o == nil || IsNil(o.NTrialsAll.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.NTrialsAll.Get()
+}
+
+// GetNTrialsAllOk returns a tuple with the NTrialsAll field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DrugsRow) GetNTrialsAllOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.NTrialsAll.Get(), o.NTrialsAll.IsSet()
+}
+
+// HasNTrialsAll returns a boolean if a field has been set.
+func (o *DrugsRow) HasNTrialsAll() bool {
+	if o != nil && o.NTrialsAll.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNTrialsAll gets a reference to the given NullableInt64 and assigns it to the NTrialsAll field.
+func (o *DrugsRow) SetNTrialsAll(v int64) {
+	o.NTrialsAll.Set(&v)
+}
+// SetNTrialsAllNil sets the value for NTrialsAll to be an explicit nil
+func (o *DrugsRow) SetNTrialsAllNil() {
+	o.NTrialsAll.Set(nil)
+}
+
+// UnsetNTrialsAll ensures that no value is present for NTrialsAll, not even an explicit nil
+func (o *DrugsRow) UnsetNTrialsAll() {
+	o.NTrialsAll.Unset()
+}
+
 func (o DrugsRow) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1707,6 +1751,9 @@ func (o DrugsRow) ToMap() (map[string]interface{}, error) {
 	if o.NOrphanDesignations.IsSet() {
 		toSerialize["n_orphan_designations"] = o.NOrphanDesignations.Get()
 	}
+	if o.NTrialsAll.IsSet() {
+		toSerialize["n_trials_all"] = o.NTrialsAll.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -1765,6 +1812,7 @@ func (o *DrugsRow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "has_orphan_designation")
 		delete(additionalProperties, "orphan_designation_authorities")
 		delete(additionalProperties, "n_orphan_designations")
+		delete(additionalProperties, "n_trials_all")
 		o.AdditionalProperties = additionalProperties
 	}
 

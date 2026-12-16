@@ -14,9 +14,15 @@ use serde::{Deserialize, Serialize};
 /// SponsorTrialsRow : One row of the sponsor_trials dataset: one row per trial and sponsor as filed (lead sponsor or collaborator). A grouped request returns the group columns and the measures instead, as additional properties.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SponsorTrialsRow {
-    /// The trial's ClinicalTrials.gov registry id (NCT, National Clinical Trial, number).
+    /// The trial's registry id: the ClinicalTrials.gov NCT (National Clinical Trial) number, or the WHO TrialID for a trial registered only with a WHO ICTRP member registry.
     #[serde(rename = "trial_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub trial_id: Option<Option<String>>,
+    /// The registry source of the row: clinicaltrials or ictrp (a trial registered only with a WHO ICTRP member registry).
+    #[serde(rename = "source_registry", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub source_registry: Option<Option<String>>,
+    /// none for a ClinicalTrials.gov row; licensable for a WHO ICTRP row, which only a caller holding the licensable tier receives.
+    #[serde(rename = "restriction_tier", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub restriction_tier: Option<Option<String>>,
     /// lead or collaborator.
     #[serde(rename = "sponsor_role", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub sponsor_role: Option<Option<String>>,
@@ -41,7 +47,7 @@ pub struct SponsorTrialsRow {
     /// The funder class the registry declared for the sponsor (INDUSTRY, NIH for the US National Institutes of Health, FED, OTHER_GOV, NETWORK, OTHER, INDIV, AMBIG, UNKNOWN). UNKNOWN is the registry's own code for a class it does not state.
     #[serde(rename = "sponsor_agency_class", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub sponsor_agency_class: Option<Option<String>>,
-    /// How the sponsor name was resolved to an organization record.
+    /// How the sponsor name was resolved to an organization record. A ClinicalTrials.gov row carries the public methods (edgar_exact, ror_exact, unmatched and so on); a WHO ICTRP row carries the WHO bridge methods as built (xref_ prefixed, ror_name_key, unmatched).
     #[serde(rename = "sponsor_resolution_method", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub sponsor_resolution_method: Option<Option<String>>,
     /// The trial's brief title.
@@ -87,6 +93,8 @@ impl SponsorTrialsRow {
     pub fn new() -> SponsorTrialsRow {
         SponsorTrialsRow {
             trial_id: None,
+            source_registry: None,
+            restriction_tier: None,
             sponsor_role: None,
             sponsor_name: None,
             sponsor_org_id: None,

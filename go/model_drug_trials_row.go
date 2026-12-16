@@ -21,8 +21,12 @@ var _ MappedNullable = &DrugTrialsRow{}
 type DrugTrialsRow struct {
 	// The molecule key: the resolved drug a brand, a salt form or an investigational arm resolves to, and the entry key for the drugs object type. A member id (a salt or a folded trial arm) is not a value here; it redirects to its molecule.
 	MoleculeId NullableString `json:"molecule_id,omitempty"`
-	// The trial's ClinicalTrials.gov registry id (NCT, National Clinical Trial, number).
+	// The trial's registry id: the ClinicalTrials.gov NCT (National Clinical Trial) number, or the WHO TrialID for a trial registered only with a WHO ICTRP member registry.
 	TrialId NullableString `json:"trial_id,omitempty"`
+	// The registry source of the row: clinicaltrials or ictrp (a trial registered only with a WHO ICTRP member registry).
+	SourceRegistry NullableString `json:"source_registry,omitempty"`
+	// none for a ClinicalTrials.gov row; licensable for a WHO ICTRP row, which only a caller holding the licensable tier receives.
+	RestrictionTier NullableString `json:"restriction_tier,omitempty"`
 	// The trial's brief title.
 	Title NullableString `json:"title,omitempty"`
 	// The registry's phase code. Null when the registry gives no phase; phase_label carries the display label for those.
@@ -165,6 +169,90 @@ func (o *DrugTrialsRow) SetTrialIdNil() {
 // UnsetTrialId ensures that no value is present for TrialId, not even an explicit nil
 func (o *DrugTrialsRow) UnsetTrialId() {
 	o.TrialId.Unset()
+}
+
+// GetSourceRegistry returns the SourceRegistry field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DrugTrialsRow) GetSourceRegistry() string {
+	if o == nil || IsNil(o.SourceRegistry.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.SourceRegistry.Get()
+}
+
+// GetSourceRegistryOk returns a tuple with the SourceRegistry field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DrugTrialsRow) GetSourceRegistryOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SourceRegistry.Get(), o.SourceRegistry.IsSet()
+}
+
+// HasSourceRegistry returns a boolean if a field has been set.
+func (o *DrugTrialsRow) HasSourceRegistry() bool {
+	if o != nil && o.SourceRegistry.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSourceRegistry gets a reference to the given NullableString and assigns it to the SourceRegistry field.
+func (o *DrugTrialsRow) SetSourceRegistry(v string) {
+	o.SourceRegistry.Set(&v)
+}
+// SetSourceRegistryNil sets the value for SourceRegistry to be an explicit nil
+func (o *DrugTrialsRow) SetSourceRegistryNil() {
+	o.SourceRegistry.Set(nil)
+}
+
+// UnsetSourceRegistry ensures that no value is present for SourceRegistry, not even an explicit nil
+func (o *DrugTrialsRow) UnsetSourceRegistry() {
+	o.SourceRegistry.Unset()
+}
+
+// GetRestrictionTier returns the RestrictionTier field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DrugTrialsRow) GetRestrictionTier() string {
+	if o == nil || IsNil(o.RestrictionTier.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.RestrictionTier.Get()
+}
+
+// GetRestrictionTierOk returns a tuple with the RestrictionTier field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DrugTrialsRow) GetRestrictionTierOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RestrictionTier.Get(), o.RestrictionTier.IsSet()
+}
+
+// HasRestrictionTier returns a boolean if a field has been set.
+func (o *DrugTrialsRow) HasRestrictionTier() bool {
+	if o != nil && o.RestrictionTier.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRestrictionTier gets a reference to the given NullableString and assigns it to the RestrictionTier field.
+func (o *DrugTrialsRow) SetRestrictionTier(v string) {
+	o.RestrictionTier.Set(&v)
+}
+// SetRestrictionTierNil sets the value for RestrictionTier to be an explicit nil
+func (o *DrugTrialsRow) SetRestrictionTierNil() {
+	o.RestrictionTier.Set(nil)
+}
+
+// UnsetRestrictionTier ensures that no value is present for RestrictionTier, not even an explicit nil
+func (o *DrugTrialsRow) UnsetRestrictionTier() {
+	o.RestrictionTier.Unset()
 }
 
 // GetTitle returns the Title field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -972,6 +1060,12 @@ func (o DrugTrialsRow) ToMap() (map[string]interface{}, error) {
 	if o.TrialId.IsSet() {
 		toSerialize["trial_id"] = o.TrialId.Get()
 	}
+	if o.SourceRegistry.IsSet() {
+		toSerialize["source_registry"] = o.SourceRegistry.Get()
+	}
+	if o.RestrictionTier.IsSet() {
+		toSerialize["restriction_tier"] = o.RestrictionTier.Get()
+	}
 	if o.Title.IsSet() {
 		toSerialize["title"] = o.Title.Get()
 	}
@@ -1053,6 +1147,8 @@ func (o *DrugTrialsRow) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "molecule_id")
 		delete(additionalProperties, "trial_id")
+		delete(additionalProperties, "source_registry")
+		delete(additionalProperties, "restriction_tier")
 		delete(additionalProperties, "title")
 		delete(additionalProperties, "phase")
 		delete(additionalProperties, "phase_label")

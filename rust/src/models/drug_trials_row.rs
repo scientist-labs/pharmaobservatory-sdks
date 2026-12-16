@@ -17,9 +17,15 @@ pub struct DrugTrialsRow {
     /// The molecule key: the resolved drug a brand, a salt form or an investigational arm resolves to, and the entry key for the drugs object type. A member id (a salt or a folded trial arm) is not a value here; it redirects to its molecule.
     #[serde(rename = "molecule_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub molecule_id: Option<Option<String>>,
-    /// The trial's ClinicalTrials.gov registry id (NCT, National Clinical Trial, number).
+    /// The trial's registry id: the ClinicalTrials.gov NCT (National Clinical Trial) number, or the WHO TrialID for a trial registered only with a WHO ICTRP member registry.
     #[serde(rename = "trial_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub trial_id: Option<Option<String>>,
+    /// The registry source of the row: clinicaltrials or ictrp (a trial registered only with a WHO ICTRP member registry).
+    #[serde(rename = "source_registry", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub source_registry: Option<Option<String>>,
+    /// none for a ClinicalTrials.gov row; licensable for a WHO ICTRP row, which only a caller holding the licensable tier receives.
+    #[serde(rename = "restriction_tier", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub restriction_tier: Option<Option<String>>,
     /// The trial's brief title.
     #[serde(rename = "title", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub title: Option<Option<String>>,
@@ -85,6 +91,8 @@ impl DrugTrialsRow {
         DrugTrialsRow {
             molecule_id: None,
             trial_id: None,
+            source_registry: None,
+            restriction_tier: None,
             title: None,
             phase: None,
             phase_label: None,

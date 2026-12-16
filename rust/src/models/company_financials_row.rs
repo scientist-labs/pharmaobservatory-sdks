@@ -71,21 +71,6 @@ pub struct CompanyFinancialsRow {
     /// Net cash from operating activities of that latest quarter alone (year-to-date figures differenced; Q4 is the full year less nine months), in USD; negative means burning.
     #[serde(rename = "operating_cash_flow_latest_q", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub operating_cash_flow_latest_q: Option<Option<f64>>,
-    /// DEPRECATED, replaced by cash_runway_months and removed in a later release. How many contiguous quarters burn_basis_quarterly_usd averages over, 1 or 2.
-    #[serde(rename = "burn_basis_quarters", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub burn_basis_quarters: Option<Option<i32>>,
-    /// DEPRECATED, replaced by cash_runway_months and removed in a later release. The mean quarterly operating cash flow over the latest two contiguous quarters (the latest alone when no contiguous earlier quarter has a figure), in USD; negative means burning.
-    #[serde(rename = "burn_basis_quarterly_usd", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub burn_basis_quarterly_usd: Option<Option<f64>>,
-    /// DEPRECATED, replaced by cash_runway_months and removed in a later release. An estimate, derived not reported: cash_and_investments_latest_q divided by the monthly burn (burn_basis_quarterly_usd over 3), in months at quarter_end_date, rounded to 0.1. Null whenever runway_quarterly_null_reason is set.
-    #[serde(rename = "runway_months_quarterly", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub runway_months_quarterly: Option<Option<f64>>,
-    /// DEPRECATED, replaced by cash_runway_months and removed in a later release. The version of the derivation behind runway_months_quarterly; trailing_quarter_mean_v1 is the mean of the latest two contiguous discrete quarters.
-    #[serde(rename = "runway_quarterly_method", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub runway_quarterly_method: Option<Option<String>>,
-    /// DEPRECATED, replaced by cash_runway_months and removed in a later release. Why runway_months_quarterly is null, in precedence order: no_quarterly_facts (no 10-Q cash-flow facts: a private company or a 20-F/40-F filer), stale (the latest quarter ended over a year before the newest SEC filing loaded), no_fx_rate, no_cash_at_quarter_end, positive_cash_flow (no burn to run out of), or mixed_sign_window (the latest quarter burned but the previous quarter was cash-positive, so no runway is published). Null when the runway is published.
-    #[serde(rename = "runway_quarterly_null_reason", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub runway_quarterly_null_reason: Option<Option<String>>,
     /// The end of the period (quarter, or fiscal year for a filer with no quarterly rows) whose cash balance the estimate starts from. Repeated on every year row of the filer; null when the filer has no operating cash flow period.
     #[serde(rename = "cash_runway_period_end_date", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub cash_runway_period_end_date: Option<Option<String>>,
@@ -258,11 +243,6 @@ impl CompanyFinancialsRow {
             quarter_filed_date: None,
             cash_and_investments_latest_q: None,
             operating_cash_flow_latest_q: None,
-            burn_basis_quarters: None,
-            burn_basis_quarterly_usd: None,
-            runway_months_quarterly: None,
-            runway_quarterly_method: None,
-            runway_quarterly_null_reason: None,
             cash_runway_period_end_date: None,
             cash_runway_period_filed_date: None,
             cash_runway_period_basis: None,

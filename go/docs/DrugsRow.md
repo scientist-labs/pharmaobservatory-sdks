@@ -40,6 +40,7 @@ Name | Type | Description | Notes
 **HasOrphanDesignation** | Pointer to **NullableBool** | True when the drug holds an orphan designation on record with the FDA or the EMA, in any status except a refused EMA application. A designation is not an approval; the orphan_designations dataset has the filed condition and status. | [optional] 
 **OrphanDesignationAuthorities** | Pointer to **[]string** | The authorities (FDA, EMA) that hold an orphan designation on record for the drug; empty when none. | [optional] 
 **NOrphanDesignations** | Pointer to **NullableInt32** | Orphan designations on record for the drug across both authorities, counted as rows of orphan_designations (more than one per authority is possible). | [optional] 
+**NTrialsAll** | Pointer to **NullableInt64** | ClinicalTrials.gov plus WHO ICTRP (World Health Organization International Clinical Trials Registry Platform) trials that study the drug or a record folded under it: the ClinicalTrials.gov figure as published in n_trials plus the distinct ICTRP trials linked to the same folded records. Null for a caller without the WHO ICTRP licence; see withheld_columns. | [optional] 
 
 ## Methods
 
@@ -1320,6 +1321,41 @@ HasNOrphanDesignations returns a boolean if a field has been set.
 `func (o *DrugsRow) UnsetNOrphanDesignations()`
 
 UnsetNOrphanDesignations ensures that no value is present for NOrphanDesignations, not even an explicit nil
+### GetNTrialsAll
+
+`func (o *DrugsRow) GetNTrialsAll() int64`
+
+GetNTrialsAll returns the NTrialsAll field if non-nil, zero value otherwise.
+
+### GetNTrialsAllOk
+
+`func (o *DrugsRow) GetNTrialsAllOk() (*int64, bool)`
+
+GetNTrialsAllOk returns a tuple with the NTrialsAll field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNTrialsAll
+
+`func (o *DrugsRow) SetNTrialsAll(v int64)`
+
+SetNTrialsAll sets NTrialsAll field to given value.
+
+### HasNTrialsAll
+
+`func (o *DrugsRow) HasNTrialsAll() bool`
+
+HasNTrialsAll returns a boolean if a field has been set.
+
+### SetNTrialsAllNil
+
+`func (o *DrugsRow) SetNTrialsAllNil(b bool)`
+
+ SetNTrialsAllNil sets the value for NTrialsAll to be an explicit nil
+
+### UnsetNTrialsAll
+`func (o *DrugsRow) UnsetNTrialsAll()`
+
+UnsetNTrialsAll ensures that no value is present for NTrialsAll, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -19,6 +19,8 @@ pub struct CompaniesRecordAttributes {
     pub company_funding_summary: Option<models::CompanyFundingSummaryRow>,
     #[serde(rename = "company_peer_profile", skip_serializing_if = "Option::is_none")]
     pub company_peer_profile: Option<models::CompanyPeerProfileRow>,
+    #[serde(rename = "company_trial_counts", skip_serializing_if = "Option::is_none")]
+    pub company_trial_counts: Option<models::CompanyTrialCountsRow>,
     #[serde(rename = "company_trial_geography", skip_serializing_if = "Option::is_none")]
     pub company_trial_geography: Option<models::CompanyTrialGeographyRow>,
 }
@@ -29,6 +31,7 @@ impl CompaniesRecordAttributes {
             company_firmographics: None,
             company_funding_summary: None,
             company_peer_profile: None,
+            company_trial_counts: None,
             company_trial_geography: None,
         }
     }

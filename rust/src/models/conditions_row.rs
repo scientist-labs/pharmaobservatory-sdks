@@ -38,6 +38,12 @@ pub struct ConditionsRow {
     /// Trials tagged with the condition itself.
     #[serde(rename = "n_direct_trials", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub n_direct_trials: Option<Option<i64>>,
+    /// ClinicalTrials.gov plus WHO ICTRP (World Health Organization International Clinical Trials Registry Platform) trials tagged with the condition or a condition beneath it in the MeSH tree; the figure the condition page shows a licensed viewer. Null for a caller without the WHO ICTRP licence; see withheld_columns.
+    #[serde(rename = "n_trials_all", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub n_trials_all: Option<Option<i64>>,
+    /// ClinicalTrials.gov plus WHO ICTRP trials tagged with the condition itself. Null for a caller without the WHO ICTRP licence; see withheld_columns.
+    #[serde(rename = "n_direct_trials_all", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub n_direct_trials_all: Option<Option<i64>>,
 }
 
 impl ConditionsRow {
@@ -52,6 +58,8 @@ impl ConditionsRow {
             tree_numbers: None,
             n_trials: None,
             n_direct_trials: None,
+            n_trials_all: None,
+            n_direct_trials_all: None,
         }
     }
 }

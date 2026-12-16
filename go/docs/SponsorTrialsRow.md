@@ -4,7 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TrialId** | Pointer to **NullableString** | The trial&#39;s ClinicalTrials.gov registry id (NCT, National Clinical Trial, number). | [optional] 
+**TrialId** | Pointer to **NullableString** | The trial&#39;s registry id: the ClinicalTrials.gov NCT (National Clinical Trial) number, or the WHO TrialID for a trial registered only with a WHO ICTRP member registry. | [optional] 
+**SourceRegistry** | Pointer to **NullableString** | The registry source of the row: clinicaltrials or ictrp (a trial registered only with a WHO ICTRP member registry). | [optional] 
+**RestrictionTier** | Pointer to **NullableString** | none for a ClinicalTrials.gov row; licensable for a WHO ICTRP row, which only a caller holding the licensable tier receives. | [optional] 
 **SponsorRole** | Pointer to **NullableString** | lead or collaborator. | [optional] 
 **SponsorName** | Pointer to **NullableString** | The sponsor name as filed. | [optional] 
 **SponsorOrgId** | Pointer to **NullableString** | Legal-entity level: the organization record the sponsor resolved to (null when unresolved). | [optional] 
@@ -13,7 +15,7 @@ Name | Type | Description | Notes
 **SponsorGroupId** | Pointer to **NullableString** | Group level: the sponsor&#39;s current ultimate parent company; a root company&#39;s group is itself. | [optional] 
 **SponsorGroupName** | Pointer to **NullableString** | Display name of the sponsor&#39;s group. | [optional] 
 **SponsorAgencyClass** | Pointer to **NullableString** | The funder class the registry declared for the sponsor (INDUSTRY, NIH for the US National Institutes of Health, FED, OTHER_GOV, NETWORK, OTHER, INDIV, AMBIG, UNKNOWN). UNKNOWN is the registry&#39;s own code for a class it does not state. | [optional] 
-**SponsorResolutionMethod** | Pointer to **NullableString** | How the sponsor name was resolved to an organization record. | [optional] 
+**SponsorResolutionMethod** | Pointer to **NullableString** | How the sponsor name was resolved to an organization record. A ClinicalTrials.gov row carries the public methods (edgar_exact, ror_exact, unmatched and so on); a WHO ICTRP row carries the WHO bridge methods as built (xref_ prefixed, ror_name_key, unmatched). | [optional] 
 **TrialTitle** | Pointer to **NullableString** | The trial&#39;s brief title. | [optional] 
 **StudyType** | Pointer to **NullableString** | INTERVENTIONAL or OBSERVATIONAL. | [optional] 
 **Phase** | Pointer to **NullableString** | The registry&#39;s phase code (PHASE1, PHASE2, PHASE2/PHASE3, NA and so on). Null when the registry gives no phase (observational and expanded-access trials); phase_label carries the display label for those. | [optional] 
@@ -81,6 +83,76 @@ HasTrialId returns a boolean if a field has been set.
 `func (o *SponsorTrialsRow) UnsetTrialId()`
 
 UnsetTrialId ensures that no value is present for TrialId, not even an explicit nil
+### GetSourceRegistry
+
+`func (o *SponsorTrialsRow) GetSourceRegistry() string`
+
+GetSourceRegistry returns the SourceRegistry field if non-nil, zero value otherwise.
+
+### GetSourceRegistryOk
+
+`func (o *SponsorTrialsRow) GetSourceRegistryOk() (*string, bool)`
+
+GetSourceRegistryOk returns a tuple with the SourceRegistry field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSourceRegistry
+
+`func (o *SponsorTrialsRow) SetSourceRegistry(v string)`
+
+SetSourceRegistry sets SourceRegistry field to given value.
+
+### HasSourceRegistry
+
+`func (o *SponsorTrialsRow) HasSourceRegistry() bool`
+
+HasSourceRegistry returns a boolean if a field has been set.
+
+### SetSourceRegistryNil
+
+`func (o *SponsorTrialsRow) SetSourceRegistryNil(b bool)`
+
+ SetSourceRegistryNil sets the value for SourceRegistry to be an explicit nil
+
+### UnsetSourceRegistry
+`func (o *SponsorTrialsRow) UnsetSourceRegistry()`
+
+UnsetSourceRegistry ensures that no value is present for SourceRegistry, not even an explicit nil
+### GetRestrictionTier
+
+`func (o *SponsorTrialsRow) GetRestrictionTier() string`
+
+GetRestrictionTier returns the RestrictionTier field if non-nil, zero value otherwise.
+
+### GetRestrictionTierOk
+
+`func (o *SponsorTrialsRow) GetRestrictionTierOk() (*string, bool)`
+
+GetRestrictionTierOk returns a tuple with the RestrictionTier field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRestrictionTier
+
+`func (o *SponsorTrialsRow) SetRestrictionTier(v string)`
+
+SetRestrictionTier sets RestrictionTier field to given value.
+
+### HasRestrictionTier
+
+`func (o *SponsorTrialsRow) HasRestrictionTier() bool`
+
+HasRestrictionTier returns a boolean if a field has been set.
+
+### SetRestrictionTierNil
+
+`func (o *SponsorTrialsRow) SetRestrictionTierNil(b bool)`
+
+ SetRestrictionTierNil sets the value for RestrictionTier to be an explicit nil
+
+### UnsetRestrictionTier
+`func (o *SponsorTrialsRow) UnsetRestrictionTier()`
+
+UnsetRestrictionTier ensures that no value is present for RestrictionTier, not even an explicit nil
 ### GetSponsorRole
 
 `func (o *SponsorTrialsRow) GetSponsorRole() string`

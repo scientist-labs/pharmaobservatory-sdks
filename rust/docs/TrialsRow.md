@@ -38,7 +38,7 @@ Name | Type | Description | Notes
 **healthy_volunteers** | Option<**bool**> | Whether healthy volunteers are accepted. | [optional]
 **eligibility_criteria** | Option<**String**> | The inclusion and exclusion criteria text, as filed. | [optional]
 **lead_sponsor_name** | Option<**String**> | The lead sponsor name as filed. | [optional]
-**lead_sponsor_org_id** | Option<**String**> | Legal-entity level: the organization record the lead sponsor resolved to (null when unresolved). | [optional]
+**lead_sponsor_org_id** | Option<**String**> | Legal-entity level: the organization record the lead sponsor resolved to (null when unresolved, including a WHO ICTRP lead sponsor that matched no organization). | [optional]
 **lead_sponsor_company_id** | Option<**String**> | Company level: the company the lead sponsor belongs to (null when unresolved). | [optional]
 **lead_sponsor_company_name** | Option<**String**> | Display name of the lead sponsor's company. | [optional]
 **lead_sponsor_group_id** | Option<**String**> | Group level: the lead sponsor's current ultimate parent company; a root company's group is itself. | [optional]
@@ -55,9 +55,9 @@ Name | Type | Description | Notes
 **has_us_facility** | Option<**bool**> | Whether any listed site is in the United States. | [optional]
 **facility_country_count** | Option<**i32**> | Number of countries with a listed site. | [optional]
 **facility_countries** | Option<**Vec<String>**> | Countries with a listed site. | [optional]
-**condition_ids** | Option<**Vec<String>**> | MeSH condition ids the trial is linked to, direct and through the MeSH tree. Filter on one id to match the trials that carry it. | [optional]
-**drug_ids** | Option<**Vec<String>**> | Drug ids the trial's interventions resolved to. Filter on one id to match the trials that carry it. | [optional]
-**sponsor_org_ids** | Option<**Vec<String>**> | Organization record ids of the sponsors on the trial, lead and collaborator. Filter on one id to match the trials that carry it. | [optional]
+**condition_ids** | Option<**Vec<String>**> | MeSH condition ids the trial is linked to, direct and through the MeSH tree. Filter on one id to match the trials that carry it. Null on a WHO ICTRP trial whose registry text matched no MeSH term. | [optional]
+**drug_ids** | Option<**Vec<String>**> | Drug ids the trial's interventions resolved to. Filter on one id to match the trials that carry it. Null on a WHO ICTRP trial whose interventions matched no drug name. | [optional]
+**sponsor_org_ids** | Option<**Vec<String>**> | Organization record ids of the sponsors on the trial, lead and collaborator. Filter on one id to match the trials that carry it. On a WHO ICTRP trial, the organizations its sponsors resolved to; null where none did. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

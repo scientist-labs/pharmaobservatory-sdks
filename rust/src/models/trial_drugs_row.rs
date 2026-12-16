@@ -14,9 +14,15 @@ use serde::{Deserialize, Serialize};
 /// TrialDrugsRow : One row of the trial_drugs dataset: one row per molecule a trial's drugs resolved to, and one per drug with no molecule. A grouped request returns the group columns and the measures instead, as additional properties.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TrialDrugsRow {
-    /// The trial's ClinicalTrials.gov registry id (NCT, National Clinical Trial, number).
+    /// The trial's registry id: the ClinicalTrials.gov NCT (National Clinical Trial) number, or the WHO TrialID for a trial registered only with a WHO ICTRP member registry.
     #[serde(rename = "trial_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub trial_id: Option<Option<String>>,
+    /// The registry source of the row: clinicaltrials or ictrp (a trial registered only with a WHO ICTRP member registry).
+    #[serde(rename = "source_registry", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub source_registry: Option<Option<String>>,
+    /// none for a ClinicalTrials.gov row; licensable for a WHO ICTRP row, which only a caller holding the licensable tier receives.
+    #[serde(rename = "restriction_tier", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub restriction_tier: Option<Option<String>>,
     /// The molecule key, or the drug name as registered prefixed unresolved: for a drug that reached no molecule.
     #[serde(rename = "drug_key", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub drug_key: Option<Option<String>>,
@@ -42,6 +48,8 @@ impl TrialDrugsRow {
     pub fn new() -> TrialDrugsRow {
         TrialDrugsRow {
             trial_id: None,
+            source_registry: None,
+            restriction_tier: None,
             drug_key: None,
             molecule_id: None,
             molecule_name: None,

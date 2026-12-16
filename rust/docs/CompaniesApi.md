@@ -30,6 +30,7 @@ Method | HTTP request | Description
 [**companies_company_rare_disease_declarations**](CompaniesApi.md#companies_company_rare_disease_declarations) | **GET** /api/v1/companies/{id}/company_rare_disease_declarations | Organization-wide rare disease declarations
 [**companies_company_targets**](CompaniesApi.md#companies_company_targets) | **GET** /api/v1/companies/{id}/company_targets | Targets a company pursues
 [**companies_company_timeline**](CompaniesApi.md#companies_company_timeline) | **GET** /api/v1/companies/{id}/company_timeline | Company timeline
+[**companies_company_trial_counts**](CompaniesApi.md#companies_company_trial_counts) | **GET** /api/v1/companies/{id}/company_trial_counts | Company trial counts (ClinicalTrials.gov and WHO ICTRP)
 [**companies_company_trial_geography**](CompaniesApi.md#companies_company_trial_geography) | **GET** /api/v1/companies/{id}/company_trial_geography | Company trial geography
 [**companies_company_trial_sites**](CompaniesApi.md#companies_company_trial_sites) | **GET** /api/v1/companies/{id}/company_trial_sites | Company trial sites
 [**companies_company_us_patents**](CompaniesApi.md#companies_company_us_patents) | **GET** /api/v1/companies/{id}/company_us_patents | Company US patents
@@ -951,6 +952,40 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::CompanyTimelineResponse**](CompanyTimelineResponse.md)
+
+### Authorization
+
+[ApiBearerJwt](../README.md#ApiBearerJwt)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## companies_company_trial_counts
+
+> models::CompanyTrialCountsResponse companies_company_trial_counts(id, cursor, limit, sort, group_by, measure, scope)
+Company trial counts (ClinicalTrials.gov and WHO ICTRP)
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**cursor** | Option<**String**> | The next_cursor of the previous page. Opaque; it is bound to the filters and the warehouse build that issued it. |  |
+**limit** | Option<**i32**> | Rows per page, up to 500 (default 50). |  |
+**sort** | Option<**String**> | Comma separated columns, a leading minus for descending: sort=a,-b. |  |
+**group_by** | Option<**String**> | A dimension to group by; a date takes :year, :quarter or :month. |  |
+**measure** | Option<**String**> | count, sum(col), avg(col), min(col), max(col), median(col) or count_distinct(col). |  |
+**scope** | Option<**String**> | company (this company only) or group (its corporate group). |  |
+
+### Return type
+
+[**models::CompanyTrialCountsResponse**](CompanyTrialCountsResponse.md)
 
 ### Authorization
 

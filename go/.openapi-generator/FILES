@@ -138,6 +138,8 @@ docs/CompanyTargetsResponse.md
 docs/CompanyTargetsRow.md
 docs/CompanyTimelineResponse.md
 docs/CompanyTimelineRow.md
+docs/CompanyTrialCountsResponse.md
+docs/CompanyTrialCountsRow.md
 docs/CompanyTrialGeographyResponse.md
 docs/CompanyTrialGeographyRow.md
 docs/CompanyTrialSitesResponse.md
@@ -725,6 +727,8 @@ model_company_targets_response.go
 model_company_targets_row.go
 model_company_timeline_response.go
 model_company_timeline_row.go
+model_company_trial_counts_response.go
+model_company_trial_counts_row.go
 model_company_trial_geography_response.go
 model_company_trial_geography_row.go
 model_company_trial_sites_response.go

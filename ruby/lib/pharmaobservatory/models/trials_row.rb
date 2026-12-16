@@ -118,7 +118,7 @@ module PharmaObservatory
     # The lead sponsor name as filed.
     attr_accessor :lead_sponsor_name
 
-    # Legal-entity level: the organization record the lead sponsor resolved to (null when unresolved).
+    # Legal-entity level: the organization record the lead sponsor resolved to (null when unresolved, including a WHO ICTRP lead sponsor that matched no organization).
     attr_accessor :lead_sponsor_org_id
 
     # Company level: the company the lead sponsor belongs to (null when unresolved).
@@ -169,13 +169,13 @@ module PharmaObservatory
     # Countries with a listed site.
     attr_accessor :facility_countries
 
-    # MeSH condition ids the trial is linked to, direct and through the MeSH tree. Filter on one id to match the trials that carry it.
+    # MeSH condition ids the trial is linked to, direct and through the MeSH tree. Filter on one id to match the trials that carry it. Null on a WHO ICTRP trial whose registry text matched no MeSH term.
     attr_accessor :condition_ids
 
-    # Drug ids the trial's interventions resolved to. Filter on one id to match the trials that carry it.
+    # Drug ids the trial's interventions resolved to. Filter on one id to match the trials that carry it. Always null on a WHO ICTRP trial for now.
     attr_accessor :drug_ids
 
-    # Organization record ids of the sponsors on the trial, lead and collaborator. Filter on one id to match the trials that carry it.
+    # Organization record ids of the sponsors on the trial, lead and collaborator. Filter on one id to match the trials that carry it. On a WHO ICTRP trial, the organizations its sponsors resolved to; null where none did.
     attr_accessor :sponsor_org_ids
 
     # Attribute mapping from ruby-style variable name to JSON key.
